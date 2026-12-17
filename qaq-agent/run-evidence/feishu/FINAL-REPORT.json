@@ -1,0 +1,145 @@
+{
+  "task": "feishu-adapter",
+  "contract": "BUILD-CONTRACT-FEISHU.md",
+  "date": "2026-11-28",
+  "implementation": {
+    "new_packages": [
+      "internal/feishu",
+      "cmd/qaq-feishu"
+    ],
+    "files": [
+      "internal/feishu/config.go",
+      "internal/feishu/sign.go",
+      "internal/feishu/card.go",
+      "internal/feishu/webhook.go",
+      "internal/feishu/dedup.go",
+      "internal/feishu/bindings.go",
+      "internal/feishu/service.go",
+      "cmd/qaq-feishu/main.go",
+      "FEISHU-RUNBOOK.md"
+    ],
+    "reused_unchanged": [
+      "internal/pipeline",
+      "internal/thread",
+      "internal/trace",
+      "internal/client",
+      "internal/model",
+      "internal/llm",
+      "internal/config",
+      "internal/credit",
+      "internal/prompt"
+    ],
+    "faces": {
+      "longconn_qa": "im.message.receive_v1 -> 3s ACK -> async pipeline -> thinking card -> patch final card",
+      "card_callback": "card.action.trigger -> A2 option / A3 pick / up-down -> feedback event (hash chain)",
+      "webhook_notify": "DEPRECATED by contract revision (custom bot revoked): signed POST {timestamp,sign,msg_type,card}; now behind [feishu].webhook_enabled (default false) — HasWebhook() = enabled AND url non-empty",
+      "appbot_notify": "PRIMARY notify face after revision: Im.Message.Create (ReceiveIdType=chat_id, im:message:send_as_bot); targets = [feishu].chat_bindings chat_ids; gated by [feishu].notify master switch; wired at cmd/qaq regress / ingest(supersede) / feedback(gap)"
+    },
+    "card_states": [
+      "thinking",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "notify(regression/update/gap)"
+    ],
+    "subcommands": [
+      "run",
+      "notify (-via bot|webhook)",
+      "card",
+      "demo",
+      "verify-sign"
+    ]
+  },
+  "test_results": {
+    "gofmt": "clean",
+    "go_build": "exit 0",
+    "go_vet": "exit 0",
+    "go_test_all": "all ok",
+    "feishu_unit_tests": 42,
+    "coverage": [
+      "card six-state render",
+      "webhook signature (openssl reference vectors)",
+      "msg_id idempotency + **async** disk persistence (batch flush + reload)",
+      "chat_bindings parse + dynamic override + pending + notify targets",
+      "config load + env override/fallback + Redacted no-leak (webhook URL masked)",
+      "mention strip + thread key",
+      "A2 clarify button cap (<=5, 13 projects)",
+      "noop button -> correction feedback (question carried)",
+      "A3 side labels (甲/乙/都不对)",
+      "webhook_enabled switch (default off) + sign masking",
+      "app bot notify timeout guard (ctx deadline + SDK ReqTimeout) — on-time return"
+    ]
+  },
+  "measured": {
+    "webhook_real_send": {
+      "done": true,
+      "unsigned_card": "run-evidence/feishu/webhook-notify-result.json",
+      "signed_card": "run-evidence/feishu/webhook-notify-signed-result.json",
+      "feishu_response": {
+        "http": 200,
+        "code": 19007,
+        "msg": "Bot Not Enabled"
+      },
+      "signature_verified_against_openssl": true,
+      "blocker": "feishu custom bot disabled (code 19007) — needs re-enable by operator; signature NOT the cause"
+    },
+    "ws_handshake": {
+      "done": true,
+      "result": "connected (client ready + 长连接就绪), held ~20s, no error/reconnect/panic",
+      "events_received": false,
+      "events_note": "expected: event subscription version not published + no @bot message this round",
+      "evidence": "run-evidence/feishu/ws-handshake.log",
+      "secret_leak": false
+    },
+    "card_samples": "run-evidence/feishu/00..08-*.json",
+    "real_pipeline_card": {
+      "done": true,
+      "card": "run-evidence/feishu/demo-A0-github.json",
+      "trace": "run-evidence/feishu/traces/t_b683c5eab34438b0.jsonl",
+      "action": "A0",
+      "answer_credit": 0.976,
+      "llm": "127.0.0.1:51142",
+      "server": "127.0.0.1:8096 (bench-token)"
+    },
+    "appbot_notify": {
+      "done": true,
+      "evidence": "run-evidence/feishu/appbot-notify-result.json",
+      "request": "Im.Message.Create receive_id_type=chat_id (im:message:send_as_bot) — auth OK (tenant_access_token code=0)",
+      "response": {
+        "http": 400,
+        "code": 230001,
+        "msg": "invalid receive_id"
+      },
+      "note": "placeholder chat_id only: bot is not in any group yet and the app lacks im:chat:readonly (cannot list groups) — real chat_id is a USER action (add bot to group + publish version)",
+      "webhook_default_off": "qaq-feishu notify -via webhook rejected: webhook channel not enabled (webhook_enabled=false)",
+      "timeout_guard": "two layers: lark.WithReqTimeout(10s) -> http.Client.Timeout; context.WithTimeout(10s) around token+send. Blackhole transport / local blackhole endpoint tests prove on-time error return (unit tests; live re-check needs QAQ_FEISHU_APP_SECRET env, no longer stored in repo)"
+    }
+  },
+  "deviations": [
+    "go.mod/go.sum: added SDK's own transitive deps (gorilla/websocket v1.5.0, gogo/protobuf v1.3.2) required by the already-present oapi-sdk-go/v3/ws client; SDK promoted indirect->direct. Not a new library — completing the declared SDK's dependency graph.",
+    "Credit panel shows the subset TurnResult exposes (answer_credit + per-evidence credit/sim/fuse + status) and points to trace_id for the full five-signal decomposition, to avoid changing internal/pipeline's public surface.",
+    "Group trigger uses mentioned_type==bot heuristic (no extra API call to resolve bot open_id).",
+    "webhook sends unsigned when webhook_secret empty; signs only when a secret is configured.",
+    "Contract revision (2026-11-28): custom-bot webhook revoked → notification face moved to app bot send_as_bot (Im.Message.Create, targets from chat_bindings); webhook code kept behind [feishu].webhook_enabled (default false, HasWebhook = enabled AND url non-empty); [feishu].notify is now a real master switch (checked before every send); cmd/qaq regress / ingest(supersede) / feedback(gap) wired to the bot channel (cmd layer only, internal packages untouched)."
+  ],
+  "pending_user_cooperation": [
+    "Publish app version with im:message:send_as_bot (and optionally im:chat:readonly) so the app bot can post to a group.",
+    "Add the bot to a target group and put its chat_id into [feishu].chat_bindings — required for app-bot notifications (regression/update/gap) and for question answering.",
+    "Rotate the AppSecret once (it was previously stored in plaintext in config.toml; now env-only).",
+    "Custom-bot webhook is revoked — no action needed; keep webhook_enabled=false."
+  ],
+  "security": {
+    "secrets_in_logs_or_code": false,
+    "app_id_masked_in_logs": true,
+    "app_secret_never_in_logs_or_evidence": true,
+    "app_secret_was_plaintext_in_config_toml": true,
+    "app_secret_now": "env placeholder (QAQ_FEISHU_APP_SECRET) in config.toml — recommend one backend rotation (user action)",
+    "webhook_url_was_echoed_in_evidence": true,
+    "webhook_url_now": "masked to *** in 3 evidence files; Settings.Redacted() reports webhook_url_set boolean only",
+    "webhook_status": "custom bot revoked by user (2026-11-28) — leaked URL is a dead credential; channel default-off",
+    "config_toml_contains_secret": false,
+    "gitignore_note": "config.toml / config-bench.toml added to .gitignore; no git repo present"
+  }
+}

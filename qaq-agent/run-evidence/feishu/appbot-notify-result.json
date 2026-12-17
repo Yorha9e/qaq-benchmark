@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "ok": false,
+      "chat_id": "oc_probe_placeholder",
+      "code": 230001,
+      "msg": "Your request contains an invalid request parameter, ext=invalid receive_id",
+      "elapsed_ms": 724
+    }
+  ],
+  "targets": [
+    "oc_probe_placeholder"
+  ],
+  "via": "bot"
+}

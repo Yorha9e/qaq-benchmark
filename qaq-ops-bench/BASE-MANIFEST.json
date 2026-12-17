@@ -1,0 +1,57 @@
+{
+  "project": "QAQ product-ops benchmark",
+  "generated_at": "2026-12-05T14:34:30Z",
+  "status": "base_copied",
+  "source_handoff": "ho_eec3798962f2",
+  "source_documents": [
+    "HANDOFF-QAQ-pi-scope-filter收口-2026-12-05.md",
+    "阶段总结-pi-Harness迁移与Benchmark收口-2026-12-05.md"
+  ],
+  "copied_harness": [
+    "package.json",
+    "package-lock.json",
+    "run-bench.mjs",
+    "query-tool.mjs",
+    "query-tool.test.mjs",
+    "score.py",
+    "score_combo.py",
+    "score_variants.py"
+  ],
+  "copied_corpus": [
+    "corpus.toml",
+    "global/",
+    "proj-ember/",
+    "proj-tide/",
+    "proj-beacon/"
+  ],
+  "copied_questions": [
+    "supplement-questions.jsonl",
+    "adversarial-questions.jsonl"
+  ],
+  "copied_profiles": [
+    "engineering_v1.toml",
+    "product_ops_v1.toml"
+  ],
+  "source_sha256": {
+    "qaq-agent/bench-harness/pi-query-bench/package.json": "7ec366a4d53dd1c2ae9c6c163bf87f3d4670fa980c9925295ec2d47044cd1eda",
+    "qaq-agent/bench-harness/pi-query-bench/package-lock.json": "e40c94fe83ce841244aeb7f6f716987a303aea6cfa7984690fb356a597230597",
+    "qaq-agent/bench-harness/pi-query-bench/run-bench.mjs": "3cf5f3f4d000e4a27c07beaf17c268b89c151913629692504e72fc506dc3fd15",
+    "qaq-agent/bench-harness/pi-query-bench/query-tool.mjs": "b189bcb1eff28c306f05f853693a67c9940d537873a993e13eea6799f8b7d7c2",
+    "qaq-agent/bench-harness/pi-query-bench/query-tool.test.mjs": "fcb67708c3fdf40f83f985db5ab67b0da3084e18db211d74720db0fd42e0e835",
+    "qaq-agent/bench-harness/pi-query-bench/score.py": "436e25e46dde7cd513768779061303192e17c6811ac30f54111f2ad833ed3472",
+    "qaq-agent/bench-harness/pi-query-bench/score_combo.py": "933691f786c38173333c9b2eb98786b2c3ed6842c29411bd4a9ef7173d15bd66",
+    "qaq-agent/bench-harness/pi-query-bench/score_variants.py": "a7d6d61ac5000d88634cbab591fbf9dec7e78a8beb0bad3e2b84d941eb6cf596",
+    "qaq-agent/bench-supplement/corpus.toml": "770c7b389883c47778f976e103fc65d1a6851443ec41f7c411b956a9bb752c69",
+    "qaq-agent/bench-questions/supplement-questions.jsonl": "b7852519d3a5a6dad0babfa044d32b8e3357673c8eebfc7ee0f10d5eb9656da9",
+    "qaq-agent/bench-questions/adversarial-questions.jsonl": "39acbd26d7d133f8f58111fcc5d5160d9bc48f214210189333c333b402660747",
+    "delivery/templates/engineering_v1.toml": "e783c2e8d1de3a8729f68bead3678f648b56f0be9ec9d97ffa95f56da481dff7",
+    "delivery/templates/product_ops_v1.toml": "bca9312b55191c8b57fe74031268f35d3da4c69fed2d61e60234fdc1584a7675"
+  },
+  "excluded": [
+    "node_modules",
+    "__pycache__",
+    "historical results",
+    "3-question and 6-question diagnostic samples",
+    "custom harness main loop"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "检测到规则冲突，请确认以哪条为准：\n甲：proj-alpha 对外接口默认超时 60 秒，失败重试至多 2 次后返回降级…（proj-alpha/alpha-build.md#接口超时~3，2026-12-06，当前生效）  [用甲]\n乙：架构组讨论：对外接口超时拟从 60 秒降到 30 秒以降低下游连锁等待，该调整尚…（proj-alpha/alpha-meeting.txt#~2，2026-12-06，当前生效）  [用乙]\n[都不对，我来补充]",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo",
+              "corr": "c_ff36e3393ef6b647",
+              "side": "jia",
+              "thread_key": "feishu:video-02",
+              "trace_id": "t_637d6ec5ddf4acba"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "用甲",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo",
+              "corr": "c_ff36e3393ef6b647",
+              "side": "yi",
+              "thread_key": "feishu:video-02",
+              "trace_id": "t_637d6ec5ddf4acba"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "用乙",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo",
+              "corr": "c_ff36e3393ef6b647",
+              "side": "neither",
+              "thread_key": "feishu:video-02",
+              "trace_id": "t_637d6ec5ddf4acba"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "都不对，我来补充",
+          "tag": "plain_text"
+        },
+        "type": "danger"
+      },
+      {
+        "content": "\u003cfont color=\"grey\"\u003e选择将写入反馈事件（哈希链）· trace=t_637d6ec5ddf4\u003c/font\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "red",
+    "title": {
+      "content": "QAQ 最小闭环 ⚔️ 检测到规则冲突 · proj-alpha",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

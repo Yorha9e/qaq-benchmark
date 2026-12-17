@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-01T16:45:26Z",
+  "counts": {
+    "entries": 257,
+    "chunks": 257,
+    "relations": 31,
+    "conflict": 8,
+    "alias": 23
+  },
+  "expected_counts": {
+    "entries": 257,
+    "chunks": 257,
+    "relations": 31,
+    "conflict": 8,
+    "alias": 23
+  },
+  "health_status": 200,
+  "retrieve_status": 200,
+  "retrieve_hits": 39,
+  "retrieve_degraded": null,
+  "unauthorized_status": 401,
+  "non_authorized_project_status": 403,
+  "idempotent": true,
+  "reopen_ok": true
+}

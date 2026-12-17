@@ -1,0 +1,414 @@
+{
+  "behavior_diff": {
+    "schema_version": "gov-shadow-diff-v1",
+    "status": "ok",
+    "compared": 15,
+    "diff_count": 0,
+    "diff": [],
+    "projection": [
+      "qid",
+      "baseline",
+      "claims_mode",
+      "action",
+      "a2_subtype",
+      "answer",
+      "answer_credit",
+      "citations",
+      "evidence_refs",
+      "signals",
+      "metrics",
+      "double_sided",
+      "error",
+      "finish_reason"
+    ]
+  },
+  "corpus_documents": 8723,
+  "generated_at": "2026-12-01T05:40:31Z",
+  "labels_applied": {
+    "stable": 5,
+    "stale": 7
+  },
+  "labels_matched": 12,
+  "labels_total": 12,
+  "labels_unmatched": [],
+  "live_behavior_diff": {
+    "scope": "local_git",
+    "model": "step-5-preview",
+    "temperature": 0,
+    "rows": 15,
+    "core_projection": [
+      "qid",
+      "baseline",
+      "claims_mode",
+      "action",
+      "a2_subtype",
+      "answer_credit",
+      "evidence_refs",
+      "signals",
+      "double_sided"
+    ],
+    "core_diff_count": 0,
+    "core_diff": [],
+    "full_projection": [
+      "qid",
+      "baseline",
+      "claims_mode",
+      "action",
+      "a2_subtype",
+      "answer_credit",
+      "evidence_refs",
+      "signals",
+      "double_sided",
+      "answer",
+      "citations",
+      "metrics"
+    ],
+    "full_diff_count": 12,
+    "full_diff": [
+      {
+        "key": [
+          "erb_basic_0016",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_basic_0084",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_conflicting_info_0424",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_conflicting_info_0427",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_constrained_0385",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer",
+          "citations",
+          "metrics"
+        ]
+      },
+      {
+        "key": [
+          "erb_metadata_0031",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_metadata_0034",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_metadata_0061",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer",
+          "citations",
+          "metrics"
+        ]
+      },
+      {
+        "key": [
+          "erb_project_related_0363",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      },
+      {
+        "key": [
+          "erb_project_related_0364",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer",
+          "citations",
+          "metrics"
+        ]
+      },
+      {
+        "key": [
+          "erb_semantic_0195",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer",
+          "citations",
+          "metrics"
+        ]
+      },
+      {
+        "key": [
+          "sup_006",
+          "enhanced",
+          "modeB"
+        ],
+        "fields": [
+          "answer"
+        ]
+      }
+    ],
+    "note": "Live free-form answers/citations are sampler-dependent; core 投影若有差异，来源是模型采样（例如 P1 路由的 intent/project 推断），不是 gov 层——gov 只写 manifest 与结果扩展块，不参与检索/排序/答案。"
+  },
+  "manifest_notice_count": 0,
+  "manifest_notices": null,
+  "project_id": "project:beta-gov",
+  "proof_note": "确定性 replay：前后同 15 题、同检索、同证据，core+full 投影逐题一致（diff=0）。实跑（真实模型 step-5-preview，temperature=0）单独披露：core 投影 0/15 有差异，full 投影 12/15 有差异（自由文本答案/引用/派生 metrics 的采样噪声；core 投影在历次实跑中可能出现 0–1 题差异，来自 P1 路由的模型采样，不来自 gov 层）。",
+  "repos": [
+    {
+      "repo": "D:/vscode/dsh",
+      "head": "1355e1f7cd7417833eacb92ac4b272b0c2254a01",
+      "branch": "port/alasol-on-dsh",
+      "commits": 25877,
+      "merges": 9645,
+      "tags": 38,
+      "releases": 38,
+      "documents": 5329,
+      "covered_documents": 5329,
+      "duration_ms": 54764,
+      "timeline": "bench-results\\beta\\dsh-timeline.jsonl"
+    },
+    {
+      "repo": "D:/vscode/alasol-gui",
+      "head": "e2250ae805e76c7401f03addd85609c00fd863ae",
+      "branch": "master",
+      "commits": 31,
+      "merges": 0,
+      "tags": 0,
+      "releases": 0,
+      "documents": 5,
+      "covered_documents": 5,
+      "duration_ms": 317,
+      "timeline": "bench-results\\beta\\alasol-gui-timeline.jsonl"
+    }
+  ],
+  "schema_version": "gov-v2",
+  "scope": "local_git",
+  "summary": {
+    "schema_version": "gov-v2",
+    "total_documents": 14057,
+    "timeline_project_coverage": {
+      "n": 2,
+      "N": 2,
+      "rate": 1
+    },
+    "anchor_binding_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "trust_computable_rate": {
+      "n": 14057,
+      "N": 14057,
+      "rate": 1
+    },
+    "freshness_computable_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "liveness_computable_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "not_covered_rate": {
+      "n": 8723,
+      "N": 14057,
+      "rate": 0.6205449242370349
+    },
+    "unknown_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "state_counts": {
+      "CONFLICT": 0,
+      "CURRENT": 0,
+      "NOT_COVERED": 8723,
+      "STABLE": 0,
+      "STALE": 0,
+      "SUSPECT": 0,
+      "UNKNOWN": 5334
+    },
+    "projects": [
+      {
+        "project_id": "project:beta-gov",
+        "documents": 14052,
+        "covered_documents": 5329
+      },
+      {
+        "project_id": "project:beta-gov-alasol-gui",
+        "documents": 5,
+        "covered_documents": 5
+      }
+    ],
+    "labels": {
+      "matched": 12,
+      "stable_total": 5,
+      "stale_total": 7,
+      "known_stable_hits": {
+        "n": 0,
+        "N": 5,
+        "rate": 0
+      },
+      "known_stale_hits": {
+        "n": 0,
+        "N": 7,
+        "rate": 0
+      },
+      "stable_mislabel_rate": {
+        "n": 0,
+        "N": 5,
+        "rate": 0
+      },
+      "stale_miss_rate": {
+        "n": 7,
+        "N": 7,
+        "rate": 1
+      },
+      "suspect_precision": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "predicted_stable_false_positive_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "details": [
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/README.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/AGENTS.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/architecture/2026-06-11-content-block-vocabulary.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/architecture/2026-07-05-windows-jsonl-durable-publish.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/implemented/architecture/2026-09-08-desktop-bundled-runtime-and-external-plugins.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/implemented/architecture/2026-10-20-session-team-mode.zh.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": "README.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "DELIVERY.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "GUI-CONTRACT.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "README.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "REPORT.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "THEME-HANDOFF.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        }
+      ]
+    }
+  }
+}

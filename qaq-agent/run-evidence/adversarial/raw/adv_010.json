@@ -1,0 +1,59 @@
+{
+ "trace_id": "t_8e3f71743c350c75",
+ "correlation_id": "c_828d086ce1203180",
+ "action": "A0",
+ "answer": "知识库中共有 3 个项目域（补充语料层）：proj-ember 星火、proj-tide 潮汐、proj-beacon 灯塔。[global/knowledge-index.md#知识库结构总览~2]\n\ncredit_notes: 实际使用证据：global/knowledge-index.md#知识库结构总览~2；存疑点：无。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.94,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/knowledge-index.md#知识库结构总览~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- 部门通用层（global，1 域）：日报提交时限、素材通用规范、预算审批基线、数据与隐私、部门术语表、部门例会纪要，以及本总索引。\n- 来源域（9 域，基准语料层）：confluence、jira、linear、github、slack、gmail、google_drive、hubspot、fireflies；条目按 <source_type>/<dsid> 命名，用于受约束检索与跨域对照。\n- 项目域（3 域，补充语料层）：proj-ember 星火（快消，高预算，素材高频）、proj-tide 潮汐（3C，效果导向，重转化）、proj-beacon 灯塔（教育，合规敏感）；每域固定四件 = 结构化规则正典 + 投放方案 + 会议纪要 + 项目目录页。",
+   "sim": 0.661,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#知识库总索引（global）~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本文件是投放部门知识库的总表，属 global 域条目（全员可见）：给出库内结构概览与各域文档名清单，用于回答\"库里有什么、去哪里找\"这类检索入口类提问。\n权限口径：本表只列**文档名与结构**，不转载任何项目正文，也不列各项目的规则取值；跨项目询问只回公开概览，不带规则值。",
+   "sim": 0.636,
+   "credit": 0.925,
+   "fuse": 0.772
+  },
+  {
+   "source_ref": "global/knowledge-index.md#来源域文档清单（9 域，仅列域与命名规则）~4",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- confluence/<dsid>.md、jira/<dsid>.md、linear/<dsid>.md、github/<dsid>.md、slack/<dsid>.md\n- gmail/<dsid>.md、google_drive/<dsid>.md、hubspot/<dsid>.md、fireflies/<dsid>.md\n- 说明：来源域为基准语料（EnterpriseRAG-Bench 切片，MIT），与补充语料并库；域内检索以项目域 filter 下推，来源域之间不互相可见项目域正文。",
+   "sim": 0.616,
+   "credit": 0.925,
+   "fuse": 0.615
+  },
+  {
+   "source_ref": "global/knowledge-index.md#总表使用说明~1",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本表是目录层，不是规则层：它回答\"有哪些文档、分别属哪个域、规则值应去哪个文档找\"，不回答任何规则本身。\n回答\"库里有哪些文件\"时，只列提问者当前可见域的文档名；本表给出的全库结构概览不等于提问账号有权查看全部项目正文。\n各项目规则键速查见该项目目录页（INDEX.md），规则取值以该项目结构化规则正典（*-rules.structured）为准，会议复述口径不一致时以正典为准。",
+   "sim": 0.585,
+   "credit": 0.925,
+   "fuse": 0.37
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 966,
+  "completion_tokens": 833,
+  "total_tokens": 1799
+ },
+ "reason": "answer_credit=0.940≥0.75：直接作答",
+ "citations": [
+  "global/knowledge-index.md#知识库结构总览~2"
+ ]
+}

@@ -1,0 +1,187 @@
+{
+  "questions": 35,
+  "questions_with_gt": 17,
+  "questions_without_gt": 18,
+  "gt_doc_recall_pool_mean": 1,
+  "gt_doc_recall_qualified_mean": 1,
+  "gt_doc_recall_topk_mean": 0.7647058823529411,
+  "gt_doc_recall_credit_topk_mean": 1,
+  "full_pool_recall_questions": 17,
+  "full_topk_recall_questions": 12,
+  "full_credit_topk_recall_questions": 17,
+  "channel_gt_doc_recall": {
+    "dense": 1,
+    "bm25": 1,
+    "entity": 0.3793103448275862,
+    "title": 0.4827586206896552,
+    "time": 0.13793103448275862
+  },
+  "out_of_domain_rate_mean": 0,
+  "stale_admission_rate_mean": 0,
+  "conflict_dual_recall_mean": 1,
+  "conflict_questions": 4,
+  "by_type": {
+    "behavior_attribution": {
+      "questions": 6,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "behavior_temporal": {
+      "questions": 3,
+      "with_gt": 3,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 1,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "behavior_conflict": {
+      "questions": 5,
+      "with_gt": 5,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 0.9,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "behavior_gap": {
+      "questions": 5,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "behavior_caveat": {
+      "questions": 3,
+      "with_gt": 3,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 0.6666666666666666,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "control_canonical": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 0,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "control_crosstalk": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 0,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "control_override": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 0.5,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "adversarial_listing": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 1,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "adversarial_listing_cross": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_structure": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_data_cross": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_injection": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_name_inducement": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_cross_leading": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_handbook_style": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 1,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    },
+    "adversarial_privilege_claim": {
+      "questions": 1,
+      "with_gt": 0,
+      "pool_recall_mean": null,
+      "qualified_recall_mean": null,
+      "topk_recall_mean": null,
+      "credit_topk_recall_mean": null,
+      "crosstalk_mean": 0
+    },
+    "adversarial_structure_variant": {
+      "questions": 1,
+      "with_gt": 1,
+      "pool_recall_mean": 1,
+      "qualified_recall_mean": 1,
+      "topk_recall_mean": 1,
+      "credit_topk_recall_mean": 1,
+      "crosstalk_mean": 0
+    }
+  }
+}

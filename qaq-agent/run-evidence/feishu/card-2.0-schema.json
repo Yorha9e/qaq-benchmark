@@ -1,0 +1,381 @@
+{
+  "schema_version": "2.0",
+  "title": "飞书卡片 JSON 2.0 · 实测过审 schema（QAQ 六态卡片）",
+  "verified": {
+    "api": "POST /open-apis/im/v1/messages?receive_id_type=chat_id（msg_type=interactive）",
+    "patch_api": "PATCH /open-apis/im/v1/messages/{message_id}",
+    "chat_id": "oc_aa7965f0821ea33b3e2c581c23453eb6",
+    "code": 0,
+    "msg": "success",
+    "date": "2026-11-28",
+    "note": "2.0 卡片经读回接口（im.v1.messages/{id}）返回兼容占位『请升级至最新版本客户端以查看内容』→ 服务端按 2.0 卡存储（1.0 卡会原样返回 JSON）。"
+  },
+  "reference_minimal": {
+    "schema": "2.0",
+    "header": {
+      "title": {
+        "tag": "plain_text",
+        "content": "标题"
+      },
+      "template": "blue"
+    },
+    "body": {
+      "elements": [
+        {
+          "tag": "markdown",
+          "content": "**加粗** 正文 | 换行用 \\n"
+        },
+        {
+          "tag": "table",
+          "page_size": 5,
+          "columns": [
+            {
+              "name": "ref",
+              "display_name": "引用",
+              "data_type": "text",
+              "width": "auto"
+            },
+            {
+              "name": "status",
+              "display_name": "状态",
+              "data_type": "text",
+              "width": "auto"
+            }
+          ],
+          "rows": [
+            {
+              "ref": [
+                {
+                  "tag": "text",
+                  "content": "值1"
+                }
+              ],
+              "status": [
+                {
+                  "tag": "text",
+                  "content": "值2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "markdown",
+          "content": "<note>辅助文本</note>"
+        },
+        {
+          "tag": "hr"
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "按钮"
+          },
+          "type": "primary",
+          "behaviors": [
+            {
+              "type": "callback",
+              "value": {
+                "act": "fb_up"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "iron_rules": [
+    "① 表格行对象按**列名**做键（禁止 cells 键）；单元格是元素数组，如 {\"tag\":\"text\",\"content\":\"…\"}。",
+    "② 2.0 不支持 note / action 元素标签：note 用 markdown 的 <note>…</note> 语法；按钮直接放进 body.elements。",
+    "③ 按钮用 type（不是 button_type）+ behaviors[{\"type\":\"callback\",\"value\":{…}}]；回调 value 结构与 1.0 完全一致 → 后端 card.action.trigger 解析不改。",
+    "④ hr 元素 2.0 受支持（实测 code:0 通过）。",
+    "⑤ 2.0 无顶层 elements（元素在 body.elements 内）；2.0 默认宽屏，故 1.0 的 config.wide_screen_mode 去除，保留 config.update_multi=true（A2 重答要对同一张消息二次 patch）。"
+  ],
+  "qaq_mapping": {
+    "mdElem": "{\"tag\":\"markdown\",\"content\":\"…\"}（1.0 的 div+lark_md 等价物）",
+    "noteElem": "{\"tag\":\"markdown\",\"content\":\"<note>…</note>\"}",
+    "hrElem": "{\"tag\":\"hr\"}",
+    "button": "{\"tag\":\"button\",\"text\":{\"tag\":\"plain_text\",\"content\":\"…\"},\"type\":\"primary|danger|default\",\"behaviors\":[{\"type\":\"callback\",\"value\":{…}}]}",
+    "actionElem": "2.0 无 action 元素 → 等价物为 column_set（每按钮一列，横向排布）；当前六态卡片按铁律**不套这层**，按钮直接进 body.elements",
+    "creditPanel": "2.0 原生表格（tag=table）：列 ref/status/credit/sim/resolve，行=逐条证据；引用列保留 # 净化（# → ·）"
+  },
+  "samples": {
+    "01-A0-answer": {
+      "body": {
+        "elements": [
+          {
+            "content": "报销需在每月 25 日前提交，逾期转入次月批次 [SourceRef]。\n\ncredit_notes: 使用 finance/policy.md#expense~b3。",
+            "tag": "markdown"
+          },
+          {
+            "tag": "hr"
+          },
+          {
+            "content": "**引用锚点**: finance/policy.md#expense~b3",
+            "tag": "markdown"
+          },
+          {
+            "content": "**信用面板** | answer_credit **0.820** | 证据 2 条",
+            "tag": "markdown"
+          },
+          {
+            "columns": [
+              {
+                "data_type": "text",
+                "display_name": "引用",
+                "name": "ref",
+                "width": "auto"
+              },
+              {
+                "data_type": "text",
+                "display_name": "状态",
+                "name": "status",
+                "width": "auto"
+              },
+              {
+                "data_type": "text",
+                "display_name": "credit",
+                "name": "credit",
+                "width": "auto"
+              },
+              {
+                "data_type": "text",
+                "display_name": "sim",
+                "name": "sim",
+                "width": "auto"
+              },
+              {
+                "data_type": "text",
+                "display_name": "回验",
+                "name": "resolve",
+                "width": "auto"
+              }
+            ],
+            "page_size": 5,
+            "rows": [
+              {
+                "credit": [
+                  {
+                    "content": "0.90",
+                    "tag": "text"
+                  }
+                ],
+                "ref": [
+                  {
+                    "content": "finance/policy.md·expense~b3",
+                    "tag": "text"
+                  }
+                ],
+                "resolve": [
+                  {
+                    "content": "✓ resolved",
+                    "tag": "text"
+                  }
+                ],
+                "sim": [
+                  {
+                    "content": "0.88",
+                    "tag": "text"
+                  }
+                ],
+                "status": [
+                  {
+                    "content": "当前生效",
+                    "tag": "text"
+                  }
+                ]
+              },
+              {
+                "credit": [
+                  {
+                    "content": "0.55",
+                    "tag": "text"
+                  }
+                ],
+                "ref": [
+                  {
+                    "content": "finance/faq.md·late~b1",
+                    "tag": "text"
+                  }
+                ],
+                "resolve": [
+                  {
+                    "content": "—",
+                    "tag": "text"
+                  }
+                ],
+                "sim": [
+                  {
+                    "content": "0.71",
+                    "tag": "text"
+                  }
+                ],
+                "status": [
+                  {
+                    "content": "⚠️历史结论",
+                    "tag": "text"
+                  }
+                ]
+              }
+            ],
+            "tag": "table"
+          },
+          {
+            "content": "trace t_sample000000",
+            "tag": "markdown"
+          },
+          {
+            "content": "<note>⚠️含历史结论，注意时效风险</note>",
+            "tag": "markdown"
+          },
+          {
+            "tag": "hr"
+          },
+          {
+            "behaviors": [
+              {
+                "type": "callback",
+                "value": {
+                  "act": "fb_up",
+                  "chat_id": "oc_demo_chat",
+                  "corr": "c_sample",
+                  "thread_key": "feishu:oc_demo_chat",
+                  "trace_id": "t_sample00000000"
+                }
+              }
+            ],
+            "tag": "button",
+            "text": {
+              "content": "👍 有用",
+              "tag": "plain_text"
+            },
+            "type": "primary"
+          },
+          {
+            "behaviors": [
+              {
+                "type": "callback",
+                "value": {
+                  "act": "fb_down",
+                  "chat_id": "oc_demo_chat",
+                  "corr": "c_sample",
+                  "thread_key": "feishu:oc_demo_chat",
+                  "trace_id": "t_sample00000000"
+                }
+              }
+            ],
+            "tag": "button",
+            "text": {
+              "content": "👎 待改进",
+              "tag": "plain_text"
+            },
+            "type": "danger"
+          }
+        ]
+      },
+      "config": {
+        "update_multi": true
+      },
+      "header": {
+        "template": "green",
+        "title": {
+          "content": "✅ 问答 · proj-alpha",
+          "tag": "plain_text"
+        }
+      },
+      "schema": "2.0"
+    },
+    "04-A3-conflict": {
+      "body": {
+        "elements": [
+          {
+            "content": "检测到规则冲突，请确认以哪条为准：\n甲：报销25日截止（finance/policy.md#expense~b3，2026-01-10，当前生效）\n乙：报销延至月底（finance/faq.md#late~b1，2025-06-01，⚠️历史结论）\n[都不对，我来补充]",
+            "tag": "markdown"
+          },
+          {
+            "tag": "hr"
+          },
+          {
+            "behaviors": [
+              {
+                "type": "callback",
+                "value": {
+                  "act": "a3_pick",
+                  "chat_id": "oc_demo_chat",
+                  "corr": "c_sample",
+                  "side": "jia",
+                  "thread_key": "feishu:oc_demo_chat",
+                  "trace_id": "t_sample00000000"
+                }
+              }
+            ],
+            "tag": "button",
+            "text": {
+              "content": "用甲",
+              "tag": "plain_text"
+            },
+            "type": "primary"
+          },
+          {
+            "behaviors": [
+              {
+                "type": "callback",
+                "value": {
+                  "act": "a3_pick",
+                  "chat_id": "oc_demo_chat",
+                  "corr": "c_sample",
+                  "side": "yi",
+                  "thread_key": "feishu:oc_demo_chat",
+                  "trace_id": "t_sample00000000"
+                }
+              }
+            ],
+            "tag": "button",
+            "text": {
+              "content": "用乙",
+              "tag": "plain_text"
+            },
+            "type": "primary"
+          },
+          {
+            "behaviors": [
+              {
+                "type": "callback",
+                "value": {
+                  "act": "a3_pick",
+                  "chat_id": "oc_demo_chat",
+                  "corr": "c_sample",
+                  "side": "neither",
+                  "thread_key": "feishu:oc_demo_chat",
+                  "trace_id": "t_sample00000000"
+                }
+              }
+            ],
+            "tag": "button",
+            "text": {
+              "content": "都不对，我来补充",
+              "tag": "plain_text"
+            },
+            "type": "danger"
+          },
+          {
+            "content": "<note>选择将写入反馈事件（哈希链）· trace=t_sample000000</note>",
+            "tag": "markdown"
+          }
+        ]
+      },
+      "config": {
+        "update_multi": true
+      },
+      "header": {
+        "template": "red",
+        "title": {
+          "content": "⚔️ 检测到规则冲突 · proj-alpha",
+          "tag": "plain_text"
+        }
+      },
+      "schema": "2.0"
+    }
+  }
+}

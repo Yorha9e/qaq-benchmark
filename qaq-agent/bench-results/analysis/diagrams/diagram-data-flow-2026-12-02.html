@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAQ 端到端数据流 — 文档治理聚合问答 Agent</title>
+<style>
+  :root {
+    --bg:#f7f8fa; --card:#fff; --ink:#1c2330; --muted:#5c6b7f; --line:#dde3ec;
+    --infra:#1a7f5a; --infra-bg:#e6f4ee; --mod:#2563b0; --mod-bg:#e8f0fb;
+    --hard:#b45309; --hard-bg:#fdf1e0; --debt:#b91c1c; --debt-bg:#fdeaea;
+    --future:#6d28d9; --future-bg:#f1eafe;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 32px 60px; background:var(--bg); color:var(--ink);
+         font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin-bottom:18px; font-size:12.5px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 18px; font-size:12px; color:var(--muted); }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:1.5px solid; }
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:18px 14px; align-items:stretch; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; position:relative; }
+  .step::after { content:"→"; position:absolute; right:-13px; top:50%; transform:translateY(-50%);
+                 color:var(--muted); font-size:18px; font-weight:700; }
+  .step:nth-child(5n)::after { content:""; }
+  .step h2 { font-size:13px; margin:0 0 6px; }
+  .step p { font-size:11.5px; color:var(--muted); margin:0; line-height:1.5; }
+  .infra { border-top:4px solid var(--infra); } .mod { border-top:4px solid var(--mod); }
+  .hard { border-top:4px solid var(--hard); } .debt { border-top:4px solid var(--debt); }
+  .future { border-top:4px dashed var(--future); }
+  .band { margin-top:22px; padding:14px 16px; border-radius:10px; background:var(--card); border:1px solid var(--line); }
+  .band h2 { font-size:13px; color:var(--muted); text-transform:uppercase; margin:0 0 10px; }
+  .lane { display:flex; gap:8px; flex-wrap:wrap; }
+  .blk { border-radius:8px; padding:8px 11px; border:1.5px solid; font-size:12px; min-width:120px; }
+  .blk b { display:block; } .blk small { color:var(--muted); font-size:10.8px; display:block; margin-top:2px; line-height:1.4; }
+  .i { border-color:var(--infra); background:var(--infra-bg); }
+  .m { border-color:var(--mod); background:var(--mod-bg); }
+  .h { border-color:var(--hard); background:var(--hard-bg); }
+  .d { border-color:var(--debt); background:var(--debt-bg); }
+  .f { border-color:var(--future); background:var(--future-bg); border-style:dashed; }
+  .note { margin-top:18px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>QAQ 端到端数据流 — 从文档接入到反馈回归</h1>
+<div class="sub">2026-12-02 · PRD v0.1 · baseline 主链路 + beta 治理闭环</div>
+<div class="legend">
+  <span><span class="dot" style="border-color:var(--infra);background:var(--infra-bg)"></span>稳定骨架</span>
+  <span><span class="dot" style="border-color:var(--mod);background:var(--mod-bg)"></span>治理/反馈模块</span>
+  <span><span class="dot" style="border-color:var(--hard);background:var(--hard-bg)"></span>冻结接线点</span>
+  <span><span class="dot" style="border-color:var(--debt);background:var(--debt-bg)"></span>已知缺口</span>
+  <span><span class="dot" style="border-color:var(--future);background:var(--future-bg)"></span>后续演进</span>
+</div>
+
+<div class="flow">
+  <div class="step infra"><h2>1. 源文件</h2><p>Git 文档 / Confluence / Notion / Issue / PR / 会议记录</p></div>
+  <div class="step mod"><h2>2. Collector</h2><p>文档切块、Git anchor、commit distance、changed LOC、owner</p></div>
+  <div class="step infra"><h2>3. Manifest</h2><p>Trust / Freshness / Liveness / provenance / schema_version</p></div>
+  <div class="step infra"><h2>4. 召回</h2><p>dense / BM25 / entity / title / time → RRF → pool 40</p></div>
+  <div class="step infra"><h2>5. 资格与权限</h2><p>claims / project filter / Qualified / status / anchor</p></div>
+
+  <div class="step mod"><h2>6. 治理聚合</h2><p>读取 machine/reference 状态；NOT_COVERED / UNKNOWN 显式保留</p></div>
+  <div class="step mod"><h2>7. 冲突槽位</h2><p>conflict_meta + beta：双侧 conflict 条目进入 top-k</p></div>
+  <div class="step mod"><h2>8. Shadow 决策</h2><p>would-be action / pair identity pred / dual ready / deliverable</p></div>
+  <div class="step hard"><h2>9. Baseline 动作</h2><p>A0–A4 仍由原 credit/fuse/trigger 决定，shadow 不替换</p></div>
+  <div class="step hard"><h2>10. 生成</h2><p>gen-v2 答案组织、引用、A3/A4 卡片；下一轮 gen-v3</p></div>
+
+  <div class="step mod"><h2>11. 用户反馈</h2><p>👍/👎 / 用甲/用乙/都不对 / gap / correction</p></div>
+  <div class="step mod"><h2>12. 事件入链</h2><p>trace_id + refs + entity/fact scope + actor + ts</p></div>
+  <div class="step mod"><h2>13. 状态更新</h2><p>evidence reputation / liveness / supersede / conflict</p></div>
+  <div class="step mod"><h2>14. 缓存/索引失效</h2><p>只失效受影响 doc/section/entity，不做全局重建</p></div>
+  <div class="step mod"><h2>15. Regression</h2><p>205 + gov-bench + 反馈场景；不退化才生效</p></div>
+
+  <div class="step infra"><h2>16. 生效/回滚</h2><p>beta 开关控制；失败回滚到上一状态版本</p></div>
+  <div class="step infra"><h2>17. 审计回放</h2><p>事件链 + 状态版本 + shadow + regression 全链可查</p></div>
+  <div class="step future"><h2>18. 自动动作层</h2><p>intent router / entity resolver / gov fuse，后续开启</p></div>
+  <div class="step future"><h2>19. 项目画像</h2><p>项目速度、实体清单、迁移图、权威源，Stage 2</p></div>
+  <div class="step future"><h2>20. 企业 Adapter</h2><p>GitLab / Confluence / CI Component / Webhook</p></div>
+</div>
+
+<div class="band">
+  <h2>Baseline 主链路（不改）</h2>
+  <div class="lane">
+    <div class="blk i"><b>Retrieve</b><small>五路召回 + Qualified</small></div>
+    <div class="blk i"><b>Credit / Fuse</b><small>0.6 norm_sim + 0.4 credit</small></div>
+    <div class="blk i"><b>Trigger</b><small>A0–A4</small></div>
+    <div class="blk i"><b>Generate</b><small>gen-v2 + SourceRef</small></div>
+  </div>
+</div>
+
+<div class="band">
+  <h2>Beta 治理闭环（shadow 优先）</h2>
+  <div class="lane">
+    <div class="blk m"><b>Gov Manifest</b><small>Trust / Freshness / Liveness</small></div>
+    <div class="blk m"><b>Slot Reservation</b><small>conflict 双侧条目</small></div>
+    <div class="blk m"><b>Shadow Decision</b><small>would-be action / evidence</small></div>
+    <div class="blk m"><b>Feedback</b><small>scoped state update</small></div>
+    <div class="blk m"><b>Regression</b><small>通过后生效或回滚</small></div>
+  </div>
+</div>
+
+<div class="note">关键边界：代码/schema/config 只作 offline truth，不进入文档-only 候选；reference human_label 不进入 runtime；gov fuse / Trust λ / prompt / credit / cap 保持冻结。</div>
+</body>
+</html>

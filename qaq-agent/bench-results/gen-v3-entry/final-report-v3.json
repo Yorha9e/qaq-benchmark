@@ -1,0 +1,89 @@
+{
+  "task": "GV3 gate metrics 复审残留修复（R1/R2/R3）",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T23:55:00Z",
+  "status": "completed",
+  "summary": "Fixed the three review leftovers of the gate-metrics contract: (R1) the gate input is now strictly validated (explicit schema marker, questions>0, every metric field present, sane counts, no all-zero arm) on both the CLI and the server side, so a stale/partial document can no longer be read as an all-zero arm and produce a false pass; (R2) every denominator is label-fixed (current_recall no longer falls back to the result row, cross_talk/in_place_unused denominators are published as label_metric_denominators and the citation-less arm is N/A=0/0 with disclosure); (R3) machine_ok is N/A=0/0 when the archive carries no usable judge data, and rows without citations are never counted as in_place_unused violations.",
+  "modified_files": [
+    "internal/feedback/gate_metrics.go (new: ParseGateMetrics / ValidateGateMetrics / schema markers)",
+    "internal/feedback/gate_metrics_test.go (new)",
+    "internal/feedback/types.go (event records both arms' contract marker)",
+    "internal/feedback/gate.go (denominator availability mismatch is labelled distinctly)",
+    "internal/model/model.go (FeedbackMetrics + request carry the contract marker)",
+    "internal/server/feedback.go (service-level arm validation -> 400)",
+    "internal/server/http.go (raw body strict validation -> 400)",
+    "internal/server/feedback_gate_schema_test.go (new)",
+    "internal/server/feedback_test.go (test helper carries the marker)",
+    "internal/bench/gateexport/gateexport.go (v3 semantics: label-fixed denominators, N/A disclosure, no row fallback, citation-less rows excluded)",
+    "internal/bench/gateexport/gateexport_test.go (current-recall fallback expectation replaced)",
+    "internal/bench/gateexport/gateexport_v3_test.go (new)",
+    "cmd/qaq-gov/feedback.go (loadFeedbackMetrics strict, report records the markers)",
+    "cmd/qaq-gov/feedback_test.go (metrics document helper carries the marker)",
+    "cmd/qaq-gov/feedback_gate_schema_test.go (new: v1 rejected / v2+v3 pass / degraded fails)",
+    "cmd/qaq-bench/gate_metrics.go (export self-check against the gate contract)",
+    "README.md (§8.1/§8.2/§8.2.1/§8.2.2)"
+  ],
+  "cli": {
+    "command": "qaq-bench export-gate-metrics",
+    "flags": "unchanged (-results -questions [-family-db] -arm -prompt-version (-config|-config-hash) -out [-synthetic -derived-from -mutation])",
+    "stdout": "one JSON line with the flat gate input (questions/gt/current_recall/... at the top level) plus schema_version",
+    "output_file": "indented JSON with the same object; create-only (existing files and input collisions are refused); the document is self-checked against the gate contract before it is written"
+  },
+  "commands": [
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeA.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeA-run3-gatev3 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeB.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeB-run3-gatev3 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results <QAQ_ROOT>/gov-bench-v2/results/action-probe.jsonl -questions <QAQ_ROOT>/gov-bench-v2/questions/gov-bench-v2.jsonl -arm gov-action-probe-smoke-gatev3 -prompt-version gen-v2 -config-hash gov-bench-v2-config -out bench-results/gen-v3-entry/gov-action-probe.metrics.v3.json"
+  ],
+  "metrics_before_after": {
+    "note": "v3 = v2 + label-fixed citation-derived denominators + N/A disclosure. The two 205 arms are unchanged numerically (their archives record citations and judges); the gov arm loses its fake 0% machine_ok.",
+    "baseline-modeA": {
+      "v2": {"gt": "135/164", "current_recall": "0/0", "machine_ok": "61/137", "a0": "130/133", "a3": "5/25", "a4": "1/25", "cross_talk": "34/169", "out_domain": "118/169", "noise": "190/205", "in_place_unused": "0/164"},
+      "v3": {"gt": "135/164", "current_recall": "0/0", "machine_ok": "61/137", "a0": "130/133", "a3": "5/25", "a4": "1/25", "cross_talk": "34/169", "out_domain": "118/169", "noise": "190/205", "in_place_unused": "0/164"},
+      "delta": "same numbers; new disclosure fields (label_metric_denominators, machine_judge_recorded=true, machine_judge_rows=136, machine_ok_rows_without_judge=1, citations_recorded=true, rows_without_citations=0)"
+    },
+    "baseline-modeB": {
+      "v2": {"gt": "147/164", "current_recall": "0/0", "machine_ok": "73/137", "a0": "133/133", "a3": "5/25", "a4": "2/25", "cross_talk": "5/169", "out_domain": "12/169", "noise": "162/205", "in_place_unused": "4/164"},
+      "v3": {"gt": "147/164", "current_recall": "0/0", "machine_ok": "73/137", "a0": "133/133", "a3": "5/25", "a4": "2/25", "cross_talk": "5/169", "out_domain": "12/169", "noise": "162/205", "in_place_unused": "4/164"},
+      "delta": "same numbers; new disclosure fields (machine_judge_recorded=true, machine_judge_rows=137)"
+    },
+    "gov-action-probe": {
+      "v2": {"gt": "18/18", "current_recall": "12/16", "machine_ok": "0/18", "a0": "7/7", "a3": "0/5", "a4": "0/6", "cross_talk": "0/0", "out_domain": "0/0", "noise": "16/18", "in_place_unused": "0/0"},
+      "v3": {"gt": "18/18", "current_recall": "12/16", "machine_ok": "0/0 (N/A)", "a0": "7/7", "a3": "0/5", "a4": "0/6", "cross_talk": "0/0 (N/A)", "out_domain": "0/0", "noise": "16/18", "in_place_unused": "0/0 (N/A)"},
+      "delta": "machine_ok 0/18 -> 0/0 (no judge data at all: N/A instead of a fake 0%); citation_metrics_na=true discloses why cross_talk/in_place_unused are N/A; label_metric_denominators still publishes the label-fixed denominators (cross_talk 18, in_place_unused 18)"
+    }
+  },
+  "artifacts": [
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json (new, sha256 d2702d223a10f76a9481df7e413c34ed727da0c5400b8a61066aaae2b2455ab1)",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json (new, sha256 b03763f88cbb3b3d419e5c5ea4ba5c1fd5d24ac141658fd4fcb4c87054d96ca8)",
+    "bench-results/gen-v3-entry/gov-action-probe.metrics.v3.json (new, sha256 b2ac21ae1bbad3c672e6fbf964d147590330d156eba5648960da8cff5fca01f9)",
+    "bench-results/gen-v3-entry/instruction_ack-v3.json (new)",
+    "bench-results/gen-v3-entry/final-report-v3.json (this file)"
+  ],
+  "verification": {
+    "gofmt": "PASS for every touched file (internal/bench/gov_probe.go was already unformatted before this task and was left untouched)",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./... (all packages green)",
+    "go_vet": "PASS: go vet ./...",
+    "go_test_race": "PASS: go test -count=1 -race ./internal/feedback/ ./internal/server/ ./internal/bench/gateexport/ ./cmd/qaq-gov/ ./cmd/qaq-bench/",
+    "gate_contract_unit_tests": "PASS: internal/feedback/gate_metrics_test.go (known markers accepted; unmarked/unknown marker, missing field, num/den missing, questions<=0, all-zero arm, impossible counts all rejected)",
+    "exporter_unit_tests": "PASS: internal/bench/gateexport/gateexport_v3_test.go (label-fixed denominators across arms, machine_ok N/A without judge data, citation-less rows excluded and listed, current_recall label-only, exported file satisfies the gate contract)",
+    "cli_end_to_end": "PASS: cmd/qaq-gov/feedback_gate_schema_test.go — v1 document rejected (no report written), marked v2/v3 documents pass, degraded candidate fails without advancing the shadow",
+    "server_end_to_end": "PASS: internal/server/feedback_gate_schema_test.go — unmarked/unknown marker, missing field, questions=0 and all-zero arms return 400 and never reach the chain; marked arms pass; degraded candidate fails",
+    "cli_smoke_real_artifacts": "PASS: qaq-gov feedback-gate with the published files — baseline-modeA.metrics.json (v1) rejected with 'schema_version is required'; modeA v3 vs modeA v3 = pass; modeA v3 vs modeB v3 = fail (metric_increased:InPlaceUnused, shadow not validated); gov v3 vs modeA v3 = fail (denominator mismatches, denominator_availability_mismatch on the N/A metrics)",
+    "export_real_artifacts": "PASS: the three v3 exports carry schema_version=qaq-gate-metrics-v3, 205/205/18 label questions, 0 dropped rows, identical label_metric_denominators across the two 205 arms, and the documented N/A disclosures",
+    "source_results_unchanged": "PASS: Mode A / Mode B / questions / config / bench.db SHA256 values match the pre-task values; the published v1 and v2 metrics files are byte-identical"
+  },
+  "not_run": [
+    "没有重跑 benchmark（未调用任何 LLM）：v3 指标由既有归档结果离线导出。",
+    "没有执行端到端的 qaqd 服务回归（需要真实服务端与模型）：本轮只覆盖 gate 输入契约与导出口径。",
+    "没有对 gov-bench-v2 仓库做任何写操作（只读了它的结果与题集文件）。",
+    "没有修改 internal/feedback 的投影/回放语义与 BUILD-CONTRACT-FEEDBACK-SHADOW.md。"
+  ],
+  "risks_and_boundaries": [
+    "v2 文档仍可作为 gate 输入（复审要求 v2 正常 pass）；v2 与 v3 的分母口径不同，跨口径比较会因分母不一致 fail-closed（不会假 pass）。",
+    "引用派生指标在「归档完全没有 citations」时是 N/A=0/0：这是唯一一处 Den 与标签固定值不同的情形，已用 class_report.citation_metrics_na + label_metric_denominators 披露，并且两臂可用性不一致时门判分母不一致。",
+    "server 的字段存在性校验只在 HTTP 边界做（原始请求体）；进程内直接调用 FeedbackRegression 时校验 schema 标记、questions>0 与计数合理性（缺字段与显式 0 在结构体里不可区分）。",
+    "事件新增 baseline_schema_version / candidate_schema_version 会改变新事件的规范幂等 key；旧链上事件没有这两个字段，重放旧请求会追加新事件而不是命中旧键。",
+    "internal/bench/gov_probe.go 仍未 gofmt（既有状态，本轮未越界修改）。"
+  ]
+}

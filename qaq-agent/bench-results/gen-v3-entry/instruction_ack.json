@@ -1,0 +1,49 @@
+{
+  "task": "GV3-01/02 real benchmark to feedback gate metrics and per-class report",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T13:40:42Z",
+  "status": "completed",
+  "contract_read_first": true,
+  "contracts_read": [
+    "qaq-agent/BUILD-CONTRACT-FEEDBACK-SHADOW.md §8",
+    "qaq-agent/internal/feedback/types.go",
+    "qaq-agent/internal/bench/runner.go Result",
+    "qaq-agent/internal/bench/scorer.go ScoreResultWithFamily/Summarize",
+    "qaq-agent/internal/bench/question.go",
+    "gov-bench-v2/GEN-V3-入口计划.md"
+  ],
+  "git_mutation_performed": false,
+  "published_results_modified": false,
+  "acknowledgments": [
+    "A0/A3/A4 Num/Den are expected-class correct counts, not category counts or overall accuracy.",
+    "A3 requires actual=A3 and double_sided=true; A0 uses bench.EscalationCorrect and the report states that expected A0 currently accepts only actual A0.",
+    "ClassReport includes A0..A4 precision/recall, a quality-adjusted confusion matrix whose A0/A3/A4 diagonal equals Metrics Num, and a separate raw action matrix.",
+    "GT uses expect_refs versus evidence_refs with family/strict matching; current recall is deduplicated ref-micro recall over gov question truth or exported current_doc_refs and is 0/0 for 205 without that truth.",
+    "MachineOK, CrossTalk, and OutDomain reuse bench.Summarize; Noise is explicitly labeled as an offline non-GT-evidence proxy because archived Result has no norm_sim.",
+    "InPlaceUnused is explicitly defined as GT evidence present with no recorded GT citation; exports without citations may overreport it.",
+    "RunMeta requires run_id/generated_at/source_path/prompt_version/config_hash; synthetic also requires derived_from and mutation.",
+    "Malformed JSON, unknown-question, duplicate-question, and missing-qid result rows are dropped with line/reason counts; runtime failures remain ERR rather than being removed to inflate metrics.",
+    "qaq-bench export-gate-metrics emits one JSON line and writes a create-only output file, refusing input collisions and existing outputs.",
+    "The two baseline metrics were exported from the current Mode A and Mode B run3 JSONL files without modifying the source results."
+  ],
+  "frozen_untouched": [
+    "bench-results/full-enhanced-modeA.jsonl",
+    "bench-results/full-enhanced-modeB.jsonl",
+    "config-bench.toml",
+    "internal/pipeline",
+    "internal/credit",
+    "internal/recall",
+    "internal/prompt",
+    "published benchmark results"
+  ],
+  "source_result_sha256": {
+    "bench-results/full-enhanced-modeA.jsonl": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+    "bench-results/full-enhanced-modeB.jsonl": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+    "config-bench.toml": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b"
+  },
+  "notes": [
+    "The repository has no TASKS.md or BRIEFING.md; the user-specified contracts were used as the acceptance source.",
+    "The directory is not a git repository, so no git mutation was attempted or performed.",
+    "Historical run sidecars do not contain a config hash; baseline config_hash is the SHA256 of the current effective config-bench.toml supplied to the exporter."
+  ]
+}

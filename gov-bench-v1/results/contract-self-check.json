@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-01T15:38:48Z",
+  "items": [
+    {
+      "item": "7 类漂移均有 doc/code/Git 证据，无编造",
+      "status": "pass",
+      "evidence": "report §2; labels/reference-labels.jsonl; manifest/timeline.jsonl"
+    },
+    {
+      "item": "≥16 题，current/legacy/conflict/stable 覆盖齐全",
+      "status": "pass",
+      "evidence": "17题 = 7/7/2/1"
+    },
+    {
+      "item": "anchor_commit/HEAD/Freshness 距离可复现",
+      "status": "pass",
+      "evidence": "qaq-gov collect; 31 docs covered; distances copied unchanged into reference manifest"
+    },
+    {
+      "item": "machine/reference 两类 manifest 均通过 gov.LoadManifestJSONL",
+      "status": "pass",
+      "evidence": "results/validate-machine.json; results/validate-reference.json（validate 只读 machine_state，两份字节相同属预期；人工标签生效以 stale_current_intent drop 为准）"
+    },
+    {
+      "item": "独立 qaqd seed 成功，relations 至少 3",
+      "status": "pass",
+      "evidence": "19 files; 355 entries/chunks; 4 explicit conflict; 57 total relations"
+    },
+    {
+      "item": "零 LLM 两轮扫描 + 逐题导出完成",
+      "status": "pass",
+      "evidence": "machine/reference preserve modeB k20 concurrency3; overlay export 17 questions x 2 manifests x 7 arms"
+    },
+    {
+      "item": "报告含覆盖度、分组指标、未覆盖分支与诚实边界",
+      "status": "pass",
+      "evidence": "report.md §5-§9"
+    },
+    {
+      "item": "go build/test/vet 全绿（若有代码改动）",
+      "status": "pass",
+      "evidence": "build=0; plain test/vet=0; overlay compile=0; Windows JSONL lock transient Access-denied retry has targeted tests; concurrent test x50 pass"
+    },
+    {
+      "item": "原 205 题与 full-*.jsonl 未改",
+      "status": "pass",
+      "evidence": "15 SHA-256 checksums match pre-experiment values"
+    },
+    {
+      "item": "发 handoff 给数据分析 session",
+      "status": "pass",
+      "evidence": "HANDOFF-DATA-ANALYSIS.md"
+    }
+  ]
+}

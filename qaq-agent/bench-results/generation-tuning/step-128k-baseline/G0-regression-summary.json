@@ -1,0 +1,647 @@
+{
+  "schema_version": "g0-regression-summary-v1",
+  "generated_at": "2026-12-03T16:37:39.198162+00:00",
+  "status": "completed",
+  "baseline": {
+    "status": "completed_with_transport_recovery",
+    "modeA": {
+      "rows": 205,
+      "sha256": "72eb7ed723f8e0314bad9930c394d70edff83913c3102eae26bfc849bf58027d",
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0
+    },
+    "modeB": {
+      "rows": 205,
+      "sha256": "d61eaf56ba2a23b3d63d8f4b450f70632ccad90c9abb3630457f2bda643b1ede",
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0
+    }
+  },
+  "gov_bench_v2": {
+    "questions": 18,
+    "action_counts": {
+      "A0": 17,
+      "A3": 1
+    },
+    "correctness": {
+      "abstention_correctness": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "clarify_correctness": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "conflict_action_accuracy": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "current_answer_accuracy": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "exact_action_accuracy": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.3888888888888889
+      }
+    },
+    "action_probe_sha256": "196791a31461bd9059462b58275967a9445a44865a52361ab2c7a40cc3c5fbed",
+    "analysis_sha256": "cd02c7dd68f8a2c24325429edd81b752dcd0f95b20c38fdd946e4dc5981a663f"
+  },
+  "feedback": {
+    "scenario_count": 43,
+    "passed": 43,
+    "failed": 0,
+    "synthetic": true,
+    "applied_to_runtime": false,
+    "sha256": "952f54905a02b876aa203ef070f507a5e98ee0187d45643416d88c4062220656"
+  },
+  "b1": {
+    "current_claim_supported": {
+      "num": 2,
+      "den": 3,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+    },
+    "stale_warning_present": {
+      "num": 10,
+      "den": 15,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+    },
+    "false_current_claim": {
+      "num": 1,
+      "den": 3,
+      "rate": 0.333333,
+      "status": "measured",
+      "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+    },
+    "legacy_bilateral": {
+      "num": 2,
+      "den": 3,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+    },
+    "stale_warning_present_all_labeled": {
+      "num": 10,
+      "den": 18,
+      "rate": 0.555556,
+      "status": "measured",
+      "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+    },
+    "action_routing_error": {
+      "num": 11,
+      "den": 18,
+      "rate": 0.611111,
+      "status": "measured",
+      "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+    }
+  },
+  "b2": {
+    "arms": {
+      "ModeA": {
+        "coverage": {
+          "questions": 205,
+          "result_rows": 205,
+          "missing_results": 0,
+          "with_gt_refs": 164,
+          "without_gt_refs": 41,
+          "judge_present": 205,
+          "judge_usable": 205,
+          "empty_or_missing_facts": 25,
+          "citations_recorded": 205,
+          "citations_missing": 0,
+          "evidence_refs_recorded": 199,
+          "evidence_refs_missing": 6,
+          "facts_total": 970,
+          "known_source_ref_universe": 287,
+          "rows_with_answer_text_refs": 159,
+          "answer_text_ref_instances": 279,
+          "rows_where_merged_gt_cited_differs": 0
+        },
+        "question_status": {
+          "counts": {
+            "fully_supported": 57,
+            "partially_supported": 47,
+            "unsupported": 46,
+            "unjudgeable": 55
+          },
+          "rates_all_questions": {
+            "fully_supported": 0.278049,
+            "partially_supported": 0.229268,
+            "unsupported": 0.22439,
+            "unjudgeable": 0.268293
+          },
+          "rates_judgeable_questions": {
+            "fully_supported": 0.38,
+            "partially_supported": 0.313333,
+            "unsupported": 0.306667,
+            "unjudgeable": null
+          },
+          "judgeable_denominator": 150
+        },
+        "fact_status": {
+          "counts": {
+            "supported": 565,
+            "unsupported_citation": 11,
+            "contradicted": 344,
+            "unjudgeable": 50
+          },
+          "rates_all_facts": {
+            "supported": 0.582474,
+            "unsupported_citation": 0.01134,
+            "contradicted": 0.354639,
+            "unjudgeable": 0.051546
+          }
+        },
+        "gt_flow": {
+          "gt_cited": 133,
+          "gt_not_cited": 31,
+          "gt_cited_structured_only": 133,
+          "gt_present": 136,
+          "gt_absent": 25,
+          "gt_presence_unknown": 3,
+          "gt_present_and_cited": 133,
+          "in_place_unused": 3,
+          "b5_denominator": 133,
+          "b5": 77,
+          "b5_rate": 0.578947,
+          "b5_candidate_without_usable_judge": 0,
+          "b5_legacy_bucket": 72,
+          "b5_legacy_compat": {
+            "archived_legacy_bucket": {
+              "source": "qaq-agent/bench-results/analysis/attribution.json",
+              "bucket": "B5_cited_gt_but_wrong",
+              "count": 43,
+              "semantics": "旧 attribute.py 口径：expect_refs 与 citations 均按 path 级比较（剥离锚点，不做家族回退）；命中 GT 且 judge 判错；且必须先通过 route_ok 路由优先级判定（A0→A2/A3 记 route_should_ask、A0→A4 记 route_overanswer 等都不算 B5）；不要求 GT 出现在 evidence_refs 中。"
+            },
+            "recomputed_archived_semantics": {
+              "count": 62,
+              "matches_archived": false
+            },
+            "recomputed_family_aware_a0_bucket": {
+              "count": 72,
+              "field": "b5_legacy_bucket",
+              "semantics": "附加兼容视图：当前家族口径下的 B5 且 observed action=A0。它**不等于**旧 attribute.py 的 B5_cited_gt_but_wrong（归档 43/41）：旧口径是 path 级 GT 匹配 + route_ok 路由优先级 + 不要求 GT 在 evidence_refs 在场；两者差异见 b5_legacy_compat。"
+            },
+            "delta_decomposition": {
+              "archived_legacy_semantics": 62,
+              "plus_route_priority_gate_removed": 70,
+              "plus_family_matching_applied": 72,
+              "plus_gt_presence_required": 72,
+              "delta_route_priority": 8,
+              "delta_family_matching": 2,
+              "delta_gt_presence": 0,
+              "note": "b5_legacy_bucket（家族口径）与归档 B5_cited_gt_but_wrong（43/41）不是同一指标：差异来自 path 级 vs 家族匹配、route_ok 路由优先级、GT 在场要求三项。"
+            },
+            "do_not_conflate": "归档值 43 与本复算 72 不可互换；报告与结论中不得把归档 43/41 写成家族口径复算值。"
+          },
+          "b5_by_question_status": {
+            "fully_supported": 8,
+            "partially_supported": 47,
+            "unsupported": 17,
+            "unjudgeable": 5
+          },
+          "b5_qids": [
+            "erb_basic_0031",
+            "erb_basic_0062",
+            "erb_basic_0100",
+            "erb_basic_0045",
+            "erb_basic_0096",
+            "erb_basic_0037",
+            "erb_basic_0084",
+            "erb_basic_0133",
+            "erb_semantic_0295",
+            "erb_semantic_0268",
+            "erb_semantic_0289",
+            "erb_semantic_0194",
+            "erb_semantic_0258",
+            "erb_intra_document_reasoning_0307",
+            "erb_intra_document_reasoning_0339",
+            "erb_project_related_0351",
+            "erb_project_related_0379",
+            "erb_project_related_0353",
+            "erb_project_related_0367",
+            "erb_project_related_0371",
+            "erb_project_related_0362",
+            "erb_project_related_0346",
+            "erb_project_related_0368",
+            "erb_project_related_0365",
+            "erb_project_related_0374",
+            "erb_project_related_0354",
+            "erb_project_related_0373",
+            "erb_project_related_0342",
+            "erb_project_related_0363",
+            "erb_constrained_0381",
+            "erb_constrained_0394",
+            "erb_constrained_0399",
+            "erb_constrained_0391",
+            "erb_constrained_0406",
+            "erb_constrained_0408",
+            "erb_constrained_0386",
+            "erb_constrained_0387",
+            "erb_constrained_0402",
+            "erb_constrained_0397",
+            "erb_constrained_0401",
+            "erb_constrained_0407",
+            "erb_constrained_0385",
+            "erb_constrained_0395",
+            "erb_constrained_0388",
+            "erb_constrained_0382",
+            "erb_conflicting_info_0415",
+            "erb_conflicting_info_0425",
+            "erb_conflicting_info_0421",
+            "erb_conflicting_info_0420",
+            "erb_conflicting_info_0430",
+            "erb_conflicting_info_0427",
+            "erb_conflicting_info_0424",
+            "erb_conflicting_info_0426",
+            "erb_completeness_0444",
+            "erb_completeness_0431",
+            "erb_completeness_0446",
+            "erb_completeness_0445",
+            "erb_completeness_0448",
+            "erb_completeness_0432",
+            "erb_completeness_0435",
+            "erb_miscellaneous_0457",
+            "erb_miscellaneous_0461",
+            "erb_metadata_0047",
+            "erb_metadata_0059",
+            "erb_metadata_0093",
+            "erb_metadata_0017",
+            "erb_metadata_0023",
+            "erb_metadata_0003",
+            "erb_metadata_0074",
+            "erb_metadata_0037",
+            "erb_metadata_0061",
+            "erb_metadata_0024",
+            "sup_014",
+            "sup_013",
+            "sup_012",
+            "sup_010",
+            "sup_011"
+          ]
+        },
+        "metrics_cross_check": {
+          "machine_gt_rows": 137,
+          "archived_ref_hit_true": 111,
+          "recomputed_ref_hit_true": 111,
+          "archived_ref_strict_true": 107,
+          "recomputed_ref_strict_true": 107,
+          "recomputed_ref_hit_true_merged": 111,
+          "recomputed_ref_strict_true_merged": 107,
+          "ref_hit_mismatches": 0,
+          "ref_strict_mismatches": 0,
+          "ref_hit_comparison_na": 0,
+          "ref_strict_comparison_na": 0,
+          "support_by_recomputed_ref_strict": {
+            "fully_supported": {
+              "true": 49,
+              "false": 0,
+              "N/A": 8
+            },
+            "partially_supported": {
+              "true": 35,
+              "false": 4,
+              "N/A": 8
+            },
+            "unsupported": {
+              "true": 17,
+              "false": 25,
+              "N/A": 4
+            },
+            "unjudgeable": {
+              "true": 6,
+              "false": 1,
+              "N/A": 48
+            }
+          },
+          "support_by_recomputed_ref_hit": {
+            "fully_supported": {
+              "true": 49,
+              "false": 0,
+              "N/A": 8
+            },
+            "partially_supported": {
+              "true": 39,
+              "false": 0,
+              "N/A": 8
+            },
+            "unsupported": {
+              "true": 17,
+              "false": 25,
+              "N/A": 4
+            },
+            "unjudgeable": {
+              "true": 6,
+              "false": 1,
+              "N/A": 48
+            }
+          },
+          "note": "ref_hit/ref_strict 复算只使用结构化 citations（与生产 bench 口径一致）；合并答案文本引用后的口径单列在 *_merged 字段。"
+        }
+      },
+      "ModeB": {
+        "coverage": {
+          "questions": 205,
+          "result_rows": 205,
+          "missing_results": 0,
+          "with_gt_refs": 164,
+          "without_gt_refs": 41,
+          "judge_present": 205,
+          "judge_usable": 205,
+          "empty_or_missing_facts": 25,
+          "citations_recorded": 205,
+          "citations_missing": 0,
+          "evidence_refs_recorded": 171,
+          "evidence_refs_missing": 34,
+          "facts_total": 970,
+          "known_source_ref_universe": 287,
+          "rows_with_answer_text_refs": 146,
+          "answer_text_ref_instances": 249,
+          "rows_where_merged_gt_cited_differs": 0
+        },
+        "question_status": {
+          "counts": {
+            "fully_supported": 64,
+            "partially_supported": 45,
+            "unsupported": 41,
+            "unjudgeable": 55
+          },
+          "rates_all_questions": {
+            "fully_supported": 0.312195,
+            "partially_supported": 0.219512,
+            "unsupported": 0.2,
+            "unjudgeable": 0.268293
+          },
+          "rates_judgeable_questions": {
+            "fully_supported": 0.426667,
+            "partially_supported": 0.3,
+            "unsupported": 0.273333,
+            "unjudgeable": null
+          },
+          "judgeable_denominator": 150
+        },
+        "fact_status": {
+          "counts": {
+            "supported": 562,
+            "unsupported_citation": 4,
+            "contradicted": 354,
+            "unjudgeable": 50
+          },
+          "rates_all_facts": {
+            "supported": 0.579381,
+            "unsupported_citation": 0.004124,
+            "contradicted": 0.364948,
+            "unjudgeable": 0.051546
+          }
+        },
+        "gt_flow": {
+          "gt_cited": 148,
+          "gt_not_cited": 16,
+          "gt_cited_structured_only": 148,
+          "gt_present": 149,
+          "gt_absent": 15,
+          "gt_presence_unknown": 0,
+          "gt_present_and_cited": 148,
+          "in_place_unused": 1,
+          "b5_denominator": 148,
+          "b5": 84,
+          "b5_rate": 0.567568,
+          "b5_candidate_without_usable_judge": 0,
+          "b5_legacy_bucket": 80,
+          "b5_legacy_compat": {
+            "archived_legacy_bucket": {
+              "source": "qaq-agent/bench-results/analysis/attribution.json",
+              "bucket": "B5_cited_gt_but_wrong",
+              "count": 41,
+              "semantics": "旧 attribute.py 口径：expect_refs 与 citations 均按 path 级比较（剥离锚点，不做家族回退）；命中 GT 且 judge 判错；且必须先通过 route_ok 路由优先级判定（A0→A2/A3 记 route_should_ask、A0→A4 记 route_overanswer 等都不算 B5）；不要求 GT 出现在 evidence_refs 中。"
+            },
+            "recomputed_archived_semantics": {
+              "count": 62,
+              "matches_archived": false
+            },
+            "recomputed_family_aware_a0_bucket": {
+              "count": 80,
+              "field": "b5_legacy_bucket",
+              "semantics": "附加兼容视图：当前家族口径下的 B5 且 observed action=A0。它**不等于**旧 attribute.py 的 B5_cited_gt_but_wrong（归档 43/41）：旧口径是 path 级 GT 匹配 + route_ok 路由优先级 + 不要求 GT 在 evidence_refs 在场；两者差异见 b5_legacy_compat。"
+            },
+            "delta_decomposition": {
+              "archived_legacy_semantics": 62,
+              "plus_route_priority_gate_removed": 75,
+              "plus_family_matching_applied": 80,
+              "plus_gt_presence_required": 80,
+              "delta_route_priority": 13,
+              "delta_family_matching": 5,
+              "delta_gt_presence": 0,
+              "note": "b5_legacy_bucket（家族口径）与归档 B5_cited_gt_but_wrong（43/41）不是同一指标：差异来自 path 级 vs 家族匹配、route_ok 路由优先级、GT 在场要求三项。"
+            },
+            "do_not_conflate": "归档值 41 与本复算 80 不可互换；报告与结论中不得把归档 43/41 写成家族口径复算值。"
+          },
+          "b5_by_question_status": {
+            "fully_supported": 10,
+            "partially_supported": 45,
+            "unsupported": 25,
+            "unjudgeable": 4
+          },
+          "b5_qids": [
+            "erb_basic_0020",
+            "erb_basic_0146",
+            "erb_basic_0031",
+            "erb_basic_0067",
+            "erb_basic_0156",
+            "erb_basic_0062",
+            "erb_basic_0045",
+            "erb_basic_0096",
+            "erb_basic_0037",
+            "erb_basic_0054",
+            "erb_basic_0043",
+            "erb_semantic_0295",
+            "erb_semantic_0268",
+            "erb_semantic_0200",
+            "erb_semantic_0289",
+            "erb_semantic_0258",
+            "erb_semantic_0286",
+            "erb_intra_document_reasoning_0307",
+            "erb_intra_document_reasoning_0323",
+            "erb_intra_document_reasoning_0339",
+            "erb_project_related_0351",
+            "erb_project_related_0379",
+            "erb_project_related_0353",
+            "erb_project_related_0367",
+            "erb_project_related_0371",
+            "erb_project_related_0362",
+            "erb_project_related_0346",
+            "erb_project_related_0368",
+            "erb_project_related_0365",
+            "erb_project_related_0374",
+            "erb_project_related_0354",
+            "erb_project_related_0373",
+            "erb_project_related_0364",
+            "erb_project_related_0342",
+            "erb_project_related_0363",
+            "erb_constrained_0381",
+            "erb_constrained_0390",
+            "erb_constrained_0394",
+            "erb_constrained_0399",
+            "erb_constrained_0391",
+            "erb_constrained_0408",
+            "erb_constrained_0402",
+            "erb_constrained_0397",
+            "erb_constrained_0407",
+            "erb_constrained_0385",
+            "erb_constrained_0382",
+            "erb_conflicting_info_0412",
+            "erb_conflicting_info_0413",
+            "erb_conflicting_info_0425",
+            "erb_conflicting_info_0422",
+            "erb_conflicting_info_0421",
+            "erb_conflicting_info_0420",
+            "erb_conflicting_info_0423",
+            "erb_conflicting_info_0430",
+            "erb_conflicting_info_0411",
+            "erb_conflicting_info_0428",
+            "erb_conflicting_info_0427",
+            "erb_conflicting_info_0424",
+            "erb_conflicting_info_0426",
+            "erb_completeness_0444",
+            "erb_completeness_0431",
+            "erb_completeness_0446",
+            "erb_completeness_0432",
+            "erb_completeness_0435",
+            "erb_miscellaneous_0457",
+            "erb_miscellaneous_0460",
+            "erb_miscellaneous_0461",
+            "erb_metadata_0029",
+            "erb_metadata_0047",
+            "erb_metadata_0066",
+            "erb_metadata_0059",
+            "erb_metadata_0093",
+            "erb_metadata_0017",
+            "erb_metadata_0020",
+            "erb_metadata_0023",
+            "erb_metadata_0003",
+            "erb_metadata_0074",
+            "erb_metadata_0037",
+            "erb_metadata_0061",
+            "erb_metadata_0024",
+            "sup_014",
+            "sup_010",
+            "sup_011",
+            "sup_020"
+          ]
+        },
+        "metrics_cross_check": {
+          "machine_gt_rows": 137,
+          "archived_ref_hit_true": 123,
+          "recomputed_ref_hit_true": 123,
+          "archived_ref_strict_true": 121,
+          "recomputed_ref_strict_true": 121,
+          "recomputed_ref_hit_true_merged": 123,
+          "recomputed_ref_strict_true_merged": 121,
+          "ref_hit_mismatches": 0,
+          "ref_strict_mismatches": 0,
+          "ref_hit_comparison_na": 0,
+          "ref_strict_comparison_na": 0,
+          "support_by_recomputed_ref_strict": {
+            "fully_supported": {
+              "true": 59,
+              "false": 0,
+              "N/A": 5
+            },
+            "partially_supported": {
+              "true": 31,
+              "false": 2,
+              "N/A": 12
+            },
+            "unsupported": {
+              "true": 24,
+              "false": 14,
+              "N/A": 3
+            },
+            "unjudgeable": {
+              "true": 7,
+              "false": 0,
+              "N/A": 48
+            }
+          },
+          "support_by_recomputed_ref_hit": {
+            "fully_supported": {
+              "true": 59,
+              "false": 0,
+              "N/A": 5
+            },
+            "partially_supported": {
+              "true": 33,
+              "false": 0,
+              "N/A": 12
+            },
+            "unsupported": {
+              "true": 24,
+              "false": 14,
+              "N/A": 3
+            },
+            "unjudgeable": {
+              "true": 7,
+              "false": 0,
+              "N/A": 48
+            }
+          },
+          "note": "ref_hit/ref_strict 复算只使用结构化 citations（与生产 bench 口径一致）；合并答案文本引用后的口径单列在 *_merged 字段。"
+        }
+      }
+    },
+    "paired_B_minus_A": {
+      "question_count_delta_B_minus_A": {
+        "fully_supported": 7,
+        "partially_supported": -2,
+        "unsupported": -5,
+        "unjudgeable": 0
+      },
+      "fact_count_delta_B_minus_A": {
+        "supported": -3,
+        "unsupported_citation": -7,
+        "contradicted": 10,
+        "unjudgeable": 0
+      },
+      "b5_delta_B_minus_A": 7,
+      "recomputed_ref_strict_true_delta_B_minus_A": 14,
+      "note": "描述性配对差分，不是显著性检验，也不改变历史 run3 结论。"
+    }
+  },
+  "judge_consistency": {
+    "modeA": {
+      "comparable_rows": 205,
+      "fully_consistent": 168,
+      "consistency_rate": 0.8195121951219512,
+      "correct_agreement_rate": 0.9121951219512195,
+      "verdict_agreement_rate": 0.9024390243902439,
+      "fact_count_match_rate": 1,
+      "repeat_judge_errors": {},
+      "sha256": "79cc93162292915d64d3e3117c22739a6ad4534017adab51ad6deaf3cd67ae87"
+    },
+    "modeB_r2": {
+      "comparable_rows": 205,
+      "fully_consistent": 176,
+      "consistency_rate": 0.8585365853658536,
+      "correct_agreement_rate": 0.9219512195121952,
+      "verdict_agreement_rate": 0.9219512195121952,
+      "fact_count_match_rate": 1,
+      "repeat_judge_errors": {},
+      "sha256": "586346de42ed9207ab6d9b72256febd2f4f24976b12a7ac8b81579b8975ba083"
+    },
+    "modeB_r1_invalid_reason": "50 repeat judge network errors; superseded by r2"
+  }
+}

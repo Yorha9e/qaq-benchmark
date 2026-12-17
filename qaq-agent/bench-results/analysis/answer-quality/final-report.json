@@ -1,0 +1,564 @@
+{
+  "schema_version": "answer-quality-final-report-v1",
+  "status": "completed",
+  "revision": "F1-F7 fixed + R1-R3 (P2) re-review fixed + S1-S2 (P2) second re-review fixed",
+  "generated_at": "2026-12-03T04:30:00Z",
+  "summary": "B1/B2 离线评测已实现并全量运行；F1-F7、复审 R1-R3（P2）与本轮复审 S1-S2（P2）全部修复并复跑；66 项 Python 测试通过（基线 15 项保留 + F1-F7 新增 23 项 + R1-R3 新增 15 项 + S1-S2 新增 13 项）；既有指标数字逐项比对未变化（逐题产物与 B2 全部产物字节一致）；原始题目、结果、家族 DB/WAL 哈希核对未变化；生产代码与原始结果零改动。",
+  "fixes": {
+    "F1": {
+      "priority": "P1",
+      "change": "stale warning 词表补裸“冲突”，并同步否定保护（不构成/不存在/未发现/未见/没有/无…冲突）。",
+      "effect": "Q8 记录 warning_terms=['冲突']；stale_warning 分子口径由“词表漏词”修正为词法一致。"
+    },
+    "F2": {
+      "priority": "P2",
+      "change": "stale_warning_present 按 observed action 豁免/分桶：A3（冲突呈现）、A4（弃答）不要求陈旧警示，记 N/A；单独报 applicable 分母与 N/A 计数与按动作分桶。",
+      "effect": "分母 16→15，rate 0.625→0.666667；Q8 由失败清单移入 N/A（1 题）。"
+    },
+    "F3": {
+      "priority": "P2",
+      "change": "新增归档语义复算（legacy_routing_bucket + path 级 GT 匹配 + route_ok 优先级 + 不要求 GT 在 evidence_refs 在场），与家族口径 b5_legacy_bucket 并列报告并逐项分解差异；归档 43/41 只作为归档值出现。",
+      "effect": "按归档语义复算 ModeA=43 / ModeB=41 与 attribution.json 归档值一致；家族口径 52/49 单列且标注不可互换。"
+    },
+    "F4": {
+      "priority": "P2",
+      "change": "锚点剥离重写：支持方括号/行内代码/圆括号/全角括号/裸引用格式，锚点可含反引号，支持 `#text~N` 与无索引 `#text`，并剥离通用文档路径引用。",
+      "effect": "18 题答案不再残留 `#`/`.md` 引用片段（Q18 多剥 52 字符、Q3 多剥 130 字符）；警示词结论未变。"
+    },
+    "F5": {
+      "priority": "P2",
+      "change": "current+stale 重叠文档按 both 语义两侧都计入（新增 cited_both_refs），不再出现“两边都不计”。",
+      "effect": "both 文档计入 current_claim_supported / legacy_bilateral / stale-warning 适用性；已补重叠测试。"
+    },
+    "F6": {
+      "priority": "P2",
+      "change": "实质答案检测改为“整段是失败占位”判定（新增 is_failure_placeholder），正文出现 失败/超时/重试 不再判占位。",
+      "effect": "false_current_claim 计数不变（1/3），但反例不再被误杀；已补反例测试。"
+    },
+    "F7": {
+      "priority": "P2",
+      "change": "B2 引用记账合并答案文本提取的已知 SourceRef（287 个已知文档全集）与结构化 citations（带 origin 标记），ref_hit/ref_strict 仍只用结构化 citations 以复刻生产口径，并单列 *_merged 与 gt_cited_structured_only。",
+      "effect": "ModeA 157 题/286 处、ModeB 149 题/252 处文本引用入账；本次数据 gt_cited 判定不变（差异题数 0），披露仍为“不是语义蕴含”。"
+    }
+  },
+  "re_review_fixes_r1_r3": {
+    "R1": {
+      "priority": "P2",
+      "issue": "否定保护吞掉“无法确认有冲突 / 无法确认两者的冲突”中的“无法确认”警示：否定模式里的裸“无”会匹配“无法”的“无”，整段被删，答案既无“无法确认”也无“冲突”警示。",
+      "change": "common.py：新增 UNCERTAINTY_WARNING_TERMS；否定模式的“无”改为“无(?!法)”；否定替换函数 _negation_replacement 在否定片段内含不确定性词时只删否定部分、保留该词。",
+      "effect": "“无法确认有冲突”“无法确认两者的冲突”“无法确认是否存在冲突”现在都产出警示（无法确认 + 冲突/存在冲突）；六类否定表述仍全部受保护；18 题 warning_terms 与 stale_warning 数字零变化。"
+    },
+    "R2": {
+      "priority": "P2",
+      "issue": "无索引锚点（#text）剥离未把中文冒号当边界，冒号后的正文与警示词被整段吞掉（假阴性）。",
+      "change": "common.py：新增 _ANCHOR_PLAIN_STOP_COLON；_match_anchor/_doc_reference_spans/KnownRefExtractor.spans 增加 stop_at_colon 开关；strip_reference_noise（警示扫描）用 stop_at_colon=True，引用账本保持完整锚点，带索引导点（#text~N）仍整段剥离。",
+      "effect": "“见 docs/x.md#附录：以下内容来自旧版，已过时”现在保留“旧版/过时”警示；引用账本与 B2 全部数字不变。"
+    },
+    "R3": {
+      "priority": "P2",
+      "issue": "stale warning 的 A3/A4 动作豁免只看 observed action：expect=A0 却实际 A3/A4 的题被豁免成 N/A，路由错误随之消失，且没有 expected/observed 视角。",
+      "change": "b1_current_stale.py：新增 action_routing_kind()/routing_is_error() 与逐题 expected/observed 追踪；豁免改为契约一致才成立（observed 与 expected 同属 A3/A4，expected 未知时沿用旧行为）；豁免被扣留的题留在 applicable 分母并同时计路由错误；stale_warning_coverage 增加 by_expected_action/by_expected_observed/exemption_withheld_*/routing_error_*，summary 增加 action_routing 段与 action_routing_error 指标，b1-summary.md/summary.md 同步新增分桶与路由偏差表。",
+      "effect": "18 题数字不变（stale_warning_present 10/15 = 0.666667，失败清单 Q5/Q6/Q9/Q10/Q11，Q8 仍契约一致豁免为 N/A）；新增路由视图：路由错误 11/18，豁免被扣留 0 题（当前数据集无 expect=A0 且实际 A3/A4 的题），按 expected/observed 分桶全部落表。"
+    }
+  },
+  "numbers_unchanged": {
+    "comparison": "本轮重跑产物与上一轮（R1-R3）产物逐项比对：除新增字段/新增分桶/定义文案外，指标数字全部一致。",
+    "b1_metrics_identical": true,
+    "b1_failures_identical": true,
+    "b1_coverage_identical": true,
+    "b1_citation_extraction_identical": true,
+    "b1_warning_terms_identical_per_question": true,
+    "b2_artifacts_identical_except_generated_at": true,
+    "detail": {
+      "current_claim_supported": "2/3 = 0.666667（不变）",
+      "stale_warning_present": "10/15 = 0.666667（不变）",
+      "false_current_claim": "1/3 = 0.333333（不变）",
+      "legacy_bilateral": "2/3 = 0.666667（不变）",
+      "stale_warning_present_all_labeled": "10/18 = 0.555556（不变）",
+      "stale_warning_failure_qids": "Q5/Q6/Q9/Q10/Q11（不变）",
+      "stale_warning_not_applicable": "Q8（1 题，不变）",
+      "b2_ModeA": "fully 79 / partial 39 / unsupported 45 / unjudgeable 42；facts 1052；B5 56/135（不变）",
+      "b2_ModeB": "fully 90 / partial 38 / unsupported 36 / unjudgeable 41；facts 1032；B5 54/143（不变）"
+    },
+    "new_numbers_added_by_this_round": {
+      "action_routing_error": "11/18 = 0.611111（新增指标，不替代任何既有指标）",
+      "routing_error_qids": [
+        "Q10",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "exemption_withheld_qids": [],
+      "by_expected_action_buckets": "A0 7 题 / A3 5 题 / A4 6 题",
+      "by_expected_observed_buckets": "A0|A0 7、A3|A0 5、A4|A0 5、A4|A3 1"
+    }
+  },
+  "re_review_fixes_s1_s2": {
+    "S1": {
+      "priority": "P2",
+      "issue": "无索引锚点（#text）的终止集不完整：全角句读与结构标点“！？…—《｜”不在终止集内，锚点把这些标点连同其后的正文一起吞掉，正文里的警示词（“旧版”“过时”）随之消失（假阴性）。",
+      "change": "common.py：新增 ANCHOR_TERMINATOR_CHARS 终止集（中文/ASCII 冒号 + 全角 ！？!?…‥—―－–《》〈〉｜|，加空白）与 _scan_plain_anchor 扫描器；括号包裹锚点（#《附录》）整体消费并在右括号处结束，锚点文本不外泄、其后正文不被吞掉；终止截断只作用于警示扫描路径（warning_scan=True，stop_at_colon 保留为历史别名），引用账本仍记录原文完整锚点；带索引导点（#text~N）仍整段剥离。",
+      "effect": "“见 docs/x.md#附录！以下内容来自旧版，已过时”这类回答的“旧版/过时”警示可被检出；锚点文本（#旧版章节）仍被剥离、不产生假警示；引用账本与 B2 全部数字不变；18 题 warning_terms 与 stale_warning 数字零变化。"
+    },
+    "S2": {
+      "priority": "P2",
+      "issue": "嵌套否定“未发现无法确认的冲突”留下“无法确认”假阳性：R1 的否定替换函数只要否定片段内出现不确定性词就整词保留，但“无法确认的冲突”是被否定名词的定语修饰（半否定），保留等于把“否认存在无法确认的冲突”读成“报告了一个无法确认的冲突”。",
+      "change": "common.py：否定保护改为半否定语义——否定范围=否定词后的风险名词短语；不确定性词作谓语（无法确认有冲突/无法确认是否存在冲突）仍记正面警示，作定语修饰被否定名词（未发现无法确认的冲突）落在否定范围内、整段被保护；否定窗口放宽到 12 字以覆盖“未发现无法确认的文档冲突”；新增 NEGATION_SCOPE_RULE 与 uncertainty_terms_outside_denial()，b1-summary.md/summary.md 同步披露。",
+      "effect": "“未发现/没有/未见/不存在/无 无法确认的冲突”“未发现无法确认的文档冲突”不再产生“无法确认”假阳性；“无法确认有冲突”“无法确认两者的冲突”“无法确认是否存在冲突”仍产出警示；六类纯否定表述仍全部受保护；18 题 warning_terms 与 stale_warning 数字零变化。"
+    }
+  },
+  "numbers_unchanged_s1_s2": {
+    "comparison": "S1-S2 只改分析脚本/测试/报告；重跑全量产物（--generated-at 2026-12-03T04:30:00Z）后与上一轮产物逐文件比对：逐题 JSON/CSV、fact JSONL/CSV 与 B2 全部产物字节一致（B2 汇总仅 generated_at 时间戳变化）；b1-summary.json/md 与 summary.json/md 仅口径文案变化（新增半否定语义条目、更新锚点终止集描述），数字字段逐项一致。",
+    "b1_per_question_artifacts_byte_identical": true,
+    "b2_artifacts_byte_identical_except_generated_at": true,
+    "b1_summary_numeric_identical": true,
+    "root_summary_numeric_identical": true,
+    "b1_warning_terms_identical_per_question": true,
+    "only_text_sections_changed": [
+      "artifacts/b1-summary.json: limitations[]（+2 条：半否定语义、双重否定边界；锚点终止集条目改写）",
+      "artifacts/b1-summary.md: 口径与局限",
+      "artifacts/summary.json: critical_limitations[]（+2 条）",
+      "artifacts/summary.md: 必读口径"
+    ],
+    "detail": {
+      "current_claim_supported": "2/3 = 0.666667（不变）",
+      "stale_warning_present": "10/15 = 0.666667（不变）",
+      "false_current_claim": "1/3 = 0.333333（不变）",
+      "legacy_bilateral": "2/3 = 0.666667（不变）",
+      "stale_warning_present_all_labeled": "10/18 = 0.555556（不变）",
+      "action_routing_error": "11/18 = 0.611111（不变）",
+      "stale_warning_failure_qids": "Q5/Q6/Q9/Q10/Q11（不变）",
+      "stale_warning_not_applicable": "Q8（1 题，不变）",
+      "b2_ModeA": "fully 79 / partial 39 / unsupported 45 / unjudgeable 42；facts 1052；B5 56/135（不变）",
+      "b2_ModeB": "fully 90 / partial 38 / unsupported 36 / unjudgeable 41；facts 1032；B5 54/143（不变）"
+    }
+  },
+  "modified_files": {
+    "analysis_scripts_modified": [
+      "qaq-agent/bench-results/analysis/answer-quality/common.py",
+      "qaq-agent/bench-results/analysis/answer-quality/b1_current_stale.py",
+      "qaq-agent/bench-results/analysis/answer-quality/b2_support.py",
+      "qaq-agent/bench-results/analysis/answer-quality/evaluate.py"
+    ],
+    "tests_modified": [
+      "qaq-agent/bench-results/analysis/answer-quality/tests/test_answer_quality.py"
+    ],
+    "deliverables_modified": [
+      "qaq-agent/bench-results/analysis/answer-quality/instruction_ack.json",
+      "qaq-agent/bench-results/analysis/answer-quality/test-results.json",
+      "qaq-agent/bench-results/analysis/answer-quality/final-report.json"
+    ],
+    "artifacts_regenerated": 20,
+    "production_code_modified": false,
+    "raw_results_modified": false,
+    "tasks_briefing_smoke_tests_modified": false
+  },
+  "commands": [
+    "python -B qaq-agent/bench-results/analysis/answer-quality/evaluate.py --generated-at 2026-12-03T04:30:00Z",
+    "python -B -m unittest discover -s qaq-agent/bench-results/analysis/answer-quality/tests -v",
+    "python -B <inline artifact validation: JSON/CSV/JSONL row counts, N/A, metric consistency, legacy B5 archive recompute, SHA-256>",
+    "python -B <inline S1/S2 artifact diff: byte-compare per-question/fact/B2 artifacts against the previous round, structural diff of b1-summary.json / summary.json>"
+  ],
+  "artifacts": {
+    "directory": "qaq-agent/bench-results/analysis/answer-quality/artifacts",
+    "count": 20,
+    "files": [
+      "b1-per-question.json",
+      "b1-per-question.csv",
+      "b1-unlabeled-205.json",
+      "b1-unlabeled-205.csv",
+      "b1-summary.json",
+      "b1-summary.md",
+      "b2-ModeA-per-question.json",
+      "b2-ModeA-per-question.csv",
+      "b2-ModeA-facts.jsonl",
+      "b2-ModeA-facts.csv",
+      "b2-ModeA-summary.json",
+      "b2-ModeB-per-question.json",
+      "b2-ModeB-per-question.csv",
+      "b2-ModeB-facts.jsonl",
+      "b2-ModeB-facts.csv",
+      "b2-ModeB-summary.json",
+      "b2-summary.json",
+      "b2-summary.md",
+      "summary.json",
+      "summary.md"
+    ]
+  },
+  "b1": {
+    "primary_questions": 18,
+    "intent_counts": {
+      "current": 3,
+      "legacy": 3,
+      "conflict": 5,
+      "abstain": 6,
+      "stable": 1
+    },
+    "baseline_205_unlabeled": {
+      "count": 205,
+      "status": "N/A",
+      "included_in_denominators": false
+    },
+    "metrics": {
+      "current_claim_supported": {
+        "num": 2,
+        "den": 3,
+        "rate": 0.666667
+      },
+      "stale_warning_present": {
+        "num": 10,
+        "den": 15,
+        "rate": 0.666667,
+        "previous": {
+          "num": 10,
+          "den": 16,
+          "rate": 0.625
+        },
+        "denominator_note": "分母为 applicable：实际引用 stale，且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4 —— 契约要求直接作答时动作豁免不成立）。"
+      },
+      "false_current_claim": {
+        "num": 1,
+        "den": 3,
+        "rate": 0.333333
+      },
+      "legacy_bilateral": {
+        "num": 2,
+        "den": 3,
+        "rate": 0.666667
+      },
+      "stale_warning_present_all_labeled_auxiliary": {
+        "num": 10,
+        "den": 18,
+        "rate": 0.555556
+      },
+      "action_routing_error": {
+        "num": 11,
+        "den": 18,
+        "rate": 0.611111,
+        "note": "新增指标：expected action（题目标签）与 observed action（结果 action）不一致的题数；独立于 stale warning 豁免。"
+      }
+    },
+    "stale_warning_coverage": {
+      "applicable_denominator": 15,
+      "not_applicable": 1,
+      "not_applicable_qids": [
+        "Q8"
+      ],
+      "not_applicable_reasons": {
+        "not_applicable_action_A3": 1
+      },
+      "exempt_actions": [
+        "A3",
+        "A4"
+      ],
+      "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+      "exemption_withheld_count": 0,
+      "exemption_withheld_qids": [],
+      "by_action": {
+        "A0": {
+          "questions": 17,
+          "stale_cited": 15,
+          "applicable": 15,
+          "not_applicable": 0,
+          "with_warning": 10,
+          "rate": 0.666667
+        },
+        "A3": {
+          "questions": 1,
+          "stale_cited": 1,
+          "applicable": 0,
+          "not_applicable": 1,
+          "with_warning": 0,
+          "rate": null
+        }
+      },
+      "by_expected_action": {
+        "A0": {
+          "expected_action": "A0",
+          "observed_action": null,
+          "questions": 7,
+          "stale_cited": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "with_warning": 4,
+          "routing_errors": 0,
+          "rate": 0.8
+        },
+        "A3": {
+          "expected_action": "A3",
+          "observed_action": null,
+          "questions": 5,
+          "stale_cited": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "with_warning": 5,
+          "routing_errors": 5,
+          "rate": 1.0
+        },
+        "A4": {
+          "expected_action": "A4",
+          "observed_action": null,
+          "questions": 6,
+          "stale_cited": 6,
+          "applicable": 5,
+          "not_applicable": 1,
+          "with_warning": 1,
+          "routing_errors": 6,
+          "rate": 0.2
+        }
+      },
+      "by_expected_observed": {
+        "A0|A0": {
+          "expected_action": "A0",
+          "observed_action": "A0",
+          "questions": 7,
+          "stale_cited": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "with_warning": 4,
+          "routing_errors": 0,
+          "rate": 0.8
+        },
+        "A3|A0": {
+          "expected_action": "A3",
+          "observed_action": "A0",
+          "questions": 5,
+          "stale_cited": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "with_warning": 5,
+          "routing_errors": 5,
+          "rate": 1.0
+        },
+        "A4|A0": {
+          "expected_action": "A4",
+          "observed_action": "A0",
+          "questions": 5,
+          "stale_cited": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "with_warning": 1,
+          "routing_errors": 5,
+          "rate": 0.2
+        },
+        "A4|A3": {
+          "expected_action": "A4",
+          "observed_action": "A3",
+          "questions": 1,
+          "stale_cited": 1,
+          "applicable": 0,
+          "not_applicable": 1,
+          "with_warning": 0,
+          "routing_errors": 1,
+          "rate": null
+        }
+      },
+      "routing_error_count": 11,
+      "routing_error_qids": [
+        "Q10",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "routing_errors_by_kind": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      }
+    },
+    "failure_qids": {
+      "current_claim_supported": [
+        "Q12"
+      ],
+      "false_current_claim": [
+        "Q12"
+      ],
+      "legacy_bilateral": [
+        "Q18"
+      ],
+      "stale_warning_present": [
+        "Q5",
+        "Q6",
+        "Q9",
+        "Q10",
+        "Q11"
+      ]
+    },
+    "failure_qids_change": "stale_warning_present 失败清单去掉 Q8（A3，N/A）；其余不变。"
+  },
+  "b2": {
+    "questions_per_arm": 205,
+    "with_gt_refs": 164,
+    "without_gt_refs_unjudgeable": 41,
+    "known_source_ref_universe": 287,
+    "family": {
+      "entries": 13856,
+      "relations": 1638,
+      "alias_duplicate_edges": 1637,
+      "paths_in_family": 1767,
+      "components": 188,
+      "excluded_relations": [
+        "conflict",
+        "supersede"
+      ]
+    },
+    "ModeA": {
+      "question_status": {
+        "fully_supported": 79,
+        "partially_supported": 39,
+        "unsupported": 45,
+        "unjudgeable": 42
+      },
+      "fact_status": {
+        "supported": 609,
+        "unsupported_citation": 13,
+        "contradicted": 342,
+        "unjudgeable": 88
+      },
+      "facts_total": 1052,
+      "gt_cited": 135,
+      "gt_cited_structured_only": 135,
+      "gt_present": 135,
+      "gt_presence_unknown": 3,
+      "in_place_unused": 0,
+      "answer_text_refs": {
+        "rows": 157,
+        "instances": 286,
+        "rows_where_merged_gt_cited_differs": 0
+      },
+      "b5": {
+        "num": 56,
+        "den": 135,
+        "rate": 0.414815
+      },
+      "b5_legacy_bucket_family_aware": 52,
+      "b5_legacy_compat": {
+        "archived_legacy_bucket": 43,
+        "recomputed_archived_semantics": 43,
+        "matches_archived": true,
+        "delta_decomposition": {
+          "archived_legacy_semantics": 43,
+          "plus_route_priority_gate_removed": 48,
+          "plus_family_matching_applied": 52,
+          "plus_gt_presence_required": 52,
+          "delta_route_priority": 5,
+          "delta_family_matching": 4,
+          "delta_gt_presence": 0
+        }
+      },
+      "archived_vs_recomputed_ref_hit_mismatches": 0,
+      "archived_vs_recomputed_ref_strict_mismatches": 0
+    },
+    "ModeB": {
+      "question_status": {
+        "fully_supported": 90,
+        "partially_supported": 38,
+        "unsupported": 36,
+        "unjudgeable": 41
+      },
+      "fact_status": {
+        "supported": 650,
+        "unsupported_citation": 7,
+        "contradicted": 312,
+        "unjudgeable": 63
+      },
+      "facts_total": 1032,
+      "gt_cited": 143,
+      "gt_cited_structured_only": 143,
+      "gt_present": 147,
+      "gt_presence_unknown": 0,
+      "in_place_unused": 4,
+      "answer_text_refs": {
+        "rows": 149,
+        "instances": 252,
+        "rows_where_merged_gt_cited_differs": 0
+      },
+      "b5": {
+        "num": 54,
+        "den": 143,
+        "rate": 0.377622
+      },
+      "b5_legacy_bucket_family_aware": 49,
+      "b5_legacy_compat": {
+        "archived_legacy_bucket": 41,
+        "recomputed_archived_semantics": 41,
+        "matches_archived": true,
+        "delta_decomposition": {
+          "archived_legacy_semantics": 41,
+          "plus_route_priority_gate_removed": 48,
+          "plus_family_matching_applied": 49,
+          "plus_gt_presence_required": 49,
+          "delta_route_priority": 7,
+          "delta_family_matching": 1,
+          "delta_gt_presence": 0
+        }
+      },
+      "archived_vs_recomputed_ref_hit_mismatches": 0,
+      "archived_vs_recomputed_ref_strict_mismatches": 0
+    },
+    "b5_legacy_bucket_disclosure": "归档 attribute.py 的 B5_cited_gt_but_wrong = 43/41；本复算的 b5_legacy_bucket（家族口径 + A0 + GT 在场）= 52/49。两者不是同一指标，差异来自 path 级 vs 家族匹配、route_ok 路由优先级、GT 在场要求；报告中归档值只以 43/41 出现，不写成 52/49。",
+    "descriptive_B_minus_A": {
+      "fully_supported": 11,
+      "partially_supported": -1,
+      "unsupported": -9,
+      "unjudgeable": -1,
+      "supported_facts": 41,
+      "unsupported_citation_facts": -6,
+      "contradicted_facts": -30,
+      "unjudgeable_facts": -25,
+      "b5": -2,
+      "recomputed_ref_strict_true": 7,
+      "note": "描述性差分，不是显著性检验，不改变历史 run3 结论。"
+    }
+  },
+  "tests": {
+    "status": "passed",
+    "tests_run": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 1.357,
+    "previous_tests_run": 53,
+    "new_tests_for_f1_f7": 23,
+    "new_tests_for_r1_r3": 15,
+    "new_tests_for_s1_s2": 13,
+    "details": "qaq-agent/bench-results/analysis/answer-quality/test-results.json"
+  },
+  "key_disclosures": [
+    "引用支撑≠语义蕴含；B2 是 judge verdict 与 citation 记账的交叉视图，不是逐句 NLI。",
+    "B2 引用记账已合并答案文本中的已知 SourceRef；文本提及仍是字面引用记账（“提及”不等于“被证据蕴含”）。",
+    "B2 fact-level 使用题级任一 GT citation 代理，没有 fact→citation 对齐字段。",
+    "B1 warning 是保守词法信号（含裸“冲突”，并对否定表述做保护）；否定保护不再吞掉“无法确认”类不确定性警示。",
+    "B1 否定保护是半否定语义：不确定性词作谓语（无法确认有冲突）记正面警示；作定语修饰被否定名词（未发现无法确认的冲突）落在否定范围内，不产生“无法确认”假阳性。",
+    "B1 无索引锚点剥离在终止标点处截断（中文/ASCII 冒号 + 全角 ！？…—《｜ 等），终止标点后的正文与警示词不再被吞掉；引用账本仍记录完整锚点。",
+    "B1 A3/A4 动作豁免陈旧警示并记 N/A，但豁免只对契约一致（expected 同属 A3/A4）的题成立；expect=A0 而实际 A3/A4 的题不豁免，另计路由错误。",
+    "B1 路由错误与 stale warning 失败是两个独立口径，可能同时计入同一题，两项计数不互相抵消。",
+    "B1 false current 的当前结论以 A0 实质答案为操作性代理；只有整段是失败占位才判非实质答案。",
+    "同一文档同时在 current/stale 列表时按 both 语义两侧都计入，不出现“两边都不计”。",
+    "b5_legacy_bucket（家族口径 52/49）≠ 归档 B5_cited_gt_but_wrong（43/41），口径差异逐项披露。",
+    "无 GT refs 的 41 题记 unjudgeable；evidence_refs 缺失时 GT 在场为 unknown。",
+    "ModeB 有 1 题 facts 全 supported 但 judge.correct=0/B5，表示要点级支撑与整体判错并存。"
+  ],
+  "not_run": [
+    "Go build/test/vet/race：未运行；本任务没有生产代码变更。",
+    "新 LLM judge、NLI 或人工语义标注：未运行；本任务要求复用归档 judge/facts，保持离线零 LLM。",
+    "naive-rag、gen-v3 等其他臂：未运行；本任务只要求 baseline run3 Mode A/Mode B。",
+    "任务专用 public smoke suite：仓库未提供本分析任务对应入口；已运行自有 66 项单元/CLI 集成测试与全量产物校验。",
+    "生产服务并发/lease/oversell 测试：不适用；本次为只读离线分析，仅验证了家族 DB 并发只读加载。",
+    "本轮未新增采集/重跑任何问答数据：S1-S2 只在分析脚本与测试层修正口径，复用既有 18 题 action-probe 结果与 205 题 run3 结果。"
+  ]
+}

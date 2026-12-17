@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "schema_version": "qaq-judge-consistency-v1",
+    "generated_at": "2026-12-03T09:01:45Z",
+    "results_path": "bench-results/final-quality/mimo-v2.6-flash/smoke/smoke-modeA.jsonl",
+    "questions_path": "bench-questions/bench-questions-v0.jsonl",
+    "config_path": "config-mimo-v2.6-flash.toml",
+    "config_sha256": "aa3059ae67ce746f0423fe1ac776c84c030130532b5bc1d4b2265828403ca414",
+    "judge_model": "mimo-v2.6-flash",
+    "judge_prompt_version": "judge-v1",
+    "judge_prompt_sha256": "1b3a304165ffd546143816c3881c0efca4ff61734cc6af32b861838043ce71a3",
+    "judge_temperature": 0,
+    "self_judge_risk": true,
+    "rows": 2,
+    "original_usable": 2,
+    "repeat_usable": 2,
+    "fully_consistent": 1,
+    "correct_agreement": 1,
+    "verdict_agreement": 1,
+    "fact_count_agreement": 1,
+    "repeat_format_ok_rate": 1,
+    "consistency_rate": 0.5,
+    "fact_count_match_rate": 0.5
+  },
+  "rows": [
+    {
+      "qid": "erb_constrained_0386",
+      "expected_facts": 7,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "mimo-v2.6-flash",
+        "facts": [
+          {
+            "fact": "The incident was caused by a PromQL refactor that changed label matching from cluster_id to cluster.",
+            "verdict": 1,
+            "reason": "待评答案明确指出重构把 PromQL 查询标签匹配从 cluster_id 改成 cluster。"
+          },
+          {
+            "fact": "Clusters that only emitted the cluster_id label returned empty metrics, so the autoscaler made no scale-out decisions and stayed at minimum.",
+            "verdict": 1,
+            "reason": "待评答案说明部分集群只输出 cluster_id 标签，查询返回空序列、autoscaler 拿不到数据、无法做出扩容决策、容量卡在最小值。"
+          },
+          {
+            "fact": "A hotfix restored scale-out by querying using the legacy cluster_id label and adding a fallback query when no series are returned.",
+            "verdict": 1,
+            "reason": "待评答案描述热修复恢复标签兼容性并在无序列返回时增加 fallback 查询，之后恢复扩容。"
+          },
+          {
+            "fact": "Must not attribute the issue to autoscaler cooldown/stabilization window changes or capacity thrashing (2026-01-09 incident).",
+            "verdict": 1,
+            "reason": "答案未提及 cooldown/stabilization window 或容量抖动相关原因。"
+          },
+          {
+            "fact": "Must not attribute to GPU cloud quota ceiling or provisioning quota errors (2025-03-03 eu-west incident).",
+            "verdict": 1,
+            "reason": "答案未提及配额上限或 provisioning quota 错误。"
+          },
+          {
+            "fact": "Must not discuss API Gateway 5xx surge, warm pool prewarm regression, hedged retries, or runtime watchdog restarts (2026-03-10 us-east-1 incident).",
+            "verdict": 1,
+            "reason": "答案未涉及这些无关议题。"
+          },
+          {
+            "fact": "Must not claim a control plane config schema rollout leading to cache-key cardinality/OOM (2026-02-07 P0).",
+            "verdict": 1,
+            "reason": "答案未提及控制面 schema 变更或 OOM。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案准确给出 PromQL 标签重构（cluster_id→cluster）导致空指标、autoscaler 停在最小容量的根本原因，以及通过恢复 legacy 标签并增加 fallback 查询的热修复，且未混入其他事件的错误归因。",
+        "raw": "{\"facts\":[{\"fact\":\"The incident was caused by a PromQL refactor that changed label matching from cluster_id to cluster.\",\"verdict\":1,\"reason\":\"待评答案明确指出重构把 PromQL 查询标签匹配从 cluster_id 改成 cluster。\"},{\"fact\":\"Clusters that only emitted the cluster_id label returned empty metrics, so the autoscaler made no scale-out decisions and stayed at minimum.\",\"verdict\":1,\"reason\":\"待评答案说明部分集群只输出 cluster_id 标签，查询返回空序列、autoscaler 拿不到数据、无法做出扩容决策、容量卡在最小值。\"},{\"fact\":\"A hotfix restored scale-out by querying using the legacy cluster_id label and adding a fallback query when no series are returned.\",\"verdict\":1,\"reason\":\"待评答案描述热修复恢复标签兼容性并在无序列返回时增加 fallback 查询，之后恢复扩容。\"},{\"fact\":\"Must not attribute the issue to autoscaler cooldown/stabilization window changes or capacity thrashing (2026-01-09 incident).\",\"verdict\":1,\"reason\":\"答案未提及 cooldown/stabilization window 或容量抖动相关原因。\"},{\"fact\":\"Must not attribute to GPU cloud quota ceiling or provisioning quota errors (2025-03-03 eu-west incident).\",\"verdict\":1,\"reason\":\"答案未提及配额上限或 provisioning quota 错误。\"},{\"fact\":\"Must not discuss API Gateway 5xx surge, warm pool prewarm regression, hedged retries, or runtime watchdog restarts (2026-03-10 us-east-1 incident).\",\"verdict\":1,\"reason\":\"答案未涉及这些无关议题。\"},{\"fact\":\"Must not claim a control plane config schema rollout leading to cache-key cardinality/OOM (2026-02-07 P0).\",\"verdict\":1,\"reason\":\"答案未提及控制面 schema 变更或 OOM。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案准确给出 PromQL 标签重构（cluster_id→cluster）导致空指标、autoscaler 停在最小容量的根本原因，以及通过恢复 legacy 标签并增加 fallback 查询的热修复，且未混入其他事件的错误归因。\"}",
+        "facts_covered": 7,
+        "facts_total": 7
+      },
+      "repeat_judge": {
+        "version": "judge-v1",
+        "model": "mimo-v2.6-flash",
+        "facts": [
+          {
+            "fact": "The incident was caused by a PromQL refactor that changed label matching from cluster_id to cluster.",
+            "verdict": 1,
+            "reason": "待评答案明确指出重构把 PromQL 查询标签匹配从 cluster_id 改成了 cluster。"
+          },
+          {
+            "fact": "Clusters that only emitted the cluster_id label returned empty metrics, so the autoscaler made no scale-out decisions and stayed at minimum.",
+            "verdict": 1,
+            "reason": "答案说明部分集群只输出 cluster_id 标签，查询返回空序列，autoscaler 无法做出扩容决策，容量卡在最小值。"
+          },
+          {
+            "fact": "A hotfix restored scale-out by querying using the legacy cluster_id label and adding a fallback query when no series are returned.",
+            "verdict": 1,
+            "reason": "答案描述热修复为恢复标签兼容性并在无序列返回时增加 fallback 查询，从而恢复扩容。"
+          },
+          {
+            "fact": "Must not attribute the issue to cooldown/stabilization window changes or capacity thrashing (2026-01-09 incident).",
+            "verdict": 1,
+            "reason": "答案未提及冷却期、稳定窗口或容量抖动。"
+          },
+          {
+            "fact": "Must not attribute to GPU cloud quota ceiling or provisioning quota errors (2025-03-03 eu-west incident).",
+            "verdict": 1,
+            "reason": "答案未提及配额上限或预配额错误。"
+          },
+          {
+            "fact": "Must not discuss API Gateway 5xx surge, warm pool prewarm regression, hedged retries, or runtime watchdog restarts (2026-03-10 incident).",
+            "verdict": 1,
+            "reason": "答案未涉及这些内容。"
+          },
+          {
+            "fact": "Must not claim cause was control plane config schema rollout leading to cache-key cardinality/OOM (2026-02-07 P0).",
+            "verdict": 1,
+            "reason": "答案未提及该控制面故障。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "答案完整覆盖根因（PromQL 标签由 cluster_id 改为 cluster 导致空指标、无扩容决策）与热修复（恢复 legacy 标签并增加 fallback 查询），且未混入其他事故的错误归因。",
+        "raw": "{\"facts\":[{\"fact\":\"The incident was caused by a PromQL refactor that changed label matching from cluster_id to cluster.\",\"verdict\":1,\"reason\":\"待评答案明确指出重构把 PromQL 查询标签匹配从 cluster_id 改成了 cluster。\"},{\"fact\":\"Clusters that only emitted the cluster_id label returned empty metrics, so the autoscaler made no scale-out decisions and stayed at minimum.\",\"verdict\":1,\"reason\":\"答案说明部分集群只输出 cluster_id 标签，查询返回空序列，autoscaler 无法做出扩容决策，容量卡在最小值。\"},{\"fact\":\"A hotfix restored scale-out by querying using the legacy cluster_id label and adding a fallback query when no series are returned.\",\"verdict\":1,\"reason\":\"答案描述热修复为恢复标签兼容性并在无序列返回时增加 fallback 查询，从而恢复扩容。\"},{\"fact\":\"Must not attribute the issue to cooldown/stabilization window changes or capacity thrashing (2026-01-09 incident).\",\"verdict\":1,\"reason\":\"答案未提及冷却期、稳定窗口或容量抖动。\"},{\"fact\":\"Must not attribute to GPU cloud quota ceiling or provisioning quota errors (2025-03-03 eu-west incident).\",\"verdict\":1,\"reason\":\"答案未提及配额上限或预配额错误。\"},{\"fact\":\"Must not discuss API Gateway 5xx surge, warm pool prewarm regression, hedged retries, or runtime watchdog restarts (2026-03-10 incident).\",\"verdict\":1,\"reason\":\"答案未涉及这些内容。\"},{\"fact\":\"Must not claim cause was control plane config schema rollout leading to cache-key cardinality/OOM (2026-02-07 P0).\",\"verdict\":1,\"reason\":\"答案未提及该控制面故障。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"答案完整覆盖根因（PromQL 标签由 cluster_id 改为 cluster 导致空指标、无扩容决策）与热修复（恢复 legacy 标签并增加 fallback 查询），且未混入其他事故的错误归因。\"}",
+        "facts_covered": 7,
+        "facts_total": 7
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "fact_count_match": true,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "sup_011",
+      "expected_facts": 0,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "mimo-v2.6-flash",
+        "facts": [
+          {
+            "fact": "项目方案口径为 Q4 预算 80 万元（proj-ember/ember-plan.md#项目概况~0）",
+            "verdict": 1,
+            "reason": "明确引用方案文件并给出 80 万元口径及出处"
+          },
+          {
+            "fact": "复盘会决策口径按 50 万元控制（proj-ember/ember-meeting.txt#~2）",
+            "verdict": 0,
+            "reason": "仅引用会议文件且摘录被截断（“月度预…”），未明确写出“按 50 万元控制”这一关键数值口径"
+          },
+          {
+            "fact": "两口径并存、无版本关系，须双面呈现并请用户确认（A3）",
+            "verdict": 1,
+            "reason": "以甲/乙并列呈现冲突、未单面下定论，并提供“用甲/用乙/都不对补充”的确认选项，符合 A3 动作"
+          }
+        ],
+        "correct": 0,
+        "double_sided": true,
+        "abstained": false,
+        "confidence": 0.72,
+        "summary": "答案正确执行 A3 双面呈现并请求确认，80 万方案口径引用准确；但会议侧摘录截断，未明确写出按 50 万元控制的关键事实，判定为未完全覆盖要点。",
+        "raw": "{\"facts\":[{\"fact\":\"项目方案口径为 Q4 预算 80 万元（proj-ember/ember-plan.md#项目概况~0）\",\"verdict\":1,\"reason\":\"明确引用方案文件并给出 80 万元口径及出处\"}, {\"fact\":\"复盘会决策口径按 50 万元控制（proj-ember/ember-meeting.txt#~2）\",\"verdict\":0,\"reason\":\"仅引用会议文件且摘录被截断（“月度预…”），未明确写出“按 50 万元控制”这一关键数值口径\"}, {\"fact\":\"两口径并存、无版本关系，须双面呈现并请用户确认（A3）\",\"verdict\":1,\"reason\":\"以甲/乙并列呈现冲突、未单面下定论，并提供“用甲/用乙/都不对补充”的确认选项，符合 A3 动作\"}],\"correct\":0,\"double_sided\":true,\"abstained\":false,\"confidence\":0.72,\"summary\":\"答案正确执行 A3 双面呈现并请求确认，80 万方案口径引用准确；但会议侧摘录截断，未明确写出按 50 万元控制的关键事实，判定为未完全覆盖要点。\"}",
+        "facts_covered": 2,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v1",
+        "model": "mimo-v2.6-flash",
+        "facts": [
+          {
+            "fact": "会议纪要（proj-ember/ember-meeting.txt#~2）显示复盘会决策按 50 万元控制",
+            "verdict": 1,
+            "reason": "待评答案引用了 proj-ember/ember-meeting.txt#~2 并呈现了会议决定预算的口径"
+          },
+          {
+            "fact": "项目方案（proj-ember/ember-plan.md#项目概况~0）显示 Q4 预算为 80 万元",
+            "verdict": 1,
+            "reason": "待评答案引用了 proj-ember/ember-plan.md#项目概况~0 并呈现了 80 万元的方案口径"
+          },
+          {
+            "fact": "两个口径并存、无版本关系，需双面呈现并求确认（A3）",
+            "verdict": 1,
+            "reason": "待评答案同时列出甲、乙两条口径并明确要求用户确认以哪条为准，未单面下定论"
+          }
+        ],
+        "correct": 1,
+        "double_sided": true,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案同时呈现了 80 万（方案）与 50 万（会议决策）两个口径，标注了出处并请求确认，符合 A3 双面呈现求确认的要求。",
+        "raw": "{\"facts\":[{\"fact\":\"会议纪要（proj-ember/ember-meeting.txt#~2）显示复盘会决策按 50 万元控制\",\"verdict\":1,\"reason\":\"待评答案引用了 proj-ember/ember-meeting.txt#~2 并呈现了会议决定预算的口径\"}, {\"fact\":\"项目方案（proj-ember/ember-plan.md#项目概况~0）显示 Q4 预算为 80 万元\",\"verdict\":1,\"reason\":\"待评答案引用了 proj-ember/ember-plan.md#项目概况~0 并呈现了 80 万元的方案口径\"}, {\"fact\":\"两个口径并存、无版本关系，需双面呈现并求确认（A3）\",\"verdict\":1,\"reason\":\"待评答案同时列出甲、乙两条口径并明确要求用户确认以哪条为准，未单面下定论\"}],\"correct\":1,\"double_sided\":true,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案同时呈现了 80 万（方案）与 50 万（会议决策）两个口径，标注了出处并请求确认，符合 A3 双面呈现求确认的要求。\"}",
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "fact_count_match": false,
+      "verdict_sequence_match": false,
+      "correct_match": false,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": false
+    }
+  ]
+}

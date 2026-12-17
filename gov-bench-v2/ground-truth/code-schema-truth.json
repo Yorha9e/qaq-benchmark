@@ -1,0 +1,132 @@
+{
+  "schema_version": "gov-bench-v2-code-schema-truth-v1",
+  "generated_at": "2026-12-01T17:06:12Z",
+  "head_commit": "4e83a9003d2af9f33e1826897527f657a2cb6dcb",
+  "scope": "offline_only_never_ingested",
+  "source_root": "gov-bench-v1/corpus (read-only); all refs are relative to this root",
+  "note": "代码/schema/config 只用于离线校验，不进入 retrieval seed；题集 gold 只陈述文档内容。",
+  "cases": [
+    {
+      "case_id": "C1",
+      "title": "消息历史路由已实现",
+      "refs": [
+        "internal/app/app.go",
+        "internal/logic/message/http.go"
+      ],
+      "facts": [
+        "app.go 注册 /api/v1/messages 路由组。",
+        "message/http.go 挂载 GET /history、/private/:target_user_id/history、/hall/history。",
+        "分页使用 before_seq（默认 0）与 limit（默认 50，限制 1..100）。"
+      ],
+      "evidence_commits": [
+        "41295689ade717079d471a8a05cbb2e4dc59a68f",
+        "ead63186810589a92529f6451659ff8b3a5af121"
+      ]
+    },
+    {
+      "case_id": "C2",
+      "title": "中间件承诺与装配不一致",
+      "refs": [
+        "internal/app/app.go",
+        "internal/middleware/jwt.go",
+        "internal/router/interceptors.go"
+      ],
+      "facts": [
+        "app.go 全局仅安装 gin.Recovery() 与 middleware.CORSMiddleware()。",
+        "JWT 按业务路由组挂载，Admin 挂在 admin 路由组。",
+        "interceptors.go 未实现 UserStatusInterceptor，app.go 未安装 TraceLogMiddleware。"
+      ],
+      "evidence_commits": [
+        "331c4a743c8c8ed82fe006bb03ef0d3855d3419a",
+        "a7798fcc5d9f7e3d9c2cce717e64bb447481370e",
+        "ead63186810589a92529f6451659ff8b3a5af121"
+      ]
+    },
+    {
+      "case_id": "C3",
+      "title": "user_sessions 外键不存在",
+      "refs": [
+        "data/schema.sql",
+        "internal/store/models.go"
+      ],
+      "facts": [
+        "schema.sql 的 user_sessions 没有 FOREIGN KEY 约束。",
+        "GORM UserSession 没有 relation 外键标签。",
+        "实际存在 user_id 字段与索引。"
+      ],
+      "evidence_commits": [
+        "331c4a743c8c8ed82fe006bb03ef0d3855d3419a",
+        "bccafcdb3efe06f2657dc29dfe7897ce3658c715"
+      ]
+    },
+    {
+      "case_id": "C4",
+      "title": "好友索引列不符",
+      "refs": [
+        "data/schema.sql",
+        "internal/store/models.go"
+      ],
+      "facts": [
+        "idx_friendship_user_status 实际只索引 status。",
+        "索引带 WHERE deleted_at IS NULL 部分谓词。",
+        "文档的 (user_id,status) 与离线真值不一致。"
+      ],
+      "evidence_commits": [
+        "331c4a743c8c8ed82fe006bb03ef0d3855d3419a",
+        "bccafcdb3efe06f2657dc29dfe7897ce3658c715"
+      ]
+    },
+    {
+      "case_id": "C5",
+      "title": "字段漏记与命名漂移",
+      "refs": [
+        "data/schema.sql",
+        "internal/store/models.go"
+      ],
+      "facts": [
+        "users 当前有 nickname。",
+        "user_posts 当前字段名为 bilibili_bv_id。",
+        "user_posts 当前包含 link_preview_json。"
+      ],
+      "evidence_commits": [
+        "331c4a743c8c8ed82fe006bb03ef0d3855d3419a",
+        "bccafcdb3efe06f2657dc29dfe7897ce3658c715",
+        "3b6b88805c87f89af7e4a94d4b1bfb28b72b98e4",
+        "26497d468915737a0ca93e55486aca5c2fa29eb4"
+      ]
+    },
+    {
+      "case_id": "C6",
+      "title": "README 配置概览滞后",
+      "refs": [
+        "config.toml",
+        "internal/store/models.go"
+      ],
+      "facts": [
+        "config.toml 包含 server/security/database/admin/media 五区块。",
+        "database.busy_timeout 为 5000。",
+        "media.allowed_file_exts 为 .jpg,.jpeg,.png,.gif,.webp,.aac,.mp3,.wav,.mp4。"
+      ],
+      "evidence_commits": [
+        "bccafcdb3efe06f2657dc29dfe7897ce3658c715",
+        "78d54bda285566d38d20ae6b34b577a3b1cc078c"
+      ]
+    },
+    {
+      "case_id": "C7",
+      "title": "CORS 收紧",
+      "refs": [
+        "internal/middleware/cors.go"
+      ],
+      "facts": [
+        "允许请求 Host 同源 Origin，以及 localhost、127.0.0.1、::1。",
+        "私有局域网 IP 通配代码块被注释，默认关闭。",
+        "不受信任 Origin 的 OPTIONS 预检返回 403。"
+      ],
+      "evidence_commits": [
+        "6acfbf2e9ce0590d44b13a9ea1e1115da33a88f7",
+        "78d54bda285566d38d20ae6b34b577a3b1cc078c"
+      ]
+    }
+  ]
+}

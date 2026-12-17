@@ -1,0 +1,92 @@
+# Beta Gov Fuse V0 λ Scan
+
+- scope: local_git
+- questions: 17
+- claims_mode: modeB
+- k: 20
+- concurrency: 3
+- qualification_mode: beta（候选池准入门口径；**所有臂**都在这道门上）
+- conflict_scope: **preserve**（**目标生产语义（A3）**：conflict **不**当 drop reason，冲突双方都保留 → conflictFlag=true → A3 双面卡片）
+  → 本臂与**生产管道**同口径：冲突双方都保留（`unresolved_conflict` 恒 0），A3 双面卡片由既有 conflictFlag 逻辑触发；
+    `entry` / `doc` 臂是**硬删对照**（把冲突方从证据集里抹掉 → conflictFlag=false → A3 被抑制），只作敏感性对照。
+- baseline（`baseline_credit_fuse`）= 原 `0.6*norm_sim + 0.4*credit`，但**准入门仍是 beta**、只是**没有 Gov 资格门**。
+  ⚠️ 它**不是** legacy 归档 baseline（legacy = raw `sim>=min_sim`，admitted 3729）；两者不可混称、不可互相替代。
+- 实验点: `norm_sim + λ*(2*trust-1)`（score_mode=`gov_fuse_v0(λ=…)`）；λ=0 是**同族对照点**（纯 norm_sim、同资格门、无先验）。
+- 指标定义: 零 LLM；同一检索候选池、同一 context_budget=6；Freshness 不进 Fuse；UNKNOWN/NOT_COVERED 中性（trust_prior=0，FinalScore=BaseSim）。低相关=norm_sim<0.5 且非 GT；高相关低 Trust=baseline GT 缺席但候选含 Trust<0.7 的 GT。score_mode 区分三个层次：baseline_credit_fuse（**beta 准入门**、**无 Gov 资格门**）、credit_fuse_gated（**beta 准入门** + Gov 资格门）、gov_fuse_v0(λ=…)（beta 准入门 + Gov 资格门 + V0 公式）；λ=0 是同族对照点（纯 norm_sim、同资格门、无先验）。baseline_credit_fuse **不是** legacy 归档 baseline（legacy=raw sim>=min_sim）；三个臂都在**同一道 beta 准入门**上，差别只在 Gov 资格门与打分公式。drop_reason 分母：预筛剔除用检索池总量，Fuse 资格门用进入评分的候选数。
+
+| score_mode | λ | GT进终6 | 串扰题率 | 证据外域率 | 高相关低Trust恢复率 | 低相关噪声进入率 | 排序变化(集合/仅顺序) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| baseline_credit_fuse | — | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0000 (0/141) | 0 (0/0) |
+| credit_fuse_gated | — | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0142 (2/141) | 9 (9/0) |
+| gov_fuse_v0(λ=0.0) | 0.0 | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0071 (1/141) | 16 (13/3) |
+| gov_fuse_v0(λ=0.1) | 0.1 | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0213 (3/141) | 16 (16/0) |
+| gov_fuse_v0(λ=0.2) | 0.2 | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0426 (6/141) | 16 (16/0) |
+| gov_fuse_v0(λ=0.4) | 0.4 | 0.8824 (15/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.0638 (9/141) | 16 (16/0) |
+| gov_fuse_v0(λ=0.8) | 0.8 | 0.6471 (11/17) | 1.0000 (17/17) | 1.0000 (102/102) | null (0/0) | 0.1135 (16/141) | 16 (16/0) |
+
+## 三个层次的归因（排序变化题数：集合变化 / 仅顺序变化）
+- `baseline_credit_fuse` → `credit_fuse_gated`：9 题（集合变化 9 / 仅顺序变化 0）—— **资格门**（含 0 条 unresolved_conflict 剔除）的影响。
+- `credit_fuse_gated` → `gov_fuse_v0(λ=0.0)`：13 题（集合变化 8 / 仅顺序变化 5）—— **公式**（credit fuse → 纯 norm_sim）的影响。
+- `baseline_credit_fuse` → `gov_fuse_v0(λ=0.0)`：16 题（集合变化 13 / 仅顺序变化 3）—— 两者合计。
+
+## 资格门 drop_reason 分布（分母各自明确）
+- **预筛剔除**（进入候选池前；分母 = 检索池总量 657）：
+  - `deprecated`: 0
+  - `anchor_unresolved`: 0
+  - `not_qualified`: 238
+  - 预筛剔除合计: 238
+- **Fuse 资格门**（进入评分后；分母 = 进入评分的候选 419）：
+  - gov_fuse_v0(λ=0.0): `map[stale_current_intent:65]`（drop 65/419）
+  - gov_fuse_v0(λ=0.1): `map[stale_current_intent:65]`（drop 65/419）
+  - gov_fuse_v0(λ=0.2): `map[stale_current_intent:65]`（drop 65/419）
+  - gov_fuse_v0(λ=0.4): `map[stale_current_intent:65]`（drop 65/419）
+  - gov_fuse_v0(λ=0.8): `map[stale_current_intent:65]`（drop 65/419）
+
+## 资格门 drop 审计（连坐效应可见）
+
+| drop_reason | 候选实例 | 去重 source_ref | 去重文档 | 受影响题数 | 被丢 GT |
+|---|---:|---:|---:|---:|---:|
+| `stale_current_intent` | 65 | 26 | 5 | 10 | 0 |
+
+- `stale_current_intent`：受影响题号 gov_C1_current, gov_C2_current, gov_C3_current, gov_C4_current, gov_C5_current, gov_C6_current, gov_C7_current, gov_conflict_cors, gov_conflict_middleware, gov_stable_uq_cov_stanza
+  - 样例 ref：[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2 docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10 README.md#Gate-0 已完成 (Day 1 铁律)~1 docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3 docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.3 🟡 WebRTC TURN 媒体中继端口 (UDP 3478) —— 纯 P2P 旁路模式~4 docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5 docs/TECH_STACK_SPECIFICATION.md#机制 1：信令/消息与多媒体彻底解耦（零文件流过长连接）~2 docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6 docs/VULNERABILITIES_AND_FIXES.md#漏洞 3：单点登录（互踢机制）与 ESP32-C3 跨端共存冲突~3 docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5 docs/VULNERABILITIES_AND_FIXES.md#漏洞 6：ACK 机制在网络丢包重发时的重复入库与消息重推~6 docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0 docs/TECH_STACK_SPECIFICATION.md#1. 顶层架构设计：四大解耦分层与关键机制~1 docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.1 表单上传字段名对齐 (Form Key Discrepancy)~7 docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4 docs/TECH_STACK_SPECIFICATION.md#机制 7：实时流与历史流“同构同解析”~8 docs/VULNERABILITIES_AND_FIXES.md#漏洞 7：ESP32-C3 Nanopb 变长字段解析导致动态内存分配 (malloc)~7 docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2 README.md#目录结构~5 docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8]
+- 「被丢 GT」是**证据实例**数；题级指标按**题**计——同族替代引用（family 映射）
+  可让该题仍命中 GT → 两者不必相等，差距不是矛盾。
+- ⚠️ `stale_current_intent`：去重 ref（26）> 去重文档（5）→ 同一文档的多个 chunk 被连坐（doc 口径的典型特征）。
+## 中性审计（未治理覆盖组：liveness ∈ {NOT_COVERED, UNKNOWN} 或 Trust 未覆盖）
+
+| score_mode | 未治理覆盖候选 | 非零先验 | 非零先验率 | 未治理覆盖均分 | 治理覆盖均分 | 得分差 |
+|---|---:|---:|---:|---:|---:|---:|
+| credit_fuse_gated | 106 | 0 | 0.0000 (0/106) | 0.5037 | 0.5169 | +0.0133 |
+| gov_fuse_v0(λ=0.0) | 106 | 0 | 0.0000 (0/106) | 0.5037 | 0.5169 | +0.0133 |
+| gov_fuse_v0(λ=0.1) | 106 | 0 | 0.0000 (0/106) | 0.5037 | 0.6167 | +0.1131 |
+| gov_fuse_v0(λ=0.2) | 106 | 0 | 0.0000 (0/106) | 0.5037 | 0.7165 | +0.2129 |
+| gov_fuse_v0(λ=0.4) | 106 | 0 | 0.0000 (0/106) | 0.5037 | 0.9162 | +0.4125 |
+| gov_fuse_v0(λ=0.8) | 106 | 0 | 0.0000 (0/106) | 0.5037 | 1.3154 | +0.8117 |
+
+- `baseline_credit_fuse` 不带 Gov 资格门（只有 beta 准入门），无门级中性审计 → 该行不出现。
+- 非零先验率期望为 0：未治理覆盖的证据按契约 §7 中性（不加分也不减分）；正负偏置都计入。
+
+## 效应集中度 / 未覆盖分支（哪些结论有样本、哪些没测）
+
+- **冲突证据基**：进入评分的候选里，处于 conflict 关系的候选 29 条（涉及去重文档 6 篇）；冲突效应的全部结论只建立在这条证据上——样本极小，结论不得外推。
+- anchor 分量分布：条目 anchor_state map[resolved:419]；Trust.anchor 取值分布 map[0.000:106 1.000:313]（取值数 2）。
+- liveness 分支 `SUSPECT`：样本量 **0** → 本轮**未检验**该分支（不是「没发现问题」）。
+- liveness 分支 `UNKNOWN`：样本量 **0** → 本轮**未检验**该分支（不是「没发现问题」）。
+- Freshness：覆盖 313 / 419 候选。
+- 高相关低 Trust 恢复率：分母 **0** → **指标无适用样本**（本轮没有「baseline 缺席但候选含低 Trust GT」的题）。
+- λ=0.8 与 λ=0.0 的 GT 进终 6 差 **-4** 条（题级样本 17）→ 单条证据级差异，**按噪声处理，不足以定 λ**。
+## λ 结论口径（排序 churn ≠ 聚合指标增量）
+
+- **排序 churn**：λ 各点与 λ=0 的排序差异最大 16 题（集合变化/仅顺序变化见上表）——排序层面确实动了。
+- **聚合指标有差异**：各 λ 点的 GT 进终 6 / 串扰 / 外域不完全一致（见上表）→ 差异幅度需结合题级样本量判断。
+## 已知边界
+- 本结果为 local_git 范围的离线探针，不是企业试点结论。
+- covered/not_covered 得分差只在对应候选存在时报告；无覆盖组为 null，不伪装 0。
+- Freshness 不进入 Fuse；UNKNOWN/NOT_COVERED 的 trust_prior=0 且不自动否决（FinalScore=BaseSim）。
+- `baseline_credit_fuse`（beta 准入门 + 无 Gov 资格门）、`credit_fuse_gated`（beta 准入门 + Gov 资格门）、`gov_fuse_v0(λ=0)`（beta 准入门 + Gov 资格门 + 纯相似度）三者互不等价，见上面归因。
+- manifest 里的 Trust 是**静态审计值**（trust_basis=`static-audit`：其 query_project 取文档自己的项目 → scope_fit 恒 1.0）；
+  扫描用的是**条目级 + 查询级重算**的 Trust（trust_basis=`evidence-recomputed`：anchor/alias/conflict 来自 hit.Meta，scope_fit 对照题目域）。
+- scope_fit 口径：baseline credit 与 gov Trust 用**同一个**条目 scope 值（**条目事实** hit.Meta；缺失 → NOT_COVERED，
+  **不**回落文档级 registration.entry_scope）+ **同一个**题目域集合（多域题命中任一域即贴合）；Mode A 也按题面域算贴合度（与检索是否按域过滤无关）。
+- manifest 使用的 project_id：[project:beta-gov-bench-v1] —— **真实 project_id**（不是 `project:beta-*`），因此生产的 `[beta].namespace` 闸**不会**直接启用它；本轮仅离线扫描。

@@ -1,0 +1,14 @@
+{
+  "schema_version": "qaq-gate-metrics-v2",
+  "questions": 18,
+  "gt": {"num": 18, "den": 18},
+  "current_recall": {"num": 12, "den": 16},
+  "machine_ok": {"num": 10, "den": 18},
+  "a0": {"num": 7, "den": 7},
+  "a3": {"num": 5, "den": 5},
+  "a4": {"num": 6, "den": 6},
+  "cross_talk": {"num": 0, "den": 18},
+  "out_domain": {"num": 0, "den": 18},
+  "noise": {"num": 2, "den": 108},
+  "in_place_unused": {"num": 0, "den": 18}
+}

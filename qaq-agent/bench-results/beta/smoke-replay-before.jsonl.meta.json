@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeB",
+  "concurrency": 3,
+  "config": "bench-results/beta/config-replay.toml",
+  "expect": "",
+  "finished_at": "2026-12-01T13:11:32+08:00",
+  "mode": "regress",
+  "n": 15,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/beta/smoke-replay-before.jsonl",
+  "run_id": "shadow-replay-before",
+  "sample": 15,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-questions/bench-questions-v0.jsonl",
+  "split": "",
+  "started_at": "2026-12-01T13:11:29+08:00",
+  "temperature": 0
+}

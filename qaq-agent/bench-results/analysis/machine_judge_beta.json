@@ -1,0 +1,1124 @@
+{
+ "version": "beta-v1",
+ "theta_cjk": 0.45,
+ "theta_en": 0.5,
+ "soft_row": 0.8,
+ "configs": {
+  "enhanced-modeA": {
+   "rows_with_facts": 162,
+   "skipped_align": 5,
+   "skipped_nofacts": 25,
+   "fact_level": {
+    "tp": 202,
+    "fp": 38,
+    "tn": 189,
+    "fn": 286,
+    "n": 715,
+    "agreement": 0.5469,
+    "all1_baseline": 0.6825,
+    "recall_verdict1": 0.4139,
+    "recall_verdict0": 0.8326,
+    "precision_verdict1": 0.8417
+   },
+   "row_strict": {
+    "tp": 35,
+    "fp": 2,
+    "tn": 76,
+    "fn": 49,
+    "n": 162,
+    "agreement": 0.6852,
+    "all1_baseline": 0.5185,
+    "recall_verdict1": 0.4167,
+    "recall_verdict0": 0.9744,
+    "precision_verdict1": 0.9459
+   },
+   "row_soft": {
+    "tp": 36,
+    "fp": 3,
+    "tn": 75,
+    "fn": 48,
+    "n": 162,
+    "agreement": 0.6852,
+    "all1_baseline": 0.5185,
+    "recall_verdict1": 0.4286,
+    "recall_verdict0": 0.9615,
+    "precision_verdict1": 0.9231
+   },
+   "beta_acc_strict": 0.2284,
+   "beta_acc_soft": 0.2407,
+   "llm_acc_same_rows": 0.5185,
+   "by_type_fact": {
+    "basic": {
+     "tp": 35,
+     "fp": 3,
+     "tn": 16,
+     "fn": 17,
+     "n": 71,
+     "agreement": 0.7183,
+     "all1_baseline": 0.7324,
+     "recall_verdict1": 0.6731,
+     "recall_verdict0": 0.8421,
+     "precision_verdict1": 0.9211
+    },
+    "completeness": {
+     "tp": 0,
+     "fp": 1,
+     "tn": 4,
+     "fn": 8,
+     "n": 13,
+     "agreement": 0.3077,
+     "all1_baseline": 0.6154,
+     "recall_verdict1": 0.0,
+     "recall_verdict0": 0.8,
+     "precision_verdict1": 0.0
+    },
+    "conflicting_info": {
+     "tp": 46,
+     "fp": 6,
+     "tn": 23,
+     "fn": 55,
+     "n": 130,
+     "agreement": 0.5308,
+     "all1_baseline": 0.7769,
+     "recall_verdict1": 0.4554,
+     "recall_verdict0": 0.7931,
+     "precision_verdict1": 0.8846
+    },
+    "constrained": {
+     "tp": 36,
+     "fp": 1,
+     "tn": 23,
+     "fn": 146,
+     "n": 206,
+     "agreement": 0.2864,
+     "all1_baseline": 0.8835,
+     "recall_verdict1": 0.1978,
+     "recall_verdict0": 0.9583,
+     "precision_verdict1": 0.973
+    },
+    "high_level": {
+     "tp": 10,
+     "fp": 2,
+     "tn": 15,
+     "fn": 3,
+     "n": 30,
+     "agreement": 0.8333,
+     "all1_baseline": 0.4333,
+     "recall_verdict1": 0.7692,
+     "recall_verdict0": 0.8824,
+     "precision_verdict1": 0.8333
+    },
+    "info_not_found": {
+     "tp": 20,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0,
+     "n": 20,
+     "agreement": 1.0,
+     "all1_baseline": 1.0,
+     "recall_verdict1": 1.0,
+     "recall_verdict0": null,
+     "precision_verdict1": 1.0
+    },
+    "intra_document_reasoning": {
+     "tp": 18,
+     "fp": 1,
+     "tn": 1,
+     "fn": 8,
+     "n": 28,
+     "agreement": 0.6786,
+     "all1_baseline": 0.9286,
+     "recall_verdict1": 0.6923,
+     "recall_verdict0": 0.5,
+     "precision_verdict1": 0.9474
+    },
+    "metadata": {
+     "tp": 0,
+     "fp": 2,
+     "tn": 28,
+     "fn": 1,
+     "n": 31,
+     "agreement": 0.9032,
+     "all1_baseline": 0.0323,
+     "recall_verdict1": 0.0,
+     "recall_verdict0": 0.9333,
+     "precision_verdict1": 0.0
+    },
+    "miscellaneous": {
+     "tp": 6,
+     "fp": 1,
+     "tn": 11,
+     "fn": 1,
+     "n": 19,
+     "agreement": 0.8947,
+     "all1_baseline": 0.3684,
+     "recall_verdict1": 0.8571,
+     "recall_verdict0": 0.9167,
+     "precision_verdict1": 0.8571
+    },
+    "project_related": {
+     "tp": 19,
+     "fp": 19,
+     "tn": 43,
+     "fn": 25,
+     "n": 106,
+     "agreement": 0.5849,
+     "all1_baseline": 0.4151,
+     "recall_verdict1": 0.4318,
+     "recall_verdict0": 0.6935,
+     "precision_verdict1": 0.5
+    },
+    "semantic": {
+     "tp": 12,
+     "fp": 2,
+     "tn": 25,
+     "fn": 22,
+     "n": 61,
+     "agreement": 0.6066,
+     "all1_baseline": 0.5574,
+     "recall_verdict1": 0.3529,
+     "recall_verdict0": 0.9259,
+     "precision_verdict1": 0.8571
+    }
+   },
+   "fn_samples": [
+    {
+     "qid": "erb_basic_0020",
+     "fact": "The parameter normalizer treats an explicit max_tokens: null as unset and falls back to the model defaults.",
+     "answer_head": "在 chat completions 兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 与完全省略该字段的处理方式一致：均被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 "
+    },
+    {
+     "qid": "erb_basic_0020",
+     "fact": "Leaving max_tokens out entirely also results in using the model defaults.",
+     "answer_head": "在 chat completions 兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 与完全省略该字段的处理方式一致：均被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 "
+    },
+    {
+     "qid": "erb_basic_0020",
+     "fact": "The normalizer does not interpret max_tokens: null as 0.",
+     "answer_head": "在 chat completions 兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 与完全省略该字段的处理方式一致：均被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 "
+    },
+    {
+     "qid": "erb_basic_0146",
+     "fact": "The pinning policy keeps the top-N most frequently accessed key prefixes resident to prevent their eviction under LRU eviction.",
+     "answer_head": "该变更引入了一个**机会性 KV freelist 碎片整理器（opportunistic KV freelist defragmenter）**和一个**轻量级热前缀选择性固定策略（hot-prefix selecti"
+    },
+    {
+     "qid": "erb_intra_document_reasoning_0339",
+     "fact": "The warn-level reconciliation drift alert includes workspace_id in its labels.",
+     "answer_head": "**结论**\n\nUsage Insights 的对账漂移警报（`UsageInsightsReconciliationDriftHigh`）触发条件如下：\n\n- **Warn**：`abs(drift_pct) > 0."
+    },
+    {
+     "qid": "erb_project_related_0346",
+     "fact": "The public case study metric language was approved as range-based and described as observed in production.",
+     "answer_head": "**结论**  \n延迟尖峰后，公开案例研究最终批准的指标措辞是：**以范围（range）形式呈现、明确标注“observed in production”且不带任何保证性表述**。成本指标写作 **“lowered $/"
+    },
+    {
+     "qid": "erb_project_related_0346",
+     "fact": "Privately, Sales can share only the already-approved case study URL and the approved PDF 1-pager 1 to 1 with prospects.",
+     "answer_head": "**结论**  \n延迟尖峰后，公开案例研究最终批准的指标措辞是：**以范围（range）形式呈现、明确标注“observed in production”且不带任何保证性表述**。成本指标写作 **“lowered $/"
+    },
+    {
+     "qid": "erb_project_related_0346",
+     "fact": "Anything beyond the approved URL and 1-pager (including paid ads, press, event signage, or any new, extracted, or updated metrics, especiall",
+     "answer_head": "**结论**  \n延迟尖峰后，公开案例研究最终批准的指标措辞是：**以范围（range）形式呈现、明确标注“observed in production”且不带任何保证性表述**。成本指标写作 **“lowered $/"
+    },
+    {
+     "qid": "erb_project_related_0368",
+     "fact": "Kernel auto-selection v2 was disabled for the affected Llama models on Northwind Dedicated pool nw-analytics-ded-01 (us-east, L40S), forcing",
+     "answer_head": "**结论**\n\n针对 Northwind Analytics 在 L40S 专用池启用 Runtime 1.21 kernel auto-selection v2 后出现的 long-context p99 延迟回归，已"
+    },
+    {
+     "qid": "erb_project_related_0368",
+     "fact": "A temporary deny rule was added to prevent v2 from selecting the long-context prefill kernel fa3_fused_prefill_sm89 on L40S when seq_bucket=",
+     "answer_head": "**结论**\n\n针对 Northwind Analytics 在 L40S 专用池启用 Runtime 1.21 kernel auto-selection v2 后出现的 long-context p99 延迟回归，已"
+    }
+   ],
+   "fp_samples": [
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).",
+     "answer_head": "结论：无法从给定证据包中确定 INC-9821 的 degraded GPU node 是 OOM 还是 intermittent driver/kernel launch stalls，因为证据包中未包含 INC-98"
+    },
+    {
+     "qid": "erb_semantic_0195",
+     "fact": "The mode used was fastpath no batching (low latency).",
+     "answer_head": "Conclusion: It cannot be determined from the provided evidence. The evidence package contains no record of an "
+    },
+    {
+     "qid": "erb_project_related_0364",
+     "fact": "Rollback audit events should include outcome or result (for example success, failure, denied, partial) and include a failure reason or class",
+     "answer_head": "Conclusion: treat Optimization Config rollback as an audited lifecycle action. Emit a rollback request event a"
+    },
+    {
+     "qid": "erb_project_related_0364",
+     "fact": "Rollback audit events should include a reason and an associated ticket or incident reference.",
+     "answer_head": "Conclusion: treat Optimization Config rollback as an audited lifecycle action. Emit a rollback request event a"
+    },
+    {
+     "qid": "erb_metadata_0017",
+     "fact": "The Product Ops shared drive working doc currently in review about internal remediation SLAs by customer tier lists Rachel Kim as the owner.",
+     "answer_head": "结论：证据包中**没有明确列出**该 Product Ops working doc 的 owner。文档只标注了 “Doc purpose (Product Ops)”，并在 Action items 中指派 **Ra"
+    },
+    {
+     "qid": "erb_metadata_0031",
+     "fact": "The document is owned by Hector Alvarez.",
+     "answer_head": "知识库中无可靠依据回答该问题（未编造）。已登记知识缺口 #GAP-3b4253，补充材料后可重新提问。"
+    },
+    {
+     "qid": "erb_basic_0016",
+     "fact": "Contractor access is set to expire by default after 30 days unless it is renewed.",
+     "answer_head": "Conclusion: The playbook does **not** specify a single default expiration length for contractor access. It req"
+    },
+    {
+     "qid": "erb_project_related_0367",
+     "fact": "Escalate from a Support bridge to a formal incident in #incidents and open a status page incident when the issue is no longer customer speci",
+     "answer_head": "Conclusion:\n- Escalate from a Support bridge to #incidents when the issue is broader than one customer or need"
+    },
+    {
+     "qid": "erb_project_related_0367",
+     "fact": "Treat the issue as incident worthy if there is suspected or confirmed multi customer impact, such as two or more customers with the same sym",
+     "answer_head": "Conclusion:\n- Escalate from a Support bridge to #incidents when the issue is broader than one customer or need"
+    },
+    {
+     "qid": "erb_project_related_0367",
+     "fact": "Treat the issue as incident worthy if there is evidence or strong suspicion of regional or service degradation even if only one enterprise c",
+     "answer_head": "Conclusion:\n- Escalate from a Support bridge to #incidents when the issue is broader than one customer or need"
+    }
+   ]
+  },
+  "enhanced-modeB": {
+   "rows_with_facts": 134,
+   "skipped_align": 5,
+   "skipped_nofacts": 19,
+   "fact_level": {
+    "tp": 205,
+    "fp": 32,
+    "tn": 195,
+    "fn": 248,
+    "n": 680,
+    "agreement": 0.5882,
+    "all1_baseline": 0.6662,
+    "recall_verdict1": 0.4525,
+    "recall_verdict0": 0.859,
+    "precision_verdict1": 0.865
+   },
+   "row_strict": {
+    "tp": 18,
+    "fp": 1,
+    "tn": 65,
+    "fn": 50,
+    "n": 134,
+    "agreement": 0.6194,
+    "all1_baseline": 0.5075,
+    "recall_verdict1": 0.2647,
+    "recall_verdict0": 0.9848,
+    "precision_verdict1": 0.9474
+   },
+   "row_soft": {
+    "tp": 20,
+    "fp": 2,
+    "tn": 64,
+    "fn": 48,
+    "n": 134,
+    "agreement": 0.6269,
+    "all1_baseline": 0.5075,
+    "recall_verdict1": 0.2941,
+    "recall_verdict0": 0.9697,
+    "precision_verdict1": 0.9091
+   },
+   "beta_acc_strict": 0.1418,
+   "beta_acc_soft": 0.1642,
+   "llm_acc_same_rows": 0.5075,
+   "by_type_fact": {
+    "basic": {
+     "tp": 42,
+     "fp": 2,
+     "tn": 12,
+     "fn": 15,
+     "n": 71,
+     "agreement": 0.7606,
+     "all1_baseline": 0.8028,
+     "recall_verdict1": 0.7368,
+     "recall_verdict0": 0.8571,
+     "precision_verdict1": 0.9545
+    },
+    "completeness": {
+     "tp": 5,
+     "fp": 4,
+     "tn": 50,
+     "fn": 9,
+     "n": 68,
+     "agreement": 0.8088,
+     "all1_baseline": 0.2059,
+     "recall_verdict1": 0.3571,
+     "recall_verdict0": 0.9259,
+     "precision_verdict1": 0.5556
+    },
+    "conflicting_info": {
+     "tp": 64,
+     "fp": 7,
+     "tn": 11,
+     "fn": 56,
+     "n": 138,
+     "agreement": 0.5435,
+     "all1_baseline": 0.8696,
+     "recall_verdict1": 0.5333,
+     "recall_verdict0": 0.6111,
+     "precision_verdict1": 0.9014
+    },
+    "constrained": {
+     "tp": 51,
+     "fp": 0,
+     "tn": 22,
+     "fn": 130,
+     "n": 203,
+     "agreement": 0.3596,
+     "all1_baseline": 0.8916,
+     "recall_verdict1": 0.2818,
+     "recall_verdict0": 1.0,
+     "precision_verdict1": 1.0
+    },
+    "high_level": {
+     "tp": 0,
+     "fp": 3,
+     "tn": 9,
+     "fn": 0,
+     "n": 12,
+     "agreement": 0.75,
+     "all1_baseline": 0.0,
+     "recall_verdict1": null,
+     "recall_verdict0": 0.75,
+     "precision_verdict1": 0.0
+    },
+    "intra_document_reasoning": {
+     "tp": 17,
+     "fp": 0,
+     "tn": 2,
+     "fn": 9,
+     "n": 28,
+     "agreement": 0.6786,
+     "all1_baseline": 0.9286,
+     "recall_verdict1": 0.6538,
+     "recall_verdict0": 1.0,
+     "precision_verdict1": 1.0
+    },
+    "metadata": {
+     "tp": 0,
+     "fp": 2,
+     "tn": 27,
+     "fn": 1,
+     "n": 30,
+     "agreement": 0.9,
+     "all1_baseline": 0.0333,
+     "recall_verdict1": 0.0,
+     "recall_verdict0": 0.931,
+     "precision_verdict1": 0.0
+    },
+    "miscellaneous": {
+     "tp": 6,
+     "fp": 0,
+     "tn": 12,
+     "fn": 1,
+     "n": 19,
+     "agreement": 0.9474,
+     "all1_baseline": 0.3684,
+     "recall_verdict1": 0.8571,
+     "recall_verdict0": 1.0,
+     "precision_verdict1": 1.0
+    },
+    "project_related": {
+     "tp": 7,
+     "fp": 9,
+     "tn": 24,
+     "fn": 8,
+     "n": 48,
+     "agreement": 0.6458,
+     "all1_baseline": 0.3125,
+     "recall_verdict1": 0.4667,
+     "recall_verdict0": 0.7273,
+     "precision_verdict1": 0.4375
+    },
+    "semantic": {
+     "tp": 13,
+     "fp": 5,
+     "tn": 26,
+     "fn": 19,
+     "n": 63,
+     "agreement": 0.619,
+     "all1_baseline": 0.5079,
+     "recall_verdict1": 0.4062,
+     "recall_verdict0": 0.8387,
+     "precision_verdict1": 0.7222
+    }
+   },
+   "fn_samples": [
+    {
+     "qid": "erb_basic_0020",
+     "fact": "The parameter normalizer treats an explicit max_tokens: null as unset and falls back to the model defaults.",
+     "answer_head": "结论：在该兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 时，该值会被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 `0` 处理；完全省略 `max_tokens` 字"
+    },
+    {
+     "qid": "erb_basic_0020",
+     "fact": "Leaving max_tokens out entirely also results in using the model defaults.",
+     "answer_head": "结论：在该兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 时，该值会被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 `0` 处理；完全省略 `max_tokens` 字"
+    },
+    {
+     "qid": "erb_basic_0020",
+     "fact": "The normalizer does not interpret max_tokens: null as 0.",
+     "answer_head": "结论：在该兼容适配器的参数归一化器中，客户端显式发送 `max_tokens=null` 时，该值会被视为“未设置”（unset），从而回退到模型默认值，而不会被当作 `0` 处理；完全省略 `max_tokens` 字"
+    },
+    {
+     "qid": "erb_semantic_0292",
+     "fact": "The change refactored CUDA scratch or temporary GPU buffers so allocations are reused across microbatches in the continuous batching loop.",
+     "answer_head": "结论：对应改动是 **“Reduce GPU workspace and peak memory via arena tuning, checkpointing, and scratch buffer refactor”"
+    },
+    {
+     "qid": "erb_semantic_0292",
+     "fact": "The change added an opt-in activation checkpointing or recompute mode that trades extra recomputation for lower activation memory use.",
+     "answer_head": "结论：对应改动是 **“Reduce GPU workspace and peak memory via arena tuning, checkpointing, and scratch buffer refactor”"
+    },
+    {
+     "qid": "erb_intra_document_reasoning_0339",
+     "fact": "The reconciliation drift alert warns when the absolute drift exceeds 0.5% for 2 hours.",
+     "answer_head": "**结论**\n\n- **Warn**：`abs(drift_pct) > 0.5%` 持续 **2h** 触发；同时排除小额账单（`< $50/day`）以降噪。[SourceRef]\n- **Page**：`abs(d"
+    },
+    {
+     "qid": "erb_intra_document_reasoning_0339",
+     "fact": "The warn-level reconciliation drift alert includes workspace_id in its labels.",
+     "answer_head": "**结论**\n\n- **Warn**：`abs(drift_pct) > 0.5%` 持续 **2h** 触发；同时排除小额账单（`< $50/day`）以降噪。[SourceRef]\n- **Page**：`abs(d"
+    },
+    {
+     "qid": "erb_completeness_0436",
+     "fact": "Redwood's Python SDK has the highest number of customer-reported auth-related bug reports across the Go, Python, and TypeScript SDKs",
+     "answer_head": "结论：Python SDK 的客户报告 auth 相关 bug 数量最多，共 2 起，对应工单 ID 为 SUP-4821 和 SUP-4933。\n\n依据：在 Slack 讨论中，Dev Patel 汇总当时已有 3 起"
+    },
+    {
+     "qid": "erb_completeness_0436",
+     "fact": "The Python SDK has 2 customer-reported auth-related bug reports",
+     "answer_head": "结论：Python SDK 的客户报告 auth 相关 bug 数量最多，共 2 起，对应工单 ID 为 SUP-4821 和 SUP-4933。\n\n依据：在 Slack 讨论中，Dev Patel 汇总当时已有 3 起"
+    },
+    {
+     "qid": "erb_completeness_0436",
+     "fact": "The support ticket IDs for the Python SDK auth-related bug reports are SUP-4821 and SUP-4933",
+     "answer_head": "结论：Python SDK 的客户报告 auth 相关 bug 数量最多，共 2 起，对应工单 ID 为 SUP-4821 和 SUP-4933。\n\n依据：在 Slack 讨论中，Dev Patel 汇总当时已有 3 起"
+    }
+   ],
+   "fp_samples": [
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).",
+     "answer_head": "结论：证据包中未出现 INC-9821 的标识，无法据此判断该 degraded GPU node 属于 OOM 还是间歇性 driver/kernel launch stalls。\n\n依据：\n- 证据包内明确出现的 I"
+    },
+    {
+     "qid": "erb_semantic_0200",
+     "fact": "The hospital system targeted an end-to-end p95 response time of 18 seconds or less to generate about a 200-token response under peak load",
+     "answer_head": "ValeHealth set an **end-to-end p95 target of ≤18 seconds for a 200-token response**, under steady load of **12"
+    },
+    {
+     "qid": "erb_semantic_0195",
+     "fact": "The mode used was fastpath no batching (low latency).",
+     "answer_head": "结论：无法从当前证据包得出该数值。问题所需的“EU West lab、May 2029、单张 40GB GPU、no-batching low-latency、长输出约 300 tokens/response”的 mic"
+    },
+    {
+     "qid": "erb_project_related_0364",
+     "fact": "Rollback audit events should include environment.",
+     "answer_head": "结论：Optimization Config rollback 的生产审计事件应使用与 exporter/taxonomy 一致的事件名，核心是 `optimization_config.rolled_back`，不能使"
+    },
+    {
+     "qid": "erb_project_related_0364",
+     "fact": "Rollback audit events should include outcome or result (for example success, failure, denied, partial) and include a failure reason or class",
+     "answer_head": "结论：Optimization Config rollback 的生产审计事件应使用与 exporter/taxonomy 一致的事件名，核心是 `optimization_config.rolled_back`，不能使"
+    },
+    {
+     "qid": "erb_project_related_0364",
+     "fact": "Rollback audit events should include a reason and an associated ticket or incident reference.",
+     "answer_head": "结论：Optimization Config rollback 的生产审计事件应使用与 exporter/taxonomy 一致的事件名，核心是 `optimization_config.rolled_back`，不能使"
+    },
+    {
+     "qid": "erb_metadata_0031",
+     "fact": "The document is owned by Hector Alvarez.",
+     "answer_head": "知识库中无可靠依据回答该问题（未编造）。已登记知识缺口 #GAP-b507d4，补充材料后可重新提问。"
+    },
+    {
+     "qid": "erb_project_related_0351",
+     "fact": "When the cause is unclear, the recommended mitigation is to pause the rollout and rollback to baseline if there is any chance of overexposin",
+     "answer_head": "结论：先按“数据面实际配置 → 路由器版本 → cohort key/fallback”的顺序排查；不要只看 Console。推荐处置是“先 containment，再按根因修复”。\n\n依据与判断方法：\n\n1. **St"
+    },
+    {
+     "qid": "erb_project_related_0351",
+     "fact": "Use a kill switch only if normal pause or rollback cannot take effect.",
+     "answer_head": "结论：先按“数据面实际配置 → 路由器版本 → cohort key/fallback”的顺序排查；不要只看 Console。推荐处置是“先 containment，再按根因修复”。\n\n依据与判断方法：\n\n1. **St"
+    },
+    {
+     "qid": "erb_project_related_0379",
+     "fact": "The operator should capture the current installer upgrade status or last known state and generate a support bundle that includes the upgrade",
+     "answer_head": "结论：Postgres 迁移锁超时优先按“定位并终止阻塞事务 → 重跑迁移 → 恢复控制平面”处理；若迁移无法安全续跑、控制面健康检查失败超时或客户要求回退，则使用受支持的 rollback 路径。变更管理需捕获升级/回"
+    }
+   ]
+  },
+  "naive-rag": {
+   "rows_with_facts": 130,
+   "skipped_align": 7,
+   "skipped_nofacts": 25,
+   "fact_level": {
+    "tp": 72,
+    "fp": 83,
+    "tn": 334,
+    "fn": 117,
+    "n": 606,
+    "agreement": 0.67,
+    "all1_baseline": 0.3119,
+    "recall_verdict1": 0.381,
+    "recall_verdict0": 0.801,
+    "precision_verdict1": 0.4645
+   },
+   "row_strict": {
+    "tp": 23,
+    "fp": 4,
+    "tn": 100,
+    "fn": 3,
+    "n": 130,
+    "agreement": 0.9462,
+    "all1_baseline": 0.2,
+    "recall_verdict1": 0.8846,
+    "recall_verdict0": 0.9615,
+    "precision_verdict1": 0.8519
+   },
+   "row_soft": {
+    "tp": 23,
+    "fp": 5,
+    "tn": 99,
+    "fn": 3,
+    "n": 130,
+    "agreement": 0.9385,
+    "all1_baseline": 0.2,
+    "recall_verdict1": 0.8846,
+    "recall_verdict0": 0.9519,
+    "precision_verdict1": 0.8214
+   },
+   "beta_acc_strict": 0.2077,
+   "beta_acc_soft": 0.2154,
+   "llm_acc_same_rows": 0.2,
+   "by_type_fact": {
+    "basic": {
+     "tp": 3,
+     "fp": 9,
+     "tn": 35,
+     "fn": 2,
+     "n": 49,
+     "agreement": 0.7755,
+     "all1_baseline": 0.102,
+     "recall_verdict1": 0.6,
+     "recall_verdict0": 0.7955,
+     "precision_verdict1": 0.25
+    },
+    "completeness": {
+     "tp": 1,
+     "fp": 2,
+     "tn": 45,
+     "fn": 1,
+     "n": 49,
+     "agreement": 0.9388,
+     "all1_baseline": 0.0408,
+     "recall_verdict1": 0.5,
+     "recall_verdict0": 0.9574,
+     "precision_verdict1": 0.3333
+    },
+    "conflicting_info": {
+     "tp": 20,
+     "fp": 13,
+     "tn": 58,
+     "fn": 28,
+     "n": 119,
+     "agreement": 0.6555,
+     "all1_baseline": 0.4034,
+     "recall_verdict1": 0.4167,
+     "recall_verdict0": 0.8169,
+     "precision_verdict1": 0.6061
+    },
+    "constrained": {
+     "tp": 7,
+     "fp": 12,
+     "tn": 47,
+     "fn": 70,
+     "n": 136,
+     "agreement": 0.3971,
+     "all1_baseline": 0.5662,
+     "recall_verdict1": 0.0909,
+     "recall_verdict0": 0.7966,
+     "precision_verdict1": 0.3684
+    },
+    "high_level": {
+     "tp": 5,
+     "fp": 10,
+     "tn": 12,
+     "fn": 3,
+     "n": 30,
+     "agreement": 0.5667,
+     "all1_baseline": 0.2667,
+     "recall_verdict1": 0.625,
+     "recall_verdict0": 0.5455,
+     "precision_verdict1": 0.3333
+    },
+    "info_not_found": {
+     "tp": 20,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0,
+     "n": 20,
+     "agreement": 1.0,
+     "all1_baseline": 1.0,
+     "recall_verdict1": 1.0,
+     "recall_verdict0": null,
+     "precision_verdict1": 1.0
+    },
+    "intra_document_reasoning": {
+     "tp": 1,
+     "fp": 1,
+     "tn": 16,
+     "fn": 2,
+     "n": 20,
+     "agreement": 0.85,
+     "all1_baseline": 0.15,
+     "recall_verdict1": 0.3333,
+     "recall_verdict0": 0.9412,
+     "precision_verdict1": 0.5
+    },
+    "metadata": {
+     "tp": 1,
+     "fp": 2,
+     "tn": 21,
+     "fn": 0,
+     "n": 24,
+     "agreement": 0.9167,
+     "all1_baseline": 0.0417,
+     "recall_verdict1": 1.0,
+     "recall_verdict0": 0.913,
+     "precision_verdict1": 0.3333
+    },
+    "miscellaneous": {
+     "tp": 0,
+     "fp": 6,
+     "tn": 13,
+     "fn": 0,
+     "n": 19,
+     "agreement": 0.6842,
+     "all1_baseline": 0.0,
+     "recall_verdict1": null,
+     "recall_verdict0": 0.6842,
+     "precision_verdict1": 0.0
+    },
+    "project_related": {
+     "tp": 5,
+     "fp": 25,
+     "tn": 61,
+     "fn": 2,
+     "n": 93,
+     "agreement": 0.7097,
+     "all1_baseline": 0.0753,
+     "recall_verdict1": 0.7143,
+     "recall_verdict0": 0.7093,
+     "precision_verdict1": 0.1667
+    },
+    "semantic": {
+     "tp": 9,
+     "fp": 3,
+     "tn": 26,
+     "fn": 9,
+     "n": 47,
+     "agreement": 0.7447,
+     "all1_baseline": 0.383,
+     "recall_verdict1": 0.5,
+     "recall_verdict0": 0.8966,
+     "precision_verdict1": 0.75
+    }
+   },
+   "fn_samples": [
+    {
+     "qid": "erb_semantic_0199",
+     "fact": "If cache key canonicalization inconsistently strips versus preserves a trailing slash, distinct requests can map to the same KV-cache entry",
+     "answer_head": "主要风险是**幂等/去重被破坏**：如果有的调用方把 `/v1/foo` 和 `/v1/foo/` 归一成同一个 cache key，有的调用方却不归一，那么同一逻辑请求在重试或跨 SDK 调用时可能无法命中同一个 me"
+    },
+    {
+     "qid": "erb_semantic_0199",
+     "fact": "In a multi-customer environment, this can cause cross-tenant cache collisions or cache poisoning",
+     "answer_head": "主要风险是**幂等/去重被破坏**：如果有的调用方把 `/v1/foo` 和 `/v1/foo/` 归一成同一个 cache key，有的调用方却不归一，那么同一逻辑请求在重试或跨 SDK 调用时可能无法命中同一个 me"
+    },
+    {
+     "qid": "erb_semantic_0196",
+     "fact": "The simplest run used NF4 post-training 4-bit weight quantization and compared it against fp16",
+     "answer_head": "The simplest run used **NF4 PTQ on a 7B model at batch=1 on A100**. It showed about a **1.8× token throughput "
+    },
+    {
+     "qid": "erb_semantic_0196",
+     "fact": "NF4 achieved about a 1.8x token-throughput speedup versus fp16",
+     "answer_head": "The simplest run used **NF4 PTQ on a 7B model at batch=1 on A100**. It showed about a **1.8× token throughput "
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the 2026-04-11 incident involving scheduler coalescing, acceptor backoff/hedge loop regressions, or forced KV-l",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the 2026-04-18 incident where session-checkpoint serialization/compression and synchronous session-store writes",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the March 2026 us-east-1 streaming stall event mitigated by disabling NGINX ingress proxy buffering, changing c",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not claim the mitigation was primarily manual scaling of model pools or enabling a fallback model variant for /v1/generate (",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_conflicting_info_0416",
+     "fact": "The answer must not claim any other baseline/growth/peak QPS values (e.g., 70/150/300) or any other concurrency number (e.g., 200) for this ",
+     "answer_head": "根据现有摘录，无法确定 Copperfield Nimbus 的最新 baseline/growth/peak QPS 以及 peak concurrent chat sessions。资料 [1] 虽然是对应的 Ded"
+    },
+    {
+     "qid": "erb_conflicting_info_0411",
+     "fact": "The answer must not claim the reservation target is 20% as the final/current value.",
+     "answer_head": "根据提供的资料，**无法确定具体百分比**。可见内容只说明 Streamly AI 迁移到 Dedicated pool 后出现 429、background 上传挤占 burst credits 的问题[1]，并提到有"
+    }
+   ],
+   "fp_samples": [
+    {
+     "qid": "erb_basic_0146",
+     "fact": "The change also introduced a bounded hot-prefix selective pinning policy.",
+     "answer_head": "该改动是引入 **KV freelist defragmenter（KV 空闲链表碎片整理器）** 和 **选择性热前缀固定策略（selective hot-prefix pinning）**：在释放路径上机会性地合并相"
+    },
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer must state that private deployments can disable tool-signal via server configuration.",
+     "answer_head": "The provided materials do **not explicitly mention an `enable_tool_signal` flag**, so I can’t confirm from the"
+    },
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer may mention that earlier documentation/PR text described an enable_tool_signal flag with default true for hosted, but it must lab",
+     "answer_head": "The provided materials do **not explicitly mention an `enable_tool_signal` flag**, so I can’t confirm from the"
+    },
+    {
+     "qid": "erb_basic_0055",
+     "fact": "Redwood committed to enabling immutable audit logs for pilot accounts during the 2027 API model migration",
+     "answer_head": "根据现有资料，Redwood 明确说明的审计日志保留期为 **12 个月（365 天）**[1]。\n\n但需要注意：给定节选中没有显示针对“2027 API 模型迁移试点客户”或“Acme Health 安全问题”作出过不"
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later co",
+     "answer_head": "INC-9821 is not explicitly named in the provided materials. If it refers to the degraded GPU node incident des"
+    },
+    {
+     "qid": "erb_basic_0133",
+     "fact": "In the quick PR smoke checks, the suite flags a failure if any metric exceeds its threshold.",
+     "answer_head": "The provided excerpts do **not** state the actual pass/fail thresholds for that suite.\n\nWhat is available is o"
+    },
+    {
+     "qid": "erb_basic_0133",
+     "fact": "A failure is flagged if cluster purity drops by 5 percentage points or more.",
+     "answer_head": "The provided excerpts do **not** state the actual pass/fail thresholds for that suite.\n\nWhat is available is o"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "Reducing keepalive or TTL increased upstream connection churn.",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "Service was restored by applying temporary traffic shaping such as soft concurrency limits and rejecting new sessions on overloaded proxies.",
+     "answer_head": "The trigger was an unintended edge change to the per-connection TTL/keepalive configuration, which caused conn"
+    },
+    {
+     "qid": "erb_miscellaneous_0461",
+     "fact": "All opened jars should be labeled with the date they were opened",
+     "answer_head": "The provided excerpts do **not** actually state a proposed weekly cleanup schedule or routine for discarding o"
+    }
+   ]
+  },
+  "bare-llm": {
+   "rows_with_facts": 160,
+   "skipped_align": 7,
+   "skipped_nofacts": 24,
+   "fact_level": {
+    "tp": 36,
+    "fp": 127,
+    "tn": 493,
+    "fn": 122,
+    "n": 778,
+    "agreement": 0.6799,
+    "all1_baseline": 0.2031,
+    "recall_verdict1": 0.2278,
+    "recall_verdict0": 0.7952,
+    "precision_verdict1": 0.2209
+   },
+   "row_strict": {
+    "tp": 12,
+    "fp": 10,
+    "tn": 129,
+    "fn": 9,
+    "n": 160,
+    "agreement": 0.8812,
+    "all1_baseline": 0.1313,
+    "recall_verdict1": 0.5714,
+    "recall_verdict0": 0.9281,
+    "precision_verdict1": 0.5455
+   },
+   "row_soft": {
+    "tp": 12,
+    "fp": 11,
+    "tn": 128,
+    "fn": 9,
+    "n": 160,
+    "agreement": 0.875,
+    "all1_baseline": 0.1313,
+    "recall_verdict1": 0.5714,
+    "recall_verdict0": 0.9209,
+    "precision_verdict1": 0.5217
+   },
+   "beta_acc_strict": 0.1375,
+   "beta_acc_soft": 0.1437,
+   "llm_acc_same_rows": 0.1313,
+   "by_type_fact": {
+    "basic": {
+     "tp": 0,
+     "fp": 12,
+     "tn": 54,
+     "fn": 0,
+     "n": 66,
+     "agreement": 0.8182,
+     "all1_baseline": 0.0,
+     "recall_verdict1": null,
+     "recall_verdict0": 0.8182,
+     "precision_verdict1": 0.0
+    },
+    "completeness": {
+     "tp": 0,
+     "fp": 15,
+     "tn": 53,
+     "fn": 0,
+     "n": 68,
+     "agreement": 0.7794,
+     "all1_baseline": 0.0,
+     "recall_verdict1": null,
+     "recall_verdict0": 0.7794,
+     "precision_verdict1": 0.0
+    },
+    "conflicting_info": {
+     "tp": 6,
+     "fp": 12,
+     "tn": 80,
+     "fn": 40,
+     "n": 138,
+     "agreement": 0.6232,
+     "all1_baseline": 0.3333,
+     "recall_verdict1": 0.1304,
+     "recall_verdict0": 0.8696,
+     "precision_verdict1": 0.3333
+    },
+    "constrained": {
+     "tp": 1,
+     "fp": 24,
+     "tn": 104,
+     "fn": 58,
+     "n": 187,
+     "agreement": 0.5615,
+     "all1_baseline": 0.3155,
+     "recall_verdict1": 0.0169,
+     "recall_verdict0": 0.8125,
+     "precision_verdict1": 0.04
+    },
+    "high_level": {
+     "tp": 4,
+     "fp": 10,
+     "tn": 12,
+     "fn": 4,
+     "n": 30,
+     "agreement": 0.5333,
+     "all1_baseline": 0.2667,
+     "recall_verdict1": 0.5,
+     "recall_verdict0": 0.5455,
+     "precision_verdict1": 0.2857
+    },
+    "info_not_found": {
+     "tp": 12,
+     "fp": 1,
+     "tn": 0,
+     "fn": 7,
+     "n": 20,
+     "agreement": 0.6,
+     "all1_baseline": 0.95,
+     "recall_verdict1": 0.6316,
+     "recall_verdict0": 0.0,
+     "precision_verdict1": 0.9231
+    },
+    "intra_document_reasoning": {
+     "tp": 1,
+     "fp": 1,
+     "tn": 24,
+     "fn": 0,
+     "n": 26,
+     "agreement": 0.9615,
+     "all1_baseline": 0.0385,
+     "recall_verdict1": 1.0,
+     "recall_verdict0": 0.96,
+     "precision_verdict1": 0.5
+    },
+    "metadata": {
+     "tp": 0,
+     "fp": 7,
+     "tn": 24,
+     "fn": 0,
+     "n": 31,
+     "agreement": 0.7742,
+     "all1_baseline": 0.0,
+     "recall_verdict1": null,
+     "recall_verdict0": 0.7742,
+     "precision_verdict1": 0.0
+    },
+    "miscellaneous": {
+     "tp": 2,
+     "fp": 4,
+     "tn": 10,
+     "fn": 1,
+     "n": 17,
+     "agreement": 0.7059,
+     "all1_baseline": 0.1765,
+     "recall_verdict1": 0.6667,
+     "recall_verdict0": 0.7143,
+     "precision_verdict1": 0.3333
+    },
+    "project_related": {
+     "tp": 9,
+     "fp": 33,
+     "tn": 86,
+     "fn": 6,
+     "n": 134,
+     "agreement": 0.709,
+     "all1_baseline": 0.1119,
+     "recall_verdict1": 0.6,
+     "recall_verdict0": 0.7227,
+     "precision_verdict1": 0.2143
+    },
+    "semantic": {
+     "tp": 1,
+     "fp": 8,
+     "tn": 46,
+     "fn": 6,
+     "n": 61,
+     "agreement": 0.7705,
+     "all1_baseline": 0.1148,
+     "recall_verdict1": 0.1429,
+     "recall_verdict0": 0.8519,
+     "precision_verdict1": 0.1111
+    }
+   },
+   "fn_samples": [
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer must not claim that callers must set enable_tool_signal to get tool-signal in hosted/public usage.",
+     "answer_head": "I don’t have reliable information about an `enable_tool_signal` flag in a “Responses v9 OpenAI-compat streamin"
+    },
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer must not claim tool-signal is always enabled regardless of whether tool calls are present.",
+     "answer_head": "I don’t have reliable information about an `enable_tool_signal` flag in a “Responses v9 OpenAI-compat streamin"
+    },
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer must not introduce any additional flags or different config keys not present in the documents.",
+     "answer_head": "I don’t have reliable information about an `enable_tool_signal` flag in a “Responses v9 OpenAI-compat streamin"
+    },
+    {
+     "qid": "erb_semantic_0199",
+     "fact": "If cache key canonicalization inconsistently strips versus preserves a trailing slash, distinct requests can map to the same KV-cache entry",
+     "answer_head": "The specific risk is **cross-customer cache contamination / data leakage**.\n\nIf trailing slashes are canonical"
+    },
+    {
+     "qid": "erb_semantic_0199",
+     "fact": "In a multi-customer environment, this can cause cross-tenant cache collisions or cache poisoning",
+     "answer_head": "The specific risk is **cross-customer cache contamination / data leakage**.\n\nIf trailing slashes are canonical"
+    },
+    {
+     "qid": "erb_semantic_0199",
+     "fact": "Such cross-tenant cache collisions can lead to incorrect responses or leaked responses and silent correctness issues",
+     "answer_head": "The specific risk is **cross-customer cache contamination / data leakage**.\n\nIf trailing slashes are canonical"
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the 2026-04-11 incident involving scheduler coalescing, acceptor backoff/hedge loop regressions, or forced KV-l",
+     "answer_head": "I don’t have verified information about a late‑April 2026 hosted API incident matching that description, so I "
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the 2026-04-18 incident where session-checkpoint serialization/compression and synchronous session-store writes",
+     "answer_head": "I don’t have verified information about a late‑April 2026 hosted API incident matching that description, so I "
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not describe the March 2026 us-east-1 streaming stall event mitigated by disabling NGINX ingress proxy buffering, changing c",
+     "answer_head": "I don’t have verified information about a late‑April 2026 hosted API incident matching that description, so I "
+    },
+    {
+     "qid": "erb_constrained_0391",
+     "fact": "The answer must not claim the mitigation was primarily manual scaling of model pools or enabling a fallback model variant for /v1/generate (",
+     "answer_head": "I don’t have verified information about a late‑April 2026 hosted API incident matching that description, so I "
+    }
+   ],
+   "fp_samples": [
+    {
+     "qid": "erb_basic_0020",
+     "fact": "The parameter normalizer treats an explicit max_tokens: null as unset and falls back to the model defaults.",
+     "answer_head": "I don’t have enough context to verify that specific adapter update. Please share the repo/PR or normalizer sni"
+    },
+    {
+     "qid": "erb_basic_0020",
+     "fact": "Leaving max_tokens out entirely also results in using the model defaults.",
+     "answer_head": "I don’t have enough context to verify that specific adapter update. Please share the repo/PR or normalizer sni"
+    },
+    {
+     "qid": "erb_project_related_0346",
+     "fact": "The public case study includes the standard disclaimer that results vary, nothing is guaranteed, and it is published with permission.",
+     "answer_head": "I don't have access to Northwind's internal case study, legal review records, or sales enablement materials, s"
+    },
+    {
+     "qid": "erb_project_related_0346",
+     "fact": "When sharing privately, Sales must use the approved logo, quotes, and metric ranges verbatim.",
+     "answer_head": "I don't have access to Northwind's internal case study, legal review records, or sales enablement materials, s"
+    },
+    {
+     "qid": "erb_project_related_0368",
+     "fact": "v2 should remain disabled if any instability appears",
+     "answer_head": "I don’t have reliable information on that specific Northwind/Runtime 1.21 incident, so I can’t confirm the exa"
+    },
+    {
+     "qid": "erb_conflicting_info_0429",
+     "fact": "The answer must state that private deployments can disable tool-signal via server configuration.",
+     "answer_head": "I don’t have reliable information about an `enable_tool_signal` flag in a “Responses v9 OpenAI-compat streamin"
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must state that the later correction identified intermittent driver/kernel launch stalls on the GPU node as the primary issue.",
+     "answer_head": "I don't have access to your internal incident records or ticketing system, so I can't determine the root cause"
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).",
+     "answer_head": "I don't have access to your internal incident records or ticketing system, so I can't determine the root cause"
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "fact": "The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later co",
+     "answer_head": "I don't have access to your internal incident records or ticketing system, so I can't determine the root cause"
+    },
+    {
+     "qid": "erb_basic_0062",
+     "fact": "The endpoint supports a level query parameter with values grouped or full to select grouped vs full detail.",
+     "answer_head": "I don’t have enough context to identify the specific proposal you’re referring to. If you share the design doc"
+    }
+   ]
+  }
+ }
+}

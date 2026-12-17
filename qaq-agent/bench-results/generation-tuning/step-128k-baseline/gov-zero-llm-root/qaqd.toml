@@ -1,0 +1,99 @@
+# gov-bench-v2 isolated qaqd configuration.
+# Model/retrieval/credit/recall values match qaq-agent/config-bench.toml.
+# Only the gov-bench-v2 token and golang-im project are authorized here.
+
+[llm]
+base_url   = "http://127.0.0.1:51142/compat/v1"
+model      = "step-5-preview"
+api_key    = ""
+max_tokens = 8192
+temperature = 0.2
+
+[embedding]
+base_url  = "http://localhost:11434/v1"
+model     = "bge-m3"
+dimension = 1024
+api_key   = ""
+
+[retrieval]
+top_k          = 20
+context_budget = 6
+min_sim        = 0.55
+
+[recall]
+dense                = true
+bm25                 = true
+entity               = true
+title                = true
+time                 = true
+per_channel_k        = 20
+bm25_k               = 0
+rrf_k                = 60
+pool_cap             = 40
+bm25_theta           = 0.0
+bm25_qualified_rank  = 5
+
+[credit.weights]
+fresh  = 0.30
+auth   = 0.30
+scope  = 0.25
+anchor = 0.15
+
+[credit.penalty]
+conflict        = 0.30
+answer_conflict = 0.30
+
+[credit.fusion]
+alpha_sim   = 0.60
+beta_credit = 0.40
+
+[credit.bands]
+answer   = 0.75
+caveat   = 0.50
+clarify  = 0.30
+
+[credit.attribution]
+inference_min = 0.80
+
+[credit.answer]
+w_max   = 0.40
+w_mean  = 0.40
+w_count = 0.20
+
+[credit]
+supplement_rounds = 1
+context_budget    = 6
+
+[beta]
+enable        = false
+namespace     = "project:beta-gov-bench-v2"
+fuse_v0       = false
+# repo_path 指向**内部脱敏 corpus 克隆**（internal-only，不外发）。
+# 它只是 `qaq-gov collect` 的 Git 时间线来源（machine manifest 的 anchor/freshness 由它产生），
+# **不是检索语料**：检索语料是 gov-bench-v2/seed（15 篇文档 only，见 seed/corpus.toml）。
+# 保留该路径是为了让 machine manifest 可复现（collect 依赖 Git 历史，不是工作树内容）；
+# 禁止把 corpus/ 目录随报告或数据集外发。
+repo_path     = "<QAQ_ROOT>/gov-bench-v2/corpus"
+schema_version = "gov-v2"
+
+[bench]
+qualification_mode           = "legacy"
+gov_probe_qualification_mode = "beta"
+
+[storage]
+sqlite_path = "<QAQ_ROOT>/gov-bench-v2/gov-bench.db"
+trace_dir   = "<QAQ_ROOT>/gov-bench-v2/traces"
+snapshot_ttl_minutes = 30
+
+[server]
+addr = "127.0.0.1:8098"
+
+[[server.tokens]]
+token    = "gov-bench-v2-token"
+identity = "gov-bench-v2-runner"
+projects = ["golang-im"]
+orgs    = []
+global  = false
+
+[feishu]
+mode = "longconn"

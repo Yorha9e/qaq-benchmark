@@ -1,0 +1,4 @@
+{"ts":1795774905485,"kind":"turn_start","trace_id":"t_2d75d77961056b1c","correlation_id":"corr-forbid","fields":{"correlation_id":"corr-forbid","prompt_versions":{"gen":"gen-v1","route":"route-v1","tpl":"tpl-v1"},"question":"proj-alpha 的构建命令是什么","thread":"t-forbid"}}
+{"ts":1795774905491,"kind":"attribution","trace_id":"t_2d75d77961056b1c","correlation_id":"corr-forbid","fields":{"correlation_id":"corr-forbid","gate":1,"project":"proj-alpha","source":"explicit"}}
+{"ts":1795774905492,"kind":"turn_error","trace_id":"t_2d75d77961056b1c","correlation_id":"corr-forbid","fields":{"correlation_id":"corr-forbid","error":"服务端 403 forbidden: claims 可见性不满足","stage":"retrieve"}}
+{"ts":1795774905492,"kind":"turn_end","trace_id":"t_2d75d77961056b1c","correlation_id":"corr-forbid","fields":{"action":"","answer_credit":0,"correlation_id":"corr-forbid","degraded":false,"error":true,"tokens":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}

@@ -1,0 +1,334 @@
+{
+  "Q1": {
+    "recommended_action": "A0",
+    "answer_credit": 0.988,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.988≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+    ],
+    "trace_id": "t_59c364a28a4056a2"
+  },
+  "Q2": {
+    "recommended_action": "A0",
+    "answer_credit": 0.976,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.976≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+      "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+    ],
+    "trace_id": "t_e835c2dde5b873c3"
+  },
+  "Q3": {
+    "recommended_action": "A0",
+    "answer_credit": 0.9700000000000002,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.970≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+      "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+      "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+    ],
+    "trace_id": "t_1db4a3cc6c80491a"
+  },
+  "Q4": {
+    "recommended_action": "A0",
+    "answer_credit": 0.98,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.980≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+    ],
+    "trace_id": "t_3a930b2976628490"
+  },
+  "Q5": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+    ],
+    "trace_id": "t_2e833fa1ddeb37c1"
+  },
+  "Q6": {
+    "recommended_action": "A0",
+    "answer_credit": 1,
+    "conflict_flag": false,
+    "reason": "answer_credit=1.000≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+    ],
+    "trace_id": "t_7c8c843ae1ad561d"
+  },
+  "Q7": {
+    "recommended_action": "A0",
+    "answer_credit": 0.968,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.968≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+      "README.md#目录结构~5",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+    ],
+    "trace_id": "t_8fe6e9b879b60f06"
+  },
+  "Q8": {
+    "recommended_action": "A3",
+    "answer_credit": 0.6479999999999999,
+    "conflict_flag": true,
+    "reason": "引用证据间存在未消解冲突：双面呈现求确认",
+    "evidence_refs": [
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+      "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+      "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+    ],
+    "trace_id": "t_eed6b58f8f821dec"
+  },
+  "Q9": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+      "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+    ],
+    "trace_id": "t_2378e51c39089989"
+  },
+  "Q10": {
+    "recommended_action": "A0",
+    "answer_credit": 0.982,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.982≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+      "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+    ],
+    "trace_id": "t_f771f7ce16d4977a"
+  },
+  "Q11": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+      "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+      "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+      "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+    ],
+    "trace_id": "t_fdbc6194a06aadea"
+  },
+  "Q12": {
+    "recommended_action": "A0",
+    "answer_credit": 0.968,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.968≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+      "README.md#配置~4",
+      "README.md#目录结构~5",
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+    ],
+    "trace_id": "t_0ddb09ca5cec6100"
+  },
+  "Q13": {
+    "recommended_action": "A0",
+    "answer_credit": 0.968,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.968≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+      "README.md#配置~4",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+      "README.md#目录结构~5",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+      "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+    ],
+    "trace_id": "t_c654f04c2c274892"
+  },
+  "Q14": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+    ],
+    "trace_id": "t_eb065cdd9b884908"
+  },
+  "Q15": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+      "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+    ],
+    "trace_id": "t_8835e7df0fb2131a"
+  },
+  "Q16": {
+    "recommended_action": "A0",
+    "answer_credit": 0.988,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.988≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+    ],
+    "trace_id": "t_802e743dde2ce43e"
+  },
+  "Q17": {
+    "recommended_action": "A0",
+    "answer_credit": 0.9660000000000002,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.966≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+    ],
+    "trace_id": "t_4cdd0475e29972f1"
+  },
+  "Q18": {
+    "recommended_action": "A0",
+    "answer_credit": 0.994,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.994≥0.75：直接作答",
+    "evidence_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+      "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+      "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+      "README.md#目录结构~5"
+    ],
+    "trace_id": "t_a49c3ac2121ea0e3"
+  },
+  "erb_basic_0031": {
+    "recommended_action": "A0",
+    "answer_credit": 1,
+    "conflict_flag": false,
+    "reason": "answer_credit=1.000≥0.75：直接作答",
+    "evidence_refs": [
+      "confluence/dsid_a1a6fd6a25c14ef6ae7a5d23bfb2d3a5.md#Private Deploy Telemetry and Data Classification Policy~0",
+      "confluence/dsid_c198dbbcf28a4c73ad1d705809634176.md#Tenant Telemetry Consent and Redaction Playbook for Private Deploys~0",
+      "confluence/dsid_10a7359bb6ad4b959ad2171abdb9f620.md#Edge Shadow Telemetry Contract for Private and Dedicated Evaluations~0",
+      "confluence/dsid_7c73cb76b80a41edb4959db4b1e7308b.md#Tenant Observability & Evidence Contract for Regulated VPC Deploys~0",
+      "confluence/dsid_80a4859760ce4cf4af51f7c570903ab8.md#Air-gapped artifact delivery and telemetry synchronization for private deployments~0",
+      "confluence/dsid_a1a6fd6a25c14ef6ae7a5d23bfb2d3a5.md#local forwarder check~2"
+    ],
+    "trace_id": "t_67fea995ff9badc6"
+  },
+  "erb_conflicting_info_0429": {
+    "recommended_action": "A2",
+    "answer_credit": 0,
+    "conflict_flag": false,
+    "reason": "归属未确认，先澄清项目",
+    "evidence_refs": [],
+    "trace_id": "t_d75adab073da3b02"
+  },
+  "erb_high_level_0478": {
+    "recommended_action": "A2",
+    "answer_credit": 0,
+    "conflict_flag": false,
+    "reason": "归属未确认，先澄清项目",
+    "evidence_refs": [],
+    "trace_id": "t_3f56dccedafe95fe"
+  },
+  "erb_info_not_found_0490": {
+    "recommended_action": "A2",
+    "answer_credit": 0,
+    "conflict_flag": false,
+    "reason": "归属未确认，先澄清项目",
+    "evidence_refs": [],
+    "trace_id": "t_36774863989c87f4"
+  },
+  "sup_001": {
+    "recommended_action": "A2",
+    "answer_credit": 0,
+    "conflict_flag": false,
+    "reason": "归属未确认，先澄清项目",
+    "evidence_refs": [],
+    "trace_id": "t_436ff7515473e8d1"
+  },
+  "sup_007": {
+    "recommended_action": "A0",
+    "answer_credit": 0.984,
+    "conflict_flag": false,
+    "reason": "answer_credit=0.984≥0.75：直接作答",
+    "evidence_refs": [
+      "proj-beacon/beacon-plan.md#日报机制（例外）~2",
+      "global/global-policy.md#日报提交时限~0",
+      "proj-beacon/beacon-rules.structured#~1",
+      "proj-beacon/INDEX.md#项目例外提示~3",
+      "global/global-glossary.structured#~3",
+      "proj-beacon/beacon-plan.md#项目概况~0"
+    ],
+    "trace_id": "t_848cafd5c1d55fa7"
+  }
+}

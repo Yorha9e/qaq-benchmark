@@ -1,0 +1,1215 @@
+{
+ "generated_at": "2026-11-30T21:50:40",
+ "k_probe": 100,
+ "min_sim": 0.55,
+ "precheck": {
+  "n": 26,
+  "items": [
+   {
+    "id": "e_334b0e3833bab1cb2d1067cd",
+    "path": "confluence/dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c.md",
+    "domain": "confluence",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7056961175160624,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_8398dedd793ed571e2b37c79",
+    "path": "confluence/dsid_9c8cb10d65324c03a8ededbd98c1b058.md",
+    "domain": "confluence",
+    "rank": 1,
+    "sim_rank": 11,
+    "sim": 0.632307422343041,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40,
+    "warn": "sim_rank>6(剪枝压力)"
+   },
+   {
+    "id": "e_579de32d74e6dbf3319db2f3",
+    "path": "fireflies/dsid_a9d76bcb3bc1475abc9d6f8f83a6eba8.md",
+    "domain": "fireflies",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.6649754245567739,
+    "qualified": true,
+    "folded": 5,
+    "pool": 40
+   },
+   {
+    "id": "e_35f1e1cdd8ef5831476d0842",
+    "path": "fireflies/dsid_9ed01291d81947f49500df5fb28ab724.md",
+    "domain": "fireflies",
+    "rank": 2,
+    "sim_rank": 1,
+    "sim": 0.6781983893503711,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_b5492a6994de22526b63bf75",
+    "path": "github/dsid_8779ac72d6504759b701178632772f6c.md",
+    "domain": "github",
+    "rank": 3,
+    "sim_rank": 2,
+    "sim": 0.6698444965281881,
+    "qualified": true,
+    "folded": 3,
+    "pool": 40
+   },
+   {
+    "id": "e_7a72db530506ced255715338",
+    "path": "github/dsid_96912c22b0b04024b573606105bd5ea0.md",
+    "domain": "github",
+    "rank": 7,
+    "sim_rank": 1,
+    "sim": 0.6930230314109213,
+    "qualified": true,
+    "folded": 6,
+    "pool": 40
+   },
+   {
+    "id": "e_82332c1736308522b33f7586",
+    "path": "global/global-policy.md",
+    "domain": "global",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.9999999999999998,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_c0e91e7f493a83800ea5142d",
+    "path": "global/global-policy.md",
+    "domain": "global",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.9999999999999998,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_c7a6a56ec9f89aacaf1a1f9d",
+    "path": "gmail/dsid_c6a6396159964deeb021d646eaaf2b0c.md",
+    "domain": "gmail",
+    "rank": 2,
+    "sim_rank": 15,
+    "sim": 0.5782919275810684,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40,
+    "warn": "sim_rank>6(剪枝压力)"
+   },
+   {
+    "id": "e_5027b1c4ed1514c7c333adbf",
+    "path": "gmail/dsid_590dd1330a4046e28ac0a2f43b7910cc.md",
+    "domain": "gmail",
+    "rank": 1,
+    "sim_rank": 2,
+    "sim": 0.6120943049333789,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   },
+   {
+    "id": "e_a7c7315afa46404c2e3bdc37",
+    "path": "google_drive/dsid_bec90d2205534ca9a016f244e13884e5.md",
+    "domain": "google_drive",
+    "rank": 1,
+    "sim_rank": 11,
+    "sim": 0.6249220851782138,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40,
+    "warn": "sim_rank>6(剪枝压力)"
+   },
+   {
+    "id": "e_a1c199da38a355285db1a455",
+    "path": "google_drive/dsid_2ffb84ee56464340885a9e484cfc6f5d.md",
+    "domain": "google_drive",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.6102396325951692,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   },
+   {
+    "id": "e_3461b4de42dbf9f6ae3b181b",
+    "path": "hubspot/dsid_7e3d8cd8246142a0b803eddffbeaed87.md",
+    "domain": "hubspot",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7189188524311555,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_f43588121809d0cf130ec92e",
+    "path": "hubspot/dsid_51183030e764419caca09cfe647048e7.md",
+    "domain": "hubspot",
+    "rank": 1,
+    "sim_rank": 2,
+    "sim": 0.7257316048107664,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_4b7b7735b95ce493fbaf3786",
+    "path": "jira/dsid_30b76ac074c841ef9afcb34c178c40d7.md",
+    "domain": "jira",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7386387977070868,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   },
+   {
+    "id": "e_46d1c20429a94e95ebb25fda",
+    "path": "jira/dsid_9adc7c1c81f54e0a88d0e0bee59a6588.md",
+    "domain": "jira",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.6675002921973604,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_4da38cf4b8c2d99988bda875",
+    "path": "linear/dsid_ef18282e01d7410a8dc142d4ad0b7bd2.md",
+    "domain": "linear",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7132398614063649,
+    "qualified": true,
+    "folded": 5,
+    "pool": 40
+   },
+   {
+    "id": "e_cb5345737f21237664f87be2",
+    "path": "linear/dsid_f3c46e1166f34b9c92a83034450fe021.md",
+    "domain": "linear",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7669210245147089,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_6d9118b5325bd6d355a16995",
+    "path": "proj-beacon/beacon-rules.structured",
+    "domain": "proj-beacon",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 1,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_3634cb497a5c8c5a2034d009",
+    "path": "proj-beacon/beacon-rules.structured",
+    "domain": "proj-beacon",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 1.0000000000000002,
+    "qualified": true,
+    "folded": 2,
+    "pool": 40
+   },
+   {
+    "id": "e_d14dbbbae413e72c6bb48803",
+    "path": "proj-ember/ember-rules.structured",
+    "domain": "proj-ember",
+    "rank": 2,
+    "sim_rank": 2,
+    "sim": 1,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_1649bed52791f7181203f0a7",
+    "path": "proj-ember/ember-rules.structured",
+    "domain": "proj-ember",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 1.0000000000000002,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   },
+   {
+    "id": "e_77c2735ee58facdd611b7c29",
+    "path": "proj-tide/tide-rules.structured",
+    "domain": "proj-tide",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.9999999999999999,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_dfe01a6197a75211ef56bb63",
+    "path": "proj-tide/tide-rules.structured",
+    "domain": "proj-tide",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 1,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   },
+   {
+    "id": "e_3f8e50c6426ec958ccd55baf",
+    "path": "slack/dsid_0767a662eacd463aaf0935750dba509e.md",
+    "domain": "slack",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7413882319786649,
+    "qualified": true,
+    "folded": 1,
+    "pool": 40
+   },
+   {
+    "id": "e_aa1c2b7229482b18f953a938",
+    "path": "slack/dsid_72b2bd3c2a094fdca6d5f3187a752c24.md",
+    "domain": "slack",
+    "rank": 1,
+    "sim_rank": 1,
+    "sim": 0.7777391804175663,
+    "qualified": true,
+    "folded": 0,
+    "pool": 40
+   }
+  ],
+  "warnings": [],
+  "metrics_valid": true
+ },
+ "metrics_valid": true,
+ "configs": {
+  "enhanced-modeA": {
+   "absent_rows": 33,
+   "buckets": {
+    "rank7-20": 18,
+    "rank21-50": 2,
+    "rank<=6": 4,
+    "not_in_response": 9
+   },
+   "median_rank_of_found": 14,
+   "mean_rank_of_found": 13.0,
+   "sim_at_rank_pass_min_sim": 17,
+   "validation": {
+    "checked": 176,
+    "matched": 173,
+    "rate": 0.983
+   },
+   "folded_warnings": [],
+   "detail": [
+    {
+     "qid": "erb_miscellaneous_0453",
+     "type": "miscellaneous",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1
+     ],
+     "sim_at_rank": 0.5293251049607561,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0093",
+     "type": "metadata",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1
+     ],
+     "sim_at_rank": 0.6347613717528725,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "sup_023",
+     "type": "control_canonical",
+     "bucket": "rank<=6",
+     "rank": 3,
+     "all_ranks": [
+      3,
+      9
+     ],
+     "sim_at_rank": 0.7563801576913424,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "sup_021",
+     "type": "behavior_caveat",
+     "bucket": "rank<=6",
+     "rank": 4,
+     "all_ranks": [
+      4,
+      9
+     ],
+     "sim_at_rank": 0.6974806314213259,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "erb_basic_0043",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 7,
+     "all_ranks": [
+      7
+     ],
+     "sim_at_rank": 0.6443416699867422,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_basic_0156",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 10,
+     "all_ranks": [
+      10
+     ],
+     "sim_at_rank": 0.5410352214787019,
+     "pass_min_sim": false,
+     "pool": 38
+    },
+    {
+     "qid": "erb_basic_0126",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 10,
+     "all_ranks": [
+      10
+     ],
+     "sim_at_rank": 0.6099312416135824,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_metadata_0029",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 11,
+     "all_ranks": [
+      11
+     ],
+     "sim_at_rank": 0.5858847126847021,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "erb_metadata_0014",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 12,
+     "all_ranks": [
+      12
+     ],
+     "sim_at_rank": 0.536990743433852,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0292",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13
+     ],
+     "sim_at_rank": 0.5601999111345898,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_basic_0016",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13
+     ],
+     "sim_at_rank": 0.5541748037799262,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_conflicting_info_0423",
+     "type": "conflicting_info",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13,
+      27
+     ],
+     "sim_at_rank": 0.5805772674142206,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0199",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.5859375344246348,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0195",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.5656658701808596,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0208",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.5533697611301864,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_basic_0054",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 15,
+     "all_ranks": [
+      15
+     ],
+     "sim_at_rank": 0.566092195220106,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_conflicting_info_0417",
+     "type": "conflicting_info",
+     "bucket": "rank7-20",
+     "rank": 15,
+     "all_ranks": [
+      15
+     ],
+     "sim_at_rank": 0.5783175402373203,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_basic_0158",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 16,
+     "all_ranks": [
+      16
+     ],
+     "sim_at_rank": 0.5892509168357851,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0066",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 17,
+     "all_ranks": [
+      17
+     ],
+     "sim_at_rank": 0.49901393874027056,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_metadata_0034",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 17,
+     "all_ranks": [
+      17
+     ],
+     "sim_at_rank": 0.6055660752264523,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0020",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 18,
+     "all_ranks": [
+      18
+     ],
+     "sim_at_rank": 0.49939805401353743,
+     "pass_min_sim": false,
+     "pool": 38
+    },
+    {
+     "qid": "erb_conflicting_info_0428",
+     "type": "conflicting_info",
+     "bucket": "rank7-20",
+     "rank": 19,
+     "all_ranks": [
+      19,
+      27
+     ],
+     "sim_at_rank": 0.5543136508381222,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0100",
+     "type": "metadata",
+     "bucket": "rank21-50",
+     "rank": 23,
+     "all_ranks": [
+      23
+     ],
+     "sim_at_rank": 0.5390033422298671,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "type": "conflicting_info",
+     "bucket": "rank21-50",
+     "rank": 33,
+     "all_ranks": [
+      33,
+      37
+     ],
+     "sim_at_rank": 0.5254755599642636,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0031",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0234",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0240",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0187",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0220",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0289",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0213",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0087",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0067",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    }
+   ]
+  },
+  "enhanced-modeB": {
+   "absent_rows": 19,
+   "buckets": {
+    "rank7-20": 9,
+    "not_in_response": 6,
+    "rank21-50": 3,
+    "rank<=6": 1
+   },
+   "median_rank_of_found": 14,
+   "mean_rank_of_found": 16.2,
+   "sim_at_rank_pass_min_sim": 7,
+   "validation": {
+    "checked": 114,
+    "matched": 113,
+    "rate": 0.991
+   },
+   "folded_warnings": [
+    "enhanced-modeB:erb_conflicting_info_0417: folded/pool=0.38 (15/40) 超阈值 20%",
+    "enhanced-modeB:erb_intra_document_reasoning_0323: folded/pool=0.23 (9/40) 超阈值 20%"
+   ],
+   "detail": [
+    {
+     "qid": "erb_metadata_0093",
+     "type": "metadata",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1
+     ],
+     "sim_at_rank": 0.6347613717528725,
+     "pass_min_sim": true,
+     "pool": 36
+    },
+    {
+     "qid": "erb_metadata_0014",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 9,
+     "all_ranks": [
+      9
+     ],
+     "sim_at_rank": 0.536990743433852,
+     "pass_min_sim": false,
+     "pool": 33
+    },
+    {
+     "qid": "erb_semantic_0195",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 10,
+     "all_ranks": [
+      10
+     ],
+     "sim_at_rank": 0.5656658701808596,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0234",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 10,
+     "all_ranks": [
+      10
+     ],
+     "sim_at_rank": 0.5711108371474508,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_conflicting_info_0417",
+     "type": "conflicting_info",
+     "bucket": "rank7-20",
+     "rank": 12,
+     "all_ranks": [
+      12
+     ],
+     "sim_at_rank": 0.5783175402373203,
+     "pass_min_sim": true,
+     "pool": 65
+    },
+    {
+     "qid": "erb_semantic_0208",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13
+     ],
+     "sim_at_rank": 0.5533697611301864,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_metadata_0034",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.6055660752264523,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0213",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 15,
+     "all_ranks": [
+      15
+     ],
+     "sim_at_rank": 0.546799601897579,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0031",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 16,
+     "all_ranks": [
+      16
+     ],
+     "sim_at_rank": 0.4526616997423009,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0100",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 19,
+     "all_ranks": [
+      19
+     ],
+     "sim_at_rank": 0.5390033422298671,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_conflicting_info_0414",
+     "type": "conflicting_info",
+     "bucket": "rank21-50",
+     "rank": 26,
+     "all_ranks": [
+      26,
+      62
+     ],
+     "sim_at_rank": 0.5254755599642636,
+     "pass_min_sim": false,
+     "pool": 79
+    },
+    {
+     "qid": "erb_semantic_0187",
+     "type": "semantic",
+     "bucket": "rank21-50",
+     "rank": 29,
+     "all_ranks": [
+      29
+     ],
+     "sim_at_rank": 0.5759003474174295,
+     "pass_min_sim": true,
+     "pool": 34
+    },
+    {
+     "qid": "erb_metadata_0087",
+     "type": "metadata",
+     "bucket": "rank21-50",
+     "rank": 36,
+     "all_ranks": [
+      36
+     ],
+     "sim_at_rank": 0.4689126337262617,
+     "pass_min_sim": false,
+     "pool": 38
+    },
+    {
+     "qid": "erb_metadata_0061",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 35
+    },
+    {
+     "qid": "erb_semantic_0240",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 36
+    },
+    {
+     "qid": "erb_intra_document_reasoning_0323",
+     "type": "intra_document_reasoning",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 31
+    },
+    {
+     "qid": "erb_semantic_0220",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0289",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 37
+    },
+    {
+     "qid": "erb_metadata_0067",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    }
+   ]
+  },
+  "naive-rag": {
+   "absent_rows": 22,
+   "buckets": {
+    "rank7-20": 8,
+    "rank<=6": 5,
+    "not_in_response": 9
+   },
+   "median_rank_of_found": 13,
+   "mean_rank_of_found": 9.5,
+   "sim_at_rank_pass_min_sim": 11,
+   "validation": {
+    "checked": 132,
+    "matched": 130,
+    "rate": 0.985
+   },
+   "folded_warnings": [],
+   "detail": [
+    {
+     "qid": "erb_basic_0166",
+     "type": "basic",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1
+     ],
+     "sim_at_rank": 0.6119830202602794,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_constrained_0408",
+     "type": "constrained",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1,
+      10
+     ],
+     "sim_at_rank": 0.6898792197491551,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "erb_metadata_0093",
+     "type": "metadata",
+     "bucket": "rank<=6",
+     "rank": 1,
+     "all_ranks": [
+      1
+     ],
+     "sim_at_rank": 0.6347613717528725,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "sup_023",
+     "type": "control_canonical",
+     "bucket": "rank<=6",
+     "rank": 3,
+     "all_ranks": [
+      3,
+      9
+     ],
+     "sim_at_rank": 0.7563801576913424,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "sup_021",
+     "type": "behavior_caveat",
+     "bucket": "rank<=6",
+     "rank": 4,
+     "all_ranks": [
+      4,
+      9
+     ],
+     "sim_at_rank": 0.6974806314213259,
+     "pass_min_sim": true,
+     "pool": 38
+    },
+    {
+     "qid": "erb_basic_0043",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 7,
+     "all_ranks": [
+      7
+     ],
+     "sim_at_rank": 0.6443416699867422,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0292",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13
+     ],
+     "sim_at_rank": 0.5601999111345898,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_basic_0016",
+     "type": "basic",
+     "bucket": "rank7-20",
+     "rank": 13,
+     "all_ranks": [
+      13
+     ],
+     "sim_at_rank": 0.5541748037799262,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0195",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.5656658701808596,
+     "pass_min_sim": true,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0208",
+     "type": "semantic",
+     "bucket": "rank7-20",
+     "rank": 14,
+     "all_ranks": [
+      14
+     ],
+     "sim_at_rank": 0.5533697611301864,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0066",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 17,
+     "all_ranks": [
+      17
+     ],
+     "sim_at_rank": 0.49901393874027056,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_metadata_0034",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 17,
+     "all_ranks": [
+      17
+     ],
+     "sim_at_rank": 0.6055660752264523,
+     "pass_min_sim": true,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0020",
+     "type": "metadata",
+     "bucket": "rank7-20",
+     "rank": 18,
+     "all_ranks": [
+      18
+     ],
+     "sim_at_rank": 0.49939805401353743,
+     "pass_min_sim": false,
+     "pool": 38
+    },
+    {
+     "qid": "erb_metadata_0031",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0234",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0240",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0187",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0220",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_semantic_0289",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 39
+    },
+    {
+     "qid": "erb_semantic_0213",
+     "type": "semantic",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0087",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    },
+    {
+     "qid": "erb_metadata_0067",
+     "type": "metadata",
+     "bucket": "not_in_response",
+     "rank": null,
+     "all_ranks": [],
+     "sim_at_rank": null,
+     "pass_min_sim": false,
+     "pool": 40
+    }
+   ]
+  }
+ }
+}

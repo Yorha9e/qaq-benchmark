@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeA",
+  "concurrency": 2,
+  "config": "config-mimo-v2.6-flash.toml",
+  "expect": "",
+  "finished_at": "2026-12-03T17:38:24+08:00",
+  "mode": "full",
+  "n": 2,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/final-quality/mimo-v2.6-flash/smoke/smoke-v5-modeA.jsonl",
+  "run_id": "mimo-smoke-v5-modeA",
+  "sample": 2,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-questions/bench-questions-v0.jsonl",
+  "split": "",
+  "started_at": "2026-12-03T17:37:43+08:00",
+  "temperature": 0
+}

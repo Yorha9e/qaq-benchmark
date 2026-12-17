@@ -1,0 +1,21 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "正在检索知识库并作答，请稍候（通常几秒内更新）。",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "grey",
+    "title": {
+      "content": "🤔 思考中…",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "gov-bench-v2-instruction-ack-v1",
+  "acknowledged_at": "2026-12-01T17:11:36Z",
+  "instructions": [
+    {
+      "id": "corpus_seed",
+      "status": "done",
+      "evidence": "corpus HEAD 4e83a90/62 commits; seed 15 docs; 8 conflicts = 6 doc↔doc + 2 白皮书自冲突; redactions applied; corpus marked internal-only"
+    },
+    {
+      "id": "questions",
+      "status": "done",
+      "evidence": "18 questions; gov metadata complete; expect_refs document-only; Q9 current docs 补标 (F2); Q10/Q11 gold 无外部列名 (F14)"
+    },
+    {
+      "id": "labels_manifest_truth",
+      "status": "done",
+      "evidence": "15 reference labels with dimensions (含 C5a/C5b/C5c); 1 compatible label; machine/reference loaders pass; 7 offline truth cases; 题集 state/conflict 由 labels 生成"
+    },
+    {
+      "id": "isolated_qaqd",
+      "status": "done",
+      "evidence": "127.0.0.1:8098; gov-bench-v2-token; golang-im only; 257/257/31"
+    },
+    {
+      "id": "zero_llm",
+      "status": "done",
+      "evidence": "machine/reference preserve modeB k20 concurrency3; baseline/gated_baseline/lambda0 only; + doc-scope 敏感性臂"
+    },
+    {
+      "id": "action_probe",
+      "status": "done",
+      "evidence": "18 baseline enhanced questions; concurrency3; gov fuse disabled"
+    },
+    {
+      "id": "offline_policy",
+      "status": "done",
+      "evidence": "observable 8/18 / oracle 上界 18/18 / baseline 7/18"
+    },
+    {
+      "id": "report",
+      "status": "done",
+      "evidence": "report.md; results/final-summary.json; results/per-question-details.md; results/report-numbers.json"
+    },
+    {
+      "id": "go_validation",
+      "status": "done",
+      "evidence": "build/test/vet exit 0; overlay export exit 0 (GOV_BENCH_ALLOW_OVERWRITE=1)"
+    },
+    {
+      "id": "handoff",
+      "status": "prepared_not_sent",
+      "evidence": "HANDOFF-DATA-ANALYSIS.md; user requested parent agent send centrally"
+    }
+  ]
+}

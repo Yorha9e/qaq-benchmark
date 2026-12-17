@@ -1,0 +1,13 @@
+{
+  "bytes": 3205803,
+  "file": "results/per-question-export.json",
+  "generated_at": "2026-12-03T07:08:50Z",
+  "manifest_kinds": [
+    "machine",
+    "reference"
+  ],
+  "questions": 18,
+  "runs": 3,
+  "schema_version": "gov-bench-v2-export-fingerprint-v1",
+  "sha256": "49e2a367ee3dcfebeeb96e782debb82b9f115f07e1b0e7dc21e9af4d7ebe0ad8"
+}

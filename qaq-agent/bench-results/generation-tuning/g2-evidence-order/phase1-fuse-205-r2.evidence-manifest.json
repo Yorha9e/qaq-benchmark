@@ -1,0 +1,14 @@
+{
+  "schema_version": "qaq-evidence-sidecar-v2",
+  "results_path": "<QAQ_ROOT>/qaq-agent\\bench-results\\generation-tuning\\g2-evidence-order\\phase1-fuse-205-r2.jsonl",
+  "results_sha256": "5bc98c31809509330fb676d810eab7718cc20816978c76eb961a8f89dffd9f7a",
+  "questions_path": "<QAQ_ROOT>/qaq-agent\\bench-results\\generation-tuning\\g2-evidence-order\\g2-phase1-questions-205.jsonl",
+  "questions_sha256": "3ed5f08f7eab76e444f2b469a01a480adb8b15ca5e3a0221e37c2157cb67615c",
+  "db_path": "<QAQ_ROOT>/qaq-agent\\bench.db",
+  "db_entries_sha256": "1ba3ba0fb397f78a71db375b9ad547cd3186cf3b353e85f45d161067a1011d27",
+  "evidence_sha256": "d1a18477d1aac2cc51ad7d64485395e0945cca7843223e0d5dca7afda04a8a31",
+  "rows": 18,
+  "docs": 102,
+  "missing": 0,
+  "generated_at": "2026-12-04T04:56:53.3116413Z"
+}

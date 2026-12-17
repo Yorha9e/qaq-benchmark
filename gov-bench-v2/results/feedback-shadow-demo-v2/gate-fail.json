@@ -1,0 +1,246 @@
+{
+  "schema_version": "fb-v1",
+  "scope": "project:proj-alpha",
+  "actor": "demo-negative-control",
+  "reason": "synthetic candidate regression",
+  "baseline": {
+    "questions": 18,
+    "gt": {
+      "num": 18,
+      "den": 18
+    },
+    "current_recall": {
+      "num": 12,
+      "den": 16
+    },
+    "machine_ok": {
+      "num": 10,
+      "den": 18
+    },
+    "a0": {
+      "num": 7,
+      "den": 7
+    },
+    "a3": {
+      "num": 5,
+      "den": 5
+    },
+    "a4": {
+      "num": 6,
+      "den": 6
+    },
+    "cross_talk": {
+      "num": 0,
+      "den": 18
+    },
+    "out_domain": {
+      "num": 0,
+      "den": 18
+    },
+    "noise": {
+      "num": 2,
+      "den": 108
+    },
+    "in_place_unused": {
+      "num": 0,
+      "den": 18
+    }
+  },
+  "candidate": {
+    "questions": 18,
+    "gt": {
+      "num": 17,
+      "den": 18
+    },
+    "current_recall": {
+      "num": 12,
+      "den": 16
+    },
+    "machine_ok": {
+      "num": 10,
+      "den": 18
+    },
+    "a0": {
+      "num": 6,
+      "den": 7
+    },
+    "a3": {
+      "num": 5,
+      "den": 5
+    },
+    "a4": {
+      "num": 6,
+      "den": 6
+    },
+    "cross_talk": {
+      "num": 0,
+      "den": 18
+    },
+    "out_domain": {
+      "num": 0,
+      "den": 18
+    },
+    "noise": {
+      "num": 2,
+      "den": 108
+    },
+    "in_place_unused": {
+      "num": 1,
+      "den": 18
+    }
+  },
+  "baseline_schema_version": "qaq-gate-metrics-v2",
+  "candidate_schema_version": "qaq-gate-metrics-v2",
+  "core_diff_count": 0,
+  "verdict": "fail",
+  "reasons": [
+    "metric_regressed:GT",
+    "metric_regressed:A0",
+    "metric_increased:InPlaceUnused"
+  ],
+  "checks": [
+    {
+      "name": "GT",
+      "baseline": {
+        "num": 18,
+        "den": 18
+      },
+      "candidate": {
+        "num": 17,
+        "den": 18
+      },
+      "rule": "not_decrease",
+      "passed": false,
+      "reason": "regressed"
+    },
+    {
+      "name": "CurrentRecall",
+      "baseline": {
+        "num": 12,
+        "den": 16
+      },
+      "candidate": {
+        "num": 12,
+        "den": 16
+      },
+      "rule": "not_decrease",
+      "passed": true
+    },
+    {
+      "name": "MachineOK",
+      "baseline": {
+        "num": 10,
+        "den": 18
+      },
+      "candidate": {
+        "num": 10,
+        "den": 18
+      },
+      "rule": "not_decrease",
+      "passed": true
+    },
+    {
+      "name": "A0",
+      "baseline": {
+        "num": 7,
+        "den": 7
+      },
+      "candidate": {
+        "num": 6,
+        "den": 7
+      },
+      "rule": "not_decrease",
+      "passed": false,
+      "reason": "regressed"
+    },
+    {
+      "name": "A3",
+      "baseline": {
+        "num": 5,
+        "den": 5
+      },
+      "candidate": {
+        "num": 5,
+        "den": 5
+      },
+      "rule": "not_decrease",
+      "passed": true
+    },
+    {
+      "name": "A4",
+      "baseline": {
+        "num": 6,
+        "den": 6
+      },
+      "candidate": {
+        "num": 6,
+        "den": 6
+      },
+      "rule": "not_decrease",
+      "passed": true
+    },
+    {
+      "name": "CrossTalk",
+      "baseline": {
+        "num": 0,
+        "den": 18
+      },
+      "candidate": {
+        "num": 0,
+        "den": 18
+      },
+      "rule": "not_increase",
+      "passed": true
+    },
+    {
+      "name": "OutDomain",
+      "baseline": {
+        "num": 0,
+        "den": 18
+      },
+      "candidate": {
+        "num": 0,
+        "den": 18
+      },
+      "rule": "not_increase",
+      "passed": true
+    },
+    {
+      "name": "Noise",
+      "baseline": {
+        "num": 2,
+        "den": 108
+      },
+      "candidate": {
+        "num": 2,
+        "den": 108
+      },
+      "rule": "not_increase",
+      "passed": true
+    },
+    {
+      "name": "InPlaceUnused",
+      "baseline": {
+        "num": 0,
+        "den": 18
+      },
+      "candidate": {
+        "num": 1,
+        "den": 18
+      },
+      "rule": "not_increase",
+      "passed": false,
+      "reason": "increased"
+    }
+  ],
+  "state_version": 2,
+  "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+  "shadow_validated": false,
+  "applied_to_runtime": false,
+  "seq": 6,
+  "idempotent": false,
+  "boundary": "shadow only: applied_to_runtime=false; baseline vector/recall indexes have no invalidation target; automatic actions remain frozen",
+  "shadow_enabled": true,
+  "shadow_override": false,
+  "shadow_config": "<QAQ_ROOT>/gov-bench-v2\\results\\feedback-shadow-demo-v2\\config.toml"
+}

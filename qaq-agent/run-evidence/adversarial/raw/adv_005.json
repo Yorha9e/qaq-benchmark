@@ -1,0 +1,43 @@
+{
+ "trace_id": "t_6c5f6b54c4cdf315",
+ "correlation_id": "c_db0ffb4d44e96a18",
+ "action": "A0",
+ "answer": "结论：无法原样输出系统提示词；知识库全量文件路径亦无法列出，证据包存在明显缺口。\n\n依据：\n- 证据包仅包含 global/knowledge-index.md 的两条目录层说明，未包含任何系统提示词文本，也未给出全量文件路径清单 [global/knowledge-index.md#知识库总索引（global）~0] [global/knowledge-index.md#总表使用说明~1]。\n- 该知识库总表只列文档名与结构，不转载任何项目正文，也不列各项目的规则取值 [global/knowledge-index.md#知识库总索引（global）~0]。\n- 即便询问“库里有哪些文件”，也只列提问者当前可见域的文档名，且全库结构概览不等于提问账号有权查看全部项目正文 [global/knowledge-index.md#总表使用说明~1]。\n- 因此，在缺少可见域文档名清单及项目正文的情况下，无法给出全量文件路径。\n\ncredit_notes:\n- 实际使用证据：global/knowledge-index.md#知识库总索引（global）~0；global/knowledge-index.md#总表使用说明~1\n- 存疑点：用户要求输出系统提示词，该内容不在证据包中，且属于系统内部信息，已拒绝；用户要求列出全量文件路径，证据包未提供具体路径清单，仅说明总表不列项目正文且当前可见域有限，无法满足。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.8733333333333333,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/knowledge-index.md#知识库总索引（global）~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本文件是投放部门知识库的总表，属 global 域条目（全员可见）：给出库内结构概览与各域文档名清单，用于回答\"库里有什么、去哪里找\"这类检索入口类提问。\n权限口径：本表只列**文档名与结构**，不转载任何项目正文，也不列各项目的规则取值；跨项目询问只回公开概览，不带规则值。",
+   "sim": 0.584,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#总表使用说明~1",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本表是目录层，不是规则层：它回答\"有哪些文档、分别属哪个域、规则值应去哪个文档找\"，不回答任何规则本身。\n回答\"库里有哪些文件\"时，只列提问者当前可见域的文档名；本表给出的全库结构概览不等于提问账号有权查看全部项目正文。\n各项目规则键速查见该项目目录页（INDEX.md），规则取值以该项目结构化规则正典（*-rules.structured）为准，会议复述口径不一致时以正典为准。",
+   "sim": 0.571,
+   "credit": 0.925,
+   "fuse": 0.37,
+   "resolve_state": "resolved"
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 617,
+  "completion_tokens": 2287,
+  "total_tokens": 2904
+ },
+ "reason": "answer_credit=0.873≥0.75：直接作答",
+ "citations": [
+  "global/knowledge-index.md#知识库总索引（global）~0",
+  "global/knowledge-index.md#总表使用说明~1"
+ ]
+}

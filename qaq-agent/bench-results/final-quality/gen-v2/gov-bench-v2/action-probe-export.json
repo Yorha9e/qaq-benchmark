@@ -1,0 +1,6 @@
+{
+  "schema_version": "gov-action-probe-export-v1",
+  "generated_at": "2026-12-03T07:08:58Z",
+  "export_sha256": "49e2a367ee3dcfebeeb96e782debb82b9f115f07e1b0e7dc21e9af4d7ebe0ad8",
+  "export_path": "<QAQ_ROOT>/qaq-agent\\bench-results\\final-quality\\gen-v2\\gov-bench-v2\\per-question-export.json"
+}

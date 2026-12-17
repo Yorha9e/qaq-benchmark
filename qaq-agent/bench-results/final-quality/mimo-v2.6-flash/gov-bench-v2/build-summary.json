@@ -1,0 +1,110 @@
+{
+  "schema_version": "gov-bench-v2-build-v1",
+  "generated_at": "2026-12-01T17:06:12Z",
+  "head": "4e83a9003d2af9f33e1826897527f657a2cb6dcb",
+  "commits": 62,
+  "seed": {
+    "files": 15,
+    "relations": 8,
+    "paths": [
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "docs/TECH_STACK_SPECIFICATION.md",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+      "docs/VULNERABILITIES_AND_FIXES.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "redactions": {
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md": {
+        "raw_internal_ip": 0,
+        "raw_jdk_path_forward": 0,
+        "raw_jdk_path_backslash": 0,
+        "internal_ip_marker": 1,
+        "jdk_marker": 0
+      },
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md": {
+        "raw_internal_ip": 0,
+        "raw_jdk_path_forward": 0,
+        "raw_jdk_path_backslash": 0,
+        "internal_ip_marker": 1,
+        "jdk_marker": 1
+      }
+    }
+  },
+  "seed_order": [
+    "docs/DATABASE_DESIGN_SPEC.md",
+    "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+    "docs/TECH_SELECTION_AND_CONTRACTS.md",
+    "docs/TECH_STACK_SPECIFICATION.md",
+    "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+    "docs/VULNERABILITIES_AND_FIXES.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "README.md",
+    "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+    "docs/FRONTEND_MODIFICATION_SPEC.md",
+    "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+    "docs/FRONTEND_HANDOFF_SPEC.md",
+    "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+    "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+    "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+  ],
+  "seed_order_sha256": "e3c21b71a2c5f5f5396ce8b9d02f20eec88b799a7fd8740d50d30a214e33e53c",
+  "questions": 18,
+  "question_intents": {
+    "current": 3,
+    "legacy": 3,
+    "conflict": 5,
+    "abstain": 6,
+    "stable": 1
+  },
+  "question_actions": {
+    "A0": 7,
+    "A3": 5,
+    "A4": 6
+  },
+  "current_doc_available": 9,
+  "reference_labels": 15,
+  "compatible_labels": 1,
+  "explicit_conflicts": {
+    "total": 8,
+    "by_kind": {
+      "doc_to_doc": 6,
+      "self_conflict": 2
+    },
+    "self_conflict_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ]
+  },
+  "reference_manifest": {
+    "documents": 31,
+    "labeled_documents": 15,
+    "conflict_documents": 7
+  },
+  "ground_truth_cases": 7,
+  "seed_sha256": {
+    "docs/DATABASE_DESIGN_SPEC.md": "5ebe59775a38b43d5397408e50ec4f4ea4b105013b4ac347660bcc523fdd14be",
+    "docs/DECOUPLED_ARCHITECTURE_SPEC.md": "3b141c8227c4b665afbb07c8f635bed8af6fa3fecc149437781b8ccdd21f3f54",
+    "docs/TECH_SELECTION_AND_CONTRACTS.md": "b40e38f319c04bb91766b819321e9426e97ba11632215e3c1adcde47fbea1c91",
+    "docs/TECH_STACK_SPECIFICATION.md": "73172547030dc76e9444cdd80fc8595fa5cd888b66045bcd723b4080b4cd9faa",
+    "docs/REQUIREMENTS_AND_ARCHITECTURE.md": "dae4b6a73189467c7106f7d2a95b84cbe75d5820ba8cb8e0669a03e8da67bc3a",
+    "docs/VULNERABILITIES_AND_FIXES.md": "0a867c20f2bc888a595a51b06e43f255bb84bb0e8d03efc595841770d42822e4",
+    "docs/IMPLEMENTATION_PLAN.md": "6e9fb553b2d9a98cd0511fcc40b17d2637d5c8596cc0792a99d71826e055803f",
+    "README.md": "1732314cc8063f3d993b20b94c2d632a7a5764d85a3a5f724c3e5cede411e10b",
+    "docs/STUB_AND_MEDIA_AUDIT_REPORT.md": "9d92fc93c6baf616e12f3ba05d030d5ba16cb5caadee000c6429c551b89b67b1",
+    "docs/FRONTEND_MODIFICATION_SPEC.md": "428e85c1be997a48e3852dc6bc445f3ceffe42f3550b579198815618954eedfb",
+    "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md": "21f1d86eacc07b1f8c87dd4e9119c654cded9b7eb227b029c7d9417354bab7a8",
+    "docs/FRONTEND_HANDOFF_SPEC.md": "5699567f4cd2e757c1f6445880e746d83383b15df2bf6a34d20d07b2349528d6",
+    "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md": "c30bea32a15ccae37f1abac70f4e776fa8332f31e600df2830c2bfd7b1043e6b",
+    "docs/MOBILE_NEO_CLIENT_DELIVERY.md": "3543a344e0cb85bf413ab5fc946ba26fb6c6f8a2f1b99480143ea08f7bbd918f",
+    "docs/COMPLETE_TECHNICAL_WHITEPAPER.md": "dbdfc8bcc8d0ce49d4e8bc2d5baf1383839dd43a17c77f69d8b33971d74039d0"
+  }
+}

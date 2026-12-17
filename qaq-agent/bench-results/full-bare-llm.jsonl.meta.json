@@ -1,0 +1,16 @@
+{
+ "retro": true,
+ "note": null,
+ "run_id": "full-bare-llm",
+ "started_at": "2026-11-28T11:43:15.650000",
+ "finished_at": "2026-11-28T12:06:12.338000",
+ "baseline": "bare-llm",
+ "claims_mode": "modeA",
+ "mode": "full",
+ "order": "grouped",
+ "temperature": 0,
+ "n": 205,
+ "concurrency": null,
+ "concurrency_note": "历史运行未落盘；现行上限 5（网关 connection reset 阈值），重跑起默认 3",
+ "out": "bench-results/full-bare-llm.jsonl"
+}

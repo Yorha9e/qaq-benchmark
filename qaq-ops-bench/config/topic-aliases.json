@@ -1,0 +1,17 @@
+{
+  "素材审核时限": "material_review",
+  "素材版本命名": "material_naming",
+  "周报提交时间": "weekly_report",
+  "人群包更新节奏": "audience_update",
+  "素材最低分辨率": "material_resolution",
+  "素材单条时长上限": "material_duration",
+  "出价调整幅度上限": "bid_adjustment",
+  "转化归因窗口": "attribution_window",
+  "落地页加载超时": "landing_page_timeout",
+  "ROI 暂停红线": "roi_pause",
+  "深夜时段出价": "night_bidding",
+  "日报提交时限": "daily_report",
+  "月度预算上限": "monthly_budget",
+  "合规禁用词口径": "compliance_terms",
+  "转化口径": "conversion_definition"
+}

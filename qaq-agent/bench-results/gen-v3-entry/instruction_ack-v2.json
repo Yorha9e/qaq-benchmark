@@ -1,0 +1,148 @@
+{
+  "task": "GV3 gate metrics export review fixes (P0=1 F1 / P1=3 F2-F4 / P2=6 F5-F10)",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T14:31:25Z",
+  "status": "completed",
+  "contract_read_first": true,
+  "contracts_read": [
+    "qaq-agent/BUILD-CONTRACT-FEEDBACK-SHADOW.md §8 (regression gate: Metrics/Metric + 字段语义冻结)",
+    "qaq-agent/internal/feedback/types.go (Metrics/Metric wire contract)",
+    "qaq-agent/internal/feedback/gate.go (EvaluateGate: 分母一致 / 不降 / 不升 / 分母为 0 必须为 0)",
+    "qaq-agent/cmd/qaq-gov/feedback.go (feedback-gate: loadFeedbackMetrics 直接反序列化整个 JSON 文件)",
+    "qaq-agent/internal/bench/gateexport/gateexport.go (改前实现)",
+    "qaq-agent/cmd/qaq-bench/gate_metrics.go (export-gate-metrics CLI)",
+    "qaq-agent/internal/bench/scorer.go (Summarize/EscalationCorrect/MachineDoubleSided/RefMatchedWithFamily)",
+    "gov-bench-v2/GEN-V3-入口计划.md, gov-bench-v2/未决问题-gen-v3入口-2026-12-02.md"
+  ],
+  "git_mutation_performed": false,
+  "published_results_modified": false,
+  "findings_fixed": {
+    "P0": [
+      {
+        "id": "F1",
+        "finding": "导出 JSON 外层是 {run_meta,metrics,class_report}；feedback-gate 扁平反序列化得到全零 → 假 pass",
+        "fix": "Report 内嵌 feedback.Metrics（encoding/json 提升为顶层字段），run_meta/class_report 作为额外顶层字段；导出文件即可被 feedback-gate 直接读取",
+        "evidence": "旧产物 baseline-modeA.metrics.json 喂给 feedback-gate → baseline 全零且 verdict=pass（假 pass）；新产物同流程 → baseline=真实指标（205/135/164…）、verdict=pass",
+        "files": [
+          "internal/bench/gateexport/gateexport.go",
+          "internal/bench/gateexport/gateexport_test.go",
+          "cmd/qaq-bench/gate_metrics_test.go",
+          "cmd/qaq-gov/feedback_gate_export_test.go"
+        ]
+      }
+    ],
+    "P1": [
+      {
+        "id": "F2",
+        "finding": "A3 口径带 double_sided 额外门槛",
+        "fix": "A3.Num = 期望 A3 且预测 A3（实际动作 A3）；双面确认质量单列 class_report.double_sided",
+        "evidence": "205 ModeA: A3 4/25 → 5/25（新增的 1 题即「预测 A3 但未双面确认」）"
+      },
+      {
+        "id": "F3",
+        "finding": "分母随臂变化（缺行/失败行缩小分母）",
+        "fix": "Questions 与全部 Den 改为按题集标签预计算；缺行/运行失败计失败（正确性指标不计通过、护栏指标按 fail-closed 计违规），绝不缩小分母",
+        "evidence": "两臂分母逐项相同：gt 164 / machine_ok 137 / a0 133 / a3 25 / a4 25 / cross_talk 169 / out_domain 169 / noise 205 / in_place_unused 164；ModeA machine_ok 61/136 → 61/137（1 条 judge 不可判行计失败）"
+      },
+      {
+        "id": "F4",
+        "finding": "gov-bench-v2 OutDomain 把 docs/ 路径前缀当项目域 → 108/108",
+        "fix": "只有当语料按域命名空间存放文档（期望引用的路径前缀本身就是某个声明的项目域）时 out_domain 才适用；否则 N/A=0/0 并在 class_report.domain_prefixed_layout 披露",
+        "evidence": "gov-bench-v2 action-probe 导出：out_domain 108/108 → 0/0（N/A），cross_talk 0/0、in_place_unused 0/0"
+      }
+    ],
+    "P2": [
+      {
+        "id": "F5",
+        "finding": "无 citations 时 InPlaceUnused 仍给值",
+        "fix": "归档完全没有 citations → N/A=0/0 并在 class_report.citations_recorded=false 与 definitions 里披露"
+      },
+      {
+        "id": "F6",
+        "finding": "run_meta 缺 family-db / questions / config 的路径与哈希",
+        "fix": "run_meta 新增 questions_path/questions_hash、family_db_path/family_db_hash、config_path；导出器自己对题集与家族库做 SHA256"
+      },
+      {
+        "id": "F7",
+        "finding": "config_hash 口径不明（历史 run 用当前配置哈希）",
+        "fix": "新增 config_hash_basis（current=导出时当前配置文件的哈希 / explicit=调用方字符串未与文件核对）；历史运行在 provenance_notes 与 definitions 中显式说明「当前配置哈希、归档运行当时的配置未被独立验证」"
+      },
+      {
+        "id": "F8",
+        "finding": "Noise 是引用级代理、分母随臂变化",
+        "fix": "改为题级固定分母（含非 GT 证据的题数 / 题集题数）；无 expect_refs 的题没有可比 GT，其证据全部计入噪声并单列 noise_questions_without_expect_refs"
+      },
+      {
+        "id": "F9",
+        "finding": "double_sided 沿用归档值未标注",
+        "fix": "能离线重算则重算（machine: bench.MachineDoubleSided；rubric: judge.double_sided），不能重算的行沿用归档值并标注；报告同时给出归档值、重算值与不一致计数（两臂 205 重算与归档完全一致：mismatch=0）"
+      },
+      {
+        "id": "F10",
+        "finding": "per-class precision/recall 只有质量矩阵",
+        "fix": "同时输出原始动作矩阵（action_confusion_matrix）与质量修正矩阵（confusion_matrix），各自带 classes / action_classes 的 precision/recall"
+      }
+    ]
+  },
+  "acknowledgments": [
+    "导出文件即 gate 输入：feedback.Metrics 字段在顶层，run_meta/class_report 是额外顶层字段；qaq-gov feedback-gate 直接反序列化同一文件。",
+    "全部 Den 来自题集标签（label-fixed），两臂共享同一分母；缺行/运行失败计失败，不缩小分母。",
+    "A0/A3/A4 = 「期望该类且预测该类」的正确题数；A3 不再要求 double_sided，双面质量在 class_report.double_sided 单独披露。",
+    "GT/MachineOK/CrossTalk/OutDomain/Noise/InPlaceUnused 的分母同样标签固定；护栏类指标在缺行/失败时按 fail-closed 计违规。",
+    "out_domain 只在语料按项目域命名空间存放文档时适用；路径前缀不是项目域 → N/A=0/0（gov-bench-v2 的 docs/ 属此类）。",
+    "归档没有 citations 时 in_place_unused 与 cross_talk 为 N/A=0/0 并披露。",
+    "config_hash 明确是导出时的当前配置哈希（config_hash_basis=current），历史运行的真实配置未被独立验证。",
+    "noise 是题级「证据集是否夹带非 GT 材料」的代理，不是 gov-bench 的低相关 noise（归档 Result 没有 norm_sim）。",
+    "双面确认能重算则重算，不能重算的行用归档值并标注；归档值与重算值的不一致计数公开。",
+    "同时输出原始动作混淆矩阵与质量修正混淆矩阵及其 per-class precision/recall；质量矩阵 A0/A3/A4 对角严格等于 gate 指标分子。",
+    "run_meta 记录 questions/family-db/config 的路径与哈希；synthetic 仍要求 derived_from 与 mutation。",
+    "坏 JSON/未知题/重复题/缺 qid 的结果行仍剔除并计数；运行失败行保留为 ERR，不通过剔除失败行美化指标。",
+    "qaq-bench export-gate-metrics 输出仍是只新建不覆盖（已存在文件、输入同路径都拒绝）；新增 -config（由文件计算 config_hash）。",
+    "两臂 205 基线用收紧后的口径重新导出到新文件（*.metrics.v2.json），旧产物保持原样未改。"
+  ],
+  "frozen_untouched": [
+    "bench-results/full-enhanced-modeA.jsonl",
+    "bench-results/full-enhanced-modeB.jsonl",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.json (已发布 v1)",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.json (已发布 v1)",
+    "bench-results/gen-v3-entry/final-report.json (已发布)",
+    "bench-results/gen-v3-entry/instruction_ack.json (已发布)",
+    "bench-questions/bench-questions-v0.jsonl",
+    "config-bench.toml",
+    "internal/feedback (契约与门判定未改)",
+    "internal/pipeline, internal/credit, internal/recall, internal/prompt",
+    "BUILD-CONTRACT-FEEDBACK-SHADOW.md (契约未改)"
+  ],
+  "source_result_sha256": {
+    "bench-results/full-enhanced-modeA.jsonl": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+    "bench-results/full-enhanced-modeB.jsonl": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+    "bench-questions/bench-questions-v0.jsonl": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "config-bench.toml": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b"
+  },
+  "new_artifacts": {
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v2.json": {
+      "sha256": "4854483e63a72c766d3628300c174d5859936a8477b7e050f870ef5dbf3501b1",
+      "bytes": 12728,
+      "arm": "baseline-modeA-run3-gatev2"
+    },
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v2.json": {
+      "sha256": "4d05df12163220ae889ffb7482cbedb4a0bfa0b459e7da8c9d418378ba9b2ef0",
+      "bytes": 12740,
+      "arm": "baseline-modeB-run3-gatev2"
+    },
+    "bench-results/gen-v3-entry/gov-action-probe.metrics.v2.json": {
+      "sha256": "b9be83a7238dd582b5b5b47a1d2ac31416b6ff8d00efa28bac187c44a8b8ebc6",
+      "bytes": 12318,
+      "arm": "gov-action-probe-smoke-gatev2"
+    },
+    "bench-results/gen-v3-entry/instruction_ack-v2.json": "this file",
+    "bench-results/gen-v3-entry/final-report-v2.json": "task report"
+  },
+  "notes": [
+    "工作目录不是 git 仓库，未做任何 git 操作。",
+    "已发布的 v1 metrics 文件未改；它们仍是旧口径（嵌套 {run_meta,metrics,class_report}），若喂给 feedback-gate 只会读到全零并给出假 pass —— 实测已复现，新产物为替代口径。",
+    "臂名加 -gatev2 后缀以便与旧产物区分（臂标识与 schema_version 同时说明口径版本）。",
+    "internal/bench/gov_probe.go 本次未改动且本来就未 gofmt 格式化（属既有状态，未越界修改）。",
+    "仓库内没有 TASKS.md / BRIEFING.md；以 BUILD-CONTRACT-FEEDBACK-SHADOW.md §8 与本次审查结论为验收来源。"
+  ]
+}

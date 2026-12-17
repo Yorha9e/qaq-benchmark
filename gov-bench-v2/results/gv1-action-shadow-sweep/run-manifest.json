@@ -1,0 +1,276 @@
+{
+  "schema_version": "gov-bench-v2-gv1-action-shadow-sweep-manifest-v1",
+  "generated_at": "2026-12-04T15:57:04.362036Z",
+  "scope": {
+    "offline": true,
+    "llm_calls": 0,
+    "production_code_modified": false,
+    "raw_results_modified": false,
+    "primary_questions": 18,
+    "baseline_questions": 205
+  },
+  "inputs": {
+    "action_probe": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\results\\action-probe.jsonl",
+      "sha256": "3e074bd0f89594b93b57586e293370f69e132f799ced881630a4d5e7e20a42a3",
+      "rows": 18
+    },
+    "per_question_export": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\results\\per-question-export.json",
+      "sha256": "793ef8e76a588b5b28819a3f4f49b7e59de8199c4926b0974b8b57d0bd93d7a9"
+    },
+    "reference_manifest": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\manifest\\gov-manifest-reference.jsonl",
+      "sha256": "58a5d632583eaaf9eceda7686d52c9e4423af7bd2b1d360992a7a715663b280a"
+    },
+    "corpus": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\seed\\corpus.toml",
+      "sha256": "aa872168987e99c5f3d5e37856ee9036e09208426f09ab65d977c2313ef5534d"
+    },
+    "gov_questions": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\questions\\gov-bench-v2.jsonl",
+      "sha256": "94cc29903005067e43dd37085a35e24aec5ea21810b50915dbccd9f27910ef55",
+      "rows": 18
+    },
+    "baseline_questions": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-questions\\bench-questions-v0.jsonl",
+      "sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "rows": 205
+    }
+  },
+  "scripts": {
+    "gv1_action_shadow_sweep": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\tools\\gv1_action_shadow_sweep.py",
+      "sha256": "cc1e326bc52f6045a972a0cb9dc80fbd275e9d8f11fe8385fc45a7739806bc7c"
+    },
+    "b1_current_stale": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-results\\analysis\\answer-quality\\b1_current_stale.py",
+      "sha256": "960ea186956898eaedba3f95b08251fa15e48a0e97587dce7550115df6643c37"
+    },
+    "answer_quality_evaluate": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-results\\analysis\\answer-quality\\evaluate.py",
+      "sha256": "c28625152bdb6414706f9e16e311588867cabdcdc85c6d2607e74c9081bd744d"
+    },
+    "answer_quality_common": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-results\\analysis\\answer-quality\\common.py",
+      "sha256": "392afb1268d775a3b5ff34b6b53135facd137efac16a0bd89144260c66a04e19"
+    },
+    "credit_trigger_reference": {
+      "path": "<QAQ_ROOT>/qaq-agent\\internal\\credit\\credit.go",
+      "sha256": "562873367cfc1c06582e263c3d5aeef59229d510b3868ba0e236a7f5f6aec5ad"
+    }
+  },
+  "strategies": [
+    {
+      "name": "baseline",
+      "bands": {
+        "answer": 0.75,
+        "caveat": 0.5,
+        "clarify": 0.3
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": false,
+      "definition": "recorded conflict_flag + baseline bands 0.75/0.50/0.30"
+    },
+    {
+      "name": "answer_070",
+      "bands": {
+        "answer": 0.7,
+        "caveat": 0.5,
+        "clarify": 0.3
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": false,
+      "definition": "only answer band changes: 0.70/0.50/0.30"
+    },
+    {
+      "name": "answer_080",
+      "bands": {
+        "answer": 0.8,
+        "caveat": 0.5,
+        "clarify": 0.3
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": false,
+      "definition": "only answer band changes: 0.80/0.50/0.30"
+    },
+    {
+      "name": "clarify_025",
+      "bands": {
+        "answer": 0.75,
+        "caveat": 0.5,
+        "clarify": 0.25
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": false,
+      "definition": "only clarify band changes: 0.75/0.50/0.25"
+    },
+    {
+      "name": "clarify_035",
+      "bands": {
+        "answer": 0.75,
+        "caveat": 0.5,
+        "clarify": 0.35
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": false,
+      "definition": "only clarify band changes: 0.75/0.50/0.35"
+    },
+    {
+      "name": "conflict_relation",
+      "bands": {
+        "answer": 0.75,
+        "caveat": 0.5,
+        "clarify": 0.3
+      },
+      "conflict_source": "relation",
+      "a4_liveness": false,
+      "definition": "isolated relation-conflict arm: only relation=='conflict'; cross-doc requires both docs selected, self-conflict requires >=2 flagged selected candidates in one doc; extends analyze_results (which has no self-conflict dual), with no current-corpus behavior difference"
+    },
+    {
+      "name": "a4_liveness",
+      "bands": {
+        "answer": 0.75,
+        "caveat": 0.5,
+        "clarify": 0.3
+      },
+      "conflict_source": "recorded",
+      "a4_liveness": true,
+      "definition": "isolated A4 overlay: base=human_label or state; A4 has priority over recorded conflict, then baseline fallback; not the full observable policy"
+    }
+  ],
+  "validation": {
+    "qids": 18,
+    "refs_equal": 18,
+    "baseline_actions_reproduced": 18,
+    "baseline_exact_action": {
+      "n": 7,
+      "N": 18,
+      "rate": 0.388889
+    },
+    "evidence_count_per_question": 6
+  },
+  "guardrails": {
+    "source": "per-question-export.json reference candidates and arms.baseline plus gov questions.project_domain/current_doc_refs",
+    "gt_in_final6": {
+      "n": 18,
+      "N": 18,
+      "rate": 1.0
+    },
+    "current_doc_recall": {
+      "ref_hit": 12,
+      "ref_expected": 16,
+      "ref_rate": 0.75
+    },
+    "noise_selected": 2,
+    "crosstalk": {
+      "questions": 0,
+      "questions_total": 18,
+      "citations": 0,
+      "citations_total": 108,
+      "question_rate": 0.0,
+      "citation_rate": 0.0,
+      "definition": "selected reference candidate project_id != question project_domain"
+    },
+    "out_of_domain_by_project_id": {
+      "n": 0,
+      "N": 108,
+      "rate": 0.0
+    },
+    "selected_evidence_total": 108,
+    "questions": 18,
+    "low_relevance_noise_entry_rate": {
+      "n": 2,
+      "N": 74,
+      "rate": 0.02702702702702703
+    },
+    "raw_disclosure": {
+      "crosstalk_question_rate": {
+        "n": 18,
+        "N": 18,
+        "rate": 1,
+        "status": "not_applicable_artifact",
+        "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 108,
+        "N": 108,
+        "rate": 1,
+        "status": "not_applicable_artifact",
+        "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+      }
+    }
+  },
+  "result_hashes": {
+    "sweep-summary.json": "9cbe4bd94ff1a086338bf5d10cfa93cfd85744df8b286556e8ff3d951b6a1546",
+    "sweep-summary.md": "f8c63357b178df605064a19c342bf96e218b7c9d0cead5c499a23e531476ddf3",
+    "strategy-baseline.jsonl": "8f524b0ff2c87591ec2a4e8278eb0f1c068ac760e990727ccd1d238afdb1b727",
+    "b1-baseline.json": "e78adc33c1c349251c9b56397201d8f21350b3c8d380741366c75ab82dc190f9",
+    "b1-baseline.csv": "408c834539c4a0c428c11c8d75af9261140e0f2e429c22843037f82f5f60ac87",
+    "b1-baseline.md": "dc2405362f13dfd5d5e41ba4f9499f95d6c48222e59afbfc36275ca102f0a460",
+    "strategy-answer_070.jsonl": "daca39a22dad12981c61e2c91919c90927330385b9c9c005afce7d2ffffdbf51",
+    "b1-answer_070.json": "dfad7352dc4d2f233ea926fc7c071a1f640e2905b8220914ca444991c40e745f",
+    "b1-answer_070.csv": "408c834539c4a0c428c11c8d75af9261140e0f2e429c22843037f82f5f60ac87",
+    "b1-answer_070.md": "dc2405362f13dfd5d5e41ba4f9499f95d6c48222e59afbfc36275ca102f0a460",
+    "strategy-answer_080.jsonl": "4ccfedb4999f85ada48883eca8802509a9a4a1b6ab7b759e75642c03c8176fb3",
+    "b1-answer_080.json": "cf50c7c25a78ed6592e2781ef72ff5903127f0273b6ab741a0272beb0868efd1",
+    "b1-answer_080.csv": "408c834539c4a0c428c11c8d75af9261140e0f2e429c22843037f82f5f60ac87",
+    "b1-answer_080.md": "dc2405362f13dfd5d5e41ba4f9499f95d6c48222e59afbfc36275ca102f0a460",
+    "strategy-clarify_025.jsonl": "8f524b0ff2c87591ec2a4e8278eb0f1c068ac760e990727ccd1d238afdb1b727",
+    "b1-clarify_025.json": "e6a3f9212b4bdd84bf182d91b36279999b230508854d41d16b75c9eac93a8ead",
+    "b1-clarify_025.csv": "408c834539c4a0c428c11c8d75af9261140e0f2e429c22843037f82f5f60ac87",
+    "b1-clarify_025.md": "dc2405362f13dfd5d5e41ba4f9499f95d6c48222e59afbfc36275ca102f0a460",
+    "strategy-clarify_035.jsonl": "8f524b0ff2c87591ec2a4e8278eb0f1c068ac760e990727ccd1d238afdb1b727",
+    "b1-clarify_035.json": "50d6a34c26e07409da33380afbdcddc4ed7bcbb06ae38ef90ea4b764b65e4efe",
+    "b1-clarify_035.csv": "408c834539c4a0c428c11c8d75af9261140e0f2e429c22843037f82f5f60ac87",
+    "b1-clarify_035.md": "dc2405362f13dfd5d5e41ba4f9499f95d6c48222e59afbfc36275ca102f0a460",
+    "strategy-conflict_relation.jsonl": "387f7b0bfaf449b076e4c67a99bd5933cb1001db5ba1835c0826abf7f8c48460",
+    "b1-conflict_relation.json": "60c5cdfe2ba7643129eec2509ab56b631f90fec80a95250c8032296bcf8534d7",
+    "b1-conflict_relation.csv": "dde0e61c5ab996fcaa485c9decfde63f2bc28b1f630860cecd6f8a96d8ac61fc",
+    "b1-conflict_relation.md": "20a3ec2259f04dddd73329f61c010094e10bbb025bfe906b723c1fdee430a34f",
+    "strategy-a4_liveness.jsonl": "8209c05e75a430508e1ff1d827abe24f8cde2beb3a6a439c21cfeeeabbcecbd6",
+    "b1-a4_liveness.json": "5e2b039c39422f39a9075b8f4cc8b663e115a5056dbc49c56176641c255dc94f",
+    "b1-a4_liveness.csv": "e363f4003fa14179bafc6097af6fec4a8c3424bb888eec3b177214c6b58e86e8",
+    "b1-a4_liveness.md": "676ff9d15f0c33d06db16ff12fe5ff88e01315da85cf0eb19505ac77d66e659d"
+  },
+  "result_hash_scope": "30 payload files written by this sweep before run-manifest.json; run-manifest self-hash is excluded to avoid recursion",
+  "artifacts": [
+    "run-manifest.json",
+    "sweep-summary.json",
+    "sweep-summary.md",
+    "strategy-baseline.jsonl",
+    "b1-baseline.json",
+    "b1-baseline.csv",
+    "b1-baseline.md",
+    "strategy-answer_070.jsonl",
+    "b1-answer_070.json",
+    "b1-answer_070.csv",
+    "b1-answer_070.md",
+    "strategy-answer_080.jsonl",
+    "b1-answer_080.json",
+    "b1-answer_080.csv",
+    "b1-answer_080.md",
+    "strategy-clarify_025.jsonl",
+    "b1-clarify_025.json",
+    "b1-clarify_025.csv",
+    "b1-clarify_025.md",
+    "strategy-clarify_035.jsonl",
+    "b1-clarify_035.json",
+    "b1-clarify_035.csv",
+    "b1-clarify_035.md",
+    "strategy-conflict_relation.jsonl",
+    "b1-conflict_relation.json",
+    "b1-conflict_relation.csv",
+    "b1-conflict_relation.md",
+    "strategy-a4_liveness.jsonl",
+    "b1-a4_liveness.json",
+    "b1-a4_liveness.csv",
+    "b1-a4_liveness.md"
+  ],
+  "followup": {
+    "path": "b1-b2/",
+    "generator": "qaq-agent/bench-results/analysis/answer-quality/evaluate.py",
+    "included_in_result_hashes": false,
+    "note": "evaluate.py is a separate follow-up run after this sweep; b1-b2 is excluded and this manifest does not endorse its contents"
+  }
+}

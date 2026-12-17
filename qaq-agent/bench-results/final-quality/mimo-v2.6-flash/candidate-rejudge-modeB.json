@@ -1,0 +1,29 @@
+{
+  "schema_version": "qaq-same-rubric-rejudge-v1",
+  "generated_at": "2026-12-03T12:35:19Z",
+  "results_path": "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.jsonl",
+  "results_sha256": "aea3cb9ad04740747551abfaa7e5966dbaff154b45f20009d73b93b1b920860d",
+  "consistency_path": "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/judge-consistency-modeB.json",
+  "consistency_sha256": "5178b253940f48a5f26713ac6e7dfff0dc8acd5bea6f26b680ae0802544d74d1",
+  "questions_path": "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+  "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+  "judge_model": "mimo-v2.6-flash",
+  "judge_prompt_version": "judge-v2",
+  "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+  "rows": 205,
+  "judge_usable": 204,
+  "judge_correct": 108,
+  "judge_accuracy": 0.5294117647058824,
+  "machine_ok": {
+    "num": 68,
+    "den": 137,
+    "rate": 0.49635036496350365
+  },
+  "fact_alignment_fallback_rows": 2,
+  "zero_fact_extras_discarded_rows": 6,
+  "verdict_correct_conflict_rows": 0,
+  "repeat_judge_errors": {
+    "judge_parse_failed": 1
+  },
+  "note": "Uses repeat_judge (current rubric) only; original judge is not mixed into the numerator or denominator."
+}

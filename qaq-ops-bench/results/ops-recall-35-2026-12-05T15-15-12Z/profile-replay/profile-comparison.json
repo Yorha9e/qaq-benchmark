@@ -1,0 +1,64 @@
+{
+  "schema_version": "qaq-ops-profile-replay-v1",
+  "generated_at": "2026-12-05T15:15:13.141902+00:00",
+  "raw_path": "results\\ops-recall-35-2026-12-05T15-10-01Z\\raw-recall-2026-12-05T15-10-01-167Z\\raw.jsonl",
+  "raw_sha256": "0a313da665714f7fe500aec6b92af7edce230a3306eb1ea0256a2e2ce83fe6d1",
+  "top_k": 6,
+  "timeline_path": "config\\timeline-events.auto.jsonl",
+  "timeline_events_sha256": "58b8c28b7fa7d1d83f0bb2fbff04c0d629ea4f324238087998311e26c352fe1e",
+  "relations_path": "config\\relations.auto.jsonl",
+  "relations_sha256": "8cf94724b1f741307fc91eb76a39b7e15f2736a8bca571fb662a32ac95756de9",
+  "profiles": [
+    {
+      "profile_id": "engineering_v1",
+      "profile_version": "1.0.0",
+      "questions": 35,
+      "questions_with_gt": 17,
+      "gt_doc_recall_pool_mean": 1.0,
+      "gt_doc_recall_qualified_mean": 1.0,
+      "gt_doc_recall_topk_mean": 1.0,
+      "full_topk_recall_questions": 17,
+      "gt_displaced_total": 0,
+      "out_of_domain_rate_mean": 0.0,
+      "stale_admission_rate_mean": 0.0,
+      "conflict_dual_recall_mean": 1.0,
+      "timeline_coverage_mean": null,
+      "avg_fresh_mean": 0.9928571428571429,
+      "hidden_fields": [
+        "meeting_decision",
+        "chat_confirmed",
+        "business_effective_at",
+        "campaign_status"
+      ],
+      "protected_fields_ok": true
+    },
+    {
+      "profile_id": "product_ops_v1",
+      "profile_version": "1.0.0",
+      "questions": 35,
+      "questions_with_gt": 17,
+      "gt_doc_recall_pool_mean": 1.0,
+      "gt_doc_recall_qualified_mean": 1.0,
+      "gt_doc_recall_topk_mean": 1.0,
+      "full_topk_recall_questions": 17,
+      "gt_displaced_total": 0,
+      "out_of_domain_rate_mean": 0.0,
+      "stale_admission_rate_mean": 0.0,
+      "conflict_dual_recall_mean": 1.0,
+      "timeline_coverage_mean": 0.40476190476190477,
+      "avg_fresh_mean": 0.9554285714285714,
+      "hidden_fields": [
+        "commit_distance",
+        "changed_loc_distance",
+        "release_distance",
+        "code_symbols",
+        "ci_status",
+        "mr_approved",
+        "repo",
+        "branch",
+        "codeowners"
+      ],
+      "protected_fields_ok": true
+    }
+  ]
+}

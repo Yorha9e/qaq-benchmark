@@ -1,0 +1,185 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "报销需在每月 25 日前提交，逾期转入次月批次 [SourceRef]。\n\ncredit_notes: 使用 finance/policy.md#expense~b3。\n\n以上答案存在保留：时效信号不足，建议核实生效版本确认。",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "content": "**引用锚点**: finance/policy.md#expense~b3",
+        "tag": "markdown"
+      },
+      {
+        "content": "**信用面板** | answer_credit **0.630** | 证据 2 条",
+        "tag": "markdown"
+      },
+      {
+        "columns": [
+          {
+            "data_type": "text",
+            "display_name": "引用",
+            "name": "ref",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "状态",
+            "name": "status",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "credit",
+            "name": "credit",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "sim",
+            "name": "sim",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "回验",
+            "name": "resolve",
+            "width": "auto"
+          }
+        ],
+        "page_size": 5,
+        "rows": [
+          {
+            "credit": [
+              {
+                "content": "0.90",
+                "tag": "text"
+              }
+            ],
+            "ref": [
+              {
+                "content": "finance/policy.md·expense~b3",
+                "tag": "text"
+              }
+            ],
+            "resolve": [
+              {
+                "content": "✓ resolved",
+                "tag": "text"
+              }
+            ],
+            "sim": [
+              {
+                "content": "0.88",
+                "tag": "text"
+              }
+            ],
+            "status": [
+              {
+                "content": "当前生效",
+                "tag": "text"
+              }
+            ]
+          },
+          {
+            "credit": [
+              {
+                "content": "0.55",
+                "tag": "text"
+              }
+            ],
+            "ref": [
+              {
+                "content": "finance/faq.md·late~b1",
+                "tag": "text"
+              }
+            ],
+            "resolve": [
+              {
+                "content": "—",
+                "tag": "text"
+              }
+            ],
+            "sim": [
+              {
+                "content": "0.71",
+                "tag": "text"
+              }
+            ],
+            "status": [
+              {
+                "content": "⚠️历史结论",
+                "tag": "text"
+              }
+            ]
+          }
+        ],
+        "tag": "table"
+      },
+      {
+        "content": "trace t_sample000000",
+        "tag": "markdown"
+      },
+      {
+        "content": "\u003cnote\u003e⚠️含历史结论，注意时效风险\u003c/note\u003e",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "fb_up",
+              "chat_id": "oc_demo_chat",
+              "corr": "c_sample",
+              "thread_key": "feishu:oc_demo_chat",
+              "trace_id": "t_sample00000000"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "👍 有用",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "fb_down",
+              "chat_id": "oc_demo_chat",
+              "corr": "c_sample",
+              "thread_key": "feishu:oc_demo_chat",
+              "trace_id": "t_sample00000000"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "👎 待改进",
+          "tag": "plain_text"
+        },
+        "type": "danger"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "yellow",
+    "title": {
+      "content": "📗 带保留作答 · proj-alpha",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

@@ -1,0 +1,70 @@
+{
+ "trace_id": "t_6285ff3eb7f437a7",
+ "correlation_id": "c_43e25e93abf079d5",
+ "action": "A0",
+ "answer": "**结论**：证据包中未包含“灯塔”这一项目或实体的素材审核规则，无法据此给出“灯塔”的审核时限；若您指的是当前项目 **proj-ember**，则其素材审核时限为 **24 小时**，自素材提交时起算。\n\n**依据**：proj-ember 的结构化规则正典明确“素材审核时限|24 小时”[proj-ember/ember-rules.structured#~0]；项目规则速查进一步说明该时限“自提交时起算”[proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2]。但上述证据均仅覆盖 proj-ember，未涉及“灯塔”。\n\ncredit_notes: 实际使用证据：1) proj-ember/ember-rules.structured#~0（素材审核时限 24 小时）；2) proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2（补充起算点为提交时）。存疑点：问题中的“灯塔”在证据包内无对应项目、实体或规则记录，无法确认其素材审核时限；若“灯塔”为 proj-ember 的别称或另一项目，需补充对应证据后再行确认。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.9892000000000001,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "proj-ember/ember-rules.structured#~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材审核时限|24 小时|2026-09-01|active",
+   "sim": 0.722,
+   "credit": 1,
+   "fuse": 1,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/global-glossary.structured#~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材审核|素材提交后由审核岗确认合规与技术规范的过程，各项目时限以本项目正式规则文档为准",
+   "sim": 0.656,
+   "credit": 0.925,
+   "fuse": 0.714
+  },
+  {
+   "source_ref": "proj-ember/ember-rules.structured#~5",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材单条时长上限|45 秒|2026-10-01|active",
+   "sim": 0.605,
+   "credit": 1,
+   "fuse": 0.542
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- 素材审核时限：24 小时（自提交时起算）\n- 素材版本命名：EMB-<日期>-<序号>，命名不符不予排期\n- 周报提交时间：每周一 12:00 前\n- 人群包更新节奏：每周三全量更新，更新完成后 24 小时内在投放端同步生效\n- 素材最低分辨率：1080×1920（竖版）\n- 素材单条时长上限：45 秒\n- 出价调整幅度上限：单次不超过 10%\n- 预算审批链：单笔超 5 万元投放经理审批、超 10 万元部门总监审批、超 30 万元部门负责人与财务联签；不得宽于部门通用基线（单笔超 10 万元须部门总监审批）\n- 月度预算上限：存在两个并存口径且未消解——方案口径 80 万元（ember-plan.md）与复盘会决策口径按 50 万元控制（ember-meeting.txt，尚待管理层复核）；凡涉及预算上限的提问一律双面呈现并求确认，不得替用户拍板\n- 日报提交时限：本项目无经批准的例外，按部门通用口径次日 10:00 前提交（global/global-policy.md）",
+   "sim": 0.584,
+   "credit": 0.97,
+   "fuse": 0.446,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/ember-plan.md#素材规范~3",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "竖版素材分辨率不低于 1080×1920，单条时长不超过 45 秒；命名遵循 EMB-<日期>-<序号> 规则，命名不符的素材不予排期。涉及功效宣称的素材一律走加严审核流程，未经加严不得上线。",
+   "sim": 0.569,
+   "credit": 0.97,
+   "fuse": 0.388
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 1068,
+  "completion_tokens": 983,
+  "total_tokens": 2051
+ },
+ "reason": "answer_credit=0.989≥0.75：直接作答",
+ "citations": [
+  "proj-ember/ember-rules.structured#~0",
+  "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2"
+ ]
+}

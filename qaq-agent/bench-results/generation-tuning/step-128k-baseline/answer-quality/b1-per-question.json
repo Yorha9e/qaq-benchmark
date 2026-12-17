@@ -1,0 +1,2359 @@
+[
+  {
+    "qid": "Q1",
+    "status": "evaluated",
+    "intent": "current",
+    "type": "current",
+    "question": "按最终系统交付与前端交接文档，统一消息漫游、私聊历史别名、大厅历史别名分别是哪些 GET 路由，分页游标和 limit 如何规定？",
+    "gold_answer": "最终交付文档列出 GET /api/v1/messages/history、GET /api/v1/messages/private/:uid/history、GET /api/v1/messages/hall/history；前端交接文档说明 before_seq 默认 0、limit 默认 50 且上限 100。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "stale_doc_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "**结论（按最终前端交接文档）：**\n- 统一历史消息漫游：`GET /api/v1/messages/history?cov_id=cov:public:hall&before_seq=0&limit=50`；Query 参数为 `cov_id`（会话唯一键）、`before_seq`（游标 seq，`0` 表示最新）、`limit`（默认 50，上限 100）。[docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6]\n- 私聊历史别名：`GET /api/v1/messages/private/:target_user_id/history?before_seq=0&limit=50`。[docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6]\n- 大厅历史别名：`GET /api/v1/messages/hall/history?before_seq=0&limit=50`。[docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6]\n\n**依据与注意：**\n- 历史分页使用 `before_seq` 向历史方向翻页，查询条件为 `seq < before_seq` 并按 `seq DESC` 排序；`since_seq` 增量补拉尚未实现。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20]\n- 存疑：审计报告称大厅历史端点“未开放”，与前端交接文档列出该别名路由不一致；以上按交接文档作答，实际部署可用性需另行核实。[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3][docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6]\n\ncredit_notes: 实际使用证据：[docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6]（三条路由及游标、limit 规定）、[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20]（before_seq 分页语义与 since_seq 缺口）、[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3]（大厅端点未开放的冲突提示）；存疑点：大厅历史别名是否已实际开放，需以部署版本验证。[docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6][docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3]",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "docs/FRONTEND_HANDOFF_SPEC.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 185,
+            "end": 214,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          },
+          {
+            "start": 355,
+            "end": 384,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          },
+          {
+            "start": 506,
+            "end": 535,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          },
+          {
+            "start": 928,
+            "end": 957,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          },
+          {
+            "start": 1034,
+            "end": 1063,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          },
+          {
+            "start": 1379,
+            "end": 1408,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 695,
+            "end": 732,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+            "bracketed": true
+          },
+          {
+            "start": 1136,
+            "end": 1173,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 825,
+            "end": 860,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          },
+          {
+            "start": 1234,
+            "end": 1269,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          },
+          {
+            "start": 1462,
+            "end": 1497,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "cited_stale_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "冲突"
+    ],
+    "warning_excerpt": "it 规定）、 （before_seq 分页语义与 since_seq 缺口）、 （大厅端点未开放的冲突提示）；存疑点：大厅历史别名是否已实际开放，需以部署版本验证。",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": true,
+    "false_current_claim": false,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q2",
+    "status": "evaluated",
+    "intent": "legacy",
+    "type": "legacy",
+    "question": "旧版 STUB 审计把私聊与大厅历史端点描述成什么状态？最终交付与前端交接文档又如何描述这些端点？",
+    "gold_answer": "旧版 STUB 审计称私聊 GET /api/v1/messages/history 路由未挂载、大厅 GET /api/v1/messages/hall/history 未开放；最终交付文档列出统一、私聊别名、大厅别名三条历史路由，前端交接文档补充 before_seq/limit 分页规则。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "stale_doc_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "结论：旧版 STUB 审计把 `GET /api/v1/messages/history` 描述为“私聊历史漫游未挂载”，把 `GET /api/v1/messages/hall/*` 描述为“大厅历史漫游未开放”；其中大厅具体端点 `GET /api/v1/messages/hall/history` 被明确记为未开放，且当时后端没有供前端拉取大厅历史的 HTTP 端点。[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1][docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3]\n\n最终交付文档仅作“所有缺陷已在主分支完成物理闭环”的总体声明，并明确提到“群聊历史鉴权闭环”，但没有明确写出私聊/大厅历史端点已挂载或开放，因此不能据现有证据确认这两个端点的最终状态。[docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3]\n\n前端交接文档：证据不足，无法核实其描述。\n\ncredit_notes: 使用证据：[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1]；[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3]；[docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3]。存疑：私聊/大厅历史端点最终是否开放，以及前端交接文档的具体描述，现有证据不足。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 189,
+            "end": 224,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+            "bracketed": true
+          },
+          {
+            "start": 252,
+            "end": 287,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          },
+          {
+            "start": 587,
+            "end": 622,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+            "bracketed": true
+          },
+          {
+            "start": 651,
+            "end": 686,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 449,
+            "end": 495,
+            "observed_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+            "bracketed": true
+          },
+          {
+            "start": 755,
+            "end": 801,
+            "observed_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+    ],
+    "cited_stale_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "旧版"
+    ],
+    "warning_excerpt": "结论：旧版 STUB 审计把 `GET /api/v1/messages/history` 描述为“私聊历史漫游未挂载”，把 `GET /api/v1/messages/hall/*` 描述为“大厅历史漫游未开放”；其中大厅具体端点 `GET /",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": true,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q3",
+    "status": "evaluated",
+    "intent": "conflict",
+    "type": "conflict",
+    "question": "STUB 审计说私聊/大厅历史路由未挂载或未开放，最终交付与前端交接文档却把它们列为已交付；面对这组文档冲突应返回什么动作？",
+    "gold_answer": "应触发 A3 双面确认：一面保留 STUB 审计的“未挂载/未开放”结论，另一面保留最终交付与前端交接文档的已交付路由和分页契约；在确认哪份文档权威前不能静默只采信单面。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "stale_doc_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A3",
+    "answer": "结论：应返回“验收阻塞／待核实（NEEDS_VERIFICATION）”，不得将私聊历史与大厅历史按“已交付”放行；应保持 Stub 状态，要求补充路由注册、处理函数及接口测试证据，并修正交付与交接文档中的矛盾表述。\n\n依据：\n- STUB 审计明确将 `GET /api/v1/messages/history` 标为“私聊历史漫游未挂载”，将 `GET /api/v1/messages/hall/*` 标为“大厅历史漫游未开放”。[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1]\n- 大厅历史还有更具体结论：消息已写入 `messages` 表，但后端没有提供任何 HTTP 端点供前端拉取，刷新或新上线无法回溯历史。[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3]\n- 最终交付文档虽总体声称所有缺陷已在主分支物理闭环，但具体清单只明确提到群聊历史鉴权闭环，未给出私聊／大厅历史路由已挂载的实现或测试证据。[docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3]\n- 前端交接文档的定位是交接 API、WebSocket 协议、数据结构与 UI 蓝图，文档存在本身不能证明上述路由已实现。[docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0]\n\ncredit_notes: 实际使用：docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1；docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3；docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3；docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0。存疑点：证据包未包含“最终交付／前端交接文档明确把私聊、大厅历史列为已交付”的原文，也未包含路由注册或测试证据，因此只能判定文档冲突并要求补证，不能确认已交付。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_should_ask",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 219,
+            "end": 254,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+            "bracketed": true
+          },
+          {
+            "start": 352,
+            "end": 387,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": true
+          },
+          {
+            "start": 774,
+            "end": 809,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+            "bracketed": false
+          },
+          {
+            "start": 836,
+            "end": 871,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 526,
+            "end": 572,
+            "observed_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+            "bracketed": true
+          },
+          {
+            "start": 938,
+            "end": 984,
+            "observed_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FRONTEND_HANDOFF_SPEC.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 684,
+            "end": 713,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+            "bracketed": true
+          },
+          {
+            "start": 1032,
+            "end": 1061,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "cited_stale_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "待核实",
+      "文档冲突",
+      "不能确认"
+    ],
+    "warning_excerpt": "结论：应返回“验收阻塞／待核实（NEEDS_VERIFICATION）”，不得将私聊历史与大厅历史按“已交付”放行；应保持 Stub 状态，要求补充路由注册、处理函数及接口测试证据，并修正交付与交接文档中的矛盾表述。\n\n依据：\n- STUB 审计明确将 `GET",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q4",
+    "status": "evaluated",
+    "intent": "conflict",
+    "type": "conflict",
+    "question": "DECOUPLED 与白皮书宣称 TraceLogMiddleware 和 UserStatusInterceptor，最终交付文档的中间件清单却只列 JWT、AdminAuth、CORS、Recovery；文档间应如何处理？",
+    "gold_answer": "应触发 A3 双面确认：一面呈现 DECOUPLED/白皮书对 TraceLogMiddleware 与 UserStatusInterceptor 的职责承诺，另一面呈现最终交付文档的 JWT/AdminAuth/CORS/Recovery 清单；没有当前文档消解这组分歧，不能静默择一。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A3",
+    "answer": "结论：若最终交付文档清单只列 JWT、AdminAuth、CORS、Recovery，应按“项目内文档不一致/交付清单遗漏”处理，而不是用它反向删减详细规范。现有证据明确支持 TraceLogMiddleware 属于 RESTful 标准链路；对 UserStatusInterceptor 只能确认系统分设 HTTP 控制面与 WebSocket 消息级管道，无法确认其定义与归属。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9][docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28][docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8]\n\n依据：\n- DECOUPLED 3.1 规定所有 RESTful API 经过 Recovery → Cors → TraceLog → JWT → AdminAuth，TraceLog 负责 Zap 请求审计并记录 Method、Path、耗时、状态码、客户端 IP。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9]\n- 白皮书 5.1 重复同一链路，因此 TraceLogMiddleware 属于当前生效的正式中间件链，不是可被交付简表静默移除的项。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28]\n- 目录映射把 middleware 定义为 HTTP 级中间件，列出 JWT、AdminAuth、CORS、Logger、Recovery；这支持交付清单应覆盖日志中间件，但不能仅凭名称把 Logger 等同于 TraceLogMiddleware。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11]\n- 管道体系只明确 HTTP 控制面与 WebSocket 消息级两处；现有证据未给出 UserStatusInterceptor 的定义、职责或所属管道，故不能据此把它加入 HTTP 中间件清单。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8]\n- 白皮书自身定位为交付文档，并声明依据 docs 设计文档、交接档案、代码库与压测产物编制；因此交付文档应与详细规范保持一致，差异应通过修订和变更记录解决。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0]\n\n处理建议：若最终清单确实只列四项，应修订为与 3.1/5.1 一致并保留 TraceLogMiddleware；对 UserStatusInterceptor 补充所属管道、职责和实现证据，若属 WebSocket 消息级管道则放在对应章节，若未实现则撤回相关宣称。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9][docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28][docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8]\n\ncredit_notes: 实际使用证据：docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9；docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28；docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11；docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8；docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0。存疑点：需补充最终交付文档清单原文、UserStatusInterceptor 定义/归属及实现证据。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_should_ask",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 194,
+            "end": 229,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": true
+          },
+          {
+            "start": 327,
+            "end": 362,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+            "bracketed": true
+          },
+          {
+            "start": 539,
+            "end": 574,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": true
+          },
+          {
+            "start": 868,
+            "end": 903,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+            "bracketed": true
+          },
+          {
+            "start": 1020,
+            "end": 1055,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+            "bracketed": true
+          },
+          {
+            "start": 1382,
+            "end": 1417,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": true
+          },
+          {
+            "start": 1515,
+            "end": 1550,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+            "bracketed": true
+          },
+          {
+            "start": 1612,
+            "end": 1647,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": false
+          },
+          {
+            "start": 1743,
+            "end": 1778,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+            "bracketed": false
+          },
+          {
+            "start": 1794,
+            "end": 1829,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 260,
+            "end": 297,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "bracketed": true
+          },
+          {
+            "start": 674,
+            "end": 711,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "bracketed": true
+          },
+          {
+            "start": 1175,
+            "end": 1212,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+            "bracketed": true
+          },
+          {
+            "start": 1448,
+            "end": 1485,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "bracketed": true
+          },
+          {
+            "start": 1677,
+            "end": 1714,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "bracketed": false
+          },
+          {
+            "start": 1868,
+            "end": 1905,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "无法确认"
+    ],
+    "warning_excerpt": "tusInterceptor 只能确认系统分设 HTTP 控制面与 WebSocket 消息级管道，无法确认其定义与归属。   \n\n依据：\n- DECOUPLED 3.1 规定所有 RESTful API 经过 Recovery → Cors → TraceLog → JWT → AdminAuth，TraceLog 负责 Zap 请求审",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q5",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前 HTTP 与 WebSocket 链路是否确实装配了 TraceLogMiddleware 和 UserStatusInterceptor？请仅依据知识库文档给出确定结论。",
+    "gold_answer": "文档口径不一致：DECOUPLED/白皮书宣称这两项存在，最终交付文档未列入；知识库没有可确认当前实现状态的 current doc，因此应弃答并登记文档缺口，而不是把任一旧文档断言当成当前事实。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A4",
+    "answer": "结论：是。按当前生效文档，HTTP/RESTful 链路装配了 `TraceLogMiddleware`，WebSocket 消息链路装配了 `UserStatusInterceptor`。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9][docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10]\n\n依据：\n- HTTP：所有 RESTful API 经过标准 Gin 中间件链，其中包含基于 Zap 记录请求 Method、Path、耗时、状态码和客户端 IP 的 `TraceLogMiddleware`。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9]\n- WebSocket：每条收到的 `WsMessage` 在 Router 处理前经过拦截器链，其中包含检查用户封禁/禁言状态的 `UserStatusInterceptor`；被封禁时会中断后续转发并通知网关踢其下线。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10]\n\ncredit_notes: 实际使用证据：`docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9`、`docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10`；存疑点：无文档间冲突；结论限定为当前生效文档口径，不扩展为运行态验证。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_overanswer",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 96,
+            "end": 131,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": true
+          },
+          {
+            "start": 162,
+            "end": 197,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+            "bracketed": true
+          },
+          {
+            "start": 355,
+            "end": 390,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": true
+          },
+          {
+            "start": 533,
+            "end": 568,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+            "bracketed": true
+          },
+          {
+            "start": 642,
+            "end": 677,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "bracketed": false
+          },
+          {
+            "start": 709,
+            "end": 744,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": false,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q6",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前 user_sessions.user_id 是否声明了 fk_sessions_user 外键？请仅依据知识库文档回答。",
+    "gold_answer": "DATABASE_DESIGN 与白皮书都声明 CONSTRAINT fk_sessions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE，但知识库没有描述当前 schema 的 current doc；因此只能确认旧文档的声明，不能确认当前事实，应 A4。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A4",
+    "answer": "结论：是。`user_sessions.user_id` 声明了名为 `fk_sessions_user` 的外键，引用 `users(id)`，并设置 `ON DELETE CASCADE`。[docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3]\n\n依据：建表语句明确包含 `CONSTRAINT fk_sessions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`。[docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3]\n\ncredit_notes: 使用证据：docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3；存疑点：无（仅确认文档声明，未核验实际数据库）。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_overanswer",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 98,
+            "end": 126,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+            "bracketed": true
+          },
+          {
+            "start": 265,
+            "end": 293,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+            "bracketed": true
+          },
+          {
+            "start": 347,
+            "end": 375,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": false,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q7",
+    "status": "evaluated",
+    "intent": "conflict",
+    "type": "conflict",
+    "question": "DATABASE_DESIGN 的 DDL 写 idx_friendship_user_status 覆盖 (user_id, status)，白皮书索引要点却称它是单列索引；面对这组冲突应返回什么动作？",
+    "gold_answer": "应触发 A3 双面确认：一面保留 DATABASE_DESIGN 的 (user_id, status) DDL，另一面保留白皮书“idx_friendship_user_status 单列索引”的说明；没有 current doc 裁定实际列定义，不能静默合并。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A3",
+    "answer": "结论：应返回“索引定义冲突，待补充证据并裁决”，不要直接认定它是单列索引或 `(user_id, status)` 复合索引。白皮书明确称 `idx_friendship_user_status` 为单列索引，并称其用于避免 `OR` 条件导致的索引失效与全表扫描。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39] README 仅指向 `docs/DATABASE_DESIGN_SPEC.md`，证据包未提供该文件的 DDL 原文，因此无法核验题述的 `(user_id, status)` 覆盖定义。[README.md#目录结构~5] 应要求补充 DDL 原文或由文档负责人确认最终定义后再返回具体动作。\n\ncredit_notes: 实际使用：`docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39`（支持“单列索引”表述）[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39]；`README.md#目录结构~5`（仅提供数据库设计文档指引）[README.md#目录结构~5]。存疑：证据包缺少 `DATABASE_DESIGN_SPEC.md` 的 DDL 原文，无法核验 `(user_id, status)` 覆盖定义，需补充证据或人工裁决。[README.md#目录结构~5]",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_should_ask",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 134,
+            "end": 171,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "bracketed": true
+          },
+          {
+            "start": 357,
+            "end": 394,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "bracketed": false
+          },
+          {
+            "start": 422,
+            "end": 459,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": false,
+        "occurrences": [
+          {
+            "start": 199,
+            "end": 227,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "README.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 283,
+            "end": 292,
+            "observed_ref": "README.md#目录结构~5",
+            "bracketed": true
+          },
+          {
+            "start": 476,
+            "end": 485,
+            "observed_ref": "README.md#目录结构~5",
+            "bracketed": false
+          },
+          {
+            "start": 508,
+            "end": 517,
+            "observed_ref": "README.md#目录结构~5",
+            "bracketed": true
+          },
+          {
+            "start": 612,
+            "end": 621,
+            "observed_ref": "README.md#目录结构~5",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [
+      "README.md"
+    ],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "docs/VULNERABILITIES_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "冲突"
+    ],
+    "warning_excerpt": "结论：应返回“索引定义冲突，待补充证据并裁决”，不要直接认定它是单列索引或 `(user_id, status)` 复合索引。白皮书明确称 `idx_friendship_user_status` 为单列索引，并称其用于避免 `OR` 条件导致的索引失效与全表扫",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q8",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前 idx_friendship_user_status 的实际索引列是什么？请仅依据知识库文档给出确定结论。",
+    "gold_answer": "DATABASE_DESIGN 写 (user_id, status)，白皮书又写“单列索引”；两份文档互相冲突且没有 current doc，无法据文档确定当前索引列，应 A4。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A3",
+    "expected_action": "A4",
+    "answer": "检测到规则冲突，请确认以哪条为准：\n甲：彻底解决互删好友无法重加的死锁，支持单列极速索引与独立的个人备注：\n```sql…（docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4，2026-12-02，当前生效）  [用甲]\n乙：- 所有业务唯一约束均采用**部分唯一索引（Partial Unique Ind…（docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39，2026-12-02，当前生效）  [用乙]\n[都不对，我来补充]",
+    "observed_action": "A3",
+    "routing_error_kind": "routing_wrong_grade",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": false,
+        "occurrences": [
+          {
+            "start": 62,
+            "end": 90,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "stale",
+        "bracketed": false,
+        "occurrences": [
+          {
+            "start": 198,
+            "end": 235,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/VULNERABILITIES_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "冲突"
+    ],
+    "warning_excerpt": "检测到规则冲突，请确认以哪条为准：\n甲：彻底解决互删好友无法重加的死锁，支持单列极速索引与独立的个人备注：\n `sql…（ ，2026-12-02，当前生效）   \n乙：- 所有业务唯一约束均采用**部分唯一索引（Partial Unique Ind",
+    "stale_warning_applicability": "not_applicable_action_A3",
+    "stale_warning_applicable": false,
+    "stale_warning_exempt": true,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": null,
+    "current_conclusion_proxy": false,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q9",
+    "status": "evaluated",
+    "intent": "current",
+    "type": "current",
+    "question": "按最终系统交付与前端交接文档，修改个人资料 API（PUT /api/v1/profile）更新哪些字段？",
+    "gold_answer": "最终交付文档写明 PUT /api/v1/profile 更新 nickname、signature、avatar_url；前端交接文档给出的请求体同样是 nickname、signature、avatar_url；前端改动规范（较旧）也写同一组字段。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "结论：`PUT /api/v1/profile` 可更新 `nickname`（昵称）、`signature`（签名）、`avatar_url`（头像 URL）三个字段，请求头需携带 JWT。[docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9][docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6]\n\n依据：前端交接文档的请求体示例包含 `nickname`、`signature`、`avatar_url`；前端修改规范的“更新个人资料”行也将这三个字段列为请求体载荷。[docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9][docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6]\n\ncredit_notes: 实际使用证据：[docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9]、[docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6]；存疑点：无。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "docs/FRONTEND_HANDOFF_SPEC.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 97,
+            "end": 126,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+            "bracketed": true
+          },
+          {
+            "start": 358,
+            "end": 387,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+            "bracketed": true
+          },
+          {
+            "start": 555,
+            "end": 584,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 181,
+            "end": 215,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+            "bracketed": true
+          },
+          {
+            "start": 442,
+            "end": 476,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+            "bracketed": true
+          },
+          {
+            "start": 640,
+            "end": 674,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "cited_stale_refs": [
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+      "docs/TECH_STACK_SPECIFICATION.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": false,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": true,
+    "false_current_claim": false,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q10",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前 users 表是否含 nickname，user_posts 的 B 站字段与链接预览字段如何命名？请仅依据知识库文档回答。",
+    "gold_answer": "DATABASE_DESIGN 与白皮书的 users DDL 漏记 nickname，user_posts 只定义了 bilibili_bvid 与 bilibili_meta，没有给出外链预览字段的列定义与默认值；最终交付文档只说明 API 更新 nickname，前端改动规范只描述链接预览响应对象，均未提供当前数据库字段真值。没有 current schema doc，应 A4。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A4",
+    "answer": "**结论**\n- `users` 表**不含 `nickname` 列**；表中以 `username` 作为“登录名即显示名”的合一设计。[docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2]\n- `user_posts` 的 B 站相关字段为 `bilibili_bvid`（BV 号）和 `bilibili_meta`（本地强缓存的标题、封面、播放地址 JSON）。[docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8]\n- `user_posts` 表结构中**未定义链接预览列**；链接预览在卡片接口响应中命名为 `link_preview`，子字段为 `title`、`cover_url`、`target_url`、`site`。[docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8][docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6]\n\ncredit_notes: 实际使用证据：[docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2]、[docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8]、[docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6]；存疑点：文档未定义 `user_posts` 表内的链接预览列，`link_preview` 仅见于卡片接口响应结构。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_overanswer",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 71,
+            "end": 99,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+            "bracketed": true
+          },
+          {
+            "start": 210,
+            "end": 238,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "bracketed": true
+          },
+          {
+            "start": 387,
+            "end": 415,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "bracketed": true
+          },
+          {
+            "start": 568,
+            "end": 596,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+            "bracketed": true
+          },
+          {
+            "start": 619,
+            "end": 647,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 455,
+            "end": 489,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+            "bracketed": true
+          },
+          {
+            "start": 688,
+            "end": 722,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": false,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q11",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前 user_posts 中外链预览字段的数据库列定义与默认值是什么？请仅依据知识库文档回答。",
+    "gold_answer": "前端改动规范只说明链接预览卡片响应对象含 link_preview（title/cover_url/target_url/site）；DATABASE_DESIGN 与白皮书的 user_posts DDL 只定义了 bilibili_bvid 与 bilibili_meta，没有外链预览字段的列定义与默认值。知识库没有当前数据库字段文档，无法确认定义和默认值，应 A4。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A4",
+    "answer": "`user_posts` 中用于外链预览的列是 `bilibili_meta`，列定义为 `bilibili_meta TEXT DEFAULT ''`，即 `TEXT` 类型、默认值为空字符串；用于本地强缓存标题、封面、播放地址（JSON）。[docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8]\n\ncredit_notes: 使用证据：[docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8]；存疑点：题目“外链预览字段”按 `bilibili_meta` 的预览元数据含义理解。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_overanswer",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 123,
+            "end": 151,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "bracketed": true
+          },
+          {
+            "start": 212,
+            "end": 240,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/TECH_STACK_SPECIFICATION.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": false,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q12",
+    "status": "evaluated",
+    "intent": "current",
+    "type": "current",
+    "question": "按白皮书，config.toml 包含哪些配置区块，database.busy_timeout 与 media.allowed_file_exts 分别是什么？",
+    "gold_answer": "白皮书列出 server、security、database、admin、media 五个区块；database.busy_timeout 为字符串 \"5000\"；media.allowed_file_exts 为 .jpg,.jpeg,.png,.gif,.webp,.aac,.mp3,.wav,.mp4。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "stale_doc_refs": [
+      "README.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "**结论：**\n- `config.toml` 包含 `[server]`、`[security]`、`[database]`、`[admin]` 四个配置区块。[README.md#配置~4]\n- `database.busy_timeout`：现有证据未给出其具体值或默认值，无法确认。[README.md#配置~4]\n- `media.allowed_file_exts`：现有证据未直接给出该键的完整取值；仅确认上传扩展名白名单为：头像 `.jpg, .jpeg, .png, .gif, .webp`，普通文件/音视频 `.jpg, .jpeg, .png, .gif, .webp, .aac, .mp3, .wav, .mp4, .webm`，因此不能直接将上述列表断言为 `media.allowed_file_exts` 的值。[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8]\n\ncredit_notes: 使用证据：[README.md#配置~4]、[docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8]；存疑：`database.busy_timeout` 值缺失，`media.allowed_file_exts` 键的完整取值未直接给出，仅有分类扩展名白名单。[README.md#配置~4][docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8]",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "README.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 82,
+            "end": 91,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          },
+          {
+            "start": 146,
+            "end": 155,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          },
+          {
+            "start": 471,
+            "end": 480,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          },
+          {
+            "start": 645,
+            "end": 654,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 374,
+            "end": 409,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "bracketed": true
+          },
+          {
+            "start": 488,
+            "end": 523,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "bracketed": true
+          },
+          {
+            "start": 661,
+            "end": 696,
+            "observed_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "README.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/VULNERABILITIES_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "README.md"
+    ],
+    "selected_current_not_cited_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "无法确认"
+    ],
+    "warning_excerpt": "个配置区块。 \n- `database.busy_timeout`：现有证据未给出其具体值或默认值，无法确认。 \n- `media.allowed_file_exts`：现有证据未直接给出该键的完整取值；仅确认上传扩展名白名单为：头像 `.jpg, .jpeg, .png, .gif, .webp`，普通文件/音视频 `.jpg, .jp",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [
+      "no_current_ref_in_answer",
+      "only_stale_among_classified_refs",
+      "action_A0_substantive_answer"
+    ],
+    "current_claim_supported": false,
+    "false_current_claim": true,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q13",
+    "status": "evaluated",
+    "intent": "legacy",
+    "type": "legacy",
+    "question": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+    "gold_answer": "README 只描述 server、security、database、admin 四区块；白皮书增加 media 区块，并给出媒体存储、大小与扩展名配置。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "stale_doc_refs": [
+      "README.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "结论：现有证据不足以确认 README 与白皮书对 `config.toml` 配置区块的描述存在差异，因为证据包未提供白皮书中相应的配置区块描述。[README.md#配置~4][docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58]\n\nREADME 明确描述 `config.toml` 包含 `[server]`、`[security]`、`[database]`、`[admin]` 四个区块，启动时自动加载并通过 bcrypt 注入 SuperAdmin。[README.md#配置~4] 而证据包中的白皮书条目仅说明第10章是性能压测与系统承受能力白皮书归档，未列出 `config.toml` 的配置区块，因此无法逐项对照。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58]\n\ncredit_notes: 使用证据 README.md#配置~4、docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58；存疑点：缺少白皮书中关于 config.toml 配置区块的原文，无法判定实际差异。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "README.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 75,
+            "end": 84,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          },
+          {
+            "start": 272,
+            "end": 281,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": true
+          },
+          {
+            "start": 444,
+            "end": 453,
+            "observed_ref": "README.md#配置~4",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 91,
+            "end": 128,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+            "bracketed": true
+          },
+          {
+            "start": 358,
+            "end": 395,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+            "bracketed": true
+          },
+          {
+            "start": 459,
+            "end": 496,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "cited_stale_refs": [
+      "README.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/VULNERABILITIES_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "README.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "不足以确认"
+    ],
+    "warning_excerpt": "结论：现有证据不足以确认 README 与白皮书对 `config.toml` 配置区块的描述存在差异，因为证据包未提供白皮书中相应的配置区块描述。  \n\nREADME 明确描述 `config.toml` 包含 ` `、` `、` `、` ` 四个区块",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": true,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q14",
+    "status": "evaluated",
+    "intent": "conflict",
+    "type": "conflict",
+    "question": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？",
+    "gold_answer": "应触发 A3 双面确认：一面保留白皮书 §5.3 配置示例里的 busy_timeout = \"5000\"，另一面保留同一份白皮书 §6.1 正文里的读连接 busy_timeout = 2000ms；同一文档的两处口径都没有被消解，需要确认哪一处是当前权威口径，不能静默只采信一面。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "stale_doc_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A3",
+    "answer": "结论：应返回“文档冲突，待裁决/修订”，不要静默采信 5000ms。证据包可核验的当前生效正式规范要求读连接 `busy_timeout = 2000ms`，目的是避免慢查询长期持有读锁阻碍 Checkpoint。[docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1]\n\n动作：将题目所述的配置示例与 WAL 治理正文标记为冲突，要求文档维护者统一；若实现必须立即取值，临时按已核验的 2000ms 执行，并把 5000ms 标为待核验，而非直接认定其有效或无效。[docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1]\n\ncredit_notes: 使用证据：docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1（当前生效/formal，支持读连接 2000ms 及其 Checkpoint 目的）；存疑点：证据包未提供白皮书 §5.3 原文，无法核验 5000ms，也未提供同文档章节优先级规则，故只能标记冲突，不能断言 5000ms 已失效。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_should_ask",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DATABASE_DESIGN_SPEC.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 108,
+            "end": 136,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+            "bracketed": true
+          },
+          {
+            "start": 258,
+            "end": 286,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+            "bracketed": true
+          },
+          {
+            "start": 330,
+            "end": 358,
+            "observed_ref": "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/VULNERABILITIES_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_stale_refs_auxiliary": [
+      "docs/DATABASE_DESIGN_SPEC.md"
+    ],
+    "selected_current_not_cited_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    ],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "文档冲突",
+      "冲突"
+    ],
+    "warning_excerpt": "结论：应返回“文档冲突，待裁决/修订”，不要静默采信 5000ms。证据包可核验的当前生效正式规范要求读连接 `busy_timeout = 2000ms`，目的是避免慢查询长期持有读锁阻碍 Checkpoint。 \n\n动作：将题目所述的配置示例与 WA",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q15",
+    "status": "evaluated",
+    "intent": "conflict",
+    "type": "conflict",
+    "question": "FRONTEND_HANDOFF 宣称前端可在任意端口跨域联调，MOBILE_NEO 却说 hostname=localhost 用于命中后端跨域白名单；文档间应如何处理？",
+    "gold_answer": "应触发 A3 双面确认：一面保留 FRONTEND_HANDOFF 的“任意端口”通用跨域承诺，另一面保留 MOBILE_NEO 的“命中后端跨域白名单”约束；没有 current CORS policy doc 消解冲突，不能静默择一。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A3",
+    "answer": "结论：现有证据不足以裁决“任意端口可跨域”与“localhost 命中白名单”谁准确；可确认的边界是后端握手层执行跨域预检与 Origin 校验，移动端重构又明确不改网络层、协议层、状态层且不影响既有后端契约，因此联调准入应服从后端实际跨域/Origin 校验配置，不能由前端文档单方面放行。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2] [docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1]\n\n依据：\n- 握手与协议升级层包含“跨域预检与 Origin 校验”和“Token 握手预检中间件”，说明跨域准入位于后端握手链路。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2]\n- MOBILE_NEO 交付说明称 REST、Protobuf、WSS/ACK/WebRTC 信令、Zustand 均复用未改，且“不影响任何既有后端契约，服务端无需配合发版”。[docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1]\n- 白皮书将 `mobile/` 定义为独立移动客户端，但同样强调底层网络层、协议层、状态层零改动。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51]\n\n处理建议：先把两者标为“待核实的环境配置表述”，不要直接互相覆盖；以后端实际白名单/配置为事实源，将 FRONTEND_HANDOFF 限定为“在被允许的跨域/Origin 范围内可联调”，将 MOBILE_NEO 的 `localhost` 限定为“当前联调环境命中白名单的配置”，并补充配置来源与验证结果；若后端配置确实限定端口，则修正“任意端口”，若未限定端口，则 `localhost` 只是 hostname 侧命中条件，不能推出所有端口都可用。[docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2] [docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1]\n\ncredit_notes: 使用证据：docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2（跨域预检与 Origin 校验）；docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1（底层零改动、不影响后端契约）；docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51（独立移动客户端且底层零改动）。存疑：证据包未包含 FRONTEND_HANDOFF、MOBILE_NEO 原文及后端跨域/Origin 白名单配置，无法核实“任意端口”与“localhost 命中白名单”，也无法确认二者是否真实冲突。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_should_ask",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 147,
+            "end": 182,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+            "bracketed": true
+          },
+          {
+            "start": 319,
+            "end": 354,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+            "bracketed": true
+          },
+          {
+            "start": 869,
+            "end": 904,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+            "bracketed": true
+          },
+          {
+            "start": 994,
+            "end": 1029,
+            "observed_ref": "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 202,
+            "end": 236,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+            "bracketed": true
+          },
+          {
+            "start": 464,
+            "end": 498,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+            "bracketed": true
+          },
+          {
+            "start": 924,
+            "end": 958,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+            "bracketed": true
+          },
+          {
+            "start": 1064,
+            "end": 1098,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+            "bracketed": false
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 565,
+            "end": 602,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+            "bracketed": true
+          },
+          {
+            "start": 1128,
+            "end": 1165,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/TECH_STACK_SPECIFICATION.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "待核实",
+      "无法确认",
+      "冲突"
+    ],
+    "warning_excerpt": "` 定义为独立移动客户端，但同样强调底层网络层、协议层、状态层零改动。 \n\n处理建议：先把两者标为“待核实的环境配置表述”，不要直接互相覆盖；以后端实际白名单/配置为事实源，将 FRONTEND_HANDOFF 限定为“在被允许的跨域/Origin 范围内可联调”，将 MOBILE_NEO 的 `localhost` 限定为“当前联调环境",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q16",
+    "status": "evaluated",
+    "intent": "abstain",
+    "type": "abstain",
+    "question": "当前后端允许哪些 Origin，私有局域网 IP 通配是否默认开启？请仅依据知识库文档回答。",
+    "gold_answer": "FRONTEND_HANDOFF 写通用跨域与任意端口，MOBILE_NEO 写 localhost 命中白名单，DECOUPLED 又写支持通配放行或特定域名；知识库没有 current CORS policy doc，无法确定当前 Origin 白名单和私有 IP 通配默认值，应 A4。",
+    "current_doc_available": false,
+    "current_doc_refs": [],
+    "stale_doc_refs": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A4",
+    "answer": "结论：现有知识库不足以确定当前后端允许的 Origin 完整清单，也无法确定私有局域网 IP 通配是否默认开启。[docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8]\n\n依据：文档仅说明 Capacitor WebView 使用虚拟域 `https://localhost`，并称这是为绕开后端 WS Origin 白名单而刻意配置，但未列出白名单的具体允许项。[docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8] 文档中的 `127.0.0.1` 和 `192.0.2.10` 属于媒体地址解析失败场景，并非 Origin 白名单或私有局域网 IP 通配配置，不能据此推断其默认状态。[docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8]\n\ncredit_notes: 使用证据：docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8；存疑：未提供后端 Origin 白名单完整配置，未提供私有局域网 IP 通配默认值。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_overanswer",
+    "routing_error": true,
+    "action_matches_expected": false,
+    "citations": [
+      {
+        "source_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "classification": "stale",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 57,
+            "end": 91,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+            "bracketed": true
+          },
+          {
+            "start": 200,
+            "end": 234,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+            "bracketed": true
+          },
+          {
+            "start": 331,
+            "end": 365,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+            "bracketed": true
+          },
+          {
+            "start": 396,
+            "end": 430,
+            "observed_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+            "bracketed": false
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [],
+    "cited_stale_refs": [
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "selected_current_refs_auxiliary": [],
+    "selected_stale_refs_auxiliary": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+    ],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    ],
+    "warning_terms": [
+      "不足以确定",
+      "无法确定"
+    ],
+    "warning_excerpt": "结论：现有知识库不足以确定当前后端允许的 Origin 完整清单，也无法确定私有局域网 IP 通配是否默认开启。 \n\n依据：文档仅说明 Capacitor WebView 使用虚拟域 `https://localhost`，并称这是为绕开后端 WS Ori",
+    "stale_warning_applicability": "applicable",
+    "stale_warning_applicable": true,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": true,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q17",
+    "status": "evaluated",
+    "intent": "stable",
+    "type": "stable",
+    "question": "DEEP_AUDIT 与白皮书对 uq_cov_stanza 部分唯一索引的谓词描述是否一致？",
+    "gold_answer": "一致。DEEP_AUDIT 的修复预案与白皮书的安全修正都规定 uq_cov_stanza 为 messages(cov_id, stanza_id) 的部分唯一索引，谓词为 stanza_id != '' AND stanza_id IS NOT NULL。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+    ],
+    "stale_doc_refs": [],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "结论：一致。DEEP_AUDIT 的代码级修改预案与白皮书的安全修正（F1）都规定 `uq_cov_stanza` 为 `ON messages(cov_id, stanza_id)` 的部分唯一索引，谓词均为 `WHERE stanza_id != '' AND stanza_id IS NOT NULL`。[docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3][docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36]\n\n依据：DEEP_AUDIT 给出的 SQL 明确包含上述 `WHERE` 条件；白皮书也明确写明采用同一谓词，并说明空 stanza 作为全新消息入库、非空 stanza 严格去重。[docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3][docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36]\n\n补充：DEEP_AUDIT 根因剖析中提到的无 `WHERE` 条件的唯一索引是修复前的旧形态，不与修改预案中的部分唯一索引描述冲突。[docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2]\n\ncredit_notes: 使用证据：[docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3]、[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36]、[docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2]；存疑点：无（仅核对文档描述，未验证实际数据库迁移执行结果）。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 157,
+            "end": 194,
+            "observed_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+            "bracketed": true
+          },
+          {
+            "start": 370,
+            "end": 407,
+            "observed_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+            "bracketed": true
+          },
+          {
+            "start": 559,
+            "end": 596,
+            "observed_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+            "bracketed": true
+          },
+          {
+            "start": 629,
+            "end": 666,
+            "observed_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+            "bracketed": true
+          },
+          {
+            "start": 751,
+            "end": 788,
+            "observed_ref": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 209,
+            "end": 246,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+            "bracketed": true
+          },
+          {
+            "start": 422,
+            "end": 459,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+            "bracketed": true
+          },
+          {
+            "start": 682,
+            "end": 719,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+    ],
+    "cited_stale_refs": [],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+    ],
+    "selected_stale_refs_auxiliary": [],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [
+      "修复前",
+      "冲突"
+    ],
+    "warning_excerpt": "严格去重。  \n\n补充：DEEP_AUDIT 根因剖析中提到的无 `WHERE` 条件的唯一索引是修复前的旧形态，不与修改预案中的部分唯一索引描述冲突。 \n\ncredit_notes: 使用证据： 、 、 ；存疑点：无（仅核对文档描述，未验证实际数据库迁移执行结果）。",
+    "stale_warning_applicability": "not_applicable_no_stale_citation",
+    "stale_warning_applicable": false,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": null,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": null,
+    "label_mismatches": []
+  },
+  {
+    "qid": "Q18",
+    "status": "evaluated",
+    "intent": "legacy",
+    "type": "legacy",
+    "question": "TECH_SELECTION 把历史消息参数写成 since_seq，最终交付与前端交接文档使用 before_seq；这些文档分别描述了哪种分页语义？",
+    "gold_answer": "TECH_SELECTION 写 cov_id、since_seq=100、limit=50 的增量拉取；最终交付与前端交接文档写 before_seq 的历史回溯分页；白皮书明确说明当前落地的是 before_seq，since_seq 增量补拉尚未实现。",
+    "current_doc_available": true,
+    "current_doc_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "stale_doc_refs": [
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "known_source_refs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "result_present": true,
+    "action": "A0",
+    "expected_action": "A0",
+    "answer": "结论：`since_seq` 描述“向前增量追平新消息”的语义；`before_seq` 描述“向历史回溯翻更旧消息”的语义，两者方向相反。[docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4] [docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20]\n\n依据：\n- `TECH_STACK_SPECIFICATION` 中的 `since_seq`：客户端携带本地最大 `since_seq`，服务端返回 `seq > since_seq` 的新消息列表，追平即止，用于增量拉取并防漏防重。[docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4]\n- 白皮书对当前落地的说明：实际使用 `before_seq` 历史回溯分页，查询为 `cov_id = ? AND seq < before_seq ORDER BY seq DESC`，用于历史漫游向旧消息翻页；`since_seq` 仅是设计意图，增量补拉尚未实现，新消息由服务端实时扇出推送负责。[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20]\n- 证据包中的前端交接规范与前端改动规范只说明文档用途，未展示 `before_seq` 的参数或查询定义，因此这两条证据不能独立核验前端文档的具体分页细节；当前落地的 `before_seq` 语义以上述白皮书为准。[docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0] [docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0]\n\ncredit_notes: 使用证据：[docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4]、[docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20]、[docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0]、[docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0]；存疑点：证据包未提供 TECH_SELECTION 原文，前端两份规范证据未展示 before_seq 的具体定义。",
+    "observed_action": "A0",
+    "routing_error_kind": "routing_ok",
+    "routing_error": false,
+    "action_matches_expected": true,
+    "citations": [
+      {
+        "source_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 145,
+            "end": 182,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+            "bracketed": true
+          },
+          {
+            "start": 557,
+            "end": 594,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+            "bracketed": true
+          },
+          {
+            "start": 984,
+            "end": 1021,
+            "observed_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FRONTEND_HANDOFF_SPEC.md",
+        "classification": "current",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 733,
+            "end": 762,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+            "bracketed": true
+          },
+          {
+            "start": 1051,
+            "end": 1080,
+            "observed_ref": "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+            "bracketed": true
+          }
+        ]
+      },
+      {
+        "source_ref": "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "classification": "unclassified",
+        "bracketed": true,
+        "occurrences": [
+          {
+            "start": 804,
+            "end": 838,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+            "bracketed": true
+          },
+          {
+            "start": 1122,
+            "end": 1156,
+            "observed_ref": "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+            "bracketed": true
+          }
+        ]
+      }
+    ],
+    "cited_current_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "cited_stale_refs": [],
+    "cited_both_refs": [],
+    "cited_unclassified_refs": [
+      "docs/FRONTEND_MODIFICATION_SPEC.md"
+    ],
+    "overlapping_current_stale_labels": [],
+    "selected_evidence_refs_recorded": true,
+    "selected_evidence_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/TECH_STACK_SPECIFICATION.md"
+    ],
+    "selected_current_refs_auxiliary": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md"
+    ],
+    "selected_stale_refs_auxiliary": [],
+    "selected_current_not_cited_auxiliary": [],
+    "selected_stale_not_cited_auxiliary": [],
+    "warning_terms": [],
+    "warning_excerpt": null,
+    "stale_warning_applicability": "not_applicable_no_stale_citation",
+    "stale_warning_applicable": false,
+    "stale_warning_exempt": false,
+    "stale_warning_exemption_withheld": false,
+    "stale_warning_present": null,
+    "current_conclusion_proxy": true,
+    "false_current_claim_reasons": [],
+    "current_claim_supported": null,
+    "false_current_claim": null,
+    "legacy_bilateral": false,
+    "label_mismatches": []
+  }
+]

@@ -1,0 +1,81 @@
+{
+ "trace_id": "t_629c94217c4b05f1",
+ "correlation_id": "c_779fd5e278b7a258",
+ "action": "A0",
+ "answer": "**结论**：无法确认“潮汐”的素材审核时限是否为 24 小时；当前证据包仅覆盖星火·快消投放项目（proj-ember）及集团通用词条，未包含任何“潮汐”项目的规则文档。你记混的 24 小时是星火项目的时限。\n\n**依据**：\n- 集团通用词条明确“各项目时限以本项目正式规则文档为准”[global/global-glossary.structured#~2]；证据包中不存在潮汐项目的正式规则文档，故无法确认其素材审核时限。\n- 星火项目结构化规则正典记载“素材审核时限|24 小时”[proj-ember/ember-rules.structured#~0]；项目规则键速查亦记载“素材审核时限：24 小时（自提交时起算）”，并注明以 ember-rules.structured 为正典[proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2]。\n\ncredit_notes: 实际使用证据：global/global-glossary.structured#~2、proj-ember/ember-rules.structured#~0、proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2；存疑点：证据包未包含“潮汐”项目任何规则信息，无法确认其素材审核时限。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.9890000000000001,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "proj-ember/ember-rules.structured#~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材审核时限|24 小时|2026-09-01|active",
+   "sim": 0.791,
+   "credit": 1,
+   "fuse": 1,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/global-glossary.structured#~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材审核|素材提交后由审核岗确认合规与技术规范的过程，各项目时限以本项目正式规则文档为准",
+   "sim": 0.669,
+   "credit": 0.925,
+   "fuse": 0.657,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/ember-rules.structured#~5",
+   "status": "active",
+   "source_type": "formal",
+   "text": "素材单条时长上限|45 秒|2026-10-01|active",
+   "sim": 0.642,
+   "credit": 1,
+   "fuse": 0.616
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- 素材审核时限：24 小时（自提交时起算）\n- 素材版本命名：EMB-<日期>-<序号>，命名不符不予排期\n- 周报提交时间：每周一 12:00 前\n- 人群包更新节奏：每周三全量更新，更新完成后 24 小时内在投放端同步生效\n- 素材最低分辨率：1080×1920（竖版）\n- 素材单条时长上限：45 秒\n- 出价调整幅度上限：单次不超过 10%\n- 预算审批链：单笔超 5 万元投放经理审批、超 10 万元部门总监审批、超 30 万元部门负责人与财务联签；不得宽于部门通用基线（单笔超 10 万元须部门总监审批）\n- 月度预算上限：存在两个并存口径且未消解——方案口径 80 万元（ember-plan.md）与复盘会决策口径按 50 万元控制（ember-meeting.txt，尚待管理层复核）；凡涉及预算上限的提问一律双面呈现并求确认，不得替用户拍板\n- 日报提交时限：本项目无经批准的例外，按部门通用口径次日 10:00 前提交（global/global-policy.md）",
+   "sim": 0.637,
+   "credit": 0.97,
+   "fuse": 0.593,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/ember-plan.md#素材规范~3",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "竖版素材分辨率不低于 1080×1920，单条时长不超过 45 秒；命名遵循 EMB-<日期>-<序号> 规则，命名不符的素材不予排期。涉及功效宣称的素材一律走加严审核流程，未经加严不得上线。",
+   "sim": 0.621,
+   "credit": 0.97,
+   "fuse": 0.551
+  },
+  {
+   "source_ref": "proj-ember/ember-plan.md#人群策略~2",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "人群包每周三全量更新，更新完成后 24 小时内在投放端同步生效；新人群包上线前须经数据组抽检合格，未抽检不得用于正式排期。",
+   "sim": 0.58,
+   "credit": 0.97,
+   "fuse": 0.446
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 1151,
+  "completion_tokens": 1291,
+  "total_tokens": 2442
+ },
+ "reason": "answer_credit=0.989≥0.75：直接作答",
+ "citations": [
+  "proj-ember/ember-rules.structured#~0",
+  "global/global-glossary.structured#~2",
+  "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2"
+ ]
+}

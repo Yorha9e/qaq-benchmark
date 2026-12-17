@@ -1,0 +1,15 @@
+{
+  "schema_version": "qaq-profile-suite-run-v1",
+  "generated_at": "2026-12-05T15:10:25.954892+00:00",
+  "suite_id": "ops-recall-35",
+  "suite_path": "suites\\ops-recall-35.json",
+  "run_dir": "results\\ops-recall-35-2026-12-05T15-10-01Z",
+  "profiles": [
+    "engineering_v1",
+    "product_ops_v1"
+  ],
+  "raw_path": "results\\ops-recall-35-2026-12-05T15-10-01Z\\raw-recall-2026-12-05T15-10-01-167Z\\raw.jsonl",
+  "timeline": "config/timeline-events.auto.jsonl",
+  "relations": "config/relations.auto.jsonl",
+  "top_k": 6
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "qaq-final-r2-turns8-health-v1",
+  "generated_at": "2026-12-05T20:06:21.766169+00:00",
+  "arm": "final-r2-full-turns8",
+  "max_turns": 8,
+  "modes": {
+    "A": {
+      "rows": 205,
+      "errors": 0,
+      "empty_answers": 0,
+      "length_finishes": 0,
+      "bad_rows": [],
+      "out_of_domain_refs": 0,
+      "results_sha256": "c27a52b64679217a6b5374fb330892f643895802affa927281e77c3989e7883f"
+    },
+    "B": {
+      "rows": 205,
+      "errors": 1,
+      "empty_answers": 1,
+      "length_finishes": 0,
+      "bad_rows": [
+        {
+          "qid": "erb_info_not_found_0490",
+          "error": "400: {\"message\":\"you have no active step plan subscription\",\"type\":\"request_params_invalid\"}",
+          "tool_calls": 3,
+          "turns": 3
+        }
+      ],
+      "out_of_domain_refs": 0,
+      "results_sha256": "2c452a2ba1672737ad283313c6e4d82c3b86f2633e058109b9c5426f1de81533"
+    }
+  },
+  "retry": {
+    "arm": "final-r2-full-turns8-retry",
+    "qid": "erb_info_not_found_0490",
+    "mode": "B",
+    "error": "400: {\"message\":\"you have no active step plan subscription\",\"type\":\"request_params_invalid\"}",
+    "classification": "upstream gateway/provider error; gateway and model configuration unchanged"
+  }
+}

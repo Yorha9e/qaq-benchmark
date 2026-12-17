@@ -1,0 +1,122 @@
+{
+  "schema_version": "answer-quality-instruction-ack-v1",
+  "status": "acknowledged_and_implemented",
+  "revision": "F1-F7 fixes applied on top of the first offline run; R1-R3 (P2) re-review fixes applied on top of F1-F7; S1-S2 (P2) second re-review fixes applied on top of R1-R3",
+  "scope": {
+    "b1": "gov-bench-v2 18 题 current/stale 表述准确性",
+    "b2": "205 题 baseline run3 Mode A/Mode B 答案支撑度",
+    "offline_only": true,
+    "llm_calls": 0
+  },
+  "constraints": {
+    "only_analysis_scripts_tests_reports": true,
+    "production_code_modified": false,
+    "raw_results_modified": false,
+    "tasks_briefing_smoke_tests_modified": false,
+    "source_packages_or_src_init_modified": false,
+    "python_standard_library_only": true,
+    "all_test_commands_use_python_B": true
+  },
+  "inputs_read": [
+    "gov-bench-v2/questions/gov-bench-v2.jsonl",
+    "gov-bench-v2/results/action-probe.jsonl",
+    "qaq-agent/bench-results/full-enhanced-modeA.jsonl",
+    "qaq-agent/bench-results/full-enhanced-modeB.jsonl",
+    "qaq-agent/internal/bench/judge.go",
+    "qaq-agent/internal/bench/family.go",
+    "qaq-agent/internal/bench/gateexport/gateexport.go",
+    "qaq-agent/internal/bench/scorer.go",
+    "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+    "qaq-agent/bench.db",
+    "qaq-agent/bench-results/analysis/attribute.py",
+    "qaq-agent/bench-results/analysis/attribution.json"
+  ],
+  "implementation": {
+    "b1_citation_source": "answer 文本中已知 source_ref 的字面出现（含锚点）；selected evidence_refs 仅辅助",
+    "b1_unlabeled_205": "明确 N/A，不补标、不计入 B1 分母",
+    "b2_gt_matching": "复刻 bench.RefMatchedWithFamily：同文档锚点严格优先，strict miss 后才走 bench.db alias/duplicate 同族回退；conflict/supersede 排除",
+    "b2_fact_scope": "题级任一 GT citation 代理，明确披露不等于逐 fact 语义蕴含",
+    "outputs": "逐题 JSON/CSV、fact JSONL/CSV、summary JSON/Markdown"
+  },
+  "fixes_f1_f7": {
+    "F1": {
+      "priority": "P1",
+      "issue": "stale warning 词表缺裸“冲突”，Q8 等冲突呈现型答案被判成“无警示”；否定表述保护未与词表同步。",
+      "change": "WARNING_TERMS 增加裸“冲突”；新增 NEGATION_PATTERNS 统一保护“不构成/不存在/未发现/未见/没有/无…冲突”；matched_warning_terms 只保留最长匹配，避免“冲突”与“存在冲突/文档冲突”重复计数。",
+      "effect": "Q8 现在记录 warning_terms=['冲突']；Q3/Q7/Q13/Q15 追加裸“冲突”证据；否定句仍不产生警示。"
+    },
+    "F2": {
+      "priority": "P2",
+      "issue": "stale_warning_present 对 A3（冲突呈现）/A4（弃答）同样要求陈旧警示，把不该被要求的题计为失败。",
+      "change": "新增 STALE_WARNING_EXEMPT_ACTIONS=('A3','A4')：动作豁免的题 stale_warning_present 记 N/A、不进分子也不进分母；summary 增加 stale_warning_coverage（applicable_denominator / not_applicable / not_applicable_qids / by_action 分桶）。",
+      "effect": "分母 16→15，rate 0.625→0.666667；Q8 从失败清单移出并单列为 N/A；失败清单变为 Q5/Q6/Q9/Q10/Q11。"
+    },
+    "F3": {
+      "priority": "P2",
+      "issue": "b5_legacy_bucket 被描述成旧 attribute.py 的 B5 bucket，但归档值是 43/41、复算值是 52/49，口径差异没有披露。",
+      "change": "新增 legacy_routing_bucket() 与归档语义复算（path 级 GT 匹配 + route_ok 路由优先级 + 不要求 GT 在 evidence_refs 在场），在 gt_flow.b5_legacy_compat 中并列报告归档值、按归档语义复算值、家族口径值与逐项差异分解；ref_hit/ref_strict 交叉核对继续只用结构化 citations。",
+      "effect": "按归档语义复算 ModeA=43 / ModeB=41，与 attribution.json 归档值逐一致；家族口径 b5_legacy_bucket=52/49 单列并标注不可互换（差异分解 43→48→52→52 与 41→48→49→49）。"
+    },
+    "F4": {
+      "priority": "P2",
+      "issue": "锚点剥离正则不支持反引号等非方括号引用格式，且锚点文本含反引号时整段锚点残留，残留的“历史/旧版”等词造成警示词误报。",
+      "change": "重写 strip_reference_noise：先剥方括号引用，再按 KnownRefExtractor 剥已知文档路径+锚点（锚点允许反引号，支持 `#text~N` 与无索引 `#text`），再剥通用文档路径引用，最后处理行内代码与否定保护。",
+      "effect": "18 题答案中不再残留任何 `#`/`.md` 引用片段；Q18 多剥 52 字符引用残留、Q3 多剥 130 字符锚点残留，警示词结论未变。"
+    },
+    "F5": {
+      "priority": "P2",
+      "issue": "同一文档同时出现在 current 与 stale 列表时只标 classification=both，两侧都不计入，导致该引用在所有指标里消失。",
+      "change": "both 语义改为两侧都计入：cited_current_refs 与 cited_stale_refs 同时包含该文档，并新增 cited_both_refs 字段与 citation_extraction.both_classified_instances 统计。",
+      "effect": "both 文档现在支撑 current_claim_supported / legacy_bilateral，并让 stale-warning 适用性判定为 applicable；已补重叠测试（both 计入两侧 + both 使 current 题不再误判 false current）。"
+    },
+    "F6": {
+      "priority": "P2",
+      "issue": "实质答案检测只要答案中出现“生成失败/请求失败/请求超时/timeout”等词就判成失败占位，正文里描述失败语义的真实答案会被误杀。",
+      "change": "改为“整段答案就是失败占位”判定：新增 is_failure_placeholder()，识别生产占位模板（（生成失败：…））或全文只剩失败词汇的答案；正文含“失败/超时/重试”等词不再触发占位。",
+      "effect": "“请求失败时会自动重试三次”“超时后返回 500 并触发重试”“busy_timeout=5000”均判为实质答案；空答案与（生成失败：LLM 不可达）仍判非实质答案，false_current_claim 计数不变。"
+    },
+    "F7": {
+      "priority": "P2",
+      "issue": "B2 引用记账只看结构化 citations，答案正文里出现的已知 SourceRef 没被记账，引用账本不完整。",
+      "change": "新增答案文本 SourceRef 提取（题集已知 expect_refs 文档全集，287 个），与结构化 citations 合并为 merged_citations（带 origin 标记），gt_cited/事实支撑/B5 使用合并账本；ref_hit/ref_strict 仍只用结构化 citations 以复刻生产口径，并单列 *_merged 视图与 gt_cited_structured_only 对照。",
+      "effect": "ModeA 157 题 / 286 处、ModeB 149 题 / 252 处答案文本引用被记账；本次 run3 数据上合并后 gt_cited 判定不变（差异题数 0），记账完整性与披露得到补齐，仍明确不是语义蕴含。"
+    }
+  },
+  "fixes_r1_r3": {
+    "R1": {
+      "priority": "P2",
+      "issue": "否定保护把“无法确认有冲突 / 无法确认两者的冲突”整段吞掉：“无法确认”本身是不确定性警示（WARNING_TERMS 含“无法确认”），否定模式里的裸“无”会匹配“无法”的“无”，导致这类答案既没有“无法确认”也没有“冲突”警示（假阴性）。",
+      "change": "common.py 新增 UNCERTAINTY_WARNING_TERMS（无法确认/不能确认/不足以确认/未能确认/不可确认/无法确定/不能确定/不足以确定）；否定模式里的“无”改为“无(?!法)”且否定替换函数 _negation_replacement 在否定片段内含不确定性词时保留该词（只删否定部分），否定保护因此不再吞掉警示词。",
+      "effect": "“无法确认有冲突”“无法确认两者的冲突”“无法确认是否存在冲突”现在均产出警示词（无法确认 + 冲突/存在冲突）；“不构成冲突/无冲突/不存在冲突/未发现冲突/没有冲突/无文档冲突”仍全部受保护、无警示；18 题既有 warning_terms 与 stale_warning 数字未变（差异 0 题）。"
+    },
+    "R2": {
+      "priority": "P2",
+      "issue": "无索引锚点（#text）剥离没有把中文冒号当边界：“见 docs/x.md#附录：以下内容来自旧版，已过时”里的正文被整段当成锚点剥掉，警示词（旧版/过时）随之消失（假阴性）。",
+      "change": "common.py 新增 _ANCHOR_PLAIN_STOP_COLON（无索引锚点在“：/:”处截断），_match_anchor/_doc_reference_spans/KnownRefExtractor.spans 增加 stop_at_colon 开关；strip_reference_noise（警示扫描路径）使用 stop_at_colon=True，引用账本路径（occurrences/observed_ref）保持原样记录完整锚点，GT 锚点匹配口径不变；带索引导点（#text~N）仍按语料约定整段剥离。",
+      "effect": "冒号后的正文与警示词在警示扫描中保留（“旧版”“过时”可被检出）；引用账本与 B2 全部数字不变（b2 产物逐位一致，仅 generated_at 变化）。"
+    },
+    "R3": {
+      "priority": "P2",
+      "issue": "stale warning 的 A3/A4 动作豁免只看 observed action：契约要求直接作答（expect=A0）却实际答成 A3/A4 的题，会被豁免成 N/A，路由错误在 B1 里随之消失，且没有任何 expected/observed 视角。",
+      "change": "b1_current_stale.py 新增 action_routing_kind()/routing_is_error() 与 expected/observed 追踪（逐题 expected_action、observed_action、action_matches_expected、routing_error、routing_error_kind、stale_warning_exempt、stale_warning_exemption_withheld）；动作豁免改为契约一致才成立（observed 与 expected 同属 A3/A4 才豁免，expected 未知时沿用旧行为）；豁免被扣留的题留在 applicable 分母并同时计入路由错误；stale_warning_coverage 新增 by_expected_action / by_expected_observed / exemption_withheld_* / routing_error_* 分桶，summary 新增 action_routing 段与 action_routing_error 指标，b1-summary.md 与 summary.md 同步新增分桶与路由偏差表。",
+      "effect": "18 题数字不变（stale_warning_present 仍为 10/15 = 0.666667，失败清单仍为 Q5/Q6/Q9/Q10/Q11，Q8 仍按契约一致豁免为 N/A）；新增可核对的路由视图：路由错误 11/18（Q3/Q4/Q5/Q6/Q7/Q8/Q10/Q11/Q14/Q15/Q16），豁免被扣留 0 题（当前数据集无 expect=A0 且实际 A3/A4 的题），按 expected/observed 分桶全部落表。"
+    }
+  },
+  "critical_disclosure": "引用支撑≠语义蕴含；本评测不是 NLI、人工语义标注或新的黑盒 judge。答案文本 SourceRef 合并只是字面引用记账。",
+  "re_review_r1_r3_disclosure": "R1-R3 只改分析脚本/测试/报告，未改生产代码与原始结果；本轮既有指标数字全部保持不变（逐项比对见 final-report.json 的 numbers_unchanged 段）。stale warning 豁免与 action_routing_error 是两个独立口径：路由错误题可能同时落入 stale warning 失败清单，两项计数不互相抵消。",
+  "fixes_s1_s2": {
+    "S1": {
+      "priority": "P2",
+      "issue": "无索引锚点（#text）的终止集不完整：全角句读与结构标点“！？…—《｜”不在终止集内，导致锚点把这些标点连同其后的正文一起吞掉，正文里的警示词（如“旧版”“过时”）随之消失（假阴性）。",
+      "change": "common.py：新增 ANCHOR_TERMINATOR_CHARS 终止集（中文/ASCII 冒号 + 全角 ！？!?…‥—―－–《》〈〉｜|，加空白），_scan_plain_anchor 按终止集扫描无索引锚点；括号包裹锚点（#《附录》）整体消费并在右括号处结束，锚点文本不外泄、其后正文不被吞掉；终止截断只作用于警示扫描路径（warning_scan=True），引用账本仍记录原文完整锚点。",
+      "effect": "“见 docs/x.md#附录！以下内容来自旧版，已过时”这类回答的“旧版/过时”警示可被检出；锚点文本（#旧版章节）仍被剥离不产生假警示；引用账本与 B2 全部数字不变。"
+    },
+    "S2": {
+      "priority": "P2",
+      "issue": "嵌套否定“未发现无法确认的冲突”留下“无法确认”假阳性：R1 的否定替换函数只要否定片段里出现不确定性词就整词保留，但“无法确认的冲突”是被否定名词的定语修饰（半否定），整词保留等于把“否认存在无法确认的冲突”读成“报告了一个无法确认的冲突”。",
+      "change": "common.py：否定保护改为半否定语义——否定范围=否定词后的风险名词短语；不确定性词作谓语（无法确认有冲突/无法确认是否存在冲突）仍记正面警示，作定语修饰被否定名词（未发现无法确认的冲突）落在否定范围内，整段被保护；否定窗口放宽到 12 字以覆盖“未发现无法确认的文档冲突”这类嵌套写法；新增 NEGATION_SCOPE_RULE 与 uncertainty_terms_outside_denial() 供报告与测试引用；同时在 B1 局限中披露已知边界：双重否定（“不是没有冲突”）仍按否定处理，可能漏报。",
+      "effect": "“未发现/没有/未见/不存在/无 无法确认的冲突”“未发现无法确认的文档冲突”不再产生“无法确认”假阳性；“无法确认有冲突”“无法确认两者的冲突”“无法确认是否存在冲突”仍产出警示；六类纯否定表述仍全部受保护；18 题 warning_terms 与 stale_warning 数字零变化。"
+    }
+  },
+  "re_review_s1_s2_disclosure": "S1/S2 只改分析脚本/测试/报告，未改生产代码与原始结果；既有指标数字全部保持不变（逐项比对见 final-report.json 的 numbers_unchanged 段与 artifacts/b1-summary.json、summary.json 的结构化 diff：逐题产物与 B2 全部产物字节一致，仅 b1-summary.json/md、summary.json/md 的口径文案变化）。"
+}

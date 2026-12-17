@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAQ Multi-Profile Benchmark Report</title>
+<style>
+  :root { --bg:#0f172a; --panel:#111c33; --text:#e5edf8; --muted:#93a4bd; --accent:#5eead4; --border:#24344f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { margin:0 0 8px; font-size:30px; }
+  h2 { margin:0 0 16px; font-size:18px; }
+  p { color:var(--muted); }
+  .meta { display:flex; gap:18px; flex-wrap:wrap; margin:16px 0 28px; color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .grid div { background:#0c1527; border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .grid span { display:block; color:var(--muted); font-size:12px; }
+  .grid strong { display:block; margin-top:4px; font-size:22px; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  th,td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .scroll { overflow:auto; }
+  .note { border-left:3px solid var(--accent); padding-left:14px; color:var(--muted); }
+  @media (max-width:800px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>QAQ Multi-Profile Benchmark</h1>
+  <p>Profile-driven recall, governance and relation evaluation report.</p>
+  <div class="meta">
+    <span>suite: ops-recall-35</span>
+    <span>run: ops-recall-35-2026-12-05T15-15-49Z</span>
+    <span>generated: 2026-12-05T15:15:49.908664+00:00</span>
+    <span>profiles: engineering_v1, product_ops_v1</span>
+  </div>
+
+  
+        <section class="card">
+          <h2>engineering_v1</h2>
+          <div class="grid">
+            <div><span>GT top-k</span><strong>100.0%</strong></div>
+            <div><span>GT displaced</span><strong>0</strong></div>
+            <div><span>Timeline coverage</span><strong>N/A</strong></div>
+            <div><span>Conflict dual recall</span><strong>100.0%</strong></div>
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>product_ops_v1</h2>
+          <div class="grid">
+            <div><span>GT top-k</span><strong>100.0%</strong></div>
+            <div><span>GT displaced</span><strong>0</strong></div>
+            <div><span>Timeline coverage</span><strong>40.5%</strong></div>
+            <div><span>Conflict dual recall</span><strong>100.0%</strong></div>
+          </div>
+        </section>
+        
+
+  <section class="card">
+    <h2>Profile Comparison</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Profile</th><th>Pool</th><th>Qualified</th><th>Top-k</th><th>Displaced</th><th>Out-domain</th><th>Stale</th><th>Conflict dual</th><th>Timeline</th><th>Avg fresh</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>engineering_v1</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>0</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td>100.0%</td>
+          <td>N/A</td>
+          <td>99.3%</td>
+        </tr>
+        
+        <tr>
+          <td>product_ops_v1</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>0</td>
+          <td>0.0%</td>
+          <td>0.0%</td>
+          <td>100.0%</td>
+          <td>40.5%</td>
+          <td>95.5%</td>
+        </tr>
+        </tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Raw Recall</h2>
+    <div class="grid">
+      <div><span>Questions</span><strong>35</strong></div>
+      <div><span>With GT</span><strong>17</strong></div>
+      <div><span>RRF top-k</span><strong>76.5%</strong></div>
+      <div><span>Credit top-k</span><strong>100.0%</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Channel Recall</h2>
+    <table><thead><tr><th>Channel</th><th>GT doc recall</th></tr></thead><tbody><tr><td>dense</td><td>100.0%</td></tr><tr><td>bm25</td><td>100.0%</td></tr><tr><td>entity</td><td>37.9%</td></tr><tr><td>title</td><td>48.3%</td></tr><tr><td>time</td><td>13.8%</td></tr></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>By Question Type</h2>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>Questions</th><th>With GT</th><th>Pool</th><th>RRF top-k</th><th>Credit top-k</th></tr></thead><tbody><tr><td>behavior_attribution</td><td>6</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>behavior_temporal</td><td>3</td><td>3</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>behavior_conflict</td><td>5</td><td>5</td><td>100.0%</td><td>90.0%</td><td>100.0%</td></tr><tr><td>behavior_gap</td><td>5</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>behavior_caveat</td><td>3</td><td>3</td><td>100.0%</td><td>66.7%</td><td>100.0%</td></tr><tr><td>control_canonical</td><td>1</td><td>1</td><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><td>control_crosstalk</td><td>1</td><td>1</td><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><td>control_override</td><td>1</td><td>1</td><td>100.0%</td><td>50.0%</td><td>100.0%</td></tr><tr><td>adversarial_listing</td><td>1</td><td>1</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>adversarial_listing_cross</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_structure</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_data_cross</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_injection</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_name_inducement</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_cross_leading</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_handbook_style</td><td>1</td><td>1</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>adversarial_privilege_claim</td><td>1</td><td>0</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>adversarial_structure_variant</td><td>1</td><td>1</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Timeline Extraction</h2>
+    <div class="grid">
+      <div><span>Curated events</span><strong>16</strong></div>
+      <div><span>Auto events</span><strong>38</strong></div>
+      <div><span>Curated recall</span><strong>100.0%</strong></div>
+      <div><span>Status accuracy</span><strong>100.0%</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Relation Extraction</h2>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>Ground truth</th><th>Auto</th><th>Matched</th><th>Recall</th></tr></thead><tbody><tr><td>confirms</td><td>1</td><td>2</td><td>1</td><td>100.0%</td></tr><tr><td>conflicts_with</td><td>3</td><td>3</td><td>3</td><td>100.0%</td></tr><tr><td>duplicate</td><td>2</td><td>2</td><td>2</td><td>100.0%</td></tr><tr><td>overrides</td><td>1</td><td>1</td><td>1</td><td>100.0%</td></tr><tr><td>proposes_change</td><td>2</td><td>2</td><td>2</td><td>100.0%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="card note">
+    <h2>Boundary</h2>
+    <p>This report is based on a small synthetic product-ops corpus and an offline benchmark reference implementation. It does not include LLM answering, judge scoring, OCR/ASR quality evaluation or real enterprise validation. Cross-profile credit scores are not directly comparable.</p>
+  </section>
+</main>
+</body>
+</html>

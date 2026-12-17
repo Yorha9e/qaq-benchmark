@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeB",
+  "concurrency": 1,
+  "config": "/opt/qaq/config.toml",
+  "expect": "",
+  "finished_at": "2026-12-06T09:55:21Z",
+  "mode": "full",
+  "n": 8,
+  "order": "grouped",
+  "origin": "",
+  "out": "/data/bench-results/minimal-loop-20261206T095354Z.jsonl",
+  "run_id": "minimal-loop-20261206T095354Z",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://qaqd:8096",
+  "set": "/opt/qaq/bench-questions.jsonl",
+  "split": "",
+  "started_at": "2026-12-06T09:53:54Z",
+  "temperature": 0
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-12-05T15:00:42Z",
+  "profiles": [
+    {
+      "id": "engineering_v1",
+      "file": "engineering_v1.toml",
+      "kind": "governance",
+      "status": "active",
+      "description": "Legacy-compatible engineering document governance profile.",
+      "tags": ["engineering", "git", "default"],
+      "suites": ["ops-recall-35"]
+    },
+    {
+      "id": "product_ops_v1",
+      "file": "product_ops_v1.toml",
+      "kind": "governance",
+      "status": "active",
+      "description": "Product and operations knowledge governance profile based on business events.",
+      "tags": ["product", "operations", "meeting", "timeline"],
+      "suites": ["ops-recall-35"]
+    },
+    {
+      "id": "product_ops_no_timeline",
+      "file": "product_ops_no_timeline.toml",
+      "kind": "ablation",
+      "status": "ablation",
+      "description": "Product and operations profile without business timeline credit.",
+      "tags": ["product", "operations", "ablation"],
+      "suites": ["ops-recall-35"]
+    },
+    {
+      "id": "product_ops_no_status_mapping",
+      "file": "product_ops_no_status_mapping.toml",
+      "kind": "ablation",
+      "status": "ablation",
+      "description": "Product and operations profile without source-status mapping.",
+      "tags": ["product", "operations", "ablation"],
+      "suites": ["ops-recall-35"]
+    }
+  ]
+}

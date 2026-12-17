@@ -1,0 +1,54 @@
+{
+  "schema_version": "fb-bench-v2-instruction-ack-v1",
+  "task": "反馈场景 benchmark 审查修复（code-critic P1=3 / P2=4）",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "date": "2026-12-02",
+  "status": "completed",
+  "acknowledgements": [
+    "已阅读 BUILD-CONTRACT-FEEDBACK-SHADOW.md、internal/feedback/{scenario,scenario_expect,projection,gate,replay,types,canonical}.go、cmd/qaq-gov/feedback_bench.go、bench-supplement/feedback-scenarios/scenarios.jsonl 与 internal/server/feedback.go 的生产解析路径。",
+    "未执行任何 git mutation：工作区本身不是 Git 仓库，未运行任何 git 写命令。",
+    "未覆盖已发布结果：bench-results/feedback-shadow-regression/scenarios/ 与 evidence-replay.* 保持原时间戳；新产物只写 scenarios-v2/ 新目录。",
+    "已发布的 v1 场景集 bench-supplement/feedback-scenarios/scenarios.jsonl 未修改（保证既有已发布结果仍可复现）；新场景集写在 scenarios-v2.jsonl。",
+    "目标解析语义已提取为共享 resolver（internal/feedback/resolve.go），生产 server 与 benchmark 调用同一函数，场景不再可能与生产分叉。",
+    "所有场景与报告均声明 synthetic=true、applied_to_runtime=false；runner 不读题集真值、不调用 LLM、不打开 runtime SQLite。",
+    "根目录既有 instruction_ack.json 未修改；本文件是本次修复的独立增量确认产物。"
+  ],
+  "modified_files": [
+    "internal/feedback/resolve.go",
+    "internal/feedback/scenario.go",
+    "internal/feedback/scenario_expect.go",
+    "internal/feedback/scenario_v2_test.go",
+    "internal/feedback/scenario_test.go",
+    "internal/feedback/replay.go",
+    "internal/feedback/gate.go",
+    "internal/feedback/types.go",
+    "internal/feedback/feedback_test.go",
+    "internal/server/feedback.go",
+    "internal/server/feedback_resolve_test.go",
+    "bench-supplement/feedback-scenarios/scenarios-v2.jsonl",
+    "BUILD-CONTRACT-FEEDBACK-SHADOW.md"
+  ],
+  "scenario_count": 36,
+  "v1_scenario_count": 16,
+  "new_scenario_count": 20,
+  "fix_ids": ["F1", "F2", "F3", "F4", "F5", "F6", "F7"],
+  "verification": {
+    "gofmt": "PASS",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./...",
+    "go_vet": "PASS: go vet ./...",
+    "race": "PASS: go test -count=1 -race ./internal/feedback/... ./internal/server/... ./cmd/qaq-gov/...",
+    "benchmark_run_1": "PASS: 36/36",
+    "benchmark_run_2": "PASS: 36/36",
+    "determinism": "PASS: JSON 与 MD 除 generated_at 外逐字一致（sha256 相同）"
+  },
+  "not_run": [
+    "205 题全量 LLM / gov-bench-v2 live / baseline 全量回归",
+    "真实 runtime API/服务端端到端 demo",
+    "SQLite reopen/并发 benchmark（纯内存 runner 无持久化写入）"
+  ],
+  "notes": [
+    "internal/bench/gov_probe.go 的 CRLF 行尾导致 gofmt -l 报它未格式化：这是既有状态且不在本任务范围，本次未触碰。",
+    "internal/bench/gateexport 在本任务期间被同一工作区的另一会话改动（22:25-22:26），期间出现过与本任务无关的瞬时失败；最终 go test -count=1 ./... 全绿。"
+  ]
+}

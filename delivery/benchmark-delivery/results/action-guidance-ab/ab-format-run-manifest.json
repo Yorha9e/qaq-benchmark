@@ -1,0 +1,98 @@
+{
+  "schema_version": "pi-query-bench-run-v2",
+  "generated_at": "2026-12-06T03:08:23.158Z",
+  "model": {
+    "id": "step-5-preview",
+    "name": "step-5-preview",
+    "api": "openai-completions",
+    "provider": "qaq-step",
+    "baseUrl": "http://127.0.0.1:51142/compat/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 131072,
+    "thinkingLevelMap": {
+      "max": "max"
+    },
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsReasoningEffort": true,
+      "supportsStore": false,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  "runner_options": {
+    "questions": "<QAQ_RESULTS>/bench-results/action-guidance-ab/questions-24-runtime.jsonl",
+    "out": "<QAQ_RESULTS>/bench-results/action-guidance-ab",
+    "server": "http://127.0.0.1:8096",
+    "token": "bench-token",
+    "base-url": "http://127.0.0.1:51142/compat/v1",
+    "model": "step-5-preview",
+    "effort": "max",
+    "temperature": "0",
+    "max-tokens": "131072",
+    "context-window": "1000000",
+    "max-tool-calls": "3",
+    "max-turns": "8",
+    "mode": "B",
+    "raw": "false",
+    "force": true,
+    "qids": "",
+    "limit": "0",
+    "prompt-profile": "combo",
+    "retrieval-policy": "multi-domain",
+    "arm-name": "ab-format",
+    "action-mode": "emit",
+    "guidance-file": ""
+  },
+  "runner_files_sha256": {
+    "run-bench.mjs": "f7220bcb77ea099c13bf3cbdbb464fd62b3eee5f8ae1a952dff1765d6aec2ef1",
+    "query-tool.mjs": "b189bcb1eff28c306f05f853693a67c9940d537873a993e13eea6799f8b7d7c2"
+  },
+  "questions_path": "E:\\QAQ\\bench-results\\action-guidance-ab\\questions-24-runtime.jsonl",
+  "questions_sha256": "8cb5f801f2297f75a7baca4f390f61c0e81baedcbc7f3fab1c99fa7ed4cfded3",
+  "guidance_file": null,
+  "guidance_file_sha256": null,
+  "selected_qids": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "erb_basic_0031",
+    "erb_conflicting_info_0429",
+    "erb_high_level_0478",
+    "erb_info_not_found_0490",
+    "sup_001",
+    "sup_007"
+  ],
+  "modes": [
+    "B"
+  ],
+  "rows": {
+    "A": 0,
+    "B": 24
+  }
+}

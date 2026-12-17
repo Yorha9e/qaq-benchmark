@@ -1,0 +1,23 @@
+{
+  "schema_version": "gov-shadow-diff-v1",
+  "status": "ok",
+  "compared": 15,
+  "diff_count": 0,
+  "diff": [],
+  "projection": [
+    "qid",
+    "baseline",
+    "claims_mode",
+    "action",
+    "a2_subtype",
+    "answer",
+    "answer_credit",
+    "citations",
+    "evidence_refs",
+    "signals",
+    "metrics",
+    "double_sided",
+    "error",
+    "finish_reason"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "Replace": {
+    "<QAQ_ROOT>/qaq-agent/internal/bench/gov_bench_v1_export_test.go": "<QAQ_ROOT>/gov-bench-v1/tools/gov_bench_v1_export_test.go"
+  }
+}

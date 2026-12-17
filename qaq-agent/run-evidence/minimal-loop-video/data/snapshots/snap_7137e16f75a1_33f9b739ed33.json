@@ -1,0 +1,164 @@
+{
+  "project_id": "fireflies",
+  "token_hash": "7137e16f75a1",
+  "query_hash": "33f9b739ed33",
+  "ts": 1796547819996,
+  "hits": [
+    {
+      "chunk_id": "c_809ef49bc2a5e258e3c1f797",
+      "entry_ids": [
+        "e_809ef49bc2a5e258e3c1f797"
+      ],
+      "text": "核心模块单元测试覆盖率不得低于 80%，合并前须全绿。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#测试门槛~5",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.01639344262295082,
+        "qualified": false
+      },
+      "sim": 0.40546632770059177
+    },
+    {
+      "chunk_id": "c_e3aa5b77230df8beb196ffe7",
+      "entry_ids": [
+        "e_e3aa5b77230df8beb196ffe7"
+      ],
+      "text": "代码合并前须至少两人评审，Approver 不得为作者本人，评审意见 24 小时内处理完毕。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#代码评审~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.016129032258064516,
+        "qualified": false
+      },
+      "sim": 0.4045651513990728
+    },
+    {
+      "chunk_id": "c_fb483f8d61e59c4ddb31acc8",
+      "entry_ids": [
+        "e_fb483f8d61e59c4ddb31acc8"
+      ],
+      "text": "第三方依赖升级须经安全扫描，禁止未经评审直接升级大版本。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#依赖升级~4",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015873015873015872,
+        "qualified": false
+      },
+      "sim": 0.4029742154477288
+    },
+    {
+      "chunk_id": "c_7e73ecba240773130738a839",
+      "entry_ids": [
+        "e_7e73ecba240773130738a839"
+      ],
+      "text": "密钥统一走密钥管理服务签发，禁止硬编码在代码仓库或配置文件中。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#密钥管理~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015625,
+        "qualified": false
+      },
+      "sim": 0.35356091667911743
+    },
+    {
+      "chunk_id": "c_b04b80654eaeea7d4963843a",
+      "entry_ids": [
+        "e_b04b80654eaeea7d4963843a"
+      ],
+      "text": "生产告警须在 15 分钟内响应，值班表按周轮换，交接需留书面记录。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#值班响应~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015384615384615385,
+        "qualified": false
+      },
+      "sim": 0.33679871347079127
+    },
+    {
+      "chunk_id": "c_fafd2282b28eb8e7ff4d6fa5",
+      "entry_ids": [
+        "e_fafd2282b28eb8e7ff4d6fa5"
+      ],
+      "text": "服务日志默认保留 30 天，超期自动清理并压缩转冷存储。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#日志保留~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015151515151515152,
+        "qualified": false
+      },
+      "sim": 0.2799276850754988
+    }
+  ]
+}

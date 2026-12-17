@@ -1,0 +1,198 @@
+{
+ "enhanced-modeA": {
+  "traces": 205,
+  "incomplete": 0,
+  "negative_dropped": 0,
+  "stages": {
+   "route_attribution": {
+    "n": 205,
+    "min": 0,
+    "p50": 0,
+    "p95": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "retrieve": {
+    "n": 205,
+    "min": 393,
+    "p50": 508,
+    "p95": 601,
+    "max": 657,
+    "mean": 511.9
+   },
+   "trigger": {
+    "n": 205,
+    "min": 0,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.0
+   },
+   "generate": {
+    "n": 194,
+    "min": 3392,
+    "p50": 14439,
+    "p95": 46487,
+    "max": 55698,
+    "mean": 18412.8
+   },
+   "wrapup": {
+    "n": 194,
+    "min": 0,
+    "p50": 1,
+    "p95": 3,
+    "max": 7121,
+    "mean": 40.6
+   },
+   "total": {
+    "n": 205,
+    "min": 437,
+    "p50": 14449,
+    "p95": 47032,
+    "max": 56322,
+    "mean": 17975.2
+   }
+  }
+ },
+ "enhanced-modeB": {
+  "traces": 205,
+  "incomplete": 0,
+  "negative_dropped": 0,
+  "stages": {
+   "route_attribution": {
+    "n": 205,
+    "min": 0,
+    "p50": 1,
+    "p95": 6668,
+    "max": 14287,
+    "mean": 1003.5
+   },
+   "retrieve": {
+    "n": 173,
+    "min": 329,
+    "p50": 494,
+    "p95": 1457,
+    "max": 2412,
+    "mean": 656.3
+   },
+   "trigger": {
+    "n": 205,
+    "min": 0,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.0
+   },
+   "generate": {
+    "n": 163,
+    "min": 3286,
+    "p50": 12775,
+    "p95": 37674,
+    "max": 56765,
+    "mean": 16066.4
+   },
+   "wrapup": {
+    "n": 163,
+    "min": 0,
+    "p50": 0,
+    "p95": 3,
+    "max": 4,
+    "mean": 0.4
+   },
+   "total": {
+    "n": 205,
+    "min": 424,
+    "p50": 11078,
+    "p95": 37902,
+    "max": 60540,
+    "mean": 14625.2
+   }
+  }
+ },
+ "naive-rag": {
+  "traces": 205,
+  "incomplete": 0,
+  "negative_dropped": 0,
+  "stages": {
+   "route_attribution": {
+    "n": 0
+   },
+   "retrieve": {
+    "n": 205,
+    "min": 396,
+    "p50": 517,
+    "p95": 603,
+    "max": 712,
+    "mean": 520.7
+   },
+   "trigger": {
+    "n": 0
+   },
+   "generate": {
+    "n": 200,
+    "min": 1632,
+    "p50": 13153,
+    "p95": 47543,
+    "max": 59414,
+    "mean": 17738.6
+   },
+   "wrapup": {
+    "n": 200,
+    "min": 0,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.0
+   },
+   "total": {
+    "n": 205,
+    "min": 2187,
+    "p50": 13842,
+    "p95": 53996,
+    "max": 60579,
+    "mean": 19290.2
+   }
+  }
+ },
+ "bare-llm": {
+  "traces": 205,
+  "incomplete": 0,
+  "negative_dropped": 0,
+  "stages": {
+   "route_attribution": {
+    "n": 0
+   },
+   "retrieve": {
+    "n": 0
+   },
+   "trigger": {
+    "n": 0
+   },
+   "generate": {
+    "n": 204,
+    "min": 1538,
+    "p50": 6807,
+    "p95": 36688,
+    "max": 74510,
+    "mean": 11661.6
+   },
+   "wrapup": {
+    "n": 204,
+    "min": 0,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.0
+   },
+   "total": {
+    "n": 205,
+    "min": 1538,
+    "p50": 6807,
+    "p95": 36688,
+    "max": 74510,
+    "mean": 11660.8
+   }
+  }
+ },
+ "generated_at": "2026-11-30T17:05:02"
+}

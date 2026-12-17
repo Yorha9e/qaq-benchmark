@@ -1,0 +1,28 @@
+{
+  "schema_version": "gov-bench-v2-overlay-check-v1",
+  "generated_at": "2026-12-02T05:06:05Z",
+  "overlay": "<QAQ_ROOT>/gov-bench-v2\\tools\\gov-bench-overlay.json",
+  "qaq_agent": "<QAQ_ROOT>/qaq-agent",
+  "overlay_targets": [
+    "internal\\bench\\gov_bench_v2_export_test.go",
+    "internal\\bench\\gov_bench_v2_slots_test.go"
+  ],
+  "steps": [
+    {
+      "step": "build",
+      "cmd": "go build -overlay=<QAQ_ROOT>/gov-bench-v2\\tools\\gov-bench-overlay.json ./...",
+      "exit": 0
+    },
+    {
+      "step": "vet",
+      "cmd": "go vet -overlay=<QAQ_ROOT>/gov-bench-v2\\tools\\gov-bench-overlay.json ./...",
+      "exit": 0
+    },
+    {
+      "step": "test",
+      "cmd": "go test -overlay=<QAQ_ROOT>/gov-bench-v2\\tools\\gov-bench-overlay.json -count=1 -short ./internal/bench/",
+      "exit": 0
+    }
+  ],
+  "ok": true
+}

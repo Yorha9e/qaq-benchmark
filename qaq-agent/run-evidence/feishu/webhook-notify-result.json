@@ -1,0 +1,13 @@
+{
+  "result": {
+    "ok": false,
+    "status_code": 200,
+    "code": 19007,
+    "msg": "Bot Not Enabled",
+    "signed": false,
+    "elapsed_ms": 282,
+    "request_body": "{\"msg_type\":\"interactive\",\"card\":{\"config\":{\"update_multi\":true,\"wide_screen_mode\":true},\"elements\":[{\"tag\":\"div\",\"text\":{\"content\":\"这是一条来自 qaq-feishu 的真实通知卡测试（interactive）。webhook 通知面已接通飞书端点。\",\"tag\":\"lark_md\"}},{\"elements\":[{\"content\":\"QAQ · 自动通知\",\"tag\":\"plain_text\"}],\"tag\":\"note\"}],\"header\":{\"template\":\"turquoise\",\"title\":{\"content\":\"📚 QAQ 飞书 adapter 联调\",\"tag\":\"plain_text\"}}}}"
+  },
+  "signed": false,
+  "webhook_url": "***"
+}

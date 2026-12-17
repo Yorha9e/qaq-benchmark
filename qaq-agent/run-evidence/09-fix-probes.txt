@@ -1,0 +1,47 @@
+QAQ 修复后针对性探针（对抗性审核 F1–F13 实跑，本轮重跑）
+========================================================================
+环境：本机 8095 服务端（真实 bge-m3 embedding）+ 真实 LLM 端点；curl 直打真实端点。
+
+[F1] /v1/resolve 越权（beta 解析 alpha 条目）→ 403，不再泄露正文
+  $ curl -X POST /v1/resolve -H 'Authorization: Bearer dev-token-beta' \
+        -d '{"source_ref":"proj-alpha/alpha-build.md#构建与发布~0"}'
+  HTTP 403
+  {"error":{"code":"forbidden","message":"越权：claims 可见性不满足"}}
+  带摘录同样 403；alpha 解析自己的条目 → HTTP 200 state=resolved。
+
+[F2] /v1/ingest 写权限（任一 token 不得向任意项目注入）→ 403
+  beta → proj-alpha 注入：HTTP 403 forbidden
+  beta → global 注入（global 需显式授权）：HTTP 403 forbidden
+  alpha → 未授权项目 proj-zzz 注入：HTTP 403 forbidden
+  alpha（有 global=true 显式授权）→ global 注入：HTTP 200
+
+[F3] filter 值类型错误 → 400 unsupported_filter（不再静默吞掉）
+  {"project_id":123}        → HTTP 400 unsupported_filter: "project_id" 必须是字符串（收到 数字）
+  {"scope":["global"]}     → HTTP 400 unsupported_filter: "scope" 必须是字符串（收到 数组）
+  {"project_id":null}       → HTTP 400 unsupported_filter: "project_id" 不能为 null
+
+[F4] 4xx 不触发快照降级（只有传输层故障才降级）
+  403 代理 + 存在同问题快照 → {"error":{..."服务端 403 forbidden...}}（degraded=False）
+
+[F7] supersede 后同 ref 新旧并存：resolve 优先 active，旧版摘录 → drifted
+  无摘录 resolve 'proj-alpha/alpha-rules.structured#~1' → state=resolved  text=规则: 缓存 TTL = 15 分钟  v2
+  旧版摘录（10 分钟）                              → state=drifted   text=规则: 缓存 TTL = 10 分钟  v1
+  新版摘录（15 分钟）                              → state=resolved  text=规则: 缓存 TTL = 15 分钟  v2
+  客户端回验已带摘录指纹（引用条目正文前 16 字）：证据 resolve_state=drifted 时不计入 citations。
+
+[F10] retrieve 的 anchor_state 不再恒为 resolved
+  proj-alpha/alpha-rules.structured#~1 v2 active     anchor_state=resolved
+  proj-alpha/alpha-rules.structured#~1 v1 historical anchor_state=drifted   （同 path 生效版摘录指纹不一致）
+  锚点 credit：resolved=1.0 / drifted=0.6 / unknown=0.6（无可比源）
+
+[F12] 同 source_ref 新旧两版不再双计 n/mean（answer_credit 虚高）
+  q8 检索命中 6 条证据但只有 5 个唯一 source_ref → trace: n=5（历史版仅展示、标 ⚠️历史结论）
+  credit：生效版 1.000（计入 n/mean）；历史版 0.715（不计入）
+  answer_credit=0.966 = 0.4*max(1.000)+0.4*mean(0.916)+0.2*min(1,5/3)
+
+[F13] 快照隔离与 TTL
+  快照文件按 sha256(token)[:12]+sha256(项目域|归一化问题)[:12] 分文件（见 08 号证据）
+  服务端不可达 + 同身份同问题 → 降级读快照（degraded=True，fresh 折半 0.940→0.820）
+  服务端不可达 + 换问题    → 明确报错，不拿上一问证据作答
+  服务端不可达 + 换身份    → 明确报错（A 的缓存不会发给 B）
+  快照超 TTL（默认 30 分钟，config [storage].snapshot_ttl_minutes）→ 不再用于降级

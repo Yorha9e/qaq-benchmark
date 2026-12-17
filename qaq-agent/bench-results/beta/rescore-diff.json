@@ -1,0 +1,12 @@
+{
+  "changed_rows": 0,
+  "changes": [],
+  "files": [
+    "bench-results/beta/rescore-input.jsonl"
+  ],
+  "hard_guard_changes": [],
+  "note": "rescore 只重算机判 metrics（ref_hit/ref_subset/ref_strict/machine_ok/double_sided）。归档行不含检索命中（hits/sim/matched_by），因此 diff=0 **不能**证明证据集、answer_credit、citations 或硬护栏输入未变；证据集层面的对照见 gov-metrics 的 qual_gate_comparison。",
+  "rows": 15,
+  "schema_version": "qaq-rescore-diff-v1",
+  "scope": "metrics_only"
+}

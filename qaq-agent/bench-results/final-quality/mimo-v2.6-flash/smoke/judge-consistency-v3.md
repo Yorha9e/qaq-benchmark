@@ -1,0 +1,25 @@
+# Judge consistency
+
+- generated_at: 2026-12-03T09:27:07Z
+- results_sha256: 0f939004a5abee68b1aaccbafab56b2f39fb17c11f169e546174d836067c8417
+- questions_sha256: 65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768
+- config_sha256: 6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08
+- generation_model: mimo-v2.6-flash
+- generation_temperature: 0.0
+- generation_prompt_version: gen-v2
+- judge_model: mimo-v2.6-flash
+- judge_prompt_version: judge-v2
+- judge_prompt_sha256: 63c65e46881f1a5831251b88468dbffad68bbe94703e4565e70e6ccc77b16964
+- judge_temperature: 0.0
+- original_judge_versions: map[judge-v2:2]
+- original_judge_models: map[mimo-v2.6-flash:2]
+- self_judge_risk: true
+- rows: 2
+- comparable_rows: 0
+- uncomparable_rows: 2
+- original_usable: 1
+- repeat_usable: 1
+- fully_consistent: 0 (0.00% of comparable)
+- correct_agreement: 0 (0.00%)
+- verdict_agreement: 0 (0.00%)
+- fact_count_agreement: 0 (0.00%)

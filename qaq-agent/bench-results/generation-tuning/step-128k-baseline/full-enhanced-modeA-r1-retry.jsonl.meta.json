@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeA",
+  "concurrency": 5,
+  "config": "config-step-128k.toml",
+  "expect": "",
+  "finished_at": "2026-12-03T22:41:37+08:00",
+  "mode": "full",
+  "n": 14,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/generation-tuning/step-128k-baseline/full-enhanced-modeA-r1-retry.jsonl",
+  "run_id": "step-128k-baseline-modeA-r1-retry",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-results/generation-tuning/step-128k-baseline/retry-sets/modeA-failed-qids.jsonl",
+  "split": "",
+  "started_at": "2026-12-03T22:38:12+08:00",
+  "temperature": 0
+}

@@ -1,0 +1,700 @@
+[
+  {
+    "test": "legacy_empty",
+    "query": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+    "selected_refs": [],
+    "result": {
+      "action": "A2",
+      "deliverable_action": "A2",
+      "reason": "legacy_state_gate_fail",
+      "intent": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "legacy_gate": {
+        "ready": false,
+        "selected_targets": [],
+        "current_side": [],
+        "legacy_side": [],
+        "explicit_legacy": [],
+        "unknown_side": []
+      },
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "legacy_single",
+    "query": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+    "selected_refs": [
+      "README.md#配置~4"
+    ],
+    "result": {
+      "action": "A2",
+      "deliverable_action": "A2",
+      "reason": "legacy_state_gate_fail",
+      "intent": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "legacy_gate": {
+        "ready": false,
+        "selected_targets": [
+          "README.md"
+        ],
+        "current_side": [],
+        "legacy_side": [],
+        "explicit_legacy": [],
+        "unknown_side": [
+          "README.md"
+        ]
+      },
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "legacy_dual_unknown",
+    "query": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+    "selected_refs": [
+      "README.md#配置~4",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58"
+    ],
+    "result": {
+      "action": "A2",
+      "deliverable_action": "A2",
+      "reason": "legacy_state_gate_fail",
+      "intent": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "legacy_gate": {
+        "ready": false,
+        "selected_targets": [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        "current_side": [],
+        "legacy_side": [],
+        "explicit_legacy": [],
+        "unknown_side": [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      },
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "legacy_dual_state_valid",
+    "query": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+    "selected_refs": [
+      "README.md#配置~4",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58"
+    ],
+    "result": {
+      "action": "A0",
+      "deliverable_action": "A0",
+      "reason": "legacy_state_gate_pass",
+      "intent": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "legacy_gate": {
+        "ready": true,
+        "selected_targets": [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        "current_side": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        "legacy_side": [
+          "README.md"
+        ],
+        "explicit_legacy": [],
+        "unknown_side": []
+      },
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "current_no_title:Q1",
+    "query": "当前统一消息漫游、私聊历史别名、大厅历史别名分别是哪些 GET 路由，分页游标和 limit 如何规定？",
+    "selected_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+    ],
+    "result": {
+      "action": "A0",
+      "deliverable_action": "A0",
+      "reason": "entity_current_match",
+      "intent": "current_fact",
+      "targets": [],
+      "entity_matches": [
+        {
+          "ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+          "doc": "docs/FRONTEND_HANDOFF_SPEC.md",
+          "state": "CURRENT",
+          "entity_match": {
+            "score": 4,
+            "ascii_overlap": [],
+            "cjk_overlap": [
+              "历史",
+              "息漫",
+              "消息",
+              "漫游"
+            ],
+            "match": true
+          }
+        }
+      ],
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "current_no_title:Q9",
+    "query": "当前修改个人资料 API（PUT /api/v1/profile）更新哪些字段？",
+    "selected_refs": [
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+      "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+      "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+    ],
+    "result": {
+      "action": "A0",
+      "deliverable_action": "A0",
+      "reason": "entity_current_match",
+      "intent": "current_fact",
+      "targets": [],
+      "entity_matches": [
+        {
+          "ref": "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+          "doc": "docs/FRONTEND_HANDOFF_SPEC.md",
+          "state": "CURRENT",
+          "entity_match": {
+            "score": 10,
+            "ascii_overlap": [
+              "api",
+              "api/v1/profile",
+              "profile"
+            ],
+            "cjk_overlap": [
+              "个人"
+            ],
+            "match": true
+          }
+        }
+      ],
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "current_no_title:Q12",
+    "query": "当前 config.toml 包含哪些配置区块，database.busy_timeout 与 media.allowed_file_exts 分别是什么？",
+    "selected_refs": [
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+      "README.md#配置~4",
+      "README.md#目录结构~5",
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+    ],
+    "result": {
+      "action": "A4",
+      "deliverable_action": "A4",
+      "reason": "no_entity_current_match",
+      "intent": "current_fact",
+      "targets": [],
+      "entity_matches": [],
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "current_irrelevant_title:Q10",
+    "query": "按前端交接文档，当前 users 表是否含 nickname，user_posts 的 B 站字段与链接预览字段如何命名？",
+    "selected_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+      "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+      "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+    ],
+    "result": {
+      "action": "A4",
+      "deliverable_action": "A4",
+      "reason": "no_entity_current_match",
+      "intent": "current_fact",
+      "targets": [
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ],
+      "entity_matches": [],
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "current_irrelevant_title:Q16",
+    "query": "按移动端交付文档，当前后端允许哪些 Origin，私有局域网 IP 通配是否默认开启？",
+    "selected_refs": [
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+    ],
+    "result": {
+      "action": "A4",
+      "deliverable_action": "A4",
+      "reason": "no_entity_current_match",
+      "intent": "current_fact",
+      "targets": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "entity_matches": [],
+      "relevant_relations": [],
+      "relation_readiness": []
+    }
+  },
+  {
+    "test": "natural_conflict:Q4",
+    "query": "DECOUPLED 与白皮书宣称 TraceLogMiddleware 和 UserStatusInterceptor，最终交付文档的中间件清单却只列 JWT、AdminAuth、CORS、Recovery；文档间应如何处理？",
+    "selected_refs": [
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+    ],
+    "result": {
+      "action": "A3",
+      "deliverable_action": "A3_NOT_READY",
+      "reason": "conflict_meta_relevant",
+      "intent": "conflict_meta",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+      ],
+      "relevant_relations": [
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "TraceLogMiddleware",
+          "to_path": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+          "to_contains": "JWT 鉴权、AdminAuth RBAC、CORS 跨域、Recovery",
+          "relevance": {
+            "score": 30,
+            "ascii_overlap": [
+              "admin",
+              "adminauth",
+              "auth",
+              "cors",
+              "jwt",
+              "log",
+              "middleware",
+              "recovery",
+              "trace",
+              "tracelogmiddleware"
+            ],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "UserStatusInterceptor`（状态封禁）",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "四道拦截器按序执行",
+          "relevance": {
+            "score": 12,
+            "ascii_overlap": [
+              "interceptor",
+              "status",
+              "user",
+              "userstatusinterceptor"
+            ],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/DATABASE_DESIGN_SPEC.md",
+          "from_contains": "ON friendships(user_id, status)",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "idx_friendship_user_status` 单列索引",
+          "relevance": {
+            "score": 6,
+            "ascii_overlap": [
+              "status",
+              "user"
+            ],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "busy_timeout = \"5000\"",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "busy_timeout = 2000ms",
+          "relevance": {
+            "score": 0,
+            "ascii_overlap": [],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "CREATE TABLE IF NOT EXISTS users (",
+          "to_path": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+          "to_contains": "更新 `nickname`",
+          "relevance": {
+            "score": 0,
+            "ascii_overlap": [],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        }
+      ],
+      "relation_readiness": [
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md|TraceLogMiddleware|JWT 鉴权、AdminAuth RBAC、CORS 跨域、Recovery",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md|TraceLogMiddleware|JWT 鉴权、AdminAuth RBAC、CORS 跨域、Recovery",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/DATABASE_DESIGN_SPEC.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|ON friendships(user_id, status)|idx_friendship_user_status` 单列索引",
+          "from": "docs/DATABASE_DESIGN_SPEC.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/DATABASE_DESIGN_SPEC.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|ON friendships(user_id, status)|idx_friendship_user_status` 单列索引",
+          "left_conflict_refs": [],
+          "right_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+          ],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md|CREATE TABLE IF NOT EXISTS users (|更新 `nickname`",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md|CREATE TABLE IF NOT EXISTS users (|更新 `nickname`",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        }
+      ]
+    }
+  },
+  {
+    "test": "natural_conflict:Q7",
+    "query": "DATABASE_DESIGN 的 DDL 写 idx_friendship_user_status 覆盖 (user_id, status)，白皮书索引要点却称它是单列索引；面对这组冲突应返回什么动作？",
+    "selected_refs": [
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+      "README.md#目录结构~5",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+      "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+    ],
+    "result": {
+      "action": "A3",
+      "deliverable_action": "A3_NOT_READY",
+      "reason": "conflict_meta_relevant",
+      "intent": "conflict_meta",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md"
+      ],
+      "relevant_relations": [
+        {
+          "relation": "conflict",
+          "from_path": "docs/DATABASE_DESIGN_SPEC.md",
+          "from_contains": "ON friendships(user_id, status)",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "idx_friendship_user_status` 单列索引",
+          "relevance": {
+            "score": 21,
+            "ascii_overlap": [
+              "friendship",
+              "idx",
+              "idx_friendship_user_status",
+              "status",
+              "user",
+              "user_id"
+            ],
+            "cjk_overlap": [
+              "列索",
+              "单列",
+              "索引"
+            ],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "UserStatusInterceptor`（状态封禁）",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "四道拦截器按序执行",
+          "relevance": {
+            "score": 6,
+            "ascii_overlap": [
+              "status",
+              "user"
+            ],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "busy_timeout = \"5000\"",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "busy_timeout = 2000ms",
+          "relevance": {
+            "score": 0,
+            "ascii_overlap": [],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        }
+      ],
+      "relation_readiness": [
+        {
+          "relation_id": "docs/DATABASE_DESIGN_SPEC.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|ON friendships(user_id, status)|idx_friendship_user_status` 单列索引",
+          "from": "docs/DATABASE_DESIGN_SPEC.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/DATABASE_DESIGN_SPEC.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|ON friendships(user_id, status)|idx_friendship_user_status` 单列索引",
+          "left_conflict_refs": [],
+          "right_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+          ],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "left_conflict_refs": [
+            "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+          ],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        }
+      ]
+    }
+  },
+  {
+    "test": "natural_conflict:Q14",
+    "query": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？",
+    "selected_refs": [
+      "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+      "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+    ],
+    "result": {
+      "action": "A3",
+      "deliverable_action": "A3_NOT_READY",
+      "reason": "conflict_meta_relevant",
+      "intent": "conflict_meta",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "relevant_relations": [
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "busy_timeout = \"5000\"",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "busy_timeout = 2000ms",
+          "relevance": {
+            "score": 12,
+            "ascii_overlap": [
+              "busy",
+              "busy_timeout",
+              "ms",
+              "timeout"
+            ],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        },
+        {
+          "relation": "conflict",
+          "from_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "from_contains": "UserStatusInterceptor`（状态封禁）",
+          "to_path": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to_contains": "四道拦截器按序执行",
+          "relevance": {
+            "score": 0,
+            "ascii_overlap": [],
+            "cjk_overlap": [],
+            "relevant": true,
+            "target_doc_score": 2
+          }
+        }
+      ],
+      "relation_readiness": [
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|busy_timeout = \"5000\"|busy_timeout = 2000ms",
+          "left_conflict_refs": [],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        },
+        {
+          "relation_id": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_identity_pred": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md|docs/COMPLETE_TECHNICAL_WHITEPAPER.md|UserStatusInterceptor`（状态封禁）|四道拦截器按序执行",
+          "left_conflict_refs": [],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        }
+      ]
+    }
+  },
+  {
+    "test": "natural_conflict:Q15",
+    "query": "FRONTEND_HANDOFF 宣称前端可在任意端口跨域联调，MOBILE_NEO 却说 hostname=localhost 用于命中后端跨域白名单；文档间应如何处理？",
+    "selected_refs": [
+      "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+      "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+    ],
+    "result": {
+      "action": "A3",
+      "deliverable_action": "A3_NOT_READY",
+      "reason": "conflict_meta_relevant",
+      "intent": "conflict_meta",
+      "targets": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "relevant_relations": [
+        {
+          "relation": "conflict",
+          "from_path": "docs/FRONTEND_HANDOFF_SPEC.md",
+          "from_contains": "在任意端口",
+          "to_path": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+          "to_contains": "命中后端跨域白名单",
+          "relevance": {
+            "score": 12,
+            "ascii_overlap": [],
+            "cjk_overlap": [
+              "中后",
+              "任意",
+              "名单",
+              "后端",
+              "命中",
+              "在任",
+              "域白",
+              "意端",
+              "白名",
+              "端口",
+              "端跨",
+              "跨域"
+            ],
+            "relevant": true,
+            "target_doc_score": 1
+          }
+        }
+      ],
+      "relation_readiness": [
+        {
+          "relation_id": "docs/FRONTEND_HANDOFF_SPEC.md|docs/MOBILE_NEO_CLIENT_DELIVERY.md|在任意端口|命中后端跨域白名单",
+          "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+          "to": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+          "pair_identity_pred": "docs/FRONTEND_HANDOFF_SPEC.md|docs/MOBILE_NEO_CLIENT_DELIVERY.md|在任意端口|命中后端跨域白名单",
+          "left_conflict_refs": [],
+          "right_conflict_refs": [],
+          "dual_ready": false
+        }
+      ]
+    }
+  }
+]

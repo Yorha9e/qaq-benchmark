@@ -1,0 +1,13 @@
+{
+  "result": {
+    "ok": false,
+    "status_code": 200,
+    "code": 19007,
+    "msg": "Bot Not Enabled",
+    "signed": true,
+    "elapsed_ms": 239,
+    "request_body": "{\"timestamp\":\"1795855098\",\"sign\":\"***\",\"msg_type\":\"interactive\",\"card\":{\"config\":{\"update_multi\":true,\"wide_screen_mode\":true},\"elements\":[{\"tag\":\"div\",\"text\":{\"content\":\"演示带签名的通知卡请求（签名密钥为演示值，非真实密钥；真实密钥由运营方注入 QAQ_FEISHU_WEBHOOK_SECRET）。\",\"tag\":\"lark_md\"}},{\"elements\":[{\"content\":\"QAQ · 自动通知\",\"tag\":\"plain_text\"}],\"tag\":\"note\"}],\"header\":{\"template\":\"carmine\",\"title\":{\"content\":\"🕳️ QAQ 签名请求演示\",\"tag\":\"plain_text\"}}}}"
+  },
+  "signed": true,
+  "webhook_url": "***"
+}

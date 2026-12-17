@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAQ 反馈闭环 — 从用户反馈到回归生效</title>
+<style>
+  :root {
+    --bg:#f7f8fa; --card:#fff; --ink:#1c2330; --muted:#5c6b7f; --line:#dde3ec;
+    --infra:#1a7f5a; --infra-bg:#e6f4ee; --mod:#2563b0; --mod-bg:#e8f0fb;
+    --hard:#b45309; --hard-bg:#fdf1e0; --debt:#b91c1c; --debt-bg:#fdeaea;
+    --future:#6d28d9; --future-bg:#f1eafe;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 32px 60px; background:var(--bg); color:var(--ink);
+         font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin-bottom:18px; font-size:12.5px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 18px; font-size:12px; color:var(--muted); }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:1.5px solid; }
+  .seq { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .row { display:grid; grid-template-columns:150px 1fr 170px; gap:0; border-top:1px solid var(--line); }
+  .row:first-child { border-top:none; }
+  .actor { padding:12px 14px; font-weight:700; font-size:12.5px; background:#fbfcfe; }
+  .msg { padding:12px 14px; font-size:12.3px; border-left:1px solid var(--line); border-right:1px solid var(--line); }
+  .out { padding:12px 14px; font-size:11.5px; color:var(--muted); }
+  .u { border-left:4px solid var(--mod); } .e { border-left:4px solid var(--infra); }
+  .s { border-left:4px solid var(--hard); } .r { border-left:4px solid var(--debt); }
+  .controls { margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .box h2 { font-size:13px; margin:0 0 8px; }
+  .box ul { margin:0; padding-left:18px; color:var(--muted); font-size:11.8px; line-height:1.7; }
+  .note { margin-top:16px; font-size:11.8px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>QAQ 反馈闭环 — 从用户反馈到回归生效</h1>
+<div class="sub">2026-12-02 · PRD v0.1 · scoped 更新 + regression gate + 审计回放</div>
+<div class="legend">
+  <span><span class="dot" style="border-color:var(--mod);background:var(--mod-bg)"></span>用户/反馈入口</span>
+  <span><span class="dot" style="border-color:var(--infra);background:var(--infra-bg)"></span>事件与状态</span>
+  <span><span class="dot" style="border-color:var(--hard);background:var(--hard-bg)"></span>回归门</span>
+  <span><span class="dot" style="border-color:var(--debt);background:var(--debt-bg)"></span>风险控制</span>
+</div>
+
+<div class="seq">
+  <div class="row"><div class="actor u">用户 / 运营</div><div class="msg">👍 / 👎 / 用甲 / 用乙 / 都不对 / gap / correction</div><div class="out">反馈意图 + 可选补充内容</div></div>
+  <div class="row"><div class="actor u">Adapter / UI</div><div class="msg">携带 trace_id、correlation_id、refs、问题上下文提交</div><div class="out">飞书卡片 / CLI / API</div></div>
+  <div class="row"><div class="actor e">Feedback API</div><div class="msg">鉴权、幂等、限流、结构化校验</div><div class="out">拒绝无效/越权/重复请求</div></div>
+  <div class="row"><div class="actor e">Event Chain</div><div class="msg">追加 feedback 事件到哈希链</div><div class="out">event_id / seq / actor / ts</div></div>
+  <div class="row"><div class="actor e">Scope Resolver</div><div class="msg">解析 target_refs、entity_id / fact_key、doc/section 范围</div><div class="out">禁止无差别修改整个来源</div></div>
+  <div class="row"><div class="actor e">State Updater</div><div class="msg">up/confirm → reputation；down → suspect；correction → supersede/conflict；gap → 缺口</div><div class="out">生成新状态版本</div></div>
+  <div class="row"><div class="actor e">Cache / Index</div><div class="msg">失效受影响 doc/section/entity 的缓存与索引</div><div class="out">不做全局重建</div></div>
+  <div class="row"><div class="actor s">Regression Gate</div><div class="msg">运行 205 题 + gov-bench + 反馈场景回归</div><div class="out">GT / 串扰 / 外域 / noise / A0-A4</div></div>
+  <div class="row"><div class="actor s">Decision</div><div class="msg">通过 → 生效；退化 → 保留 shadow、告警、回滚</div><div class="out">beta 开关控制</div></div>
+  <div class="row"><div class="actor e">Audit / Replay</div><div class="msg">记录反馈、状态版本、shadow、回归与生效结果</div><div class="out">可按 trace/doc/entity 回放</div></div>
+</div>
+
+<div class="controls">
+  <div class="box">
+    <h2>防反馈污染</h2>
+    <ul>
+      <li>scope 限制到 doc/section/entity</li>
+      <li>用户/操作者权重</li>
+      <li>限流、去重、衰减</li>
+      <li>版本绑定，旧反馈不扣新版</li>
+      <li>高影响修改人工复核</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>回归护栏</h2>
+    <ul>
+      <li>205 题 baseline 不退化</li>
+      <li>gov-bench 指标可复现</li>
+      <li>串扰、外域、noise 不恶化</li>
+      <li>A0/A3/A4 分列</li>
+      <li>失败自动回滚</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Shadow 边界</h2>
+    <ul>
+      <li>shadow 不改变线上回答</li>
+      <li>自动动作层默认关闭</li>
+      <li>gov fuse=false / λ=0</li>
+      <li>reference 人工标签不进 runtime</li>
+      <li>所有状态可解释、可回滚</li>
+    </ul>
+  </div>
+</div>
+
+<div class="note">反馈闭环不是“用户点赞直接改 Trust”，而是：反馈 → scoped 证据声誉/Liveness → 缓存失效 → regression → 有边界地生效。</div>
+</body>
+</html>

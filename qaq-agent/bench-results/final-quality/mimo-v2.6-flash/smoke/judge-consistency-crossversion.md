@@ -1,0 +1,32 @@
+# Judge consistency
+
+- generated_at: 2026-12-03T09:40:20Z
+- results_sha256: 665be8c623ba7d3016e34aec1198b623907b06c497eecbe0223ffcf6daed7a5b
+- questions_sha256: 65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768
+- config_sha256: 6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08
+- generation_model: mimo-v2.6-flash
+- generation_temperature: 0.0
+- generation_prompt_versions: map[gen-v2:20]
+- judge_model: mimo-v2.6-flash
+- judge_prompt_version: judge-v2
+- judge_prompt_sha256: d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba
+- judge_temperature: 0.0
+- original_judge_versions: map[judge-v1:20]
+- original_judge_models: map[step-5-preview:20]
+- original_judge_prompt_hashes: map[:20]
+- original_judge_errors: map[]
+- repeat_judge_errors: map[]
+- self_judge_risk: true
+- rows: 20
+- comparable_rows: 20
+- uncomparable_rows: 0
+- original_usable: 20
+- repeat_usable: 20
+- fully_consistent: 16 (80.00% of comparable)
+- correct_agreement: 19 (95.00%)
+- verdict_agreement: 18 (90.00%)
+- fact_count_agreement: 20 (100.00%)
+- fact_text_agreement: 0 (0.00%)
+- fact_alignment_fallback_rows: 0
+- zero_fact_extras_discarded_rows: 0
+- verdict_correct_conflict_rows: 0

@@ -1,0 +1,51 @@
+{
+  "schema_version": "gov-bench-v1-instruction-ack-v2",
+  "acknowledged_at": "2026-12-01T15:38:48Z",
+  "instructions": [
+    {
+      "id": "seed",
+      "status": "done",
+      "evidence": "seed/corpus.toml; 19 files; 4 explicit conflict relations; 文件顺序契约 + seed_order_sha256"
+    },
+    {
+      "id": "questions",
+      "status": "done",
+      "evidence": "questions/gov-bench-v1.jsonl; 17 = 7/7/2/1"
+    },
+    {
+      "id": "collect_labels_manifest",
+      "status": "done",
+      "evidence": "manifest/*; labels/*（reference-labels 含 effective_state/stale_gateable；gov-labels 仅 3 条非冲突 STABLE/STALE）；Go loader validation passed"
+    },
+    {
+      "id": "isolated_qaqd",
+      "status": "done",
+      "evidence": "qaqd.toml; 127.0.0.1:8097; gov-bench-token; golang-im only"
+    },
+    {
+      "id": "scans",
+      "status": "done",
+      "evidence": "machine/reference preserve modeB k20 concurrency3 + entry/doc 硬删对照 + alias-family 对照"
+    },
+    {
+      "id": "overlay_export",
+      "status": "done",
+      "evidence": "results/per-question-export.json; 7 arms（含 gated_baseline）；production source unchanged"
+    },
+    {
+      "id": "analysis_report",
+      "status": "done",
+      "evidence": "results/analysis-summary.json; report.md"
+    },
+    {
+      "id": "go_validation",
+      "status": "done",
+      "evidence": "build/test/vet plain=0; overlay compile=0; production source unchanged"
+    },
+    {
+      "id": "handoff",
+      "status": "done",
+      "evidence": "HANDOFF-DATA-ANALYSIS.md"
+    }
+  ]
+}

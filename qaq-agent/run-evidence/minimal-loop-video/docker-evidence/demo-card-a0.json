@@ -1,0 +1,159 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "proj-alpha 的构建命令是 `make build`。[proj-alpha/alpha-build.md#构建与发布~0]\n\ncredit_notes: 使用证据：proj-alpha/alpha-build.md#构建与发布~0；存疑点：无。",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "content": "**引用锚点**: proj-alpha/alpha-build.md#构建与发布~0",
+        "tag": "markdown"
+      },
+      {
+        "content": "**信用面板** | answer_credit **0.952** | 证据 6 条",
+        "tag": "markdown"
+      },
+      {
+        "columns": [
+          {
+            "data_type": "text",
+            "display_name": "引用",
+            "name": "ref",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "状态",
+            "name": "status",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "credit",
+            "name": "credit",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "sim",
+            "name": "sim",
+            "width": "auto"
+          },
+          {
+            "data_type": "text",
+            "display_name": "回验",
+            "name": "resolve",
+            "width": "auto"
+          }
+        ],
+        "page_size": 5,
+        "rows": [
+          {
+            "credit": "0.97",
+            "ref": "…-build.md·构建与发布~0",
+            "resolve": "✓ resolved",
+            "sim": "0.76",
+            "status": "当前生效"
+          },
+          {
+            "credit": "0.97",
+            "ref": "…pha-build.md·发布频率~1",
+            "resolve": "—",
+            "sim": "0.59",
+            "status": "当前生效"
+          },
+          {
+            "credit": "0.91",
+            "ref": "…-alpha/alpha-meeting.txt·~0",
+            "resolve": "—",
+            "sim": "0.56",
+            "status": "当前生效"
+          },
+          {
+            "credit": "0.97",
+            "ref": "…pha-build.md·监控告警~4",
+            "resolve": "—",
+            "sim": "0.54",
+            "status": "当前生效"
+          },
+          {
+            "credit": "0.67",
+            "ref": "…pha-build.md·接口超时~3",
+            "resolve": "—",
+            "sim": "0.55",
+            "status": "当前生效"
+          },
+          {
+            "credit": "0.97",
+            "ref": "…pha-build.md·日志保留~2",
+            "resolve": "—",
+            "sim": "0.48",
+            "status": "当前生效"
+          }
+        ],
+        "tag": "table"
+      },
+      {
+        "content": "\u003cfont color=\"grey\"\u003eQAQ · 答案经引用回验与信用门禁 · trace t_1c97b35a29ed\u003c/font\u003e",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "fb_up",
+              "chat_id": "oc_demo",
+              "corr": "c_c4664afab9b8bf26",
+              "thread_key": "feishu:demo",
+              "trace_id": "t_1c97b35a29ed9a8d"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "👍 有用",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "fb_down",
+              "chat_id": "oc_demo",
+              "corr": "c_c4664afab9b8bf26",
+              "thread_key": "feishu:demo",
+              "trace_id": "t_1c97b35a29ed9a8d"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "👎 待改进",
+          "tag": "plain_text"
+        },
+        "type": "danger"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "green",
+    "title": {
+      "content": "QAQ 最小闭环 ✅ 问答 · proj-alpha",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

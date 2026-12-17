@@ -1,0 +1,82 @@
+{
+  "schema_version": "gen-meta-salience-run-v1",
+  "generated_at": "2026-12-04T18:50:47.200775+00:00",
+  "mode": "modeB",
+  "claims_mode": "modeB",
+  "order": "grouped",
+  "concurrency": 2,
+  "temperature": 0,
+  "max_tokens": 131072,
+  "stream": true,
+  "questions": "<QAQ_ROOT>/qaq-agent\\bench-results\\generation-tuning\\gen-meta-salience\\questions-24.jsonl",
+  "questions_sha256": "6264d0e623ef7ec717c69f671068e8764aa26f8081edb65b0793d6ffcafa9cc9",
+  "sample_manifest": "<QAQ_ROOT>/qaq-agent\\bench-results\\generation-tuning\\gen-meta-salience\\sample-manifest.json",
+  "sample_manifest_sha256": "f90ac2a51ec669ffdfef8c76ef755e0cde6730ba338493b61bbcac2efb2cbcbe",
+  "sample_validation": "passed",
+  "excluded_qids": [
+    "erb_constrained_0403"
+  ],
+  "bench_db": "<QAQ_ROOT>/qaq-agent\\bench.db",
+  "binaries": {
+    "qaq-bench": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bin\\qaq-bench.exe",
+      "sha256": "5506b2eb1b3176bafa25905c5f101ad2e7e48c535fa5efb2dba330cfb9006eea",
+      "rebuilt": true
+    },
+    "qaq-judge-v3": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bin\\qaq-judge-v3.exe",
+      "sha256": "a5f2868c32153362b6009833e4b049fcd38e5aa1c1c97170f4eb1c07d1d15930",
+      "rebuilt": true
+    }
+  },
+  "scripts": {
+    "run_probe.py": "091f76d9717b9dfb0236ec536bc2e7529cebbe1290ad726a1ba2a5d31d084f43",
+    "analyze_probe.py": "4cbf7aa1c81c327db4b1c7ba2981949fb0e859fc2d71f1f300d323a98ec51779"
+  },
+  "runtime_root": "E:\\QAQ\\bench-results\\gen-meta-salience",
+  "arms": {
+    "baseline": {
+      "config": "config-step-128k-sse.toml",
+      "config_sha256": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab",
+      "l4_format": "baseline",
+      "result": "E:\\QAQ\\bench-results\\gen-meta-salience\\baseline-modeB.jsonl",
+      "result_sha256": "71f0a9076f763828e4dc4ca27a9c4b4561cc8c4419eb59e25326678117da934b",
+      "evidence": "E:\\QAQ\\bench-results\\gen-meta-salience\\baseline-modeB.evidence.jsonl",
+      "evidence_sha256": "af157dc8dfd560e39691c48be517202cf7ab0f310e07fbcdbf87578cda6459f2",
+      "judge_v3": "E:\\QAQ\\bench-results\\gen-meta-salience\\baseline-modeB.judge-v3.jsonl",
+      "judge_v3_sha256": "266d7c54cbfba4568643f2c0730785fd0527966b023d6d73e337d69dbd70d976",
+      "expected_no_evidence_rows": 3,
+      "bench_db_sha256": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+      "trace_dir": "E:\\QAQ\\bench-results\\gen-meta-salience\\traces\\gen-meta-baseline-r2-final"
+    },
+    "meta_header": {
+      "config": "config-gen-meta-header.toml",
+      "config_sha256": "4917abf8297f845a8c26f56c9c4f0690f1ac4176566f07408f4f45c48f0263d5",
+      "l4_format": "meta_header",
+      "result": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_header-modeB.jsonl",
+      "result_sha256": "40eec5a6e2d0d5f1c6877bc1b4bc90523241732bfacc2dee2b5a0b78f63f963d",
+      "evidence": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_header-modeB.evidence.jsonl",
+      "evidence_sha256": "af157dc8dfd560e39691c48be517202cf7ab0f310e07fbcdbf87578cda6459f2",
+      "judge_v3": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_header-modeB.judge-v3.jsonl",
+      "judge_v3_sha256": "6493b07b03b22eff2ff795c6ad0052a1a357b4c39f5f49e3f732ce7c04980fe6",
+      "expected_no_evidence_rows": 3,
+      "bench_db_sha256": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+      "trace_dir": "E:\\QAQ\\bench-results\\gen-meta-salience\\traces\\gen-meta-meta_header-r2-final"
+    },
+    "meta_role": {
+      "config": "config-gen-meta-role.toml",
+      "config_sha256": "4d73cf77fc9c9a5bcd3cd1369bb81e07807ab7cb500c45756f048195b8ed59a3",
+      "l4_format": "meta_role",
+      "result": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_role-modeB.jsonl",
+      "result_sha256": "161192bc5a57524a350f8cd6c27d32835d841c93a8f8c0be766e2454d70d89ac",
+      "evidence": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_role-modeB.evidence.jsonl",
+      "evidence_sha256": "af157dc8dfd560e39691c48be517202cf7ab0f310e07fbcdbf87578cda6459f2",
+      "judge_v3": "E:\\QAQ\\bench-results\\gen-meta-salience\\meta_role-modeB.judge-v3.jsonl",
+      "judge_v3_sha256": "a812bf4107e122220d62445ed766dfb424b0775d14a1850ba01ea4f2030e48e9",
+      "expected_no_evidence_rows": 3,
+      "bench_db_sha256": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+      "trace_dir": "E:\\QAQ\\bench-results\\gen-meta-salience\\traces\\gen-meta-meta_role-r2-final"
+    }
+  },
+  "paired_invariants": "passed"
+}

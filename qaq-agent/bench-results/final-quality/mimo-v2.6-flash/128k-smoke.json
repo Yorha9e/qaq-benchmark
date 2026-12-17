@@ -1,0 +1,31 @@
+{
+  "schema_version": "qaq-128k-smoke-v1",
+  "generated_at": "2026-12-03T13:29:47Z",
+  "request": {
+    "model": "mimo-v2.6-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a smoke test. Reply with OK only."
+      },
+      {
+        "role": "user",
+        "content": "Reply OK."
+      }
+    ],
+    "max_tokens": 131072,
+    "temperature": 0
+  },
+  "response_model": "mimo-v2.6-flash",
+  "finish_reason": "stop",
+  "content": "OK",
+  "usage": {
+    "completion_tokens": 13,
+    "prompt_tokens": 25,
+    "total_tokens": 38,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": null
+  }
+}

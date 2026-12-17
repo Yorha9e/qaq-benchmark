@@ -1,0 +1,44 @@
+QAQ 复审修复 R1–R5 实跑证据
+========================================================================
+
+[R1] dedupCredits 槽位写错（同 ref 新版排在 fuse 序非末位）
+  复现（修复前）：fuse 序 [refA(历史版) , refB , refA(生效版)]
+    credits=[0.775 1]        ← 历史版 credit 残留 + refB 槽位被 refA 覆盖
+    n=2 answer_credit=0.888333（错误值）
+  修复后：credits=[1 0.835]   ← 槽位 0=refA 生效版，槽位 1=refB
+    n=2 answer_credit=0.900333（= 0.4*1.0 + 0.4*mean(1.0,0.835) + 0.2*min(1,2/3)）
+  回归用例：internal/pipeline/pipeline_test.go
+    TestDedupCreditsSlotIndex        （槽位索引表直测）
+    TestAssessDedupesInterleavedVersions（交错排序下 n/mean/max/answer_credit + 反向断言旧错值）
+  go test ./internal/pipeline/ -run 'TestDedupCreditsSlotIndex|TestAssessDedupesInterleavedVersions' -v
+    --- PASS: TestDedupCreditsSlotIndex
+    --- PASS: TestAssessDedupesInterleavedVersions
+
+[R2] 错误路径 trace 终结行（不再留孤儿 trace）
+  403 路径（corr-forbid）：
+    turn_start | turn_attribution | turn_error{stage:retrieve, error:服务端 403 forbidden: claims 可见性不满足}
+                  | turn_end{action:"", error:true, tokens:{...}}
+  传输故障路径（corr-degraded2，服务端不可达 + 无对应快照）：
+    turn_start | turn_attribution | turn_error{stage:retrieve, error:retrieve 失败且无可用快照（不拿旧证据顶替）...}
+                  | turn_end{action:"", error:true, tokens:{...}}
+  回归用例：internal/pipeline/pipeline_test.go TestTurnErrorPathWritesTraceEnd
+
+[R3] A1→A0 升级的 citations 语义：只保留最终答案（A0）的引用
+  升级后 result.Citations = upgraded.Citations（= 最终证据集内的引用）
+  A1 轮的引用在 trace 的 supplement_upgrade.a1_citations 字段单独留档
+  回归用例：TestTurnA1UpgradeKeepsCitations 断言 citations ⊆ 最终 evidence
+
+[R4] run-evidence/08-snapshot-and-degraded.txt 文案口径已更正：
+  旧：answer_credit=0.940（在线为 0.940，fresh 折半后降为 0.820）
+  新：answer_credit=0.820（在线 0.940，fresh 折半后 0.820）
+
+[R5] demo-corpus 运行残留与 CLI 路径默认值
+  删除：demo-corpus/threads.db / threads.db-wal / threads.db-shm / demo-corpus/traces/
+  新增：.gitignore（qaq.db、threads.db*、traces/、snapshots/、二进制产物等运行物）
+  CLI -threads 默认值改为用户数据目录（按 config+server 哈希隔离），不再落在仓库/语料目录：
+    %APPDATA%/qaq/<sha256(config|server)[:12]>/threads.db
+  CLI 新增 -trace-dir（默认仍取 config [storage].trace_dir）；trace 目录改为懒创建
+    （ingest/feedback 等不写 trace 的命令不再在当前目录留下空目录）
+  实跑（从 demo-corpus 目录执行 ingest/ask）：
+    demo-corpus/ 目录内容 = corpus.toml + global/ + proj-alpha/ + proj-beta/ + proj-gamma/  ← 无任何运行物
+  回归用例：cmd/qaq/main_test.go TestSubcommandFlagsNoConflict（各子命令 flag 注册不得重名）

@@ -1,0 +1,91 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "检测到规则冲突，请确认以哪条为准：\n甲：报销25日截止（finance/policy.md#expense~b3，2026-01-10，当前生效）\n乙：报销延至月底（finance/faq.md#late~b1，2025-06-01，⚠️历史结论）\n[都不对，我来补充]",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo_chat",
+              "corr": "c_sample",
+              "side": "jia",
+              "thread_key": "feishu:oc_demo_chat",
+              "trace_id": "t_sample00000000"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "用甲",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo_chat",
+              "corr": "c_sample",
+              "side": "yi",
+              "thread_key": "feishu:oc_demo_chat",
+              "trace_id": "t_sample00000000"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "用乙",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a3_pick",
+              "chat_id": "oc_demo_chat",
+              "corr": "c_sample",
+              "side": "neither",
+              "thread_key": "feishu:oc_demo_chat",
+              "trace_id": "t_sample00000000"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "都不对，我来补充",
+          "tag": "plain_text"
+        },
+        "type": "danger"
+      },
+      {
+        "content": "\u003cnote\u003e选择将写入反馈事件（哈希链）· trace=t_sample000000\u003c/note\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "red",
+    "title": {
+      "content": "⚔️ 检测到规则冲突 · proj-alpha",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

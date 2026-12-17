@@ -1,0 +1,116 @@
+{
+  "task": "GV3-01/02",
+  "generated_at": "2026-12-02T13:40:42Z",
+  "status": "completed",
+  "summary": "Implemented offline real-result export to feedback.Metrics with provenance validation, A0..A4 per-class precision/recall, quality and raw confusion matrices, 205/gov-bench-v2 support, and a create-only qaq-bench CLI. Exported both current run3 205 baselines without changing source results.",
+  "modified_files": [
+    "internal/bench/scorer.go",
+    "cmd/qaq-bench/main.go"
+  ],
+  "new_files": [
+    "internal/bench/gateexport/gateexport.go",
+    "internal/bench/gateexport/gateexport_test.go",
+    "cmd/qaq-bench/gate_metrics.go",
+    "cmd/qaq-bench/gate_metrics_test.go",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.json",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.json",
+    "bench-results/gen-v3-entry/instruction_ack.json",
+    "bench-results/gen-v3-entry/final-report.json"
+  ],
+  "cli": {
+    "command": "qaq-bench export-gate-metrics",
+    "flags": [
+      "-results",
+      "-questions",
+      "-family-db",
+      "-arm",
+      "-prompt-version",
+      "-config-hash",
+      "-out",
+      "-synthetic",
+      "-derived-from",
+      "-mutation"
+    ],
+    "stdout": "one JSON line containing {run_meta, metrics, class_report}",
+    "output_file": "indented JSON with the same object; create-only, existing files and input collisions are rejected"
+  },
+  "commands": [
+    "gofmt -w internal/bench/scorer.go internal/bench/gateexport/gateexport.go internal/bench/gateexport/gateexport_test.go cmd/qaq-bench/main.go cmd/qaq-bench/gate_metrics.go cmd/qaq-bench/gate_metrics_test.go",
+    "go build ./...",
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeA.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeA-run3 -prompt-version gen-v2 -config-hash bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b -out bench-results/gen-v3-entry/baseline-modeA.metrics.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeB.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeB-run3 -prompt-version gen-v2 -config-hash bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b -out bench-results/gen-v3-entry/baseline-modeB.metrics.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results <QAQ_ROOT>/gov-bench-v2/results/action-probe.jsonl -questions <QAQ_ROOT>/gov-bench-v2/questions/gov-bench-v2.jsonl -arm gov-action-probe-smoke -prompt-version gen-v2 -config-hash gov-bench-v2-config -out <temporary-smoke-output>"
+  ],
+  "artifacts": [
+    {
+      "path": "bench-results/gen-v3-entry/baseline-modeA.metrics.json",
+      "sha256": "5b74b9f8d213da1f9ec2a3cd769c2cd62c64b3aa6ade493df6654eca8c743a89",
+      "bytes": 7854,
+      "run_id": "full-enhanced-modeA",
+      "source_path": "bench-results/full-enhanced-modeA.jsonl",
+      "synthetic": false,
+      "questions": 205,
+      "rows_dropped": 0,
+      "metrics": {
+        "gt": {"num": 135, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 61, "den": 136},
+        "a0": {"num": 130, "den": 133},
+        "a3": {"num": 4, "den": 25},
+        "a4": {"num": 1, "den": 25},
+        "cross_talk": {"num": 34, "den": 163},
+        "out_domain": {"num": 336, "den": 939},
+        "noise": {"num": 872, "den": 1137},
+        "in_place_unused": {"num": 0, "den": 135}
+      }
+    },
+    {
+      "path": "bench-results/gen-v3-entry/baseline-modeB.metrics.json",
+      "sha256": "b57e65503f9fa6f4b916ecc258390b7239847dbaed56247d32548251dc2957ba",
+      "bytes": 7828,
+      "run_id": "full-enhanced-modeB",
+      "source_path": "bench-results/full-enhanced-modeB.jsonl",
+      "synthetic": false,
+      "questions": 205,
+      "rows_dropped": 0,
+      "metrics": {
+        "gt": {"num": 147, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 73, "den": 137},
+        "a0": {"num": 133, "den": 133},
+        "a3": {"num": 4, "den": 25},
+        "a4": {"num": 2, "den": 25},
+        "cross_talk": {"num": 5, "den": 168},
+        "out_domain": {"num": 14, "den": 999},
+        "noise": {"num": 688, "den": 1004},
+        "in_place_unused": {"num": 4, "den": 147}
+      }
+    }
+  ],
+  "verification": {
+    "gofmt": "PASS",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./...",
+    "go_vet": "PASS: go vet ./...",
+    "gateexport_unit_tests": "PASS: A0/A3/A4 counts, matrix diagonal, family/strict GT, current recall gov/205, synthetic provenance, dropped rows, bench summary metrics, runtime ERR accounting",
+    "cli_unit_tests": "PASS: JSON shape, provenance inference/rejection, synthetic acceptance, create-only output, input collision",
+    "real_205_cli_exports": "PASS: both outputs have 205 used rows, 0 dropped rows, one-line stdout matching the file, and matching A0/A3/A4 matrix diagonals",
+    "real_gov_action_probe_cli_smoke": "PASS: 18 rows, run_id=action-probe from summary provenance, current_recall=12/16 ref-micro, A0=7/7, A3=0/5, A4=0/6; temporary output removed",
+    "source_results_unchanged": "PASS: Mode A/Mode B SHA256 values match pre-export values"
+  },
+  "not_run": [
+    "205 full live LLM regression",
+    "gov-bench-v2 live action-probe rerun",
+    "go test -race ./...",
+    "independent attestation of the historical run3 config contents; config_hash is the current effective config-bench.toml SHA256"
+  ],
+  "risks_and_boundaries": [
+    "Noise is a recomputable non-GT evidence proxy, not gov-bench low-relevance noise; archived Result does not contain norm_sim.",
+    "gov-bench-v2 action-probe rows do not record citations or double_sided, so MachineOK/CrossTalk are 0/0, A3 requires the flag and is 0/5, and InPlaceUnused may overreport unused GT.",
+    "CurrentRecall is deduplicated ref-micro recall over current_doc_refs, matching gov-bench's established 12/16 current-recall metric rather than action-probe-summary.json's separate 9/9 question-any field.",
+    "No git mutation was performed; the working directory is not a git repository.",
+    "No TASKS.md or BRIEFING.md was present in the repository."
+  ]
+}

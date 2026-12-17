@@ -1,0 +1,17 @@
+============ q8 知识更新前后答案对比（supersede） ============
+--- BEFORE (缓存 TTL = 10 分钟) ---
+proj-alpha 的缓存 TTL 是 **10 分钟**。[SourceRef: proj-alpha/alpha-rules.structured#~1]
+
+credit_notes: 实际使用证据：proj-alpha/alpha-rules.structured#~1；存疑点：无。
+--- AFTER (缓存 TTL = 15 分钟，supersede 新版本生效) ---
+proj-alpha 的缓存 TTL 当前为 **15 分钟**。[SourceRef: proj-alpha/alpha-rules.structured#~1]
+
+依据：项目规则中当前生效的配置明确缓存 TTL = 15 分钟 [SourceRef: proj-alpha/alpha-rules.structured#~1]。需注意，同一规则来源存在⚠️历史结论，显示该缓存 TTL 此前曾为 10 分钟 [SourceRef: proj-alpha/alpha-rules.structured#~1]，该历史值已失效，存在时效风险，请以当前生效的 15 分钟为准。
+
+credit_notes: 实际使用证据：proj-alpha/alpha-rules.structured#~1（当前生效，缓存 TTL = 15 分钟）；proj-alpha/alpha-rules.structured#~1（⚠️历史结论，缓存 TTL = 10 分钟，用于提示时效风险）。存疑点：无。
+--- AFTER 证据条目（同 source_ref 新旧两版：仅生效版计入 n/mean） ---
+   proj-alpha/alpha-rules.structured#~1           status=active     credit=1.000 resolve=resolved
+   proj-alpha/alpha-rules.structured#~1           status=historical credit=0.715 resolve=drifted
+--- 引用回验 ---
+   citations=['proj-alpha/alpha-rules.structured#~1']（生效版 resolved；历史版引用→drifted，不计入 citations）
+   answer_credit=0.966（n=5：唯一 source_ref 数；同 ref 双版不双计）

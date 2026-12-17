@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeA",
+  "concurrency": 2,
+  "config": "config-g2-status-grouped.toml",
+  "expect": "",
+  "finished_at": "2026-12-04T12:53:58+08:00",
+  "mode": "full",
+  "n": 6,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/generation-tuning/g2-evidence-order/phase1-status-gov-r2.jsonl",
+  "run_id": "g2-phase1-status-gov-r2",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://127.0.0.1:8098",
+  "set": "bench-results/generation-tuning/g2-evidence-order/g2-phase1-questions-gov.jsonl",
+  "split": "",
+  "started_at": "2026-12-04T12:51:40+08:00",
+  "temperature": 0
+}

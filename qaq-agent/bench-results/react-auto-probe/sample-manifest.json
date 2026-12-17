@@ -1,0 +1,46 @@
+{
+  "schema_version": "react-auto-probe-v1",
+  "purpose": "bounded ReAct diagnostic: model-selected search/finish vs fixed supplement",
+  "questions": "questions-6.jsonl",
+  "questions_sha256": "f714951c194be20875f3c43e8ff805a4ed93b4ddc374b08157b202273611e67a",
+  "qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353",
+    "erb_basic_0031",
+    "erb_basic_0142"
+  ],
+  "complex_qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353"
+  ],
+  "simple_qids": [
+    "erb_basic_0031",
+    "erb_basic_0142"
+  ],
+  "modes": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "baseline",
+    "react_fixed",
+    "react_auto"
+  ],
+  "top_k_initial": 6,
+  "max_rounds": 2,
+  "max_followup_queries": 4,
+  "max_evidence_auto": 16,
+  "max_evidence_fixed": 12,
+  "planner_max_tokens": 131072,
+  "planner_max_tokens_note": "用户明确覆盖 handoff 的 512 预算；Planner 与 Generator 统一使用 [llm] 的 max_output_tokens（默认 131072）。",
+  "react_loop_time_limit_ms": 120000,
+  "model": "step-5-preview",
+  "temperature": 0,
+  "stream": true,
+  "final_prompt": "gen-v2",
+  "runtime_root": "<QAQ_RESULTS>/bench-results/react-auto-probe"
+}

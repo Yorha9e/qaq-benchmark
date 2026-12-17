@@ -1,0 +1,23 @@
+{
+  "schema_version": "fb-bench-determinism-v1",
+  "runs": [
+    "bench-results/feedback-shadow-regression/scenarios-v3/run-1/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios-v3/run-2/feedback-bench.json"
+  ],
+  "generated_at": [
+    "2026-12-02T15:47:17.7504859Z",
+    "2026-12-02T15:47:18.2993086Z"
+  ],
+  "json_equal_except_generated_at": true,
+  "markdown_equal_except_generated_at": true,
+  "json_sha256_except_generated_at": [
+    "aae0489a165b0d6256c8d9f55718b789e13cd7857f13d34f62c9250685c55264",
+    "aae0489a165b0d6256c8d9f55718b789e13cd7857f13d34f62c9250685c55264"
+  ],
+  "json_sha256_method": "sha256 of the canonical JSON (sorted keys, compact separators) of the report without the generated_at field",
+  "scenario_count": 43,
+  "passed": 43,
+  "failed": 0,
+  "applied_to_runtime": false,
+  "synthetic": true
+}

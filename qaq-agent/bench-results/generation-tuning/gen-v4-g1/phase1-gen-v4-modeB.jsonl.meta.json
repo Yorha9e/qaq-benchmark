@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeB",
+  "concurrency": 2,
+  "config": "config-gen-v4-g1.toml",
+  "expect": "",
+  "finished_at": "2026-12-04T09:22:49+08:00",
+  "mode": "full",
+  "n": 13,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/generation-tuning/gen-v4-g1/phase1-gen-v4-modeB.jsonl",
+  "run_id": "gen-v4-g1-phase1-gen-v4-modeB",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-results/generation-tuning/gen-v4-g1/phase1-questions-modeB.jsonl",
+  "split": "",
+  "started_at": "2026-12-04T09:19:17+08:00",
+  "temperature": 0
+}

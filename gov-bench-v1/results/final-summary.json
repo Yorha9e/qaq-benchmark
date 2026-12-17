@@ -1,0 +1,6099 @@
+{
+  "schema_version": "gov-bench-v1-final-summary-v2",
+  "generated_at": "2026-12-01T15:38:48Z",
+  "status": "completed",
+  "corpus": {
+    "head": "4e83a9003d2af9f33e1826897527f657a2cb6dcb",
+    "commits": 62,
+    "status": [
+      " D frontend/android/app/src/main/res/raw/server.crt",
+      " D mobile/android/app/src/main/res/raw/server.crt",
+      " D mobile/server.crt",
+      " D server.crt"
+    ]
+  },
+  "counts": {
+    "questions": 17,
+    "question_intents": {
+      "current": 7,
+      "legacy": 7,
+      "conflict": 2,
+      "stable": 1
+    },
+    "seed_files": 19,
+    "explicit_conflict_relations": 4,
+    "entries": 355,
+    "chunks": 355,
+    "relations_total": 57,
+    "relations_alias": 53,
+    "relations_conflict": 4,
+    "machine_manifest_documents": 31,
+    "reference_manifest_documents": 31,
+    "timeline_events": 62,
+    "reference_labels": 10,
+    "compatible_labels": 3
+  },
+  "seed_order": {
+    "files": [
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/TECH_STACK_SPECIFICATION.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/VULNERABILITIES_AND_FIXES.md",
+      "internal/app/app.go",
+      "internal/logic/message/http.go",
+      "internal/middleware/cors.go",
+      "internal/middleware/jwt.go",
+      "internal/router/interceptors.go",
+      "internal/store/models.go",
+      "internal/store/db.go",
+      "config.toml",
+      "data/schema.sql"
+    ],
+    "seed_order_sha256": "b427323c192da8cbb409608fc26ea26819c136197f4382065cdd70ba4f2318a8",
+    "note": "文件顺序 = 摄入顺序 = alias 正典判定顺序；重排会改变结果。"
+  },
+  "label_gate": {
+    "stale_gateable_documents": [
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "effective_state_counts": {
+      "CURRENT": 7,
+      "STABLE": 1,
+      "STALE": 2
+    }
+  },
+  "main_scans": {
+    "flags": {
+      "conflict_scope": "preserve",
+      "claims_mode": "modeB",
+      "k": 20,
+      "concurrency": 3
+    },
+    "score_modes": {
+      "baseline": "baseline_credit_fuse",
+      "gated_baseline": "credit_fuse_gated",
+      "lambda_0.0": "gov_fuse_v0(λ=0.0)",
+      "lambda_0.1": "gov_fuse_v0(λ=0.1)",
+      "lambda_0.2": "gov_fuse_v0(λ=0.2)",
+      "lambda_0.4": "gov_fuse_v0(λ=0.4)",
+      "lambda_0.8": "gov_fuse_v0(λ=0.8)"
+    },
+    "machine": {
+      "baseline": {
+        "questions": 17,
+        "score_mode": "baseline_credit_fuse",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 17,
+          "ref_expected": 33,
+          "ref_rate": 0.5151515151515151,
+          "question_any": 12,
+          "question_all": 9,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5294117647058824
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 16,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 13,
+          "conflict_flag_evidence": 2
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 19,
+          "flag_evidence": 2
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 28,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 39,
+          "family_ref_expected": 35,
+          "family_extra_refs": 11
+        }
+      },
+      "gated_baseline": {
+        "questions": 17,
+        "score_mode": "credit_fuse_gated",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 17,
+          "ref_expected": 33,
+          "ref_rate": 0.5151515151515151,
+          "question_any": 12,
+          "question_all": 9,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5294117647058824
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 16,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 13,
+          "conflict_flag_evidence": 2
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 19,
+          "flag_evidence": 2
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 28,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 39,
+          "family_ref_expected": 35,
+          "family_extra_refs": 11
+        }
+      },
+      "lambda_0.0": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.0)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 18,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 17,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 28,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 41,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      },
+      "lambda_0.1": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.1)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 18,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 17,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 28,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 41,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      },
+      "lambda_0.2": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.2)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 18,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 17,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 28,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 41,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      },
+      "lambda_0.4": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.4)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 18,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 17,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 28,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 41,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      },
+      "lambda_0.8": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.8)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 18,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 17,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 28,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 41,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      }
+    },
+    "reference": {
+      "baseline": {
+        "questions": 17,
+        "score_mode": "baseline_credit_fuse",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 17,
+          "ref_expected": 33,
+          "ref_rate": 0.5151515151515151,
+          "question_any": 12,
+          "question_all": 9,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5294117647058824
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 16,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 13,
+          "conflict_flag_evidence": 2
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 19,
+          "flag_evidence": 2
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {},
+        "alias_family_gt": {
+          "strict_ref_hit": 28,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 39,
+          "family_ref_expected": 35,
+          "family_extra_refs": 11
+        }
+      },
+      "gated_baseline": {
+        "questions": 17,
+        "score_mode": "credit_fuse_gated",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 17,
+          "ref_expected": 33,
+          "ref_rate": 0.5151515151515151,
+          "question_any": 12,
+          "question_all": 9,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5294117647058824
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 15,
+          "ref_expected": 22,
+          "question_any": 12,
+          "question_rate": 0.7058823529411765
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 12,
+          "question_rate": 0.7058823529411765,
+          "conflict_doc_evidence": 16,
+          "conflict_flag_evidence": 2
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 23,
+          "flag_evidence": 2
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 1,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 28,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 40,
+          "family_ref_expected": 35,
+          "family_extra_refs": 12
+        }
+      },
+      "lambda_0.0": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.0)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 18,
+          "ref_expected": 33,
+          "ref_rate": 0.5454545454545454,
+          "question_any": 12,
+          "question_all": 10,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.5882352941176471
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 16,
+          "ref_expected": 22,
+          "question_any": 11,
+          "question_rate": 0.6470588235294118
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "conflict_doc_evidence": 18,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 31,
+          "flag_evidence": 13
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 0,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 31,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 42,
+          "family_ref_expected": 35,
+          "family_extra_refs": 11
+        }
+      },
+      "lambda_0.1": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.1)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 16,
+          "ref_expected": 33,
+          "ref_rate": 0.48484848484848486,
+          "question_any": 12,
+          "question_all": 8,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.47058823529411764
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 19,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 15,
+          "question_rate": 0.8823529411764706,
+          "conflict_doc_evidence": 25,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 32,
+          "flag_evidence": 12
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 3,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 30,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 38,
+          "family_ref_expected": 35,
+          "family_extra_refs": 8
+        }
+      },
+      "lambda_0.2": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.2)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "current_evidence_recall": {
+          "ref_hit": 15,
+          "ref_expected": 33,
+          "ref_rate": 0.45454545454545453,
+          "question_any": 12,
+          "question_all": 7,
+          "question_any_rate": 0.7058823529411765,
+          "question_all_rate": 0.4117647058823529
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 19,
+          "ref_expected": 22,
+          "question_any": 13,
+          "question_rate": 0.7647058823529411
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 15,
+          "question_rate": 0.8823529411764706,
+          "conflict_doc_evidence": 26,
+          "conflict_flag_evidence": 12
+        },
+        "question_conflict_exposure": {
+          "question_any": 11,
+          "question_rate": 0.6470588235294118,
+          "evidence": 30,
+          "flag_evidence": 11
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 5,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 29,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 34,
+          "family_ref_expected": 35,
+          "family_extra_refs": 5
+        }
+      },
+      "lambda_0.4": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.4)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 14,
+          "N": 17,
+          "rate": 0.8235294117647058
+        },
+        "current_evidence_recall": {
+          "ref_hit": 7,
+          "ref_expected": 33,
+          "ref_rate": 0.21212121212121213,
+          "question_any": 6,
+          "question_all": 3,
+          "question_any_rate": 0.35294117647058826,
+          "question_all_rate": 0.17647058823529413
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 20,
+          "ref_expected": 22,
+          "question_any": 14,
+          "question_rate": 0.8235294117647058
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 15,
+          "question_rate": 0.8823529411764706,
+          "conflict_doc_evidence": 30,
+          "conflict_flag_evidence": 13
+        },
+        "question_conflict_exposure": {
+          "question_any": 12,
+          "question_rate": 0.7058823529411765,
+          "evidence": 30,
+          "flag_evidence": 12
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 8,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 21,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 28,
+          "family_ref_expected": 35,
+          "family_extra_refs": 7
+        }
+      },
+      "lambda_0.8": {
+        "questions": 17,
+        "score_mode": "gov_fuse_v0(λ=0.8)",
+        "selected_evidence_total": 102,
+        "gt_in_final6": {
+          "n": 10,
+          "N": 17,
+          "rate": 0.5882352941176471
+        },
+        "current_evidence_recall": {
+          "ref_hit": 0,
+          "ref_expected": 33,
+          "ref_rate": 0.0,
+          "question_any": 0,
+          "question_all": 0,
+          "question_any_rate": 0.0,
+          "question_all_rate": 0.0
+        },
+        "stale_evidence_admission": {
+          "ref_hit": 20,
+          "ref_expected": 22,
+          "question_any": 14,
+          "question_rate": 0.8235294117647058
+        },
+        "global_conflict_doc_hit_rate": {
+          "question_any": 15,
+          "question_rate": 0.8823529411764706,
+          "conflict_doc_evidence": 34,
+          "conflict_flag_evidence": 12
+        },
+        "question_conflict_exposure": {
+          "question_any": 12,
+          "question_rate": 0.7058823529411765,
+          "evidence": 26,
+          "flag_evidence": 11
+        },
+        "crosstalk_builtin_path_domain": {
+          "n": 17,
+          "N": 17,
+          "rate": 1.0
+        },
+        "out_of_domain_builtin_path_domain": {
+          "n": 102,
+          "N": 102,
+          "rate": 1.0
+        },
+        "crosstalk_by_project_id": {
+          "n": 0,
+          "N": 17,
+          "rate": 0.0
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 102,
+          "rate": 0.0
+        },
+        "noise_selected": 14,
+        "drop_reasons": {
+          "stale_current_intent": 23
+        },
+        "alias_family_gt": {
+          "strict_ref_hit": 14,
+          "strict_ref_expected": 47,
+          "family_ref_hit": 24,
+          "family_ref_expected": 35,
+          "family_extra_refs": 10
+        }
+      }
+    },
+    "current_intent_focus": {
+      "machine": {
+        "current_intent": {
+          "baseline": {
+            "questions": 7,
+            "score_mode": "baseline_credit_fuse",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 7,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 9,
+              "family_ref_expected": 10,
+              "family_extra_refs": 2
+            }
+          },
+          "gated_baseline": {
+            "questions": 7,
+            "score_mode": "credit_fuse_gated",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 7,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 9,
+              "family_ref_expected": 10,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.0": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.0)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 8,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.1": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.1)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 8,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.2": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.2)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 8,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.4": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.4)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 8,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.8": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.8)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 8,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          }
+        },
+        "conflict_intent": {
+          "baseline": {
+            "questions": 2,
+            "score_mode": "baseline_credit_fuse",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 3,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 3,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 4,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          },
+          "gated_baseline": {
+            "questions": 2,
+            "score_mode": "credit_fuse_gated",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 3,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 3,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 4,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.0": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.0)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.1": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.1)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.2": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.2)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.4": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.4)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.8": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.8)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          }
+        }
+      },
+      "reference": {
+        "current_intent": {
+          "baseline": {
+            "questions": 7,
+            "score_mode": "baseline_credit_fuse",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 7,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 9,
+              "family_ref_expected": 10,
+              "family_extra_refs": 2
+            }
+          },
+          "gated_baseline": {
+            "questions": 7,
+            "score_mode": "credit_fuse_gated",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 5,
+              "ref_expected": 9,
+              "question_any": 4,
+              "question_rate": 0.5714285714285714
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 5,
+              "question_rate": 0.7142857142857143,
+              "conflict_doc_evidence": 6,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 10,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 1,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 9,
+              "family_ref_expected": 10,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.0": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.0)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 9,
+              "question_any": 3,
+              "question_rate": 0.42857142857142855
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 11,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 10,
+              "family_ref_expected": 10,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.1": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.1)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 7,
+              "ref_expected": 13,
+              "ref_rate": 0.5384615384615384,
+              "question_any": 5,
+              "question_all": 4,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.5714285714285714
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 4,
+              "question_rate": 0.5714285714285714
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 7,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 10,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 11,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 3,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 7,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 8,
+              "family_ref_expected": 10,
+              "family_extra_refs": 1
+            }
+          },
+          "lambda_0.2": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.2)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 5,
+              "N": 7,
+              "rate": 0.7142857142857143
+            },
+            "current_evidence_recall": {
+              "ref_hit": 6,
+              "ref_expected": 13,
+              "ref_rate": 0.46153846153846156,
+              "question_any": 5,
+              "question_all": 3,
+              "question_any_rate": 0.7142857142857143,
+              "question_all_rate": 0.42857142857142855
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 6,
+              "ref_expected": 9,
+              "question_any": 4,
+              "question_rate": 0.5714285714285714
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 7,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 10,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 4,
+              "question_rate": 0.5714285714285714,
+              "evidence": 9,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 4,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 6,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 6,
+              "family_ref_expected": 10,
+              "family_extra_refs": 0
+            }
+          },
+          "lambda_0.4": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.4)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 4,
+              "N": 7,
+              "rate": 0.5714285714285714
+            },
+            "current_evidence_recall": {
+              "ref_hit": 4,
+              "ref_expected": 13,
+              "ref_rate": 0.3076923076923077,
+              "question_any": 4,
+              "question_all": 2,
+              "question_any_rate": 0.5714285714285714,
+              "question_all_rate": 0.2857142857142857
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 7,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 7,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 13,
+              "conflict_flag_evidence": 5
+            },
+            "question_conflict_exposure": {
+              "question_any": 5,
+              "question_rate": 0.7142857142857143,
+              "evidence": 12,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 5,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 4,
+              "family_ref_expected": 10,
+              "family_extra_refs": 0
+            }
+          },
+          "lambda_0.8": {
+            "questions": 7,
+            "score_mode": "gov_fuse_v0(λ=0.8)",
+            "selected_evidence_total": 42,
+            "gt_in_final6": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 0,
+              "ref_expected": 13,
+              "ref_rate": 0.0,
+              "question_any": 0,
+              "question_all": 0,
+              "question_any_rate": 0.0,
+              "question_all_rate": 0.0
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 7,
+              "ref_expected": 9,
+              "question_any": 5,
+              "question_rate": 0.7142857142857143
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 7,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 15,
+              "conflict_flag_evidence": 5
+            },
+            "question_conflict_exposure": {
+              "question_any": 5,
+              "question_rate": 0.7142857142857143,
+              "evidence": 11,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 7,
+              "N": 7,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 42,
+              "N": 42,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 7,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 42,
+              "rate": 0.0
+            },
+            "noise_selected": 7,
+            "drop_reasons": {
+              "stale_current_intent": 17
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 0,
+              "strict_ref_expected": 13,
+              "family_ref_hit": 0,
+              "family_ref_expected": 10,
+              "family_extra_refs": 0
+            }
+          }
+        },
+        "conflict_intent": {
+          "baseline": {
+            "questions": 2,
+            "score_mode": "baseline_credit_fuse",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 3,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 3,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 4,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {},
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          },
+          "gated_baseline": {
+            "questions": 2,
+            "score_mode": "credit_fuse_gated",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 3,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 4,
+              "conflict_flag_evidence": 1
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 5,
+              "flag_evidence": 1
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 8,
+              "family_ref_expected": 4,
+              "family_extra_refs": 4
+            }
+          },
+          "lambda_0.0": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.0)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 5,
+              "conflict_flag_evidence": 4
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 4
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 8,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.1": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.1)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 6,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.2": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.2)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 1,
+              "ref_expected": 4,
+              "ref_rate": 0.25,
+              "question_any": 1,
+              "question_all": 1,
+              "question_any_rate": 0.5,
+              "question_all_rate": 0.5
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 6,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 7,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 5,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 2
+            }
+          },
+          "lambda_0.4": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.4)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 0,
+              "ref_expected": 4,
+              "ref_rate": 0.0,
+              "question_any": 0,
+              "question_all": 0,
+              "question_any_rate": 0.0,
+              "question_all_rate": 0.0
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 6,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 6,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          },
+          "lambda_0.8": {
+            "questions": 2,
+            "score_mode": "gov_fuse_v0(λ=0.8)",
+            "selected_evidence_total": 12,
+            "gt_in_final6": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "current_evidence_recall": {
+              "ref_hit": 0,
+              "ref_expected": 4,
+              "ref_rate": 0.0,
+              "question_any": 0,
+              "question_all": 0,
+              "question_any_rate": 0.0,
+              "question_all_rate": 0.0
+            },
+            "stale_evidence_admission": {
+              "ref_hit": 4,
+              "ref_expected": 4,
+              "question_any": 2,
+              "question_rate": 1.0
+            },
+            "global_conflict_doc_hit_rate": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "conflict_doc_evidence": 6,
+              "conflict_flag_evidence": 3
+            },
+            "question_conflict_exposure": {
+              "question_any": 2,
+              "question_rate": 1.0,
+              "evidence": 6,
+              "flag_evidence": 3
+            },
+            "crosstalk_builtin_path_domain": {
+              "n": 2,
+              "N": 2,
+              "rate": 1.0
+            },
+            "out_of_domain_builtin_path_domain": {
+              "n": 12,
+              "N": 12,
+              "rate": 1.0
+            },
+            "crosstalk_by_project_id": {
+              "n": 0,
+              "N": 2,
+              "rate": 0.0
+            },
+            "out_of_domain_by_project_id": {
+              "n": 0,
+              "N": 12,
+              "rate": 0.0
+            },
+            "noise_selected": 0,
+            "drop_reasons": {
+              "stale_current_intent": 5
+            },
+            "alias_family_gt": {
+              "strict_ref_hit": 4,
+              "strict_ref_expected": 8,
+              "family_ref_hit": 7,
+              "family_ref_expected": 4,
+              "family_extra_refs": 3
+            }
+          }
+        }
+      }
+    },
+    "conflict_pair_admission_focused": {
+      "machine": {
+        "baseline": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        },
+        "gated_baseline": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        },
+        "lambda_0.0": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.1": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.2": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.4": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.8": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        }
+      },
+      "reference": {
+        "baseline": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        },
+        "gated_baseline": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        },
+        "lambda_0.0": {
+          "admitted": 2,
+          "total": 5,
+          "rate": 0.4,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+              "to": "internal/app/app.go"
+            },
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.1": {
+          "admitted": 1,
+          "total": 5,
+          "rate": 0.2,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.2": {
+          "admitted": 1,
+          "total": 5,
+          "rate": 0.2,
+          "instances": [
+            {
+              "id": "gov_conflict_cors",
+              "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+              "to": "internal/middleware/cors.go"
+            }
+          ]
+        },
+        "lambda_0.4": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        },
+        "lambda_0.8": {
+          "admitted": 0,
+          "total": 5,
+          "rate": 0.0,
+          "instances": []
+        }
+      }
+    },
+    "conflict_dual_sided": {
+      "machine": {
+        "baseline": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "gated_baseline": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.0": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.1": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.2": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.4": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.8": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        }
+      },
+      "reference": {
+        "baseline": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "gated_baseline": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.0": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.1": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.2": {
+          "questions": 2,
+          "dual_sided": 1,
+          "rate": 0.5
+        },
+        "lambda_0.4": {
+          "questions": 2,
+          "dual_sided": 0,
+          "rate": 0.0
+        },
+        "lambda_0.8": {
+          "questions": 2,
+          "dual_sided": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "comparisons": {
+      "baseline": {
+        "same": 17,
+        "set_changed": 0,
+        "order_only": 0,
+        "changed_question_ids": [],
+        "machine": {
+          "questions": 17,
+          "score_mode": "baseline_credit_fuse",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 17,
+            "ref_expected": 33,
+            "ref_rate": 0.5151515151515151,
+            "question_any": 12,
+            "question_all": 9,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5294117647058824
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 16,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 13,
+            "conflict_flag_evidence": 2
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 19,
+            "flag_evidence": 2
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 39,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "baseline_credit_fuse",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 17,
+            "ref_expected": 33,
+            "ref_rate": 0.5151515151515151,
+            "question_any": 12,
+            "question_all": 9,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5294117647058824
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 16,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 13,
+            "conflict_flag_evidence": 2
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 19,
+            "flag_evidence": 2
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 39,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        }
+      },
+      "gated_baseline": {
+        "same": 10,
+        "set_changed": 7,
+        "order_only": 0,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C2_current",
+          "gov_C4_current",
+          "gov_C5_current",
+          "gov_C6_current",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "credit_fuse_gated",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 17,
+            "ref_expected": 33,
+            "ref_rate": 0.5151515151515151,
+            "question_any": 12,
+            "question_all": 9,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5294117647058824
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 16,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 13,
+            "conflict_flag_evidence": 2
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 19,
+            "flag_evidence": 2
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 39,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "credit_fuse_gated",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 17,
+            "ref_expected": 33,
+            "ref_rate": 0.5151515151515151,
+            "question_any": 12,
+            "question_all": 9,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5294117647058824
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 15,
+            "ref_expected": 22,
+            "question_any": 12,
+            "question_rate": 0.7058823529411765
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 12,
+            "question_rate": 0.7058823529411765,
+            "conflict_doc_evidence": 16,
+            "conflict_flag_evidence": 2
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 23,
+            "flag_evidence": 2
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 1,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 40,
+            "family_ref_expected": 35,
+            "family_extra_refs": 12
+          }
+        }
+      },
+      "lambda_0.0": {
+        "same": 10,
+        "set_changed": 7,
+        "order_only": 0,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C2_current",
+          "gov_C4_current",
+          "gov_C5_current",
+          "gov_C6_current",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.0)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 18,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 17,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 28,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 41,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.0)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 16,
+            "ref_expected": 22,
+            "question_any": 11,
+            "question_rate": 0.6470588235294118
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 18,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 31,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 42,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        }
+      },
+      "lambda_0.1": {
+        "same": 2,
+        "set_changed": 13,
+        "order_only": 2,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C1_legacy",
+          "gov_C2_current",
+          "gov_C3_current",
+          "gov_C3_legacy",
+          "gov_C4_current",
+          "gov_C4_legacy",
+          "gov_C5_current",
+          "gov_C5_legacy",
+          "gov_C6_current",
+          "gov_C7_current",
+          "gov_C7_legacy",
+          "gov_conflict_cors",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.1)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 18,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 17,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 28,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 41,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.1)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 16,
+            "ref_expected": 33,
+            "ref_rate": 0.48484848484848486,
+            "question_any": 12,
+            "question_all": 8,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.47058823529411764
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 19,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 15,
+            "question_rate": 0.8823529411764706,
+            "conflict_doc_evidence": 25,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 32,
+            "flag_evidence": 12
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 3,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 30,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 38,
+            "family_ref_expected": 35,
+            "family_extra_refs": 8
+          }
+        }
+      },
+      "lambda_0.2": {
+        "same": 2,
+        "set_changed": 15,
+        "order_only": 0,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C1_legacy",
+          "gov_C2_current",
+          "gov_C3_current",
+          "gov_C3_legacy",
+          "gov_C4_current",
+          "gov_C4_legacy",
+          "gov_C5_current",
+          "gov_C5_legacy",
+          "gov_C6_current",
+          "gov_C7_current",
+          "gov_C7_legacy",
+          "gov_conflict_cors",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.2)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 18,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 17,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 28,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 41,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.2)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 15,
+            "ref_expected": 33,
+            "ref_rate": 0.45454545454545453,
+            "question_any": 12,
+            "question_all": 7,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.4117647058823529
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 19,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 15,
+            "question_rate": 0.8823529411764706,
+            "conflict_doc_evidence": 26,
+            "conflict_flag_evidence": 12
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 30,
+            "flag_evidence": 11
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 5,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 29,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 34,
+            "family_ref_expected": 35,
+            "family_extra_refs": 5
+          }
+        }
+      },
+      "lambda_0.4": {
+        "same": 2,
+        "set_changed": 15,
+        "order_only": 0,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C1_legacy",
+          "gov_C2_current",
+          "gov_C3_current",
+          "gov_C3_legacy",
+          "gov_C4_current",
+          "gov_C4_legacy",
+          "gov_C5_current",
+          "gov_C5_legacy",
+          "gov_C6_current",
+          "gov_C7_current",
+          "gov_C7_legacy",
+          "gov_conflict_cors",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.4)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 18,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 17,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 28,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 41,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.4)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 14,
+            "N": 17,
+            "rate": 0.8235294117647058
+          },
+          "current_evidence_recall": {
+            "ref_hit": 7,
+            "ref_expected": 33,
+            "ref_rate": 0.21212121212121213,
+            "question_any": 6,
+            "question_all": 3,
+            "question_any_rate": 0.35294117647058826,
+            "question_all_rate": 0.17647058823529413
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 20,
+            "ref_expected": 22,
+            "question_any": 14,
+            "question_rate": 0.8235294117647058
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 15,
+            "question_rate": 0.8823529411764706,
+            "conflict_doc_evidence": 30,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 12,
+            "question_rate": 0.7058823529411765,
+            "evidence": 30,
+            "flag_evidence": 12
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 8,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 21,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 28,
+            "family_ref_expected": 35,
+            "family_extra_refs": 7
+          }
+        }
+      },
+      "lambda_0.8": {
+        "same": 2,
+        "set_changed": 15,
+        "order_only": 0,
+        "changed_question_ids": [
+          "gov_C1_current",
+          "gov_C1_legacy",
+          "gov_C2_current",
+          "gov_C3_current",
+          "gov_C3_legacy",
+          "gov_C4_current",
+          "gov_C4_legacy",
+          "gov_C5_current",
+          "gov_C5_legacy",
+          "gov_C6_current",
+          "gov_C7_current",
+          "gov_C7_legacy",
+          "gov_conflict_cors",
+          "gov_conflict_middleware",
+          "gov_stable_uq_cov_stanza"
+        ],
+        "machine": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.8)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "current_evidence_recall": {
+            "ref_hit": 18,
+            "ref_expected": 33,
+            "ref_rate": 0.5454545454545454,
+            "question_any": 12,
+            "question_all": 10,
+            "question_any_rate": 0.7058823529411765,
+            "question_all_rate": 0.5882352941176471
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 18,
+            "ref_expected": 22,
+            "question_any": 13,
+            "question_rate": 0.7647058823529411
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "conflict_doc_evidence": 17,
+            "conflict_flag_evidence": 13
+          },
+          "question_conflict_exposure": {
+            "question_any": 11,
+            "question_rate": 0.6470588235294118,
+            "evidence": 28,
+            "flag_evidence": 13
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 0,
+          "drop_reasons": {},
+          "alias_family_gt": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 41,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        },
+        "reference": {
+          "questions": 17,
+          "score_mode": "gov_fuse_v0(λ=0.8)",
+          "selected_evidence_total": 102,
+          "gt_in_final6": {
+            "n": 10,
+            "N": 17,
+            "rate": 0.5882352941176471
+          },
+          "current_evidence_recall": {
+            "ref_hit": 0,
+            "ref_expected": 33,
+            "ref_rate": 0.0,
+            "question_any": 0,
+            "question_all": 0,
+            "question_any_rate": 0.0,
+            "question_all_rate": 0.0
+          },
+          "stale_evidence_admission": {
+            "ref_hit": 20,
+            "ref_expected": 22,
+            "question_any": 14,
+            "question_rate": 0.8235294117647058
+          },
+          "global_conflict_doc_hit_rate": {
+            "question_any": 15,
+            "question_rate": 0.8823529411764706,
+            "conflict_doc_evidence": 34,
+            "conflict_flag_evidence": 12
+          },
+          "question_conflict_exposure": {
+            "question_any": 12,
+            "question_rate": 0.7058823529411765,
+            "evidence": 26,
+            "flag_evidence": 11
+          },
+          "crosstalk_builtin_path_domain": {
+            "n": 17,
+            "N": 17,
+            "rate": 1.0
+          },
+          "out_of_domain_builtin_path_domain": {
+            "n": 102,
+            "N": 102,
+            "rate": 1.0
+          },
+          "crosstalk_by_project_id": {
+            "n": 0,
+            "N": 17,
+            "rate": 0.0
+          },
+          "out_of_domain_by_project_id": {
+            "n": 0,
+            "N": 102,
+            "rate": 0.0
+          },
+          "noise_selected": 14,
+          "drop_reasons": {
+            "stale_current_intent": 23
+          },
+          "alias_family_gt": {
+            "strict_ref_hit": 14,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 24,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        }
+      }
+    }
+  },
+  "attribution": {
+    "machine": {
+      "current_intent_stale_admission": {
+        "baseline": 5,
+        "gated_baseline": 5,
+        "lambda_0.0": 5
+      },
+      "current_intent_current_ref_recall": {
+        "baseline": "7/13",
+        "gated_baseline": "7/13",
+        "lambda_0.0": "7/13"
+      },
+      "overall_current_ref_recall": {
+        "baseline": "17/33",
+        "gated_baseline": "17/33",
+        "lambda_0.0": "18/33",
+        "lambda_0.1": "18/33",
+        "lambda_0.2": "18/33",
+        "lambda_0.4": "18/33",
+        "lambda_0.8": "18/33"
+      }
+    },
+    "reference": {
+      "current_intent_stale_admission": {
+        "baseline": 5,
+        "gated_baseline": 4,
+        "lambda_0.0": 3
+      },
+      "current_intent_current_ref_recall": {
+        "baseline": "7/13",
+        "gated_baseline": "7/13",
+        "lambda_0.0": "7/13"
+      },
+      "overall_current_ref_recall": {
+        "baseline": "17/33",
+        "gated_baseline": "17/33",
+        "lambda_0.0": "18/33",
+        "lambda_0.1": "16/33",
+        "lambda_0.2": "15/33",
+        "lambda_0.4": "7/33",
+        "lambda_0.8": "0/33"
+      }
+    }
+  },
+  "stale_gate": {
+    "gateable_documents": [
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "effective_state_counts": {
+      "CURRENT": 7,
+      "STABLE": 1,
+      "STALE": 2
+    },
+    "current_intent_questions": {
+      "gov_C1_current": {
+        "case_id": "C1",
+        "stale_refs": [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+        ],
+        "gateable_stale_refs": [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+        ],
+        "gateable": true
+      },
+      "gov_C2_current": {
+        "case_id": "C2",
+        "stale_refs": [
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        "gateable_stale_refs": [],
+        "gateable": false
+      },
+      "gov_C3_current": {
+        "case_id": "C3",
+        "stale_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md"
+        ],
+        "gateable_stale_refs": [],
+        "gateable": false
+      },
+      "gov_C4_current": {
+        "case_id": "C4",
+        "stale_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md"
+        ],
+        "gateable_stale_refs": [],
+        "gateable": false
+      },
+      "gov_C5_current": {
+        "case_id": "C5",
+        "stale_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md"
+        ],
+        "gateable_stale_refs": [],
+        "gateable": false
+      },
+      "gov_C6_current": {
+        "case_id": "C6",
+        "stale_refs": [
+          "README.md"
+        ],
+        "gateable_stale_refs": [
+          "README.md"
+        ],
+        "gateable": true
+      },
+      "gov_C7_current": {
+        "case_id": "C7",
+        "stale_refs": [
+          "docs/FRONTEND_HANDOFF_SPEC.md",
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+        ],
+        "gateable_stale_refs": [],
+        "gateable": false
+      }
+    },
+    "gateable_current_intent_questions": [
+      "gov_C1_current",
+      "gov_C6_current"
+    ],
+    "baseline_stale_questions": [
+      "gov_C1_current",
+      "gov_C2_current",
+      "gov_C4_current",
+      "gov_C6_current",
+      "gov_C7_current"
+    ],
+    "stale_admission_reachable_range": {
+      "min": 3,
+      "max": 5,
+      "denominator": 7,
+      "note": "门只能命中 gateable 题；min = baseline 命中题去掉全部 gateable 题，max = baseline 命中题 + 全部 gateable 题。"
+    },
+    "baseline_current_intent": {
+      "stale_admission": 5
+    }
+  },
+  "question_coverage": {
+    "distinct_current_ref_target_sets": 5,
+    "distinct_current_ref_target_set_detail": [
+      {
+        "case_ids": [
+          "C1"
+        ],
+        "current_refs": [
+          "internal/app/app.go",
+          "internal/logic/message/http.go"
+        ]
+      },
+      {
+        "case_ids": [
+          "C2"
+        ],
+        "current_refs": [
+          "internal/app/app.go",
+          "internal/middleware/jwt.go",
+          "internal/router/interceptors.go"
+        ]
+      },
+      {
+        "case_ids": [
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "current_refs": [
+          "data/schema.sql",
+          "internal/store/models.go"
+        ]
+      },
+      {
+        "case_ids": [
+          "C6"
+        ],
+        "current_refs": [
+          "config.toml"
+        ]
+      },
+      {
+        "case_ids": [
+          "C7"
+        ],
+        "current_refs": [
+          "internal/middleware/cors.go"
+        ]
+      }
+    ],
+    "shared_current_ref_target_cases": [
+      {
+        "case_ids": [
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "current_refs": [
+          "data/schema.sql",
+          "internal/store/models.go"
+        ]
+      }
+    ],
+    "distinct_current_ref_target_sets_current_and_legacy": 6,
+    "distinct_current_ref_target_set_detail_current_and_legacy": [
+      {
+        "questions": [
+          "C1/current",
+          "C1/legacy"
+        ],
+        "current_refs": [
+          "internal/app/app.go",
+          "internal/logic/message/http.go"
+        ]
+      },
+      {
+        "questions": [
+          "C2/current",
+          "C2/legacy"
+        ],
+        "current_refs": [
+          "internal/app/app.go",
+          "internal/middleware/jwt.go",
+          "internal/router/interceptors.go"
+        ]
+      },
+      {
+        "questions": [
+          "C3/current",
+          "C3/legacy",
+          "C4/current",
+          "C4/legacy",
+          "C5/current",
+          "C5/legacy"
+        ],
+        "current_refs": [
+          "data/schema.sql",
+          "internal/store/models.go"
+        ]
+      },
+      {
+        "questions": [
+          "C6/current"
+        ],
+        "current_refs": [
+          "config.toml"
+        ]
+      },
+      {
+        "questions": [
+          "C6/legacy"
+        ],
+        "current_refs": [
+          "config.toml",
+          "internal/store/models.go"
+        ]
+      },
+      {
+        "questions": [
+          "C7/current",
+          "C7/legacy"
+        ],
+        "current_refs": [
+          "internal/middleware/cors.go"
+        ]
+      }
+    ],
+    "pool_cap": 40,
+    "pool_sizes": [
+      40
+    ],
+    "seed_entries_total": 355,
+    "pool_coverage_ratio": 0.11267605633802817,
+    "note": "每题候选池 = recall.pool_cap=40（服务端冻结），全库 seed 只有 355 条 entry → 覆盖 ≈11%；绝对 recall 不可外推到全库。"
+  },
+  "alias_family": {
+    "seed_order": "seed/corpus.toml 的 [[files]] 出现顺序 = 摄入顺序 = alias 正典判定顺序",
+    "seed_order_sha256": "b427323c192da8cbb409608fc26ea26819c136197f4382065cdd70ba4f2318a8",
+    "relations": {
+      "alias_total": 53,
+      "alias_cross_file": 24,
+      "alias_self": 29,
+      "alias_self_by_doc": {
+        "data/schema.sql": 23,
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md": 3,
+        "internal/logic/message/http.go": 3
+      },
+      "alias_cross_pairs": [
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DATABASE_DESIGN_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+        },
+        {
+          "from": "docs/TECH_SELECTION_AND_CONTRACTS.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        },
+        {
+          "from": "docs/TECH_SELECTION_AND_CONTRACTS.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        },
+        {
+          "from": "docs/TECH_SELECTION_AND_CONTRACTS.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        },
+        {
+          "from": "docs/TECH_SELECTION_AND_CONTRACTS.md",
+          "to": "docs/FRONTEND_HANDOFF_SPEC.md"
+        },
+        {
+          "from": "docs/TECH_STACK_SPECIFICATION.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        },
+        {
+          "from": "internal/middleware/cors.go",
+          "to": "internal/logic/message/http.go"
+        },
+        {
+          "from": "internal/middleware/cors.go",
+          "to": "internal/logic/message/http.go"
+        },
+        {
+          "from": "internal/middleware/jwt.go",
+          "to": "internal/app/app.go"
+        },
+        {
+          "from": "internal/middleware/jwt.go",
+          "to": "internal/logic/message/http.go"
+        },
+        {
+          "from": "internal/middleware/jwt.go",
+          "to": "internal/middleware/cors.go"
+        },
+        {
+          "from": "internal/router/interceptors.go",
+          "to": "internal/logic/message/http.go"
+        },
+        {
+          "from": "internal/store/db.go",
+          "to": "internal/app/app.go"
+        },
+        {
+          "from": "internal/store/db.go",
+          "to": "internal/store/models.go"
+        }
+      ]
+    },
+    "candidates": {
+      "total": 419,
+      "alias_true": 32,
+      "alias_ratio": 0.07637231503579953,
+      "alias_true_by_doc": {
+        "data/schema.sql": 16,
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md": 5,
+        "docs/TECH_SELECTION_AND_CONTRACTS.md": 2,
+        "internal/logic/message/http.go": 3,
+        "internal/middleware/cors.go": 5,
+        "internal/middleware/jwt.go": 1
+      }
+    },
+    "auth_penalty": "signals.AuthFor: alias 命中把 auth 折价 ×0.9（formal 1.0→0.9）",
+    "families": [
+      [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+          "docs/FRONTEND_HANDOFF_SPEC.md",
+          "docs/TECH_SELECTION_AND_CONTRACTS.md",
+          "docs/TECH_STACK_SPECIFICATION.md"
+        ]
+      ],
+      [
+        "internal/app/app.go",
+        [
+          "internal/app/app.go",
+          "internal/logic/message/http.go",
+          "internal/middleware/cors.go",
+          "internal/middleware/jwt.go",
+          "internal/router/interceptors.go",
+          "internal/store/db.go",
+          "internal/store/models.go"
+        ]
+      ]
+    ],
+    "family_gt_sensitivity": {
+      "strict_scan": {
+        "baseline": 15,
+        "points": {
+          "0": 15,
+          "0.1": 15,
+          "0.2": 15,
+          "0.4": 14,
+          "0.8": 10
+        }
+      },
+      "family_scan": {
+        "baseline": 15,
+        "points": {
+          "0": 15,
+          "0.1": 15,
+          "0.2": 15,
+          "0.4": 14,
+          "0.8": 10
+        }
+      },
+      "question_level_delta": 0,
+      "per_arm_ref_level": {
+        "baseline": {
+          "strict": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 39,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        },
+        "gated_baseline": {
+          "strict": {
+            "strict_ref_hit": 28,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 40,
+            "family_ref_expected": 35,
+            "family_extra_refs": 12
+          }
+        },
+        "lambda_0.0": {
+          "strict": {
+            "strict_ref_hit": 31,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 42,
+            "family_ref_expected": 35,
+            "family_extra_refs": 11
+          }
+        },
+        "lambda_0.1": {
+          "strict": {
+            "strict_ref_hit": 30,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 38,
+            "family_ref_expected": 35,
+            "family_extra_refs": 8
+          }
+        },
+        "lambda_0.2": {
+          "strict": {
+            "strict_ref_hit": 29,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 34,
+            "family_ref_expected": 35,
+            "family_extra_refs": 5
+          }
+        },
+        "lambda_0.4": {
+          "strict": {
+            "strict_ref_hit": 21,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 28,
+            "family_ref_expected": 35,
+            "family_extra_refs": 7
+          }
+        },
+        "lambda_0.8": {
+          "strict": {
+            "strict_ref_hit": 14,
+            "strict_ref_expected": 47,
+            "family_ref_hit": 24,
+            "family_ref_expected": 35,
+            "family_extra_refs": 10
+          }
+        }
+      },
+      "scan_command": "qaq-bench gov-metrics -db gov-bench-v1/gov-bench.db -manifest manifest/gov-manifest-reference.jsonl -conflict-scope preserve -claims modeB -k 20 -concurrency 3"
+    }
+  },
+  "coverage": {
+    "machine": {
+      "questions": 17,
+      "claims_mode": "modeB",
+      "k": 20,
+      "concurrency": 3,
+      "conflict_scope": "preserve",
+      "pool_total": 657,
+      "admitted_total": 419,
+      "prefilter_drops": {
+        "anchor_unresolved": 0,
+        "deprecated": 0,
+        "not_qualified": 238
+      },
+      "prefilter_dropped_total": 238,
+      "candidate_coverage": {
+        "candidate_total": 419,
+        "liveness_state_counts": {
+          "NOT_COVERED": 106,
+          "UNKNOWN": 313
+        },
+        "freshness_coverage_counts": {
+          "COVERED": 313,
+          "NOT_COVERED": 106
+        },
+        "trust_computable_count": 313,
+        "query_aware_trust_count": 419,
+        "conflict_candidate_count": 29,
+        "conflict_candidate_docs": 6,
+        "anchor_state_counts": {
+          "resolved": 419
+        },
+        "trust_anchor_counts": {
+          "0.000": 106,
+          "1.000": 313
+        }
+      },
+      "drop_audit": [],
+      "manifest_state_counts": {
+        "CONFLICT": 0,
+        "CURRENT": 1,
+        "NOT_COVERED": 0,
+        "STABLE": 0,
+        "STALE": 0,
+        "SUSPECT": 0,
+        "UNKNOWN": 30
+      },
+      "manifest_labels": {
+        "matched": 3,
+        "stable_total": 1,
+        "stale_total": 2,
+        "known_stable_hits": {
+          "n": 0,
+          "N": 1,
+          "rate": 0
+        },
+        "known_stale_hits": {
+          "n": 0,
+          "N": 2,
+          "rate": 0
+        },
+        "stable_mislabel_rate": {
+          "n": 0,
+          "N": 1,
+          "rate": 0
+        },
+        "stale_miss_rate": {
+          "n": 2,
+          "N": 2,
+          "rate": 1
+        },
+        "suspect_precision": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "predicted_stable_false_positive_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "details": [
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "README.md",
+            "human_label": "STALE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          },
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+            "human_label": "STABLE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          },
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+            "human_label": "STALE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          }
+        ]
+      }
+    },
+    "reference": {
+      "questions": 17,
+      "claims_mode": "modeB",
+      "k": 20,
+      "concurrency": 3,
+      "conflict_scope": "preserve",
+      "pool_total": 657,
+      "admitted_total": 419,
+      "prefilter_drops": {
+        "anchor_unresolved": 0,
+        "deprecated": 0,
+        "not_qualified": 238
+      },
+      "prefilter_dropped_total": 238,
+      "candidate_coverage": {
+        "candidate_total": 419,
+        "liveness_state_counts": {
+          "CURRENT": 257,
+          "NOT_COVERED": 106,
+          "STABLE": 6,
+          "STALE": 50
+        },
+        "freshness_coverage_counts": {
+          "COVERED": 313,
+          "NOT_COVERED": 106
+        },
+        "trust_computable_count": 313,
+        "query_aware_trust_count": 419,
+        "conflict_candidate_count": 29,
+        "conflict_candidate_docs": 6,
+        "anchor_state_counts": {
+          "resolved": 419
+        },
+        "trust_anchor_counts": {
+          "0.000": 106,
+          "1.000": 313
+        }
+      },
+      "drop_audit": [
+        {
+          "reason": "stale_current_intent",
+          "candidate_instances": 23,
+          "unique_source_refs": 10,
+          "unique_docs": 2,
+          "affected_questions": 9,
+          "gt_dropped": 0,
+          "question_ids": [
+            "gov_C1_current",
+            "gov_C2_current",
+            "gov_C3_current",
+            "gov_C4_current",
+            "gov_C5_current",
+            "gov_C6_current",
+            "gov_conflict_cors",
+            "gov_conflict_middleware",
+            "gov_stable_uq_cov_stanza"
+          ],
+          "sample_refs": [
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "README.md#Gate-0 已完成 (Day 1 铁律)~1",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.3 🟡 WebRTC TURN 媒体中继端口 (UDP 3478) —— 纯 P2P 旁路模式~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.1 表单上传字段名对齐 (Form Key Discrepancy)~7",
+            "README.md#目录结构~5",
+            "README.md#配置~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.4 ⚪ ESP32 硬件设备专属端口 —— 协议预留状态~5"
+          ]
+        }
+      ],
+      "manifest_state_counts": {
+        "CONFLICT": 0,
+        "CURRENT": 1,
+        "NOT_COVERED": 0,
+        "STABLE": 0,
+        "STALE": 0,
+        "SUSPECT": 0,
+        "UNKNOWN": 30
+      },
+      "manifest_labels": {
+        "matched": 3,
+        "stable_total": 1,
+        "stale_total": 2,
+        "known_stable_hits": {
+          "n": 0,
+          "N": 1,
+          "rate": 0
+        },
+        "known_stale_hits": {
+          "n": 0,
+          "N": 2,
+          "rate": 0
+        },
+        "stable_mislabel_rate": {
+          "n": 0,
+          "N": 1,
+          "rate": 0
+        },
+        "stale_miss_rate": {
+          "n": 2,
+          "N": 2,
+          "rate": 1
+        },
+        "suspect_precision": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "predicted_stable_false_positive_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "details": [
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "README.md",
+            "human_label": "STALE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          },
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+            "human_label": "STABLE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          },
+          {
+            "project_id": "project:beta-gov-bench-v1",
+            "doc_path": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+            "human_label": "STALE",
+            "machine_state": "UNKNOWN",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  "hard_delete_sensitivity": {
+    "reference-entry": {
+      "conflict_scope": "entry",
+      "pool_total": 657,
+      "admitted_total": 419,
+      "prefilter_drops": {
+        "anchor_unresolved": 0,
+        "deprecated": 0,
+        "not_qualified": 238
+      },
+      "baseline": {
+        "lambda": -1,
+        "score_mode": "baseline_credit_fuse",
+        "gt_in_final_6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "crosstalk_question_rate": {
+          "n": 17,
+          "N": 17,
+          "rate": 1
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 102,
+          "N": 102,
+          "rate": 1
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 0,
+          "N": 141,
+          "rate": 0
+        },
+        "drop_reasons": {},
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": null,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {}
+        },
+        "ranking_changed_questions": 0,
+        "ranking_set_changed_questions": 0,
+        "ranking_order_only_questions": 0,
+        "ranking_changed_vs_gated": 0,
+        "ranking_set_changed_vs_gated": 0,
+        "ranking_order_only_vs_gated": 0,
+        "selected_evidence_total": 102,
+        "candidate_total": 419
+      },
+      "gated_baseline": {
+        "lambda": -1,
+        "score_mode": "credit_fuse_gated",
+        "gt_in_final_6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "crosstalk_question_rate": {
+          "n": 17,
+          "N": 17,
+          "rate": 1
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 102,
+          "N": 102,
+          "rate": 1
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 1,
+          "N": 141,
+          "rate": 0.0070921985815602835
+        },
+        "drop_reasons": {
+          "stale_current_intent": 23,
+          "unresolved_conflict": 29
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 106,
+            "rate": 0
+          },
+          "covered_mean_score": 0.516929327906148,
+          "not_covered_mean_score": 0.5036710331618535,
+          "covered_not_covered_score_delta": 0.013258294744294519,
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          }
+        },
+        "ranking_changed_questions": 7,
+        "ranking_set_changed_questions": 7,
+        "ranking_order_only_questions": 0,
+        "ranking_changed_vs_gated": 0,
+        "ranking_set_changed_vs_gated": 0,
+        "ranking_order_only_vs_gated": 0,
+        "selected_evidence_total": 102,
+        "candidate_total": 419
+      },
+      "points": [
+        {
+          "lambda": 0,
+          "score_mode": "gov_fuse_v0(λ=0.0)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 0,
+            "N": 141,
+            "rate": 0
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.516929327906148,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.013258294744294519,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 29
+            }
+          },
+          "ranking_changed_questions": 10,
+          "ranking_set_changed_questions": 7,
+          "ranking_order_only_questions": 3,
+          "ranking_changed_vs_gated": 5,
+          "ranking_set_changed_vs_gated": 2,
+          "ranking_order_only_vs_gated": 3,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.1,
+          "score_mode": "gov_fuse_v0(λ=0.1)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 2,
+            "N": 141,
+            "rate": 0.014184397163120567
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.6167376346154121,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.11306660145355862,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 29
+            }
+          },
+          "ranking_changed_questions": 13,
+          "ranking_set_changed_questions": 11,
+          "ranking_order_only_questions": 2,
+          "ranking_changed_vs_gated": 11,
+          "ranking_set_changed_vs_gated": 7,
+          "ranking_order_only_vs_gated": 4,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.2,
+          "score_mode": "gov_fuse_v0(λ=0.2)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 5,
+            "N": 141,
+            "rate": 0.03546099290780142
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.7165459413246776,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.21287490816282417,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 29
+            }
+          },
+          "ranking_changed_questions": 14,
+          "ranking_set_changed_questions": 11,
+          "ranking_order_only_questions": 3,
+          "ranking_changed_vs_gated": 12,
+          "ranking_set_changed_vs_gated": 9,
+          "ranking_order_only_vs_gated": 3,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.4,
+          "score_mode": "gov_fuse_v0(λ=0.4)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 8,
+            "N": 141,
+            "rate": 0.05673758865248227
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.9161625547432086,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.41249152158135516,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 29
+            }
+          },
+          "ranking_changed_questions": 15,
+          "ranking_set_changed_questions": 14,
+          "ranking_order_only_questions": 1,
+          "ranking_changed_vs_gated": 13,
+          "ranking_set_changed_vs_gated": 12,
+          "ranking_order_only_vs_gated": 1,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.8,
+          "score_mode": "gov_fuse_v0(λ=0.8)",
+          "gt_in_final_6": {
+            "n": 10,
+            "N": 17,
+            "rate": 0.5882352941176471
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 15,
+            "N": 141,
+            "rate": 0.10638297872340426
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 29
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 1.3153957815802706,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.8117247484184171,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 29
+            }
+          },
+          "ranking_changed_questions": 15,
+          "ranking_set_changed_questions": 15,
+          "ranking_order_only_questions": 0,
+          "ranking_changed_vs_gated": 13,
+          "ranking_set_changed_vs_gated": 13,
+          "ranking_order_only_vs_gated": 0,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        }
+      ],
+      "drop_audit": [
+        {
+          "reason": "unresolved_conflict",
+          "candidate_instances": 29,
+          "unique_source_refs": 7,
+          "unique_docs": 6,
+          "affected_questions": 12,
+          "gt_dropped": 13,
+          "question_ids": [
+            "gov_C1_legacy",
+            "gov_C2_current",
+            "gov_C2_legacy",
+            "gov_C3_current",
+            "gov_C3_legacy",
+            "gov_C4_current",
+            "gov_C6_current",
+            "gov_C6_legacy",
+            "gov_C7_current",
+            "gov_C7_legacy",
+            "gov_conflict_cors",
+            "gov_conflict_middleware"
+          ],
+          "sample_refs": [
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+            "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+            "data/schema.sql#~8",
+            "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+            "internal/app/app.go#~17",
+            "internal/middleware/cors.go#~8"
+          ]
+        },
+        {
+          "reason": "stale_current_intent",
+          "candidate_instances": 23,
+          "unique_source_refs": 10,
+          "unique_docs": 2,
+          "affected_questions": 9,
+          "gt_dropped": 0,
+          "question_ids": [
+            "gov_C1_current",
+            "gov_C2_current",
+            "gov_C3_current",
+            "gov_C4_current",
+            "gov_C5_current",
+            "gov_C6_current",
+            "gov_conflict_cors",
+            "gov_conflict_middleware",
+            "gov_stable_uq_cov_stanza"
+          ],
+          "sample_refs": [
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "README.md#Gate-0 已完成 (Day 1 铁律)~1",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.3 🟡 WebRTC TURN 媒体中继端口 (UDP 3478) —— 纯 P2P 旁路模式~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.1 表单上传字段名对齐 (Form Key Discrepancy)~7",
+            "README.md#目录结构~5",
+            "README.md#配置~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.4 ⚪ ESP32 硬件设备专属端口 —— 协议预留状态~5"
+          ]
+        }
+      ],
+      "coverage": {
+        "candidate_total": 419,
+        "liveness_state_counts": {
+          "CURRENT": 257,
+          "NOT_COVERED": 106,
+          "STABLE": 6,
+          "STALE": 50
+        },
+        "freshness_coverage_counts": {
+          "COVERED": 313,
+          "NOT_COVERED": 106
+        },
+        "trust_computable_count": 313,
+        "query_aware_trust_count": 419,
+        "conflict_candidate_count": 29,
+        "conflict_candidate_docs": 6,
+        "anchor_state_counts": {
+          "resolved": 419
+        },
+        "trust_anchor_counts": {
+          "0.000": 106,
+          "1.000": 313
+        }
+      }
+    },
+    "reference-doc": {
+      "conflict_scope": "doc",
+      "pool_total": 657,
+      "admitted_total": 419,
+      "prefilter_drops": {
+        "anchor_unresolved": 0,
+        "deprecated": 0,
+        "not_qualified": 238
+      },
+      "baseline": {
+        "lambda": -1,
+        "score_mode": "baseline_credit_fuse",
+        "gt_in_final_6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "crosstalk_question_rate": {
+          "n": 17,
+          "N": 17,
+          "rate": 1
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 102,
+          "N": 102,
+          "rate": 1
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 0,
+          "N": 141,
+          "rate": 0
+        },
+        "drop_reasons": {},
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": null,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {}
+        },
+        "ranking_changed_questions": 0,
+        "ranking_set_changed_questions": 0,
+        "ranking_order_only_questions": 0,
+        "ranking_changed_vs_gated": 0,
+        "ranking_set_changed_vs_gated": 0,
+        "ranking_order_only_vs_gated": 0,
+        "selected_evidence_total": 102,
+        "candidate_total": 419
+      },
+      "gated_baseline": {
+        "lambda": -1,
+        "score_mode": "credit_fuse_gated",
+        "gt_in_final_6": {
+          "n": 15,
+          "N": 17,
+          "rate": 0.8823529411764706
+        },
+        "crosstalk_question_rate": {
+          "n": 17,
+          "N": 17,
+          "rate": 1
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 102,
+          "N": 102,
+          "rate": 1
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 0,
+          "N": 141,
+          "rate": 0
+        },
+        "drop_reasons": {
+          "stale_current_intent": 23,
+          "unresolved_conflict": 95
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 106,
+            "rate": 0
+          },
+          "covered_mean_score": 0.516929327906148,
+          "not_covered_mean_score": 0.5036710331618535,
+          "covered_not_covered_score_delta": 0.013258294744294519,
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          }
+        },
+        "ranking_changed_questions": 14,
+        "ranking_set_changed_questions": 14,
+        "ranking_order_only_questions": 0,
+        "ranking_changed_vs_gated": 0,
+        "ranking_set_changed_vs_gated": 0,
+        "ranking_order_only_vs_gated": 0,
+        "selected_evidence_total": 102,
+        "candidate_total": 419
+      },
+      "points": [
+        {
+          "lambda": 0,
+          "score_mode": "gov_fuse_v0(λ=0.0)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 0,
+            "N": 141,
+            "rate": 0
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.516929327906148,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.013258294744294519,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 95
+            }
+          },
+          "ranking_changed_questions": 15,
+          "ranking_set_changed_questions": 14,
+          "ranking_order_only_questions": 1,
+          "ranking_changed_vs_gated": 4,
+          "ranking_set_changed_vs_gated": 0,
+          "ranking_order_only_vs_gated": 4,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.1,
+          "score_mode": "gov_fuse_v0(λ=0.1)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 1,
+            "N": 141,
+            "rate": 0.0070921985815602835
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.608357899334719,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.10468686617286549,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 95
+            }
+          },
+          "ranking_changed_questions": 16,
+          "ranking_set_changed_questions": 15,
+          "ranking_order_only_questions": 1,
+          "ranking_changed_vs_gated": 10,
+          "ranking_set_changed_vs_gated": 4,
+          "ranking_order_only_vs_gated": 6,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.2,
+          "score_mode": "gov_fuse_v0(λ=0.2)",
+          "gt_in_final_6": {
+            "n": 15,
+            "N": 17,
+            "rate": 0.8823529411764706
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 1,
+            "N": 141,
+            "rate": 0.0070921985815602835
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.69978647076329,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.19611543760143657,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 95
+            }
+          },
+          "ranking_changed_questions": 16,
+          "ranking_set_changed_questions": 15,
+          "ranking_order_only_questions": 1,
+          "ranking_changed_vs_gated": 11,
+          "ranking_set_changed_vs_gated": 7,
+          "ranking_order_only_vs_gated": 4,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.4,
+          "score_mode": "gov_fuse_v0(λ=0.4)",
+          "gt_in_final_6": {
+            "n": 13,
+            "N": 17,
+            "rate": 0.7647058823529411
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 6,
+            "N": 141,
+            "rate": 0.0425531914893617
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 0.8826436136204342,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.37897258045858073,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 95
+            }
+          },
+          "ranking_changed_questions": 16,
+          "ranking_set_changed_questions": 15,
+          "ranking_order_only_questions": 1,
+          "ranking_changed_vs_gated": 12,
+          "ranking_set_changed_vs_gated": 10,
+          "ranking_order_only_vs_gated": 2,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        },
+        {
+          "lambda": 0.8,
+          "score_mode": "gov_fuse_v0(λ=0.8)",
+          "gt_in_final_6": {
+            "n": 9,
+            "N": 17,
+            "rate": 0.5294117647058824
+          },
+          "crosstalk_question_rate": {
+            "n": 17,
+            "N": 17,
+            "rate": 1
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 102,
+            "N": 102,
+            "rate": 1
+          },
+          "high_relevance_low_trust_recovery_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "low_relevance_noise_entry_rate": {
+            "n": 17,
+            "N": 141,
+            "rate": 0.12056737588652482
+          },
+          "drop_reasons": {
+            "stale_current_intent": 23,
+            "unresolved_conflict": 95
+          },
+          "covered_not_covered": {
+            "unknown_false_reject_rate": {
+              "n": 0,
+              "N": 0,
+              "rate": null
+            },
+            "not_covered_nonzero_prior_rate": {
+              "n": 0,
+              "N": 106,
+              "rate": 0
+            },
+            "covered_mean_score": 1.2483578993347206,
+            "not_covered_mean_score": 0.5036710331618535,
+            "covered_not_covered_score_delta": 0.7446868661728672,
+            "drop_reasons": {
+              "stale_current_intent": 23,
+              "unresolved_conflict": 95
+            }
+          },
+          "ranking_changed_questions": 16,
+          "ranking_set_changed_questions": 16,
+          "ranking_order_only_questions": 0,
+          "ranking_changed_vs_gated": 13,
+          "ranking_set_changed_vs_gated": 13,
+          "ranking_order_only_vs_gated": 0,
+          "selected_evidence_total": 102,
+          "candidate_total": 419
+        }
+      ],
+      "drop_audit": [
+        {
+          "reason": "unresolved_conflict",
+          "candidate_instances": 95,
+          "unique_source_refs": 33,
+          "unique_docs": 6,
+          "affected_questions": 17,
+          "gt_dropped": 31,
+          "question_ids": [
+            "gov_C1_current",
+            "gov_C1_legacy",
+            "gov_C2_current",
+            "gov_C2_legacy",
+            "gov_C3_current",
+            "gov_C3_legacy",
+            "gov_C4_current",
+            "gov_C4_legacy",
+            "gov_C5_current",
+            "gov_C5_legacy",
+            "gov_C6_current",
+            "gov_C6_legacy",
+            "gov_C7_current",
+            "gov_C7_legacy",
+            "gov_conflict_cors",
+            "gov_conflict_middleware",
+            "gov_stable_uq_cov_stanza"
+          ],
+          "sample_refs": [
+            "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 3：路由与策略调度层 (Router & Dispatcher Layer)~5",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 4：业务逻辑层 (Business Logic Layer)~6",
+            "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 1：握手与协议升级层 (Handshake Layer)~3",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+            "docs/FRONTEND_HANDOFF_SPEC.md#2.6 管理员专有管理后台 (`/api/v1/admin`) (需 Admin/SuperAdmin 角色)~10",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#Golang IM Neo System 彻底解耦分层架构与中间件设计规范~0",
+            "docs/FRONTEND_HANDOFF_SPEC.md#3.1 握手与连接流程~12",
+            "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 5：异步存储持久化层 (Async Store Layer)~7",
+            "data/schema.sql#~8",
+            "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+            "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+            "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+            "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+            "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5"
+          ]
+        },
+        {
+          "reason": "stale_current_intent",
+          "candidate_instances": 23,
+          "unique_source_refs": 10,
+          "unique_docs": 2,
+          "affected_questions": 9,
+          "gt_dropped": 0,
+          "question_ids": [
+            "gov_C1_current",
+            "gov_C2_current",
+            "gov_C3_current",
+            "gov_C4_current",
+            "gov_C5_current",
+            "gov_C6_current",
+            "gov_conflict_cors",
+            "gov_conflict_middleware",
+            "gov_stable_uq_cov_stanza"
+          ],
+          "sample_refs": [
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "README.md#Gate-0 已完成 (Day 1 铁律)~1",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.3 🟡 WebRTC TURN 媒体中继端口 (UDP 3478) —— 纯 P2P 旁路模式~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.1 表单上传字段名对齐 (Form Key Discrepancy)~7",
+            "README.md#目录结构~5",
+            "README.md#配置~4",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+            "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.4 ⚪ ESP32 硬件设备专属端口 —— 协议预留状态~5"
+          ]
+        }
+      ],
+      "coverage": {
+        "candidate_total": 419,
+        "liveness_state_counts": {
+          "CONFLICT": 88,
+          "NOT_COVERED": 106,
+          "STABLE": 6,
+          "STALE": 50,
+          "SUSPECT": 169
+        },
+        "freshness_coverage_counts": {
+          "COVERED": 313,
+          "NOT_COVERED": 106
+        },
+        "trust_computable_count": 313,
+        "query_aware_trust_count": 0,
+        "conflict_candidate_count": 29,
+        "conflict_candidate_docs": 6,
+        "anchor_state_counts": {
+          "resolved": 419
+        },
+        "trust_anchor_counts": {
+          "0.000": 106,
+          "1.000": 313
+        }
+      }
+    }
+  },
+  "reopen_idempotency": {
+    "entries": 355,
+    "chunks": 355,
+    "relations": 57,
+    "explicit_conflict_relations": 4,
+    "retrieve_hits": 31,
+    "pool_size": 34
+  },
+  "go_validation": {
+    "exit_codes": {
+      "go-build": 0,
+      "go-test": 0,
+      "go-vet": 0,
+      "go-test-overlay": 0,
+      "go-vet-overlay": 0
+    },
+    "overlay_snippet": "gov-bench-v1/tools/gov_bench_v1_export_test.go (overlay only; excluded from normal go test)",
+    "production_source_changed": true,
+    "production_change": "internal/gov/lock.go: retry transient Windows Access denied while creating/removing JSONL lock dir; persistent permission errors still fail"
+  },
+  "original_205_and_full_artifacts_unchanged": true,
+  "original_artifact_sha256": {
+    "bench-questions/bench-questions-v0.jsonl": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "bench-results/full-bare-llm.jsonl": "e795b4ebbdf5bbac5774bd6a6053bed454e38a444f4c582138c4ae5d75272162",
+    "bench-results/full-enhanced-modeA-run1.jsonl": "0550ac5124faccca5917d7b7d8d59013a34b302abffa790897800e596cd70e22",
+    "bench-results/full-enhanced-modeA-run2.jsonl": "ccaa4394125a5edd48cd6daf5e33550f141e330c4b08c971cb5d0a0d00ae0387",
+    "bench-results/full-enhanced-modeA.jsonl": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+    "bench-results/full-enhanced-modeA.pre-family.jsonl": "e4dde5f9df07fc916f44ac2e186ca9de5e99759e440afd2fd37c76fe0875f9d7",
+    "bench-results/full-enhanced-modeB-gen-v3-beta.jsonl": "a92fc813a4515c301a1c4bf47ec4cc4e80b9dc4f21242b08cf0a58a47753e935",
+    "bench-results/full-enhanced-modeB-run1.jsonl": "7869b6213c1fb3889404b176d2804189214a60c1ec625abed48f9c8e2d0c8c52",
+    "bench-results/full-enhanced-modeB-run2.jsonl": "e5b6b892beec0e3825134177c4f65c3c0d2d55f87a76081971c93c8c06dcd303",
+    "bench-results/full-enhanced-modeB-run3.jsonl": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+    "bench-results/full-enhanced-modeB.jsonl": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+    "bench-results/full-enhanced-modeB.pre-family.jsonl": "f606d15561019cf58651ecfe00e69b01e1aa69a6b94daf763a73a9d05517d9c2",
+    "bench-results/full-naive-rag-run1.jsonl": "e5f8fe3b65a4e5303f7228cf0c0db77b9b25b01cae85c161ed983e9627221c05",
+    "bench-results/full-naive-rag.jsonl": "b2dd286a3370933a3a320131ae1ecd2ae3f625fa45c4c5e4bbf506aac509e551",
+    "bench-results/full-naive-rag.pre-family.jsonl": "e9ded88719b60ec270d69c4e469c672ff510d213cca6850e0365460d1c110597"
+  },
+  "artifact_sha256": {
+    "questions/gov-bench-v1.jsonl": "f417b195240f8955a9f51fd094e81962efd7a31c064b61867d6988fcc10c5152",
+    "labels/reference-labels.jsonl": "1d62b87038bc189a6f26b5988c756cdcac70d95448607582b3d757ccfedabf1f",
+    "labels/gov-labels.jsonl": "12be3a80e7608715118f72928be8471e4847780f66e1863f9b3ffbbb79da8773",
+    "manifest/gov-manifest-machine.jsonl": "c8216bb846a9f221eb313692e1c6c9d85d49e0f6075e7a4d129f325c4240f17a",
+    "manifest/gov-manifest-reference.jsonl": "d23f5aeed9db8d9e60354b7cc110542637699d242953d8396ddf383e71b369d7",
+    "manifest/timeline.jsonl": "506399f50171c5eca5a6f86056fec57be99c87f76cecd0b5a7106517ede3a3d6",
+    "seed/corpus.toml": "8c04792a26eae8d93a6e8d7995e52205d3fa28a8fa224de7f20e7b767579c442",
+    "qaqd.toml": "4ad60b6eef2d432f5744f1a03af4c41106edea7a0fb2e226c03ac9fe421806dc",
+    "results/per-question-export.json": "fce1cfb75f94619c8b8dbb188669eeb06dd2a8abcba6eb0e9b16749277e50cd9",
+    "results/analysis-summary.json": "3b2f7483d485d13d5d0af754777b71e9f48aa3cd267bf7b4103f2f794292e9c1",
+    "results/per-question-metrics.csv": "6040264016a2d0b37be2de8cc0f833b4602177c702e82e35810566b38f5377e0",
+    "results/gov-metrics-machine.json": "b5a8b3a4dd0a9fa4feb6b8faca9d092041a0b5d76ee8d9761aa0c070e6926a3f",
+    "results/gov-metrics-reference.json": "d93a471df0e00402c367e0ade33b5585db9700105745a0c68d7842e72295391b",
+    "results/gov-metrics-reference-entry.json": "fc805832d0beeeca847cd14b27aa43460e03df79e690d3bcfb7448d7c86d6df1",
+    "results/gov-metrics-reference-doc.json": "8564a206c598a02893736b5b47f98723e63215aea16e9867e8325b8ea834d78f",
+    "results/gov-metrics-reference-family.json": "9f325e2c1f483ae7b9a787ffbdefc077631cf10f97bd5f522088a02ef5e2d8d7",
+    "results/gov-metrics-machine-family.json": "50c678ea8a48c5cb82e74ca7c790af45ce29cf09c1af0c8d2d5868a25398827a",
+    "results/reopen-idempotency.json": "f4b3f354ba5bbe26aadc9b31da556877dc465e6582aef2ad1075df4ec72f5bd1",
+    "tools/gov_bench_v1_export_test.go": "3223e88fa53fe617b259e8a6a7bae5d76811e6de475375f5182225c751756529",
+    "tools/gov-bench-overlay.json": "d180c1a555543339feaad816eed0df60888ba6ff5b621c9340c37807e2e21c34",
+    "tools/build_bench.py": "393227dd2bd91bf1a5cb89c78bbc00047711d3d1578cfea37d626fee2cc11479",
+    "tools/analyze_results.py": "3bccd69657c262b4e9268f7dfb40e10a0f8dd8cb9872a0b55ff1b95b5772f962",
+    "tools/write_report.py": "f882f7057527c40e5d4076db7517accd05c0e857abb5e1442e562f2df31130aa"
+  },
+  "report": "report.md",
+  "handoff": "HANDOFF-DATA-ANALYSIS.md",
+  "remaining_issues": [
+    "范围纠正（ho_689fd66ddab7）：实际知识库不含代码；v1 的 C1/C2 代码召回失败与 λ 挤压代码证据是 benchmark coverage cohort 现象，不能直接视为产品缺陷。v2 应文档-only，代码仅作离线真值。",
+    "Code/schema/config Git freshness is NOT_COVERED; SUSPECT and Freshness-in-Fuse branches remain untested (preserve 下 effective CONFLICT/SUSPECT 均为 0)。",
+    "Single-project 17-question sample; pool_cap=40 只覆盖全库 355 条 entry 的 ~11%；no LLM answer-level or production generalization claim.",
+    "自动 alias 是顺序依赖的判定（53 条 / 24 跨文件：MD↔MD 16、GO↔GO 8），family 口径会抬高 ref 级 GT；本轮仅披露，未改生产 alias 逻辑。"
+  ]
+}

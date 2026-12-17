@@ -1,0 +1,238 @@
+{
+  "schema_version": "g0-r1-recovery-v1",
+  "generated_at": "2026-12-03T15:21:01.344287+00:00",
+  "status": "completed_with_transport_recovery",
+  "config": "qaq-agent/config-step-128k.toml",
+  "config_sha256": "fba623322f6cbe07a811739768bca284d8f00316874f65afc5ebe340d855e121",
+  "model": "step-5-preview",
+  "max_tokens": 131072,
+  "temperature": 0,
+  "prompt": "gen-v2",
+  "judge": "judge-v2",
+  "question_set": "bench-questions/bench-questions-v0.jsonl",
+  "question_set_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+  "modes": {
+    "modeA": {
+      "rows": 202,
+      "unresolved": 3,
+      "unresolved_qids": [
+        "erb_project_related_0364",
+        "erb_project_related_0374",
+        "erb_completeness_0445"
+      ],
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "escalation_ok": 143,
+      "judge_correct": 91,
+      "judge_total": 202,
+      "machine_ok": 41,
+      "machine_total": 134,
+      "ref_hit": 108,
+      "ref_strict": 104,
+      "crosstalk_questions": 31,
+      "crosstalk_questions_total": 202,
+      "fact_count_match": 201,
+      "fact_alignment_fallback": 12,
+      "verdict_correct_conflict": 8,
+      "token_sum": 1826749,
+      "token_p50": 9601,
+      "token_p95": 15757,
+      "latency_ms_p50": 14548,
+      "latency_ms_p95": 56628,
+      "latency_ms_max": 122188,
+      "source_runs": {
+        "step-128k-baseline-modeA-r1": 191,
+        "step-128k-baseline-modeA-r1-retry": 4,
+        "step-128k-baseline-modeA-r1-retry2": 1,
+        "step-128k-baseline-modeA-r1-retry3": 5,
+        "step-128k-baseline-modeA-r1-retry4": 1
+      },
+      "partial_sha256": "f8ab8b4a7039f16851755a3f30868e043b93067ff0c3748fe8a4990569ba235a",
+      "retry_files": [
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeA-r1-retry.jsonl",
+          "sha256": "17184816e41ef45dc7fafb6c6a927c18b04cc1728d004f531a7ae0d381863fc0",
+          "rows": 14,
+          "errors": 10
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeA-r1-retry2.jsonl",
+          "sha256": "b8183e85833453b9191292975ead291ac1a59998b757cfbdf866799ac45711e3",
+          "rows": 10,
+          "errors": 9
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeA-r1-retry3.jsonl",
+          "sha256": "460abb28197f3c02e1b53ba8b14b5da568ab373a71a66c660ef73dd559351997",
+          "rows": 9,
+          "errors": 4
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeA-r1-retry4.jsonl",
+          "sha256": "1bc358f3430bae0c753bb020d8de59e68dcc24560d849218a6906b49d7a0493f",
+          "rows": 4,
+          "errors": 3
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeA-r1-retry5.jsonl",
+          "sha256": "effe654a1412446803d8f8a8f92b3e21ab5316ab90045756842148722bb78dd8",
+          "rows": 3,
+          "errors": 3
+        }
+      ]
+    },
+    "modeB": {
+      "rows": 203,
+      "unresolved": 2,
+      "unresolved_qids": [
+        "erb_project_related_0371",
+        "erb_project_related_0365"
+      ],
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "escalation_ok": 144,
+      "judge_correct": 78,
+      "judge_total": 203,
+      "machine_ok": 53,
+      "machine_total": 135,
+      "ref_hit": 121,
+      "ref_strict": 119,
+      "crosstalk_questions": 3,
+      "crosstalk_questions_total": 203,
+      "fact_count_match": 203,
+      "fact_alignment_fallback": 8,
+      "verdict_correct_conflict": 10,
+      "token_sum": 1650692,
+      "token_p50": 8705,
+      "token_p95": 17111,
+      "latency_ms_p50": 10561,
+      "latency_ms_p95": 52083,
+      "latency_ms_max": 120529,
+      "source_runs": {
+        "step-128k-baseline-modeB-r1": 199,
+        "step-128k-baseline-modeB-r1-retry2": 1,
+        "step-128k-baseline-modeB-r1-retry3": 2,
+        "step-128k-baseline-modeB-r1-retry4": 1
+      },
+      "partial_sha256": "fdccd05c1be233ac8c82117658ed300cea4328bee12fe9f9fb9d2de5f4223a19",
+      "retry_files": [
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeB-r1-retry.jsonl",
+          "sha256": "a70a215bf046abe33a3b5d8e6c6e3cffdc7e5275ced2560a42f783e1603770ff",
+          "rows": 6,
+          "errors": 6
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeB-r1-retry2.jsonl",
+          "sha256": "9e80fec23586c85566220fed1be616b9aedc2cc004126a95fecae822fbc60d83",
+          "rows": 6,
+          "errors": 5
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeB-r1-retry3.jsonl",
+          "sha256": "563aeb353f021c974c1adec794eca18705ca3c5e89cb9c381bd74803212deda1",
+          "rows": 5,
+          "errors": 3
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeB-r1-retry4.jsonl",
+          "sha256": "621e74851ee061d8ffac18ac11dc802c4707253fccf06f64fb2bb6248dea1c58",
+          "rows": 3,
+          "errors": 2
+        },
+        {
+          "path": "bench-results\\generation-tuning\\step-128k-baseline\\full-enhanced-modeB-r1-retry5.jsonl",
+          "sha256": "780784c4ffa82425de4ce73e22dd9cb95482e47523526f0ca447f7d057e28cda",
+          "rows": 2,
+          "errors": 2
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-03T15:41:54.980510+00:00",
+  "transport_note": "Mode A: 201 non-streaming + 4 SSE; Mode B: 203 non-streaming + 2 SSE. Model, max_tokens, temperature, prompt and judge rubric are unchanged.",
+  "final": {
+    "modeA": {
+      "rows": 205,
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0,
+      "escalation_ok": 146,
+      "judge_correct": 92,
+      "judge_total": 205,
+      "machine_ok": 42,
+      "machine_total": 137,
+      "ref_hit": 111,
+      "ref_strict": 107,
+      "crosstalk_questions": 32,
+      "crosstalk_questions_total": 205,
+      "fact_count_match": 205,
+      "fact_alignment_fallback": 12,
+      "verdict_correct_conflict": 8,
+      "token_sum": 1894478,
+      "token_p50": 9697,
+      "token_p95": 16562,
+      "latency_ms_p50": 14754,
+      "latency_ms_p95": 57709,
+      "latency_ms_max": 122188,
+      "transport": {
+        "non-streaming": 201,
+        "sse": 4
+      },
+      "source_runs": {
+        "step-128k-baseline-modeA-r1": 191,
+        "step-128k-baseline-modeA-r1-retry3": 5,
+        "step-128k-baseline-modeA-r1-retry6-sse": 2,
+        "step-128k-baseline-modeA-r1-retry": 4,
+        "step-128k-baseline-modeA-r1-retry8-sse": 1,
+        "step-128k-baseline-modeA-r1-retry4": 1,
+        "step-128k-baseline-modeA-r1-retry7-sse": 1
+      },
+      "final_sha256": "72eb7ed723f8e0314bad9930c394d70edff83913c3102eae26bfc849bf58027d",
+      "config_sha256": "fba623322f6cbe07a811739768bca284d8f00316874f65afc5ebe340d855e121",
+      "sse_config_sha256": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab"
+    },
+    "modeB": {
+      "rows": 205,
+      "error_rows": 0,
+      "length_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0,
+      "escalation_ok": 146,
+      "judge_correct": 78,
+      "judge_total": 205,
+      "machine_ok": 53,
+      "machine_total": 137,
+      "ref_hit": 123,
+      "ref_strict": 121,
+      "crosstalk_questions": 3,
+      "crosstalk_questions_total": 205,
+      "fact_count_match": 205,
+      "fact_alignment_fallback": 8,
+      "verdict_correct_conflict": 10,
+      "token_sum": 1681585,
+      "token_p50": 8766,
+      "token_p95": 17088,
+      "latency_ms_p50": 10692,
+      "latency_ms_p95": 53048,
+      "latency_ms_max": 120529,
+      "transport": {
+        "non-streaming": 203,
+        "sse": 2
+      },
+      "source_runs": {
+        "step-128k-baseline-modeB-r1": 199,
+        "step-128k-baseline-modeB-r1-retry6-sse": 2,
+        "step-128k-baseline-modeB-r1-retry4": 1,
+        "step-128k-baseline-modeB-r1-retry3": 2,
+        "step-128k-baseline-modeB-r1-retry2": 1
+      },
+      "final_sha256": "d61eaf56ba2a23b3d63d8f4b450f70632ccad90c9abb3630457f2bda643b1ede",
+      "config_sha256": "fba623322f6cbe07a811739768bca284d8f00316874f65afc5ebe340d855e121",
+      "sse_config_sha256": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab"
+    }
+  }
+}

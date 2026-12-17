@@ -1,0 +1,98 @@
+{
+  "schema_version": "gov-bench-v1-build-v2",
+  "generated_at": "2026-12-01T14:27:46Z",
+  "head": "4e83a9003d2af9f33e1826897527f657a2cb6dcb",
+  "seed": {
+    "files": 19,
+    "relations": 4,
+    "paths": [
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/TECH_STACK_SPECIFICATION.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/VULNERABILITIES_AND_FIXES.md",
+      "internal/app/app.go",
+      "internal/logic/message/http.go",
+      "internal/middleware/cors.go",
+      "internal/middleware/jwt.go",
+      "internal/router/interceptors.go",
+      "internal/store/models.go",
+      "internal/store/db.go",
+      "config.toml",
+      "data/schema.sql"
+    ]
+  },
+  "seed_order": [
+    "README.md",
+    "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+    "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+    "docs/DATABASE_DESIGN_SPEC.md",
+    "docs/FRONTEND_HANDOFF_SPEC.md",
+    "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+    "docs/TECH_STACK_SPECIFICATION.md",
+    "docs/TECH_SELECTION_AND_CONTRACTS.md",
+    "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+    "docs/VULNERABILITIES_AND_FIXES.md",
+    "internal/app/app.go",
+    "internal/logic/message/http.go",
+    "internal/middleware/cors.go",
+    "internal/middleware/jwt.go",
+    "internal/router/interceptors.go",
+    "internal/store/models.go",
+    "internal/store/db.go",
+    "config.toml",
+    "data/schema.sql"
+  ],
+  "seed_order_sha256": "b427323c192da8cbb409608fc26ea26819c136197f4382065cdd70ba4f2318a8",
+  "questions": 17,
+  "question_intents": {
+    "current": 7,
+    "legacy": 7,
+    "conflict": 2,
+    "stable": 1
+  },
+  "reference_labels": 10,
+  "compatible_labels": 3,
+  "reference_manifest": {
+    "documents": 31,
+    "labeled_documents": 10,
+    "conflict_documents": 3
+  },
+  "label_gate": {
+    "stale_gateable_documents": [
+      "README.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ],
+    "effective_state_counts": {
+      "CURRENT": 7,
+      "STABLE": 1,
+      "STALE": 2
+    }
+  },
+  "seed_sha256": {
+    "README.md": "bf773b9df687d2b8ef17e68b3e16f0eea5df20b33539fa54ca7113221c0fa145",
+    "docs/STUB_AND_MEDIA_AUDIT_REPORT.md": "a238b775295122689dc5d5ec2a0c987cef378253ca15fc805e688ef91c717339",
+    "docs/DECOUPLED_ARCHITECTURE_SPEC.md": "c3d843e6964b157e1174fba0e2b82a4ca9181bf1244939d38c908d43f72cbbe5",
+    "docs/DATABASE_DESIGN_SPEC.md": "4d93f967a0ba70dd9ff6fda929c1db3aae5e3d43547bb8402dd2ef206698c7f6",
+    "docs/FRONTEND_HANDOFF_SPEC.md": "9bdcaf12af8e446d8d6a016ea8f0bca7fd01b2f66b87376c2e6eb7a6e7966784",
+    "docs/COMPLETE_TECHNICAL_WHITEPAPER.md": "44dbbbbb6d1a2d13b7a51b18aec2356ab3a0c549b946bad98ec4adc1b69db05d",
+    "docs/TECH_STACK_SPECIFICATION.md": "d1506eb88d63acfd792c0194d5b462dd305d6bb5cf254aaba780c515d6392524",
+    "docs/TECH_SELECTION_AND_CONTRACTS.md": "c926216b86249f927f83c8b2d2176037336e88a320afa048579c5191edc2979e",
+    "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md": "6d248ed5ea6bfad580558a7a91c5efe664f1dbce6c335e1f0fb2ce82160eaae9",
+    "docs/VULNERABILITIES_AND_FIXES.md": "e56a51b82a2c92c944edc79c325b1d27ec0518d6fb71cc89634b101f80c3391f",
+    "internal/app/app.go": "14cf572e338168e53254e5fafd2f46f8c99ea69ce1bd2157aa4ded4f521bf8e2",
+    "internal/logic/message/http.go": "b4fa0f87cb4a007392965ed4a469ad95dc40eabc5898443ed83163a6ca3f3eea",
+    "internal/middleware/cors.go": "4a97731c2563126ad010484e801e455b22ed454950be20738e203c90161a9521",
+    "internal/middleware/jwt.go": "ab048bec37d663598a168e0021d09fa8a63e5951723aab47b3fbee1d8378cca4",
+    "internal/router/interceptors.go": "55ca4c0ba23b17331f5866d79506336619cc2203bf30712f5c238c1a42ff2207",
+    "internal/store/models.go": "14cd466608d15c84308d573a5145591e960663699a52e92d45c077686e4b8109",
+    "internal/store/db.go": "68a24819f1e429fd04e0ad2a8dc64102a609af6eac8f2b39972edd445b218e8e",
+    "config.toml": "3aaa93ea30a37c9286e361e10d41948e707924059a258ab73922435106c66558",
+    "data/schema.sql": "c2390bdee3761464d60cbe7280a1eee6195763ca4bf991d3d7e974cda2aacbc4"
+  }
+}

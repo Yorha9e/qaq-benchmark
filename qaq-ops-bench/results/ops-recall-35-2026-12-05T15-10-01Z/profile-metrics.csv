@@ -1,0 +1,3 @@
+﻿profile_id,profile_version,questions,questions_with_gt,gt_doc_recall_pool_mean,gt_doc_recall_qualified_mean,gt_doc_recall_topk_mean,full_topk_recall_questions,gt_displaced_total,out_of_domain_rate_mean,stale_admission_rate_mean,conflict_dual_recall_mean,timeline_coverage_mean,avg_fresh_mean
+engineering_v1,1.0.0,35,17,1.0,1.0,1.0,17,0,0.0,0.0,1.0,,0.9928571428571429
+product_ops_v1,1.0.0,35,17,1.0,1.0,1.0,17,0,0.0,0.0,1.0,0.40476190476190477,0.9554285714285714

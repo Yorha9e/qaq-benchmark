@@ -1,0 +1,25 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "finance/policy.md 新增 v3，旧版降级为历史结论。",
+        "tag": "markdown"
+      },
+      {
+        "content": "\u003cnote\u003eQAQ · 自动通知\u003c/note\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "turquoise",
+    "title": {
+      "content": "📚 知识更新",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

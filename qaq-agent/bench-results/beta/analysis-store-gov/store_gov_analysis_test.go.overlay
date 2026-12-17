@@ -1,0 +1,262 @@
+package bench
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/Yorha9e/qaq-agent/internal/client"
+	"github.com/Yorha9e/qaq-agent/internal/config"
+	"github.com/Yorha9e/qaq-agent/internal/credit"
+	"github.com/Yorha9e/qaq-agent/internal/gov"
+	"github.com/Yorha9e/qaq-agent/internal/model"
+	"github.com/Yorha9e/qaq-agent/internal/signals"
+)
+
+type storeGovExportCandidate struct {
+	Ref          string             `json:"ref"`
+	Doc          string             `json:"doc"`
+	EntryIDs     []string           `json:"entry_ids"`
+	SourceType   string             `json:"source_type"`
+	Alias        bool               `json:"alias"`
+	Scope        string             `json:"scope"`
+	ProjectID    string             `json:"project_id"`
+	Status       string             `json:"status"`
+	AnchorState  string             `json:"anchor_state"`
+	Conflict     bool               `json:"conflict"`
+	Trust        gov.Trust          `json:"trust"`
+	SingleTrust  gov.Trust          `json:"single_domain_trust"`
+	Liveness     string             `json:"liveness"`
+	NormSim      float64            `json:"norm_sim"`
+	BaselineFuse float64            `json:"baseline_fuse"`
+	GT           bool               `json:"gt"`
+	Noise        bool               `json:"noise"`
+	Crosstalk    bool               `json:"crosstalk"`
+	OutDomain    bool               `json:"out_of_domain"`
+	Fuses        map[string]gov.Fuse `json:"fuses"`
+	SingleFuse08 gov.Fuse           `json:"single_domain_fuse_lambda_0_8"`
+}
+
+type storeGovExportArm struct {
+	Refs       []string `json:"refs"`
+	GT         bool     `json:"gt"`
+	Crosstalk  bool     `json:"crosstalk"`
+	OutDomain  int      `json:"out_of_domain"`
+	Noise      int      `json:"noise"`
+	Selected   int      `json:"selected"`
+}
+
+type storeGovExportQuestion struct {
+	ID          string                    `json:"id"`
+	Question    string                    `json:"question"`
+	Domains     []string                  `json:"domains"`
+	Primary     string                    `json:"primary_domain"`
+	ExpectRefs  []string                  `json:"expect_refs"`
+	Candidates  []storeGovExportCandidate `json:"candidates"`
+	Arms        map[string]storeGovExportArm `json:"arms"`
+}
+
+type storeGovExportScope struct {
+	ConflictScope string                    `json:"conflict_scope"`
+	Summary       GovFuseScan               `json:"summary"`
+	Questions     []storeGovExportQuestion `json:"questions"`
+}
+
+type storeGovExport struct {
+	SchemaVersion string                 `json:"schema_version"`
+	GeneratedAt   string                 `json:"generated_at"`
+	Questions     int                    `json:"questions"`
+	Scopes        []storeGovExportScope  `json:"scopes"`
+}
+
+func TestStoreGovAnalysisExport(t *testing.T) {
+	root := filepath.Join("..", "..")
+	cfg, err := config.Load(filepath.Join(root, "config-bench.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	questions, err := LoadQuestions(filepath.Join(root, "bench-questions", "bench-questions-v0.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifests, err := gov.LoadManifestJSONL(filepath.Join(root, "bench-results", "beta", "gov-store-manifest.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	family, err := LoadFamily(filepath.Join(root, "bench.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	byPath := make(map[string]gov.Manifest, len(manifests))
+	for i := range manifests {
+		m := manifests[i]
+		if err := m.Normalize(); err != nil {
+			t.Fatal(err)
+		}
+		byPath[m.DocPath] = m
+	}
+	tools := client.NewToolClient("http://127.0.0.1:8096", "bench-token", "")
+	pools, err := RetrieveGovProbePools(context.Background(), tools, questions, ClaimsModeB, 20, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lambdas := []float64{0, 0.1, 0.2, 0.4, 0.8}
+	out := storeGovExport{
+		SchemaVersion: "store-gov-analysis-export-v1",
+		GeneratedAt:   time.Now().UTC().Format(time.RFC3339),
+		Questions:     len(questions),
+	}
+	for _, conflictScope := range []ConflictScope{ConflictScopePreserve, ConflictScopeEntry, ConflictScopeDoc} {
+		scan, err := ScanGovFuseWithOptions(cfg, pools, manifests, family, ClaimsModeB, lambdas, GovProbeOptions{ConflictScope: conflictScope})
+		if err != nil {
+			t.Fatal(err)
+		}
+		scopeOut := storeGovExportScope{ConflictScope: string(conflictScope), Summary: scan}
+		for _, p := range pools {
+			q := p.Question
+			candidates, _ := buildGovProbeCandidates(cfg, creditCalculator(cfg), q, p.Hits, byPath, family, ClaimsModeB, signals.QualModeBeta, conflictScope)
+			ecs := make([]storeGovExportCandidate, 0, len(candidates))
+			for i := range candidates {
+				c := &candidates[i]
+				sourceType := strings.TrimSpace(c.hit.Meta.SourceType)
+				if sourceType == "" {
+					sourceType = c.manifest.Trust.Registration.SourceType
+				}
+				singleTrust := gov.TrustForEvidence(gov.TrustRegistration{
+					SourceType: sourceType, EntryScope: c.entryScope,
+				}, []string{q.PrimaryDomain()}, c.hit.Meta.AnchorState, c.hit.Meta.Alias, c.hit.Meta.Conflict)
+				singleFuse := gov.FuseV0(gov.FuseInput{
+					BaseSim: c.normSim, Trust: &singleTrust, LivenessState: c.liveness,
+					Qualified: true, Deprecated: c.hit.Meta.Status == model.StatusDeprecated,
+					AnchorResolvable: c.hit.Meta.AnchorState != model.AnchorUnresolved,
+					CurrentIntent: gov.IsCurrentIntent(q.Question), UnresolvedConflict: c.unresolvedConflict(),
+					TrustWeight: 0.8,
+				})
+				ec := storeGovExportCandidate{
+					Ref: c.hit.Meta.SourceRef, Doc: c.manifest.DocPath, EntryIDs: c.hit.EntryIDs,
+					SourceType: c.hit.Meta.SourceType, Alias: c.hit.Meta.Alias,
+					Scope: c.hit.Meta.Scope, ProjectID: c.hit.Meta.ProjectID, Status: c.hit.Meta.Status,
+					AnchorState: c.hit.Meta.AnchorState, Conflict: c.hit.Meta.Conflict,
+					Trust: c.trust, SingleTrust: singleTrust, Liveness: c.liveness,
+					NormSim: c.normSim, BaselineFuse: c.baselineFuse, GT: c.gt,
+					Noise: !c.gt && c.normSim < 0.5,
+					Crosstalk: len(q.Domains()) > 0 && Crosstalk(Citation{Domain: DomainOf(c.hit.Meta.SourceRef)}, q.Domains()),
+					OutDomain: len(q.Domains()) > 0 && Crosstalk(Citation{Domain: DomainOf(c.hit.Meta.SourceRef)}, q.Domains()),
+					Fuses: map[string]gov.Fuse{}, SingleFuse08: singleFuse,
+				}
+				for _, lambda := range lambdas {
+					ec.Fuses[fmt.Sprintf("%.1f", lambda)] = gov.FuseV0(gov.FuseInput{
+						BaseSim: c.normSim, Trust: &c.trust, LivenessState: c.liveness,
+						Qualified: true, Deprecated: c.hit.Meta.Status == model.StatusDeprecated,
+						AnchorResolvable: c.hit.Meta.AnchorState != model.AnchorUnresolved,
+						CurrentIntent: gov.IsCurrentIntent(q.Question), UnresolvedConflict: c.unresolvedConflict(),
+						TrustWeight: lambda,
+					})
+				}
+				ecs = append(ecs, ec)
+			}
+			qOut := storeGovExportQuestion{
+				ID: q.ID, Question: q.Question, Domains: q.Domains(), Primary: q.PrimaryDomain(),
+				ExpectRefs: q.ExpectRefs, Candidates: ecs, Arms: map[string]storeGovExportArm{},
+			}
+			baseline := append([]govProbeCandidate(nil), candidates...)
+			sort.SliceStable(baseline, func(i, j int) bool {
+				if baseline[i].baselineFuse != baseline[j].baselineFuse {
+					return baseline[i].baselineFuse > baseline[j].baselineFuse
+				}
+				return baseline[i].hit.Meta.SourceRef < baseline[j].hit.Meta.SourceRef
+			})
+			baseline = topGovCandidates(baseline, 6)
+			qOut.Arms["baseline"] = makeStoreGovArm(q, baseline)
+			for _, lambda := range lambdas {
+				selected := storeGovTopForLambda(candidates, q, lambda)
+				qOut.Arms[fmt.Sprintf("lambda_%.1f", lambda)] = makeStoreGovArm(q, selected)
+			}
+			single := append([]govProbeCandidate(nil), candidates...)
+			for i := range single {
+				c := &single[i]
+				sourceType := strings.TrimSpace(c.hit.Meta.SourceType)
+				if sourceType == "" {
+					sourceType = c.manifest.Trust.Registration.SourceType
+				}
+				tr := gov.TrustForEvidence(gov.TrustRegistration{SourceType: sourceType, EntryScope: c.entryScope}, []string{q.PrimaryDomain()}, c.hit.Meta.AnchorState, c.hit.Meta.Alias, c.hit.Meta.Conflict)
+				c.fuse = gov.FuseV0(gov.FuseInput{
+					BaseSim: c.normSim, Trust: &tr, LivenessState: c.liveness,
+					Qualified: true, Deprecated: c.hit.Meta.Status == model.StatusDeprecated,
+					AnchorResolvable: c.hit.Meta.AnchorState != model.AnchorUnresolved,
+					CurrentIntent: gov.IsCurrentIntent(q.Question), UnresolvedConflict: c.unresolvedConflict(),
+					TrustWeight: 0.8,
+				})
+			}
+			single = storeGovFilterSortTop(single)
+			qOut.Arms["lambda_0.8_single_domain"] = makeStoreGovArm(q, single)
+			scopeOut.Questions = append(scopeOut.Questions, qOut)
+		}
+		out.Scopes = append(out.Scopes, scopeOut)
+	}
+	data, err := json.MarshalIndent(out, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(root, "bench-results", "beta", "analysis-store-gov", "store-gov-per-question.json")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("wrote %s (%d bytes)", path, len(data))
+}
+
+func creditCalculator(cfg *config.Config) *credit.Calculator {
+	return credit.NewCalculator(cfg)
+}
+
+func storeGovTopForLambda(in []govProbeCandidate, q Question, lambda float64) []govProbeCandidate {
+	out := append([]govProbeCandidate(nil), in...)
+	for i := range out {
+		c := &out[i]
+		c.fuse = gov.FuseV0(gov.FuseInput{
+			BaseSim: c.normSim, Trust: &c.trust, LivenessState: c.liveness,
+			Qualified: true, Deprecated: c.hit.Meta.Status == model.StatusDeprecated,
+			AnchorResolvable: c.hit.Meta.AnchorState != model.AnchorUnresolved,
+			CurrentIntent: gov.IsCurrentIntent(q.Question), UnresolvedConflict: c.unresolvedConflict(),
+			TrustWeight: lambda,
+		})
+	}
+	return storeGovFilterSortTop(out)
+}
+
+func storeGovFilterSortTop(in []govProbeCandidate) []govProbeCandidate {
+	out := make([]govProbeCandidate, 0, len(in))
+	for _, c := range in {
+		if c.fuse.Eligible {
+			out = append(out, c)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].fuse.FinalScore != out[j].fuse.FinalScore {
+			return out[i].fuse.FinalScore > out[j].fuse.FinalScore
+		}
+		return out[i].hit.Meta.SourceRef < out[j].hit.Meta.SourceRef
+	})
+	return topGovCandidates(out, 6)
+}
+
+func makeStoreGovArm(q Question, selected []govProbeCandidate) storeGovExportArm {
+	arm := storeGovExportArm{Refs: []string{}, GT: anyGovGT(selected), Selected: len(selected)}
+	for _, c := range selected {
+		arm.Refs = append(arm.Refs, c.hit.Meta.SourceRef)
+		if len(q.Domains()) > 0 && Crosstalk(Citation{Domain: DomainOf(c.hit.Meta.SourceRef)}, q.Domains()) {
+			arm.Crosstalk = true
+			arm.OutDomain++
+		}
+		if !c.gt && c.normSim < 0.5 {
+			arm.Noise++
+		}
+	}
+	return arm
+}

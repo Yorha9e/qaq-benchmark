@@ -1,0 +1,31 @@
+{
+  "schema_version": "gt-injection-probe-v1",
+  "purpose": "oracle diagnostic: evidence position/coverage vs generation utilization",
+  "questions": "questions-4.jsonl",
+  "questions_sha256": "21528014d60d98a4f1bcd17fe3150858e9ee5d769e08d6c564a3f9dd4025ec29",
+  "qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353"
+  ],
+  "modes": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "baseline",
+    "gt_front",
+    "gt_inject",
+    "gt_oracle"
+  ],
+  "top_k": 6,
+  "candidate_k": 20,
+  "model": "step-5-preview",
+  "temperature": 0,
+  "stream": true,
+  "prompt": "gen-v2",
+  "l4_format": "baseline",
+  "gt_boundary": "document-level expect_refs only; no gold_answer/answer_facts/judge labels injected",
+  "runtime_root": "<QAQ_RESULTS>/bench-results/gt-injection-probe"
+}

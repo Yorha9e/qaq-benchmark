@@ -1,0 +1,39 @@
+{
+  "schema_version": "pi-query-bench-questions-v1",
+  "questions": "questions-6.jsonl",
+  "questions_sha256": "a74af3e2b8b2c89fe70755d22449f25da89c4b66d4fb8eac5ccc430b80d16a59",
+  "qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353",
+    "erb_basic_0031",
+    "erb_conflicting_info_0429"
+  ],
+  "complex_qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353"
+  ],
+  "simple_qids": [
+    "erb_basic_0031"
+  ],
+  "conflict_qids": [
+    "erb_conflicting_info_0429"
+  ],
+  "modes": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "cli_baseline",
+    "pi-agent-core"
+  ],
+  "model": "step-5-preview",
+  "reasoning_effort": "max",
+  "context_window": 1000000,
+  "max_output_tokens": 131072,
+  "temperature": 0,
+  "stream": true
+}

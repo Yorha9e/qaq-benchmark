@@ -1,0 +1,43 @@
+{
+  "schema_version": "pi-query-bench-variants-v1",
+  "questions": "questions-3.jsonl",
+  "questions_sha256": "a6f8befe5f277435b012ca4736cc662b592b5353e3a51391fcffa5c58a8acc9a",
+  "qids": [
+    "erb_project_related_0379",
+    "erb_basic_0031",
+    "erb_conflicting_info_0429"
+  ],
+  "modes": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "baseline",
+    "pi-current",
+    "pi-budget3",
+    "pi-strict"
+  ],
+  "model": "step-5-preview",
+  "reasoning_effort": "max",
+  "context_window": 1000000,
+  "max_output_tokens": 131072,
+  "temperature": 0,
+  "stream": true,
+  "variants": {
+    "pi-current": {
+      "prompt_profile": "coverage",
+      "max_tool_calls": 6,
+      "max_turns": 8
+    },
+    "pi-budget3": {
+      "prompt_profile": "coverage",
+      "max_tool_calls": 3,
+      "max_turns": 5
+    },
+    "pi-strict": {
+      "prompt_profile": "strict",
+      "max_tool_calls": 3,
+      "max_turns": 5
+    }
+  }
+}

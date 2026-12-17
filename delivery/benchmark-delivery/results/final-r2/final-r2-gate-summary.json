@@ -1,0 +1,53 @@
+{
+  "schema_version": "qaq-final-r2-gate-summary-v1",
+  "generated_at": "2026-12-05T15:42:02.291998+00:00",
+  "gate_pass": true,
+  "modes": {
+    "A": {
+      "rows": 4,
+      "runtime_errors": 0,
+      "empty_answers": 0,
+      "length_finishes": 0,
+      "evidence_missing": 0,
+      "judged_rows": 4,
+      "arbitration_rows": 2,
+      "automatic_denominator": 2,
+      "automatic_correct": 2,
+      "unsupported_extra_claims": 0,
+      "unverifiable_extra_claims": 5,
+      "evidence_truncated_rows": 4,
+      "results_sha256": "0b47d93e175f479a6e7c8ffc875aba78c5246fc3debca428c28fefb906643575",
+      "evidence_sha256": "8610eec394a3843cf302f92bc51d1d0ece63ec8c850a8d3da73eb0dae798c855"
+    },
+    "B": {
+      "rows": 4,
+      "runtime_errors": 0,
+      "empty_answers": 0,
+      "length_finishes": 0,
+      "evidence_missing": 0,
+      "judged_rows": 4,
+      "arbitration_rows": 3,
+      "automatic_denominator": 1,
+      "automatic_correct": 1,
+      "unsupported_extra_claims": 1,
+      "unverifiable_extra_claims": 11,
+      "evidence_truncated_rows": 4,
+      "results_sha256": "5c79321be867867426a0507b6b209d2c0962c64c9ceb58ac7aef86757b4c5037",
+      "evidence_sha256": "50ae5df89fa1093de0544ba9cce7804609ed6e3d33781d5e374464c7b188fb2d"
+    }
+  },
+  "caveats": [
+    "Gate judge uses the same model family as the tested model; automatic accuracy is a relative signal, not human arbitration.",
+    "Mode B has 1 unsupported extra claim; it remains visible in the judge report and is not silently discarded.",
+    "All 8 Gate rows have evidence_truncated=true; truncated evidence must not be treated as absent or contradictory."
+  ],
+  "domain_adapter": {
+    "canonical_questions": "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+    "canonical_questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "runtime_questions": "<QAQ_RESULTS>/bench-results/final-r2/questions-full-runtime.jsonl",
+    "runtime_questions_sha256": "7d69d1aeacc909e4cfe895efa914e0f2610f522d4bafe8198faa37355b8faac3",
+    "derived_null_domain_rows": 36,
+    "derived_qids_manifest": "<QAQ_RESULTS>/bench-results/final-r2/questions-full-runtime.manifest.json",
+    "smoke": "2 questions x Mode A/B; one Mode A empty answer reproduced once, then completed normally on same-config retry; classified as run-to-run variance, not adapter failure."
+  }
+}

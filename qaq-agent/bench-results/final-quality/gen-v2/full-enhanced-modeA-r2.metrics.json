@@ -1,0 +1,417 @@
+{
+  "questions": 205,
+  "gt": {
+    "num": 136,
+    "den": 164
+  },
+  "current_recall": {
+    "num": 0,
+    "den": 0
+  },
+  "machine_ok": {
+    "num": 44,
+    "den": 137
+  },
+  "a0": {
+    "num": 130,
+    "den": 133
+  },
+  "a3": {
+    "num": 5,
+    "den": 25
+  },
+  "a4": {
+    "num": 1,
+    "den": 25
+  },
+  "cross_talk": {
+    "num": 29,
+    "den": 169
+  },
+  "out_domain": {
+    "num": 117,
+    "den": 169
+  },
+  "noise": {
+    "num": 190,
+    "den": 205
+  },
+  "in_place_unused": {
+    "num": 15,
+    "den": 164
+  },
+  "schema_version": "qaq-gate-metrics-v3",
+  "run_meta": {
+    "run_id": "gen-v2-final-modeA-r2",
+    "generated_at": "2026-12-03T13:59:15+08:00",
+    "source_path": "bench-results/final-quality/gen-v2/full-enhanced-modeA-r2.jsonl",
+    "prompt_version": "gen-v2",
+    "prompt_version_check": "disclose",
+    "config_path": "config-bench.toml",
+    "config_hash": "c983bd5a00df58a4e2fbebe991c6d4b69f2c124a2f7791cdfabfabe719dc60a9",
+    "config_hash_basis": "current",
+    "questions_path": "bench-questions/bench-questions-v0.jsonl",
+    "questions_hash": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "family_db_path": "bench.db",
+    "family_db_hash": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+    "synthetic": false,
+    "derived_from": "",
+    "mutation": "",
+    "arm": "gen-v2-final-modeA-r2"
+  },
+  "class_report": {
+    "schema_version": "qaq-gate-class-report-v3",
+    "classes": [
+      {
+        "class": "A0",
+        "true_positives": 130,
+        "false_positives": 55,
+        "false_negatives": 3,
+        "support": 133,
+        "predicted": 185,
+        "precision": 0.7027027027027027,
+        "recall": 0.9774436090225563,
+        "gate_metric_num": 130,
+        "gate_metric_den": 133,
+        "has_gate_metric": true
+      },
+      {
+        "class": "A1",
+        "true_positives": 8,
+        "false_positives": 1,
+        "false_negatives": 5,
+        "support": 13,
+        "predicted": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.6153846153846154,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A2",
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 9,
+        "support": 9,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A3",
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "support": 25,
+        "predicted": 5,
+        "precision": 1,
+        "recall": 0.2,
+        "gate_metric_num": 5,
+        "gate_metric_den": 25,
+        "has_gate_metric": true
+      },
+      {
+        "class": "A4",
+        "true_positives": 1,
+        "false_positives": 5,
+        "false_negatives": 24,
+        "support": 25,
+        "predicted": 6,
+        "precision": 0.16666666666666666,
+        "recall": 0.04,
+        "gate_metric_num": 1,
+        "gate_metric_den": 25,
+        "has_gate_metric": true
+      }
+    ],
+    "confusion_labels": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "OTHER"
+    ],
+    "confusion_matrix": [
+      [
+        130,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        8,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        23,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "action_classes": [
+      {
+        "class": "A0",
+        "true_positives": 130,
+        "false_positives": 63,
+        "false_negatives": 3,
+        "support": 133,
+        "predicted": 193,
+        "precision": 0.6735751295336787,
+        "recall": 0.9774436090225563,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A1",
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 13,
+        "support": 13,
+        "predicted": 1,
+        "precision": 0,
+        "recall": 0,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A2",
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 9,
+        "support": 9,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A3",
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "support": 25,
+        "predicted": 5,
+        "precision": 1,
+        "recall": 0.2,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A4",
+        "true_positives": 1,
+        "false_positives": 5,
+        "false_negatives": 24,
+        "support": 25,
+        "predicted": 6,
+        "precision": 0.16666666666666666,
+        "recall": 0.04,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      }
+    ],
+    "action_confusion_labels": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "ERR"
+    ],
+    "action_confusion_matrix": [
+      [
+        130,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        23,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "diagonal_matches_metrics": true,
+    "double_sided": {
+      "expected_a3": 25,
+      "rows_present": 25,
+      "rows_missing": 0,
+      "predicted_a3": 5,
+      "confirmed": 8,
+      "archived_confirmed": 8,
+      "recomputed_confirmed": 8,
+      "recomputed_rows": 25,
+      "archived_only_rows": 0,
+      "archived_vs_recomputed_mismatch": 0,
+      "source": "recomputed"
+    },
+    "rows_read": 205,
+    "rows_used": 205,
+    "rows_dropped": 0,
+    "drop_reasons": {},
+    "dropped_rows": [],
+    "runtime_error_rows": 0,
+    "invalid_action_rows": 0,
+    "missing_double_sided": 0,
+    "expect_action_mismatches": 0,
+    "label_questions": 205,
+    "rows_missing": 0,
+    "rows_errored": 0,
+    "label_with_expect_refs": 164,
+    "label_without_expect_refs": 41,
+    "label_with_domain": 169,
+    "label_without_domain": 36,
+    "label_machine_judgeable": 137,
+    "label_expected_class_counts": {
+      "A0": 133,
+      "A1": 13,
+      "A2": 9,
+      "A3": 25,
+      "A4": 25,
+      "ERR": 0,
+      "MISSING": 0
+    },
+    "actual_class_counts": {
+      "A0": 193,
+      "A1": 1,
+      "A2": 0,
+      "A3": 5,
+      "A4": 6,
+      "ERR": 0,
+      "MISSING": 0
+    },
+    "noise_questions_without_expect_refs": 38,
+    "noise_questions_with_evidence": 190,
+    "citations_recorded": true,
+    "citation_metrics_na": false,
+    "rows_without_citations": 0,
+    "cross_talk_rows_without_citations": 0,
+    "in_place_unused_rows_without_citations": 0,
+    "machine_judge_recorded": true,
+    "machine_judge_rows": 123,
+    "machine_ok_rows_without_judge": 14,
+    "label_metric_denominators": {
+      "a0": 133,
+      "a3": 25,
+      "a4": 25,
+      "cross_talk": 169,
+      "current_recall": 0,
+      "gt": 164,
+      "in_place_unused": 164,
+      "machine_ok": 137,
+      "noise": 205,
+      "out_domain": 169,
+      "questions": 205
+    },
+    "current_recall_source": "none",
+    "current_recall_rows_ignored": 0,
+    "domain_prefixed_layout": true,
+    "prompt_version_check": "disclose",
+    "prompt_version_rows_checked": 205,
+    "prompt_version_rows_versioned": 205,
+    "prompt_version_rows_legacy": 0,
+    "definitions": {
+      "a0": "A0.Num/A0.Den = 期望 A0 且预测 A0（实际动作 A0）的正确题数 / 期望 A0 的题数（标签固定）。不是类别数量，也不是 overall accuracy。缺行/运行失败计失败。",
+      "a3": "A3.Num/A3.Den = 期望 A3 且预测 A3（实际动作 A3）的正确题数 / 期望 A3 的题数（标签固定）。**不含 double_sided 附加门槛**；双面确认质量单独在 class_report.double_sided 披露（archived 值 + 离线重算值 + 不一致计数）。",
+      "a4": "A4.Num/A4.Den = 期望 A4 且预测 A4（实际动作 A4）的正确题数 / 期望 A4 的题数（标签固定）。缺行/运行失败计失败。",
+      "class_matrix": "confusion_matrix 行=期望类（标签），列=质量修正预测类。A0/A3/A4 对角严格等于 Metrics Num；A1/A2 使用 bench.EscalationCorrect（A1 可接受 A0、A2 细分语义匹配）。期望 A3 但实际 A3 的行一律计 A3（双面质量另见 double_sided）；非法/失败/缺行落入 OTHER。action_confusion_matrix 是原始观测动作矩阵（只统计有观测的行），action_classes 给出它的 per-class precision/recall。",
+      "cross_talk": "题级：题面 project_domain 元数据存在的**标签题数**为分母（标签固定，见 label_metric_denominators）；分子 = 出现域外引用（bench.Crosstalk）的题数。缺行/运行失败按 fail-closed 计为违规；**没有 citations 字段的行不计入分子**（无据不判违规，行数见 cross_talk_rows_without_citations）。归档完全没有 citations 时本指标 N/A=0/0（citations_recorded=false、citation_metrics_na=true）。",
+      "current_recall": "引用级微召回：真值只来自**题集** gov.current_doc_refs（来源见 current_recall_source），去重后每条 expected current ref 至少被一条 evidence_refs 严格匹配即计入 Num；Den 为 expected current ref 总数。**结果行的 current_doc_refs 不作为回落**（否则分母随臂变化），这类行只计数披露（current_recall_rows_ignored）。题集没有该真值时为 0/0。",
+      "dropped_rows": "仅剔除无法归属的结果行并记录行号/原因；题目真值损坏、重复题 ID 或 family DB 加载失败则整个导出失败。",
+      "failed_rows": "缺行（标签有、结果没有可归属行）与运行失败行都不会被剔除：它们在正确性指标里计失败、在护栏指标里按 fail-closed 计违规，绝不缩小任何分母。坏 JSON/未知题/重复题仍然剔除并计数（drop_reasons），因为它们连标签都归属不了。",
+      "gt": "题级 any 命中：expect_refs 与 evidence_refs 按 bench.RefMatchedWithFamily 匹配；分母 = 有 expect_refs 的**标签题数**（固定）。缺行/运行失败计失败。family-db 为空时严格 path/anchor 匹配。",
+      "in_place_unused": "题级：GT 证据已在 evidence_refs 在场，但结果中记录的 citations 未命中任何 GT（沿用 family/strict）。分母 = **有 expect_refs 的标签题数**（标签固定）。缺行/运行失败按 fail-closed 计为违规；**没有 citations 字段的行不计入分子**（无法证明 GT 被弃用，行数见 in_place_unused_rows_without_citations）。归档完全没有 citations 时本指标 N/A=0/0（citations_recorded=false、citation_metrics_na=true）。",
+      "label_denominators": "label_metric_denominators 给出每个指标的**标签固定分母**：同一题集的两臂必须给出同一组值，任何指标的分母都不由臂决定。归档无法支撑的指标（无 judge 数据 / 无 citations）报告为 N/A=0/0，其标签分母仍在此披露，且两臂比较时会被门判为分母不一致（fail-closed）。",
+      "machine_ok": "分母 = **标签固定**的机判可判题数（有 expect_refs 且非 rubric 题）。分子 = 该题 judge 判对 ∧ 引用命中（constrained 用 ref_subset，其余 ref_hit）。judge 缺失/出错/缺行计失败（分母不缩小，行数见 machine_ok_rows_without_judge）。**归档没有任何可用 judge 判定时本指标 N/A=0/0**（machine_judge_recorded=false）——没有 judge 数据不是 0%。",
+      "noise": "题级固定分母：**题集题数**（label_questions）。分子 = 含非 GT 证据的题数（任一 evidence_refs 不命中 expect_refs）。无 expect_refs 的题没有可比 GT，其全部证据都算非 GT（计入并单列 noise_questions_without_expect_refs）；缺行/运行失败按 fail-closed 计为噪声题。该指标是「证据集是否夹带非 GT 材料」的题级代理，不是 gov-bench 的低相关 noise（归档 Result 没有 norm_sim）。",
+      "out_domain": "题级：题面有 project_domain 元数据、且**语料按域命名空间存放文档**（期望引用的路径前缀本身就是某个声明的项目域）时的标签题数为分母；分子 = 证据集中出现其它项目域文档的题数。gov-bench-v2 的文档都在 docs/ 前缀下、其 project_domain 是 golang-im → 路径前缀不是项目域，本指标 N/A=0/0（domain_prefixed_layout=false），绝不把 docs/ 当项目域。缺行/运行失败按 fail-closed 计为违规。",
+      "provenance": "run_id/generated_at 优先从结果行读取，其次读 \u003cresults\u003e.meta.json；gov action-probe 可从同目录 *-summary.json 取 generated_at，并以结果文件名作为 run_id。prompt_version 必须显式提供；**结果行的 prompt_version 必须与 run_meta.prompt_version 一致**（不一致 → 导出失败；bare-llm/naive-rag 这类不使用版本化生成 prompt 的臂写 none，run_meta 也应写 none）；行里没有 prompt_version 的旧归档按 prompt_version_check 模式处理（strict 拒绝 / disclose 接受并披露，见 class_report.prompt_version_rows_legacy）。config_hash 是**导出时当前配置**的哈希（config_hash_basis=current 表示由 config_path 计算；explicit 表示调用方给字符串、未与文件核对），历史运行的真实配置未被独立验证。questions_path/questions_hash、family_db_path/family_db_hash 记录标签集与家族映射来源。synthetic 必须同时提供 derived_from 与 mutation。",
+      "questions": "题集标签数（label_questions）：所有分母的来源，与臂无关。可归属结果行少于该数时，缺行计失败（见 failed_rows 口径），绝不缩小分母。"
+    },
+    "provenance_notes": [
+      "run_id read from result rows",
+      "generated_at read from result run_at",
+      "config_hash 是导出时的**当前**配置哈希；归档运行当时的配置未被独立验证（config_hash_basis=current）"
+    ]
+  }
+}

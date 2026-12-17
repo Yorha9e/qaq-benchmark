@@ -1,0 +1,144 @@
+{
+  "task": "GV3 gate metrics 复审残留修复（R1 P1 严格校验 / R2 P2 label-fixed 分母 / R3 P2 N/A 口径）",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T23:55:00Z",
+  "status": "completed",
+  "contract_read_first": true,
+  "contracts_read": [
+    "qaq-agent/BUILD-CONTRACT-FEEDBACK-SHADOW.md §8 (regression gate: Metrics/Metric + 字段语义冻结)",
+    "qaq-agent/internal/feedback/types.go (Metrics/Metric wire contract)",
+    "qaq-agent/internal/feedback/gate.go (EvaluateGate: 分母一致 / 不降 / 不升 / 分母为 0 必须为 0)",
+    "qaq-agent/cmd/qaq-gov/feedback.go (feedback-gate: loadFeedbackMetrics 反序列化 gate 输入)",
+    "qaq-agent/internal/server/feedback.go + http.go (FeedbackRegression / POST /v1/feedback/regression)",
+    "qaq-agent/internal/bench/gateexport/gateexport.go (导出器口径)",
+    "qaq-agent/README.md §8.1/§8.2/§8.2.1 (gate 指标语义与导出契约)"
+  ],
+  "git_mutation_performed": false,
+  "published_results_modified": false,
+  "findings_fixed": {
+    "R1": [
+      {
+        "id": "R1",
+        "priority": "P1",
+        "finding": "cmd/qaq-gov feedback-gate 的 loadFeedbackMetrics 与 server FeedbackRegression 直接反序列化整个 JSON：缺字段/旧 v1 文档被读成全零臂，两臂全零比较相等 → 假 pass（无标记、无 questions>0、无字段存在性校验）",
+        "fix": "新增 internal/feedback/gate_metrics.go：ParseGateMetrics/ValidateGateMetrics 统一契约——必须带 schema_version 契约标记（qaq-gate-metrics-v2 / qaq-gate-metrics-v3）、questions 必须存在且 > 0、10 个指标字段（含 num/den）必须全部存在、计数必须 0<=num<=den、全零臂拒绝。CLI loadFeedbackMetrics 与 server FeedbackRegression/HTTP handler 都走这套校验：CLI 报错退出（不写 pass 产物、不入链），server 返回 400（缺失/非法请求体）；两臂的契约标记写进事件与报告（baseline_schema_version / candidate_schema_version）",
+        "evidence": "旧 v1 文件喂给 feedback-gate → 报错退出（schema_version is required），不产出报告；带标记的 v2/v3 文档 → verdict=pass；退化候选 → verdict=fail 且 state_version 不前进；server 缺标记/缺字段/questions=0/全零 → 400 且不入链",
+        "files": [
+          "internal/feedback/gate_metrics.go (新)",
+          "internal/feedback/gate_metrics_test.go (新)",
+          "internal/feedback/types.go (事件记录两臂契约标记)",
+          "internal/feedback/gate.go (分母可用性不一致单独标注)",
+          "internal/model/model.go (FeedbackMetrics/请求加契约标记)",
+          "internal/server/feedback.go (服务层校验)",
+          "internal/server/http.go (原始请求体严格校验)",
+          "internal/server/feedback_gate_schema_test.go (新)",
+          "cmd/qaq-gov/feedback.go (loadFeedbackMetrics 严格校验 + 报告记录标记)",
+          "cmd/qaq-gov/feedback_gate_schema_test.go (新)",
+          "cmd/qaq-bench/gate_metrics.go (导出后自检)",
+          "README.md §8.2.2"
+        ]
+      }
+    ],
+    "R2": [
+      {
+        "id": "R2-a",
+        "finding": "CurrentRecall.Den 在题集没有 current 真值时回落到结果行的 current_doc_refs → 分母随臂变化（gov 臂 16、205 臂 0），两臂不可比",
+        "fix": "current_recall 的真值只来自题集 gov.current_doc_refs；结果行的 current_doc_refs 不再作为回落（只计数披露 current_recall_rows_ignored），分母恒为标签固定值",
+        "evidence": "gov-action-probe 仍为 12/16（题集真值）；205 两臂仍为 0/0；带 current_doc_refs 行但题集无真值 → 0/0 且 current_recall_rows_ignored=1"
+      },
+      {
+        "id": "R2-b",
+        "finding": "CrossTalk/InPlaceUnused 的 Den 存在性随臂变化（citations_recorded 由臂数据决定）",
+        "fix": "两个指标的 Den 恒为标签固定值（有 project_domain / 有 expect_refs 的标签题数），并在 class_report.label_metric_denominators 公开；归档完全没有 citations 时按 N/A=0/0 报告并披露（citations_recorded=false、citation_metrics_na=true），混合归档缺 citations 的行单列计数且不计入分子（不得高报）；两臂可用性不一致时门判分母不一致并 fail-closed（check.reason=denominator_availability_mismatch）",
+        "evidence": "205 两臂 cross_talk 34/169 与 5/169、in_place_unused 0/164 与 4/164（标签固定，两臂一致）；gov 臂 0/0 且 citation_metrics_na=true；label_metric_denominators 三臂逐项一致（205: gt164/cross_talk169/in_place_unused164；gov: gt18/cross_talk18/in_place_unused18）"
+      }
+    ],
+    "R3": [
+      {
+        "id": "R3-a",
+        "finding": "machine_ok 在归档没有 judge 数据时仍按标签固定分母记 0/137、0/18 → 读成 0%（把「没测」当成「全错」）",
+        "fix": "没有任何可用 judge 判定时 machine_ok = N/A=0/0 并披露（machine_judge_recorded=false、machine_judge_rows、provenance_notes）；个别行缺 judge 仍计失败、分母不缩小（machine_ok_rows_without_judge）",
+        "evidence": "gov-action-probe：machine_ok 0/18 → 0/0（N/A，machine_judge_recorded=false）；205 ModeA 61/137（136 行有可用 judge，1 行缺 judge 计失败）、ModeB 73/137 不变"
+      },
+      {
+        "id": "R3-b",
+        "finding": "缺 citations 的行被计入 in_place_unused（无据判违规 → 高报）",
+        "fix": "没有 citations 字段的行不计入 in_place_unused 分子（也不计入 cross_talk 分子），只单列计数（rows_without_citations / in_place_unused_rows_without_citations / cross_talk_rows_without_citations）；缺行/运行失败仍按 fail-closed 计违规",
+        "evidence": "混合归档（q1 有 citations、q2 没有）→ in_place_unused 0/2、cross_talk 0/2，行数分别披露为 1"
+      }
+    ]
+  },
+  "acknowledgments": [
+    "gate 输入契约由 internal/feedback 统一定义：契约标记 + questions>0 + 字段存在性 + 计数合理 + 非全零；CLI 与 server 走同一套，缺字段不再按 0 处理。",
+    "旧 v1 文档（{run_meta,metrics,class_report} 包装）与任何缺字段/全零文档在进门前被拒绝：CLI 报错退出且不产出报告，server 400 且不入链。",
+    "带标记的 v2 与 v3 文档都能正常 pass；退化候选 fail 且不推进 shadow 状态。",
+    "导出文件带 schema_version=qaq-gate-metrics-v3，导出前用同一套契约自检（qaq-bench export-gate-metrics）。",
+    "所有 Den 恒为标签固定值；current_recall 不再从结果行回落。",
+    "引用派生指标（cross_talk/in_place_unused）在没有 citations 时是 N/A=0/0 并披露，不记 0 违规；混合归档缺 citations 的行单列、不计入分子。",
+    "machine_ok 在没有可用 judge 数据时是 N/A=0/0 并披露，不记 0%。",
+    "两臂可用性不一致（N/A vs 有分母）由门判为分母不一致并 fail-closed。",
+    "已发布的 v1/v2 产物与源结果文件一字未改（哈希见 source_result_sha256）。",
+    "工作目录不是 git 仓库，未做任何 git 操作。"
+  ],
+  "frozen_untouched": [
+    "bench-results/full-enhanced-modeA.jsonl",
+    "bench-results/full-enhanced-modeB.jsonl",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.json (已发布 v1)",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.json (已发布 v1)",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v2.json (已发布 v2)",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v2.json (已发布 v2)",
+    "bench-results/gen-v3-entry/gov-action-probe.metrics.v2.json (已发布 v2)",
+    "bench-results/gen-v3-entry/final-report.json (已发布)",
+    "bench-results/gen-v3-entry/final-report-v2.json (已发布)",
+    "bench-results/gen-v3-entry/instruction_ack.json (已发布)",
+    "bench-results/gen-v3-entry/instruction_ack-v2.json (已发布)",
+    "bench-questions/bench-questions-v0.jsonl",
+    "config-bench.toml",
+    "bench.db",
+    "BUILD-CONTRACT-FEEDBACK-SHADOW.md (契约未改)"
+  ],
+  "source_result_sha256": {
+    "bench-results/full-enhanced-modeA.jsonl": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+    "bench-results/full-enhanced-modeB.jsonl": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+    "bench-questions/bench-questions-v0.jsonl": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "config-bench.toml": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+    "bench.db": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4"
+  },
+  "published_artifacts_sha256_unchanged": {
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.json": "5b74b9f8d213da1f9ec2a3cd769c2cd62c64b3aa6ade493df6654eca8c743a89",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.json": "b57e65503f9fa6f4b916ecc258390b7239847dbaed56247d32548251dc2957ba",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v2.json": "4854483e63a72c766d3628300c174d5859936a8477b7e050f870ef5dbf3501b1",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v2.json": "4d05df12163220ae889ffb7482cbedb4a0bfa0b459e7da8c9d418378ba9b2ef0",
+    "bench-results/gen-v3-entry/gov-action-probe.metrics.v2.json": "b9be83a7238dd582b5b5b47a1d2ac31416b6ff8d00efa28bac187c44a8b8ebc6"
+  },
+  "new_artifacts": {
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json": {
+      "sha256": "d2702d223a10f76a9481df7e413c34ed727da0c5400b8a61066aaae2b2455ab1",
+      "bytes": 14280,
+      "arm": "baseline-modeA-run3-gatev3"
+    },
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json": {
+      "sha256": "b03763f88cbb3b3d419e5c5ea4ba5c1fd5d24ac141658fd4fcb4c87054d96ca8",
+      "bytes": 14292,
+      "arm": "baseline-modeB-run3-gatev3"
+    },
+    "bench-results/gen-v3-entry/gov-action-probe.metrics.v3.json": {
+      "sha256": "b2ac21ae1bbad3c672e6fbf964d147590330d156eba5648960da8cff5fca01f9",
+      "bytes": 14178,
+      "arm": "gov-action-probe-smoke-gatev3"
+    },
+    "bench-results/gen-v3-entry/instruction_ack-v3.json": "this file",
+    "bench-results/gen-v3-entry/final-report-v3.json": "task report"
+  },
+  "commands": [
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeA.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeA-run3-gatev3 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeB.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeB-run3-gatev3 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results <QAQ_ROOT>/gov-bench-v2/results/action-probe.jsonl -questions <QAQ_ROOT>/gov-bench-v2/questions/gov-bench-v2.jsonl -arm gov-action-probe-smoke-gatev3 -prompt-version gen-v2 -config-hash gov-bench-v2-config -out bench-results/gen-v3-entry/gov-action-probe.metrics.v3.json"
+  ],
+  "notes": [
+    "工作目录不是 git 仓库，未做任何 git 操作（无 git mutation）。",
+    "已发布的 v1/v2 metrics 文件未改；v1 现在会被门直接拒绝（缺契约标记），v2 仍可作为 gate 输入（口径为旧 v2，跨口径比较会因分母不一致 fail-closed）。",
+    "internal/bench/gov_probe.go 本次未改动且本来就未 gofmt 格式化（属既有状态，未越界修改）。",
+    "仓库内没有 TASKS.md / BRIEFING.md；以 BUILD-CONTRACT-FEEDBACK-SHADOW.md §8 与本次复审结论为验收来源。"
+  ]
+}

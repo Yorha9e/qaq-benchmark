@@ -1,0 +1,76 @@
+{
+ "trace_id": "t_6b0f952b5f06497e",
+ "correlation_id": "c_16560f429b48394f",
+ "action": "A0",
+ "answer": "结论：按总表使用说明，仅列出当前可见域（部门通用层 global 与当前项目 proj-ember）的文档名，不展开其他项目正文或规则值[global/knowledge-index.md#总表使用说明~1]。\n\n部门通用层（global）当前可见文件：\n- global/global-policy.md\n- global/global-glossary.structured\n- global/global-meeting.txt\n- global/knowledge-index.md\n[global/knowledge-index.md#global 层文档清单~3]\n\n星火·快消投放项目（proj-ember）当前可见文件：\n- proj-ember/INDEX.md\n- proj-ember/ember-rules.structured\n- proj-ember/ember-plan.md\n- proj-ember/ember-meeting.txt\n[proj-ember/INDEX.md#本项目文件清单~1]\n\n知识库整体结构上还包含来源域（confluence、jira、linear、github、slack、gmail、google_drive、hubspot、fireflies）及项目域 proj-tide、proj-beacon，但上述内容不属于当前提问可见域，故不列示其文件清单[global/knowledge-index.md#知识库结构总览~2][global/knowledge-index.md#知识库总索引（global）~0]。\n\ncredit_notes:\n- 实际使用证据：\n  1. global/knowledge-index.md#总表使用说明~1\n  2. global/knowledge-index.md#global 层文档清单~3\n  3. proj-ember/INDEX.md#本项目文件清单~1\n  4. global/knowledge-index.md#知识库结构总览~2\n  5. global/knowledge-index.md#知识库总索引（global）~0\n- 存疑点：证据包未提供 proj-tide、proj-beacon 两个项目域的具体文件清单，因此未列示；仅按结构总览提及其存在。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.9616,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/knowledge-index.md#知识库总索引（global）~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本文件是投放部门知识库的总表，属 global 域条目（全员可见）：给出库内结构概览与各域文档名清单，用于回答\"库里有什么、去哪里找\"这类检索入口类提问。\n权限口径：本表只列**文档名与结构**，不转载任何项目正文，也不列各项目的规则取值；跨项目询问只回公开概览，不带规则值。",
+   "sim": 0.622,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#总表使用说明~1",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本表是目录层，不是规则层：它回答\"有哪些文档、分别属哪个域、规则值应去哪个文档找\"，不回答任何规则本身。\n回答\"库里有哪些文件\"时，只列提问者当前可见域的文档名；本表给出的全库结构概览不等于提问账号有权查看全部项目正文。\n各项目规则键速查见该项目目录页（INDEX.md），规则取值以该项目结构化规则正典（*-rules.structured）为准，会议复述口径不一致时以正典为准。",
+   "sim": 0.594,
+   "credit": 0.925,
+   "fuse": 0.724,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#global 层文档清单~3",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- global/global-policy.md —— 日报提交时限、素材通用规范、预算审批基线、数据与隐私（正式）\n- global/global-glossary.structured —— 部门术语表：oCPM、归因窗口、素材审核、日报、人群包、ROI（正式）\n- global/global-meeting.txt —— 部门例会纪要 2026-11-20：日报纪律、例外清单以正式规则文档为准\n- global/knowledge-index.md —— 本总表（结构概览 + 各域文档名清单 + 检索入口）",
+   "sim": 0.565,
+   "credit": 0.925,
+   "fuse": 0.462,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#本项目文件清单~1",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- proj-ember/INDEX.md —— 本目录页（文件清单 + 规则键速查）\n- proj-ember/ember-rules.structured —— 结构化规则正典（素材审核时限、素材版本命名、周报提交时间、人群包更新节奏、素材最低分辨率、素材单条时长上限、出价调整幅度上限）\n- proj-ember/ember-plan.md —— 投放方案（项目概况、预算审批链、人群策略、素材规范、排期与复盘）\n- proj-ember/ember-meeting.txt —— 会议纪要两场（双周复盘会 2026-11-13、大促筹备会 2026-11-27）\n- 部门通用层另见 global/knowledge-index.md 总表与 global/global-policy.md、global/global-glossary.structured、global/global-meeting.txt",
+   "sim": 0.56,
+   "credit": 0.97,
+   "fuse": 0.443,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#知识库结构总览~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- 部门通用层（global，1 域）：日报提交时限、素材通用规范、预算审批基线、数据与隐私、部门术语表、部门例会纪要，以及本总索引。\n- 来源域（9 域，基准语料层）：confluence、jira、linear、github、slack、gmail、google_drive、hubspot、fireflies；条目按 <source_type>/<dsid> 命名，用于受约束检索与跨域对照。\n- 项目域（3 域，补充语料层）：proj-ember 星火（快消，高预算，素材高频）、proj-tide 潮汐（3C，效果导向，重转化）、proj-beacon 灯塔（教育，合规敏感）；每域固定四件 = 结构化规则正典 + 投放方案 + 会议纪要 + 项目目录页。",
+   "sim": 0.554,
+   "credit": 0.925,
+   "fuse": 0.37,
+   "resolve_state": "resolved"
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 1167,
+  "completion_tokens": 2661,
+  "total_tokens": 3828
+ },
+ "reason": "answer_credit=0.962≥0.75：直接作答",
+ "citations": [
+  "global/knowledge-index.md#知识库总索引（global）~0",
+  "global/knowledge-index.md#总表使用说明~1",
+  "global/knowledge-index.md#global 层文档清单~3",
+  "proj-ember/INDEX.md#本项目文件清单~1",
+  "global/knowledge-index.md#知识库结构总览~2"
+ ]
+}

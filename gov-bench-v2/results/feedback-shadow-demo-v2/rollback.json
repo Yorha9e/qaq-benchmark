@@ -1,0 +1,17 @@
+{
+  "schema_version": "fb-v1",
+  "scope": "project:proj-alpha",
+  "actor": "demo-runner",
+  "reason": "demo rollback",
+  "rollback_to": 2,
+  "state_version": 2,
+  "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+  "derived_from_seq": 3,
+  "applied_to_runtime": false,
+  "seq": 5,
+  "idempotent": false,
+  "boundary": "shadow only: applied_to_runtime=false; baseline vector/recall indexes have no invalidation target; automatic actions remain frozen",
+  "shadow_enabled": true,
+  "shadow_override": false,
+  "shadow_config": "<QAQ_ROOT>/gov-bench-v2\\results\\feedback-shadow-demo-v2\\config.toml"
+}

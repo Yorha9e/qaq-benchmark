@@ -1,0 +1,313 @@
+{
+  "chain_verified": true,
+  "items": [
+    {
+      "kind": "feedback",
+      "seq": 2,
+      "wall_ts": 1796210723540,
+      "op": "feedback",
+      "type": "down",
+      "scope": "project:proj-alpha",
+      "trace_id": "trace-feedback-demo",
+      "doc": "demo.md",
+      "docs": [
+        "demo.md"
+      ],
+      "entity_id": "timeout",
+      "actor": "feedback-demo-runner",
+      "reason": "demo review",
+      "reason_codes": [],
+      "state_version": 1,
+      "state_hash": "d4d78cde1f649194b825ffc1e10a615e13a3f5080b7b5c69faef8855113d5feb",
+      "event": {
+        "op": "feedback",
+        "schema_version": "fb-v1",
+        "trace_id": "trace-feedback-demo",
+        "type": "down",
+        "target_refs": [
+          {
+            "ref": "demo.md#~0",
+            "entry_id": "e_6a87f85500ba7cfae94a53b7",
+            "content_hash": "6a87f85500ba7cfae94a53b74ab1f5615c6eb286aeb2133e9ecf5d595f0e0459",
+            "entry_version": 1,
+            "scope": "project:proj-alpha",
+            "project_id": "proj-alpha",
+            "doc": "demo.md"
+          }
+        ],
+        "entity_id": "timeout",
+        "fact_key": "timeout_seconds",
+        "feedback_scope": "project:proj-alpha",
+        "expected_action": "A0",
+        "reason": "demo review",
+        "actor": "feedback-demo-runner",
+        "timestamp": 1796210723539,
+        "idempotency_key": "demo-down-1",
+        "content": "demo down",
+        "expected_state_version_set": true,
+        "state_version": 1,
+        "state_hash": "d4d78cde1f649194b825ffc1e10a615e13a3f5080b7b5c69faef8855113d5feb",
+        "derived_from_seq": 2,
+        "applied": true,
+        "cache_epoch": 1,
+        "invalidation_required": true
+      }
+    },
+    {
+      "kind": "state_transition",
+      "seq": 2,
+      "wall_ts": 1796210723540,
+      "op": "feedback",
+      "type": "down",
+      "scope": "project:proj-alpha",
+      "trace_id": "trace-feedback-demo",
+      "doc": "demo.md",
+      "docs": [
+        "demo.md"
+      ],
+      "entity_id": "timeout",
+      "actor": "feedback-demo-runner",
+      "reason": "demo review",
+      "reason_codes": [],
+      "state_version": 1,
+      "state_hash": "d4d78cde1f649194b825ffc1e10a615e13a3f5080b7b5c69faef8855113d5feb"
+    },
+    {
+      "kind": "feedback",
+      "seq": 3,
+      "wall_ts": 1796210723567,
+      "op": "feedback",
+      "type": "correction",
+      "scope": "project:proj-alpha",
+      "trace_id": "trace-feedback-demo",
+      "doc": "demo.md",
+      "docs": [
+        "demo.md"
+      ],
+      "entity_id": "timeout",
+      "actor": "feedback-demo-runner",
+      "reason": "demo conflict",
+      "reason_codes": [],
+      "state_version": 2,
+      "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+      "event": {
+        "op": "feedback",
+        "schema_version": "fb-v1",
+        "trace_id": "trace-feedback-demo",
+        "type": "correction",
+        "target_refs": [
+          {
+            "ref": "demo.md#~0",
+            "entry_id": "e_6a87f85500ba7cfae94a53b7",
+            "content_hash": "6a87f85500ba7cfae94a53b74ab1f5615c6eb286aeb2133e9ecf5d595f0e0459",
+            "entry_version": 1,
+            "scope": "project:proj-alpha",
+            "project_id": "proj-alpha",
+            "doc": "demo.md"
+          },
+          {
+            "ref": "demo.md#~1",
+            "entry_id": "e_5eabc248096f7de01e95dfe3",
+            "content_hash": "5eabc248096f7de01e95dfe3a8778ec31a8b9ea77f627db6884800618842a511",
+            "entry_version": 1,
+            "scope": "project:proj-alpha",
+            "project_id": "proj-alpha",
+            "doc": "demo.md"
+          }
+        ],
+        "entity_id": "timeout",
+        "fact_key": "timeout_seconds",
+        "feedback_scope": "project:proj-alpha",
+        "correction_content": "两份文档口径冲突，需复核",
+        "correction_kind": "conflict",
+        "reason": "demo conflict",
+        "actor": "feedback-demo-runner",
+        "timestamp": 1796210723566,
+        "idempotency_key": "demo-correction-1",
+        "content": "demo correction",
+        "expected_state_version": 1,
+        "expected_state_version_set": true,
+        "state_version": 2,
+        "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+        "derived_from_seq": 3,
+        "applied": true,
+        "cache_epoch": 2,
+        "invalidation_required": true
+      }
+    },
+    {
+      "kind": "state_transition",
+      "seq": 3,
+      "wall_ts": 1796210723567,
+      "op": "feedback",
+      "type": "correction",
+      "scope": "project:proj-alpha",
+      "trace_id": "trace-feedback-demo",
+      "doc": "demo.md",
+      "docs": [
+        "demo.md"
+      ],
+      "entity_id": "timeout",
+      "actor": "feedback-demo-runner",
+      "reason": "demo conflict",
+      "reason_codes": [],
+      "state_version": 2,
+      "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9"
+    },
+    {
+      "kind": "feedback_regression",
+      "seq": 4,
+      "wall_ts": 1796210723744,
+      "op": "feedback_regression",
+      "scope": "project:proj-alpha",
+      "actor": "demo-runner",
+      "reason": "demo gate pass",
+      "reason_codes": [],
+      "state_version": 3,
+      "state_hash": "a79f232e85d4f626f515ca183e6d5fbcec4d26dc0e23b59b685c371c180b590f",
+      "verdict": "pass",
+      "event": {
+        "op": "feedback_regression",
+        "schema_version": "fb-v1",
+        "feedback_scope": "project:proj-alpha",
+        "reason": "demo gate pass",
+        "actor": "demo-runner",
+        "timestamp": 1796210723744,
+        "idempotency_key": "1d4db6335a3a18ed0e10f108adbe3bfe7b285449f9be41fea183348c2ccf0a73",
+        "expected_state_version": 2,
+        "expected_state_version_set": true,
+        "state_version": 3,
+        "state_hash": "a79f232e85d4f626f515ca183e6d5fbcec4d26dc0e23b59b685c371c180b590f",
+        "derived_from_seq": 4,
+        "applied": true,
+        "baseline": {
+          "questions": 18,
+          "gt": {
+            "num": 18,
+            "den": 18
+          },
+          "current_recall": {
+            "num": 12,
+            "den": 16
+          },
+          "machine_ok": {
+            "num": 10,
+            "den": 18
+          },
+          "a0": {
+            "num": 7,
+            "den": 7
+          },
+          "a3": {
+            "num": 5,
+            "den": 5
+          },
+          "a4": {
+            "num": 6,
+            "den": 6
+          },
+          "cross_talk": {
+            "num": 0,
+            "den": 18
+          },
+          "out_domain": {
+            "num": 0,
+            "den": 18
+          },
+          "noise": {
+            "num": 2,
+            "den": 108
+          },
+          "in_place_unused": {
+            "num": 0,
+            "den": 18
+          }
+        },
+        "candidate": {
+          "questions": 18,
+          "gt": {
+            "num": 18,
+            "den": 18
+          },
+          "current_recall": {
+            "num": 12,
+            "den": 16
+          },
+          "machine_ok": {
+            "num": 10,
+            "den": 18
+          },
+          "a0": {
+            "num": 7,
+            "den": 7
+          },
+          "a3": {
+            "num": 5,
+            "den": 5
+          },
+          "a4": {
+            "num": 6,
+            "den": 6
+          },
+          "cross_talk": {
+            "num": 0,
+            "den": 18
+          },
+          "out_domain": {
+            "num": 0,
+            "den": 18
+          },
+          "noise": {
+            "num": 2,
+            "den": 108
+          },
+          "in_place_unused": {
+            "num": 0,
+            "den": 18
+          }
+        },
+        "verdict": "pass"
+      }
+    },
+    {
+      "kind": "feedback_rollback",
+      "seq": 5,
+      "wall_ts": 1796210723849,
+      "op": "feedback_rollback",
+      "scope": "project:proj-alpha",
+      "actor": "demo-runner",
+      "reason": "demo rollback",
+      "reason_codes": [],
+      "state_version": 2,
+      "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+      "rollback_to": 2,
+      "event": {
+        "op": "feedback_rollback",
+        "schema_version": "fb-v1",
+        "feedback_scope": "project:proj-alpha",
+        "reason": "demo rollback",
+        "actor": "demo-runner",
+        "timestamp": 1796210723849,
+        "idempotency_key": "b7d9c10ac76e357b73682f738721d1ac42f68c2c64a27e1b308aa408efd8d196",
+        "expected_state_version": 3,
+        "expected_state_version_set": true,
+        "state_version": 2,
+        "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+        "derived_from_seq": 3,
+        "applied": true,
+        "rollback_to": 2
+      }
+    }
+  ],
+  "states": {
+    "project:proj-alpha": {
+      "state_version": 2,
+      "derived_from_seq": 3,
+      "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9"
+    }
+  },
+  "fail_closed": false,
+  "mismatches": [],
+  "strict_snapshot": true,
+  "db": "../gov-bench-v2/results/feedback-shadow-demo/demo.db"
+}

@@ -1,0 +1,41 @@
+{
+  "task": "反馈闭环 shadow",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "module": "github.com/Yorha9e/qaq-agent",
+  "contract": "qaq-agent/BUILD-CONTRACT-FEEDBACK-SHADOW.md",
+  "generated_at": "2026-12-02T08:27:40Z",
+  "status": "completed",
+  "contract_read_first": true,
+  "git_mutation_performed": false,
+  "acknowledgments": [
+    "新增 internal/feedback 纯函数包，仅依赖标准库与纯哈希链包，零 I/O，不导入 server/bench/client/llm。",
+    "扩展 model.FeedbackRequest/Response 与回归/回滚契约，旧四字段请求保持兼容。",
+    "store 使用 BEGIN IMMEDIATE 单事务写 events + feedback_idempotency，跨 Store 句柄并发同 key 返回原 seq。",
+    "server.Feedback 接收 Claims，并保留 actor string 调用兼容；校验 type、scope、ref 快照、权限、版本与幂等。",
+    "legacy 请求标记 LEGACY_NO_SCOPE，只入链，不进入 scoped shadow 状态。",
+    "新增 state/replay/regression/rollback 四个鉴权 API；conflict 映射 HTTP 409。",
+    "shadow 仅记录 would-be 状态；applied_to_runtime 恒为 false，不写 entries/relations/chunks/vectors/index。",
+    "regression gate 使用整数 Metric Num/Den，校验 questions、分母、core diff 与全部升降指标。",
+    "rollback 追加审计事件并恢复目标历史 state_hash；replay 先校验哈希链再过滤和重投影。",
+    "qaq-gov 新增 feedback-replay、feedback-gate、feedback-rollback，直接操作 SQLite，JSON/MD 默认写新目录。",
+    "[beta] feedback_shadow 零值默认 false；未修改已发布 config.toml/config-bench.toml 默认值。",
+    "pipeline、feishu、client、prompt、credit、cap、Trust λ、gov fuse 与 baseline 检索/答案逻辑未改动。"
+  ],
+  "frozen_untouched": [
+    "internal/pipeline",
+    "internal/feishu",
+    "internal/client",
+    "internal/prompt",
+    "internal/credit",
+    "internal/recall",
+    "internal/vector",
+    "bench-questions",
+    "已发布 benchmark 结果",
+    "config.toml",
+    "config-bench.toml"
+  ],
+  "notes": [
+    "仓库内未找到 TASKS.md 或 BRIEFING.md；实现以用户指定契约为唯一验收依据。",
+    "未运行 205 全量 LLM、gov-bench live 或 action probe，按用户要求留给父 agent。"
+  ]
+}

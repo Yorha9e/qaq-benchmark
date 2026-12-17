@@ -1,0 +1,50 @@
+{
+  "schema_version": "gen-meta-salience-sample-v1",
+  "experiment": "GEN-META-1",
+  "mode": "modeB",
+  "source_questions": "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+  "questions": "qaq-agent/bench-results/generation-tuning/gen-meta-salience/questions-24.jsonl",
+  "questions_sha256": "6264d0e623ef7ec717c69f671068e8764aa26f8081edb65b0793d6ffcafa9cc9",
+  "expected_rows_per_arm": 24,
+  "expected_total_generations": 72,
+  "concurrency": 2,
+  "temperature": 0,
+  "max_tokens": 131072,
+  "stream": true,
+  "order": "grouped",
+  "claims_mode": "modeB",
+  "arms": {
+    "baseline": "config-step-128k-sse.toml",
+    "meta_header": "config-gen-meta-header.toml",
+    "meta_role": "config-gen-meta-role.toml"
+  },
+  "expected_action_distribution": {
+    "A0": 15,
+    "A1": 1,
+    "A2": 1,
+    "A3": 4,
+    "A4": 3
+  },
+  "expected_l4_affected_rows": 16,
+  "l4_affected_note": "按 questions-24.jsonl 的 expect_action 派生为 A0/A1 共 16 题；运行时 action 以结果为准。",
+  "strata": {
+    "project_related": ["erb_project_related_0353", "erb_project_related_0365", "erb_project_related_0367", "erb_project_related_0379"],
+    "metadata": ["erb_metadata_0014", "erb_metadata_0037", "erb_metadata_0061"],
+    "completeness": ["erb_completeness_0431", "erb_completeness_0444", "erb_completeness_0448"],
+    "constrained": ["erb_constrained_0381", "erb_constrained_0390", "erb_constrained_0395", "erb_constrained_0407"],
+    "conflicting_a3": ["erb_conflicting_info_0429", "erb_conflicting_info_0414", "sup_010", "sup_014"],
+    "negative_abstention": ["erb_info_not_found_0481", "erb_info_not_found_0484", "sup_015"],
+    "global": ["erb_high_level_0477"],
+    "current_stale": ["sup_007", "sup_025"]
+  },
+  "excluded": [
+    {
+      "qid": "erb_constrained_0403",
+      "reason": "已知 64k length 事故，避免污染 GEN-META-1"
+    }
+  ],
+  "runtime_root": "<QAQ_RESULTS>/bench-results/gen-meta-salience",
+  "tmp_root": "<QAQ_RESULTS>/tmp",
+  "minimum_free_bytes": 53687091200,
+  "status": "implemented-pending-review; benchmark not run"
+}

@@ -1,0 +1,195 @@
+{
+  "task": "GV3 gate metrics export review fixes (P0=1 / P1=3 / P2=6)",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T14:31:25Z",
+  "status": "completed",
+  "summary": "Fixed the 10 code-critic findings in the gate-metrics exporter: the exported file is now the gate input itself (flat top-level feedback.Metrics, F1), every denominator is label-fixed (F3), A3 is 'expected A3 and predicted A3' with double-sided quality reported separately (F2/F9), out-of-domain is N/A when the corpus does not namespace documents by project domain (F4), in-place-unused is N/A without citations (F5), provenance pins questions/family-db/config path+hash with an explicit config-hash basis (F6/F7), noise became a question-level fixed-denominator metric (F8), and both the raw action and the quality-corrected confusion matrices ship with their own per-class precision/recall (F10). Both 205 baselines were re-exported to new v2 artifacts; the published v1 artifacts and all source results are unchanged.",
+  "modified_files": [
+    "internal/bench/gateexport/gateexport.go",
+    "internal/bench/gateexport/gateexport_test.go",
+    "cmd/qaq-bench/gate_metrics.go",
+    "cmd/qaq-bench/gate_metrics_test.go",
+    "cmd/qaq-gov/feedback_gate_export_test.go (new)",
+    "README.md"
+  ],
+  "cli": {
+    "command": "qaq-bench export-gate-metrics",
+    "flags": [
+      "-results",
+      "-questions",
+      "-family-db",
+      "-arm",
+      "-prompt-version",
+      "-config (new: hash computed from the file)",
+      "-config-hash",
+      "-out",
+      "-synthetic",
+      "-derived-from",
+      "-mutation"
+    ],
+    "stdout": "one JSON line with the flat gate input (questions/gt/current_recall/... at the top level) plus run_meta/class_report",
+    "output_file": "indented JSON with the same object; create-only, existing files and input collisions are rejected"
+  },
+  "commands": [
+    "gofmt -w internal/bench/gateexport/gateexport.go internal/bench/gateexport/gateexport_test.go cmd/qaq-bench/gate_metrics.go cmd/qaq-bench/gate_metrics_test.go cmd/qaq-gov/feedback_gate_export_test.go",
+    "go build ./...",
+    "go vet ./...",
+    "go test -count=1 ./...",
+    "go test -count=1 -race ./internal/bench/gateexport/ ./cmd/qaq-bench/ ./cmd/qaq-gov/ ./internal/feedback/",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeA.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeA-run3-gatev2 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeA.metrics.v2.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results bench-results/full-enhanced-modeB.jsonl -questions bench-questions/bench-questions-v0.jsonl -family-db bench.db -arm baseline-modeB-run3-gatev2 -prompt-version gen-v2 -config config-bench.toml -out bench-results/gen-v3-entry/baseline-modeB.metrics.v2.json",
+    "go run ./cmd/qaq-bench export-gate-metrics -results <QAQ_ROOT>/gov-bench-v2/results/action-probe.jsonl -questions <QAQ_ROOT>/gov-bench-v2/questions/gov-bench-v2.jsonl -arm gov-action-probe-smoke-gatev2 -prompt-version gen-v2 -config-hash gov-bench-v2-config -out bench-results/gen-v3-entry/gov-action-probe.metrics.v2.json",
+    "qaq-gov feedback-gate smoke (temp db): published v1 file -> all-zero baseline + verdict=pass (false pass reproduced); v2 file -> real metrics + verdict=pass"
+  ],
+  "metrics_before_after": {
+    "note": "denominators are label-fixed now; both arms of the same question set share them exactly",
+    "baseline-modeA": {
+      "before_v1": {
+        "gt": {"num": 135, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 61, "den": 136},
+        "a0": {"num": 130, "den": 133},
+        "a3": {"num": 4, "den": 25},
+        "a4": {"num": 1, "den": 25},
+        "cross_talk": {"num": 34, "den": 163},
+        "out_domain": {"num": 336, "den": 939},
+        "noise": {"num": 872, "den": 1137},
+        "in_place_unused": {"num": 0, "den": 135}
+      },
+      "after_v2": {
+        "questions": 205,
+        "gt": {"num": 135, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 61, "den": 137},
+        "a0": {"num": 130, "den": 133},
+        "a3": {"num": 5, "den": 25},
+        "a4": {"num": 1, "den": 25},
+        "cross_talk": {"num": 34, "den": 169},
+        "out_domain": {"num": 118, "den": 169},
+        "noise": {"num": 190, "den": 205},
+        "in_place_unused": {"num": 0, "den": 164}
+      }
+    },
+    "baseline-modeB": {
+      "before_v1": {
+        "gt": {"num": 147, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 73, "den": 137},
+        "a0": {"num": 133, "den": 133},
+        "a3": {"num": 4, "den": 25},
+        "a4": {"num": 2, "den": 25},
+        "cross_talk": {"num": 5, "den": 168},
+        "out_domain": {"num": 14, "den": 999},
+        "noise": {"num": 688, "den": 1004},
+        "in_place_unused": {"num": 4, "den": 147}
+      },
+      "after_v2": {
+        "questions": 205,
+        "gt": {"num": 147, "den": 164},
+        "current_recall": {"num": 0, "den": 0},
+        "machine_ok": {"num": 73, "den": 137},
+        "a0": {"num": 133, "den": 133},
+        "a3": {"num": 5, "den": 25},
+        "a4": {"num": 2, "den": 25},
+        "cross_talk": {"num": 5, "den": 169},
+        "out_domain": {"num": 12, "den": 169},
+        "noise": {"num": 162, "den": 205},
+        "in_place_unused": {"num": 4, "den": 164}
+      }
+    },
+    "gov-action-probe": {
+      "before_v1": {"out_domain": "108/108 (docs/ treated as a project domain)"},
+      "after_v2": {
+        "questions": 18,
+        "gt": {"num": 18, "den": 18},
+        "current_recall": {"num": 12, "den": 16},
+        "machine_ok": {"num": 0, "den": 18},
+        "a0": {"num": 7, "den": 7},
+        "a3": {"num": 0, "den": 5},
+        "a4": {"num": 0, "den": 6},
+        "cross_talk": {"num": 0, "den": 0},
+        "out_domain": {"num": 0, "den": 0},
+        "noise": {"num": 16, "den": 18},
+        "in_place_unused": {"num": 0, "den": 0}
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "bench-results/gen-v3-entry/baseline-modeA.metrics.v2.json",
+      "sha256": "4854483e63a72c766d3628300c174d5859936a8477b7e050f870ef5dbf3501b1",
+      "bytes": 12728,
+      "run_id": "full-enhanced-modeA",
+      "source_path": "bench-results/full-enhanced-modeA.jsonl",
+      "arm": "baseline-modeA-run3-gatev2",
+      "schema_version": "qaq-gate-metrics-v2",
+      "synthetic": false,
+      "questions": 205,
+      "rows_dropped": 0,
+      "double_sided": {"expected_a3": 25, "predicted_a3": 5, "confirmed": 7, "source": "recomputed", "archived_vs_recomputed_mismatch": 0}
+    },
+    {
+      "path": "bench-results/gen-v3-entry/baseline-modeB.metrics.v2.json",
+      "sha256": "4d05df12163220ae889ffb7482cbedb4a0bfa0b459e7da8c9d418378ba9b2ef0",
+      "bytes": 12740,
+      "run_id": "full-enhanced-modeB",
+      "source_path": "bench-results/full-enhanced-modeB.jsonl",
+      "arm": "baseline-modeB-run3-gatev2",
+      "schema_version": "qaq-gate-metrics-v2",
+      "synthetic": false,
+      "questions": 205,
+      "rows_dropped": 0,
+      "double_sided": {"expected_a3": 25, "predicted_a3": 5, "confirmed": 6, "source": "recomputed", "archived_vs_recomputed_mismatch": 0}
+    },
+    {
+      "path": "bench-results/gen-v3-entry/gov-action-probe.metrics.v2.json",
+      "sha256": "b9be83a7238dd582b5b5b47a1d2ac31416b6ff8d00efa28bac187c44a8b8ebc6",
+      "bytes": 12318,
+      "run_id": "action-probe",
+      "source_path": "<QAQ_ROOT>/gov-bench-v2/results/action-probe.jsonl",
+      "arm": "gov-action-probe-smoke-gatev2",
+      "schema_version": "qaq-gate-metrics-v2",
+      "synthetic": false,
+      "questions": 18,
+      "rows_dropped": 0
+    },
+    {
+      "path": "bench-results/gen-v3-entry/instruction_ack-v2.json",
+      "purpose": "review-fix acknowledgment (P0/P1/P2 items, provenance, frozen surfaces)"
+    },
+    {
+      "path": "bench-results/gen-v3-entry/final-report-v2.json",
+      "purpose": "this report"
+    }
+  ],
+  "verification": {
+    "gofmt": "PASS for every touched file (internal/bench/gov_probe.go was already unformatted before this task and was left untouched)",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./... (all packages green)",
+    "go_vet": "PASS: go vet ./...",
+    "go_test_race": "PASS: go test -count=1 -race ./internal/bench/gateexport/ ./cmd/qaq-bench/ ./cmd/qaq-gov/ ./internal/feedback/",
+    "gateexport_unit_tests": "PASS: flat gate-input contract (F1), A3 without the double-sided gate (F2), label-fixed denominators + fail-closed rows (F3), domain-prefixed layout / gov-bench-v2 N/A (F4), InPlaceUnused N/A without citations (F5), provenance hashes + config hash basis (F6/F7), question-level noise (F8), double-sided recompute vs archived (F9), raw + quality matrices with per-class precision/recall (F10)",
+    "cli_unit_tests": "PASS: flat top-level shape, provenance inference/rejection, config hash computed from file, conflicting config hash rejected, synthetic acceptance, create-only output, input collision",
+    "end_to_end": "PASS: export -> qaq-gov feedback-gate reads the real non-zero metrics, gate passes, and a degraded candidate fails without advancing the shadow",
+    "false_pass_regression": "PASS: the published v1 file still yields an all-zero arm and verdict=pass (the P0 symptom, reproduced on purpose); the v2 file yields real metrics",
+    "real_205_exports": "PASS: both v2 outputs have 205 label questions, 0 dropped rows, identical denominators across arms, and matching A0/A3/A4 quality-matrix diagonals",
+    "real_gov_export": "PASS: out_domain/cross_talk/in_place_unused are N/A 0/0 (no citations, docs/ is not a project domain); GT 18/18, current recall 12/16, A0 7/7",
+    "source_results_unchanged": "PASS: Mode A / Mode B / questions / config SHA256 values match the pre-task values"
+  },
+  "not_run": [
+    "205 full live LLM regression",
+    "gov-bench-v2 live action-probe rerun",
+    "go test -race for the whole repository (only the four affected packages were run with -race)",
+    "feedback-gate on a production feedback DB (the smoke run used a throwaway temp DB; no published chain was touched)"
+  ],
+  "risks_and_boundaries": [
+    "Guardrail metrics (cross_talk/out_domain/noise/in_place_unused) count a missing or failed row as a violation (fail-closed), so a broken arm cannot look cleaner by dropping rows; correctness metrics count the same rows as failures.",
+    "Noise is a question-level 'does the evidence set contain non-GT material' proxy, not gov-bench low-relevance noise (archived Result has no norm_sim); questions without expect_refs have no GT to compare against and are counted as noisy (disclosed via noise_questions_without_expect_refs).",
+    "out_domain and cross_talk are now question-level with label-fixed denominators instead of instance-level; the absolute numbers therefore change (ModeA out_domain 336/939 -> 118/169) while remaining arm-comparable.",
+    "The published v1 metrics files are stale under the new contract: they keep the nested shape, so feeding them to feedback-gate still produces the false pass. They were left untouched on purpose; use the *.metrics.v2.json files.",
+    "config_hash is the hash of the configuration present at export time (config_hash_basis=current); the archived run's own configuration was not independently verified.",
+    "The archived double_sided flag also carries a pipeline-side signal that cannot be recomputed offline; the report publishes the archived value, the offline recomputation and their mismatch count (0 for both 205 arms).",
+    "gov-bench-v2 action-probe rows record no citations and no judge output, so machine_ok is 0/18 and the citation-derived metrics are N/A; this is disclosed in the class report.",
+    "No git mutation was performed; the working directory is not a git repository."
+  ]
+}

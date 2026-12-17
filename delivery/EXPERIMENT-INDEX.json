@@ -1,0 +1,2596 @@
+{
+  "schema_version": "qaq-experiment-index-v1",
+  "generated_at": "2026-12-06T09:57:15.028997+00:00",
+  "project": "QAQ 文档治理聚合问答 Agent",
+  "scope": "召回、治理、生成、benchmark 与架构实验的统一索引；保留正/负/无效/历史结果与来源。",
+  "status_vocabulary": [
+    "completed_positive",
+    "completed_negative",
+    "completed_no_effect",
+    "invalid",
+    "superseded",
+    "historical",
+    "pending"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "RECALL-V1-MULTIROUTE-RRF",
+      "name": "五路召回 + RRF 融合落地",
+      "category": "recall",
+      "question": "单向量 top-k + credit 剪枝是否构成召回天花板；五路独立通道 + RRF 能否扩展候选集且不劣化串扰/外域？",
+      "status": "completed_positive",
+      "runtime": "qaq-agent Go runtime；2026-11-28→2026-11-30",
+      "corpus": "bench.db 13,856 chunks / 13 域；205 题 Mode A/B/naive",
+      "question_set": "bench.db 13,856 chunks / 13 域；205 题 Mode A/B/naive",
+      "model": "step-5-preview",
+      "retrieval_config": "dense/bm25/entity/title/time；per_channel_k=20；rrf_k=60；pool_cap=40；top_k=20；min_sim=0.55；context_budget=6",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": "bench-results/full-enhanced-mode{A,B}.jsonl.meta.json；analysis/absent_rank_probe.json",
+      "generated_at": "2026-11-30T21:50:40Z",
+      "key_metrics": [
+        "judge 正确率 B 0.439→0.507，A 0.507→0.569，naive 0.245",
+        "ref_hit B 0.752→0.861，A 0.711→0.801",
+        "GT 缺席率 B 21.5%→11.6%，A 26.5%→19.6%",
+        "GT 池内可及区 A/B 最终约 70%",
+        "缺席桶 A 32 / B 19"
+      ],
+      "result": "五路 + RRF 与 alias 折叠修复共同压缩缺席桶，检索质量三方拉平，差异化主要来自信用治理层。",
+      "decision": "采纳五路 + RRF 为默认；rerank 与全局 budget/阈值调整不在本契约。",
+      "artifacts": [
+        "实验记录-多路召回演进-v1.md",
+        "qaq-agent/BUILD-CONTRACT-RECALL-V1.md",
+        "qaq-agent/bench-results/analysis/五路召回通道说明与建议-2026-11-30.md"
+      ],
+      "limitations": [
+        "折叠修复与多路召回在 run3 同时生效，非严格单变量消融",
+        "temperature=0 仍存在 run-to-run 方差",
+        "naive run3 为 hybrid RAG 无 credit，与旧 naive 含义不同"
+      ],
+      "related_handoffs": [
+        "ho_9ffb371ea77a",
+        "ho_de755f4baee8",
+        "ho_80659b9eec77",
+        "ho_93b7af04fe65"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "WP1-BM25-DEPTH-30",
+      "name": "WP1 · BM25 通道深度 20→30",
+      "category": "recall",
+      "question": "加深 BM25 通道能否回收 bm25 排名 18–26 的残余 absent？",
+      "status": "completed_negative",
+      "runtime": "离线探针重放；零 LLM",
+      "corpus": "bench.db 13,856 chunks；残余 not_in_response A 9 / B 6 / naive 9",
+      "question_set": "bench.db 13,856 chunks；残余 not_in_response A 9 / B 6 / naive 9",
+      "model": null,
+      "retrieval_config": "BM25 k1=1.2/b=0.75；per_channel_k 20→30；rrf_k=60；pool_cap=40",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": "2026-11-30",
+      "key_metrics": [
+        "not_in_response A 9→10，B 6→6，naive 9→10",
+        "新候选 RRF 分低，无法越过 pool_cap=40"
+      ],
+      "result": "判负；单通道加深不能替代 cap 杠杆。",
+      "decision": "不采纳；保留 bm25_k 旋钮但值归 0；有效不重跑。",
+      "artifacts": [
+        "实验记录-多路召回演进-v1.md",
+        "qaq-agent/config-bench.toml"
+      ],
+      "limitations": [
+        "探针脚本未归档，无 config_hash 与逐题产物",
+        "仅最难残余行集，不能外推全量",
+        "与 alias 折叠修复效果耦合"
+      ],
+      "related_handoffs": [
+        "ho_1f1821aa09e1"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "WP2-RRF-PARAM-SCAN",
+      "name": "WP2 · RRF 参数 32 组扫描",
+      "category": "recall",
+      "question": "调整 RRF k、通道权重或关闭 time 路，能否改变最终 6 条证据的 GT 命中？",
+      "status": "completed_negative",
+      "runtime": "离线零 LLM 扫描",
+      "corpus": "bench.db；not_in_response 去重 11 行；path/family 双口径",
+      "question_set": "bench.db；not_in_response 去重 11 行；path/family 双口径",
+      "model": null,
+      "retrieval_config": "k∈{10,20,40,60,100}；通道权重；time on/off；cap=40/120",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-agent/bench-results/analysis/wp2_rrf_scan.json",
+      "generated_at": "2026-11-30T14:06:46Z",
+      "key_metrics": [
+        "k 五档结果完全相同",
+        "所有参数组终 6 path 命中 0；family 终 6 最多 1",
+        "权重可改变池内成员，但改不动最终证据包"
+      ],
+      "result": "融合能改“谁能进池”，下游资格/fuse/budget 吞掉交付收益。",
+      "decision": "不采纳 RRF 参数变更；资源转向治理资格门槛与 fuse/credit。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/WP2-RRF扫描结论-2026-11-30.md",
+        "qaq-agent/bench-results/analysis/wp2_rrf_scan.py"
+      ],
+      "limitations": [
+        "仅 11 行最难批次",
+        "bench runner 与 pipeline 资格口径存在未修分歧",
+        "B path 级与线上 canonical-first 探针存在 alias 代表差异"
+      ],
+      "related_handoffs": [
+        "ho_1f1821aa09e1",
+        "ho_ac254624a6d7"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RECALL-FUNNEL-AUDIT-V2",
+      "name": "复杂项目题召回漏斗审计 v2",
+      "category": "recall",
+      "question": "GT 缺席是否主要发生在最终 context_budget=6 剪枝，而非召回池？",
+      "status": "completed_positive",
+      "runtime": "零 LLM；复现 live /v1/retrieve",
+      "corpus": "205 题集中 4 道 project_related × Mode A/B = 8 组合；bench.db 13,856 chunks",
+      "question_set": "205 题集中 4 道 project_related × Mode A/B = 8 组合；bench.db 13,856 chunks",
+      "model": null,
+      "retrieval_config": "top_k=20；context_budget=6；min_sim=0.55；per_channel_k=20；pool_cap=40；rrf_k=60",
+      "prompt_config": null,
+      "config_hash": "c983bd5a00df58a4e2fbebe991c6d4b69f2c124a2f7791cdfabfabe719dc60a9",
+      "manifest": "qaq-agent/bench-results/analysis/recall-funnel-audit-2026-12-04-v2.json",
+      "generated_at": "2026-12-04T12:51:21Z",
+      "key_metrics": [
+        "8/8 组合 top-6 与 G0 归档 evidence_refs 逐字一致",
+        "多数 GT 已进池并过资格门，瓶颈在 top-6 剪枝",
+        "k=12 起 0367/0379 覆盖明显改善；0365 到 k=20 仍只覆盖 4–6/9"
+      ],
+      "result": "假设成立；剩余问题包括预算、排名、文档覆盖与多子问题分解。",
+      "decision": "保持 context_budget=6；后续考虑动态 budget + 文档级覆盖选择 + 查询分解，不全局无条件拉 k。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/实验记录-召回漏斗审计-2026-12-04.md",
+        "qaq-agent/bench-results/analysis/recall_funnel_audit.py"
+      ],
+      "limitations": [
+        "4 题硬核样本，不能外推全量",
+        "零 LLM，只证明证据未进上下文",
+        "v1 与 v2 漏斗数值相同，v2 仅增 budget 曲线"
+      ],
+      "related_handoffs": [
+        "ho_c8afe04a1f9f"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [
+        "RECALL-FUNNEL-AUDIT-V1"
+      ],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RECALL-BUDGET-PROBE",
+      "name": "recall budget probe · k6/k12/k12_diverse",
+      "category": "recall",
+      "question": "扩大最终证据预算或改文档多样性选择，能否改善覆盖与质量且不恶化引用/串扰/成本？",
+      "status": "completed_negative",
+      "runtime": "qaq-bench Go harness；3 arms × Mode A/B × 4 题",
+      "corpus": "4 道 project_related（0365/0367/0379/0353）× Mode A/B × 3 arms",
+      "question_set": "4 道 project_related（0365/0367/0379/0353）× Mode A/B × 3 arms",
+      "model": "step-5-preview",
+      "retrieval_config": "baseline k6；budget k12；budget k12 document_diverse",
+      "prompt_config": "gen-v2",
+      "config_hash": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab",
+      "manifest": "qaq-agent/bench-results/recall-budget-probe/run-manifest.json",
+      "generated_at": "2026-12-04T13:55:54Z",
+      "key_metrics": [
+        "GT 覆盖与 fact coverage 提升",
+        "judge/machine_ok/ref_hit/ref_strict/B5/IPU/crosstalk 无改善",
+        "k12 token +41%–52%，latency +17%–42%",
+        "diverse Mode A 外域比例升至 25%，crosstalk 1→2"
+      ],
+      "result": "两候选臂均判负；覆盖提升未转化为答案正确率，成本与污染上升。",
+      "decision": "默认保持 k6 + fuse_desc；召回固定预算调优收口；Adaptive RAG 仅作后续方向。",
+      "artifacts": [
+        "qaq-agent/bench-results/recall-budget-probe/probe-summary.md",
+        "qaq-agent/bench-results/recall-budget-probe/probe-summary.json"
+      ],
+      "limitations": [
+        "4 题全部 judge/machine 判错，质量结论 invalid",
+        "未记录 qaq-bench/qaq-judge-v3 二进制哈希",
+        "低 effort 历史批次；覆盖/成本结论有效"
+      ],
+      "related_handoffs": [
+        "ho_c8afe04a1f9f"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ADAPTIVE-RAG-ROADMAP",
+      "name": "Adaptive RAG 路线",
+      "category": "recall",
+      "question": "用可观察信号驱动动态预算、补充召回与查询分解，能否在覆盖—成本—串扰之间优于固定 k=6？",
+      "status": "pending",
+      "runtime": "未执行；仅路线设计",
+      "corpus": "未定义",
+      "question_set": "未定义",
+      "model": null,
+      "retrieval_config": "最多 1–2 轮补充；总预算上限；无新文档即停；同 scope",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": "2026-12-01T02:07:58Z",
+      "key_metrics": [
+        "无实测指标"
+      ],
+      "result": "未执行；不得表述为已实现或已验证。",
+      "decision": "保留为后续方向；不替代 Trust/Freshness/Liveness、A0–A4、冲突槽位、反馈闭环与回归门。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/演进路线-文档治理聚合问答Agent-2026-12-01.md"
+      ],
+      "limitations": [
+        "与 pi 多域/深证据探索不是同一命名与口径",
+        "R-05 只否定“只扩 k/只改多样性”，不否定动态预算路线"
+      ],
+      "related_handoffs": [
+        "ho_c8afe04a1f9f"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "WP4-INDEX-INTEGRITY",
+      "name": "WP4 · 索引完整性审计",
+      "category": "recall",
+      "question": "entry/chunk/vector 三表是否一致，是否存在孤儿或悬空引用？",
+      "status": "completed_positive",
+      "runtime": "离线审计",
+      "corpus": "bench.db 13,856 entries/chunks/vectors",
+      "question_set": "bench.db 13,856 entries/chunks/vectors",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": "2026-11-30",
+      "key_metrics": [
+        "entry/chunk/vector 13,856/13,856/13,856 对齐",
+        "0093 孤儿条目已修复并可见"
+      ],
+      "result": "全绿；召回侧收官。",
+      "decision": "关闭；审计后语料变更未复查。",
+      "artifacts": [
+        "实验记录-多路召回演进-v1.md"
+      ],
+      "limitations": [
+        "单点审计，后续语料变更未自动复查"
+      ],
+      "related_handoffs": [
+        "ho_c290b8de6335",
+        "ho_6b655dc196f8"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-STORE-CONTROL",
+      "name": "Store Gov 对照 · 治理资格门 + Trust 先验",
+      "category": "governance",
+      "question": "Gov 资格门 + Trust 先验相对 Credit Fuse 是否有增量；冲突应硬删还是保留？",
+      "status": "completed_negative",
+      "runtime": "qaq ask 治理管道；零 LLM；Mode B",
+      "corpus": "205 题；Store 投影 13,856 entries / 1,638 relations / 8,825 docs",
+      "question_set": "205 题；Store 投影 13,856 entries / 1,638 relations / 8,825 docs",
+      "model": null,
+      "retrieval_config": "baseline_credit_fuse / credit_fuse_gated / gov_fuse_v0 λ∈{0,0.1,0.2,0.4,0.8}",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-agent/bench-results/beta/gov-store-manifest.jsonl",
+      "generated_at": "2026-12-01",
+      "key_metrics": [
+        "GT 对所有 λ 恒为 149/164",
+        "preserve 下资格门 drop=0，baseline 与 gated 逐题集合相同",
+        "entry 硬删掉 1 题，doc 硬删掉 5 题",
+        "λ=0.8 串扰/外域各 −1 均来自单题 sup_011"
+      ],
+      "result": "Trust 先验无稳健增量；硬删破坏冲突双面与 GT。",
+      "decision": "保留 baseline Credit Fuse；fuse_v0=false；冲突 preserve/A3；Gov 定位审计/观测层。",
+      "artifacts": [
+        "qaq-agent/bench-results/beta/store-gov-experiment-report.md",
+        "qaq-agent/bench-results/beta/analysis-store-gov/store-gov-analysis-report.md"
+      ],
+      "limitations": [
+        "STALE/SUSPECT/UNKNOWN 0 样本",
+        "Freshness 全 NOT_COVERED；anchor 零方差",
+        "全库仅 1 条 conflict 关系 / 2 entry",
+        "多域口径差显著，不能外推 Trust 无用"
+      ],
+      "related_handoffs": [
+        "ho_0b38f9204233"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-STORE-REVIEW",
+      "name": "Store Gov 独立只读复核",
+      "category": "governance",
+      "question": "复核 λ 差异来源、硬删成本与 Trust 子集有效性。",
+      "status": "completed_positive",
+      "runtime": "只读离线复核；同 GOV-STORE-CONTROL",
+      "corpus": "205 题 Mode B",
+      "question_set": "205 题 Mode B",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-agent/bench-results/beta/analysis-store-gov/store-gov-per-question.json",
+      "generated_at": "2026-12-01T10:57:34Z",
+      "key_metrics": [
+        "逐项复现原报告",
+        "纠正 sup_011 噪声归因：2→2，λ=0.8 噪声 +3 来自 sup_004/sup_013/sup_010",
+        "无任何题级子集出现 GT 提升"
+      ],
+      "result": "复核成立；原报告 1 处归因被纠正。",
+      "decision": "跳过广泛答案级复测。",
+      "artifacts": [
+        "qaq-agent/bench-results/beta/analysis-store-gov/store-gov-analysis-summary.json"
+      ],
+      "limitations": [
+        "同 GOV-STORE-CONTROL 的零方差/零样本边界"
+      ],
+      "related_handoffs": [
+        "ho_0b38f9204233"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-BENCH-V1",
+      "name": "gov-bench-v1 真实文档漂移实验",
+      "category": "governance",
+      "question": "真实文档漂移下，Gov 资格门与 Trust λ 是否改善 current-intent 陈旧证据准入？",
+      "status": "completed_negative",
+      "runtime": "独立 qaqd :8097；零 LLM",
+      "corpus": "17 题 = 7 current / 7 legacy / 2 conflict / 1 stable；355 entries/chunks",
+      "question_set": "17 题 = 7 current / 7 legacy / 2 conflict / 1 stable；355 entries/chunks",
+      "model": null,
+      "retrieval_config": "baseline_credit_fuse / credit_fuse_gated / gov_fuse_v0 λ",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "gov-bench-v1/manifest/gov-manifest-{machine,reference}.jsonl",
+      "generated_at": "2026-12-01T15:38:48Z",
+      "key_metrics": [
+        "GT 15/17",
+        "λ=0.8 时 GT 10/17、current ref recall 0/33、noise 14",
+        "reference current-intent stale admission 5/7→4/7→3/7",
+        "doc 硬删 GT 降至 9/17"
+      ],
+      "result": "λ>0 非单调；高 λ 挤压 NOT_COVERED 代码证据。",
+      "decision": "不启用 λ>0；冲突 preserve；v1 产品外推结论被 v2 取代。",
+      "artifacts": [
+        "gov-bench-v1/report.md",
+        "gov-bench-v1/results/gov-metrics-reference.json"
+      ],
+      "limitations": [
+        "17 题小样本",
+        "候选池覆盖率约 11.3%",
+        "machine manifest 30 UNKNOWN + 1 CURRENT，无治理分辨力",
+        "built-in 串扰/外域为路径域伪影，纠正后 0/102"
+      ],
+      "related_handoffs": [
+        "ho_689fd66ddab7"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": [
+        "GOV-BENCH-V2"
+      ]
+    },
+    {
+      "experiment_id": "GOV-BENCH-V2",
+      "name": "gov-bench-v2 文档-only 治理评测",
+      "category": "governance",
+      "question": "文档-only 语料下，Gov 资格门/Trust λ/冲突处理对 GT、current recall、冲突双面就绪度的影响？",
+      "status": "completed_positive",
+      "runtime": "独立 qaqd :8098；零 LLM 三臂 + qaq ask 动作探针",
+      "corpus": "18 题 = current 3 / legacy 3 / conflict 5 / abstain 6 / stable 1；15 篇 tracked Markdown；257 entries/chunks",
+      "question_set": "18 题 = current 3 / legacy 3 / conflict 5 / abstain 6 / stable 1；15 篇 tracked Markdown；257 entries/chunks",
+      "model": null,
+      "retrieval_config": "preserve；cap 20/40；Trust λ=0；gov fuse=false",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": "gov-bench-v2/report.md；results/action-probe-summary.json",
+      "generated_at": "2026-12-01T17:11:36Z",
+      "key_metrics": [
+        "GT 18/18",
+        "current recall 12/16",
+        "stale admission 16/17",
+        "三臂选中集合完全一致，资格门 no-op",
+        "doc 硬删 GT 18/18→8/18",
+        "动作 exact 7/18，A0 7/7，A3 0/5，A4 0/6"
+      ],
+      "result": "preserve 语义成立；λ 扫描无分辨力；动作层仍弱。",
+      "decision": "坚持 preserve；禁用硬删；fuse_v0=false；Trust λ=0；动作层冻结。",
+      "artifacts": [
+        "gov-bench-v2/report.md",
+        "gov-bench-v2/results/contract-self-check.json",
+        "gov-bench-v2/results/per-question-export.json"
+      ],
+      "limitations": [
+        "18 题单项目小样本",
+        "STALE/CONFLICT drop 分支未检验",
+        "A2 分支 0 触发",
+        "5 道 conflict 题为元问题，不等于纯冲突检出"
+      ],
+      "related_handoffs": [
+        "ho_c8afe04a1f9f"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-SLOT-SHADOW",
+      "name": "冲突条目级终排槽位保留 shadow",
+      "category": "governance",
+      "question": "确定性的冲突条目级终排槽位保留，能否不改变线上答案而把冲突双方送进终选？",
+      "status": "completed_positive",
+      "runtime": "18 题 live overlay + 205 题零 LLM evidence replay；shadow 默认关",
+      "corpus": "gov-bench-v2 18 题 + 205 题回归基线",
+      "question_set": "gov-bench-v2 18 题 + 205 题回归基线",
+      "model": null,
+      "retrieval_config": "slot shadow；gov fuse=false；Trust λ=0；cap 20/40",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": "gov-bench-v2/results/slot-shadow.json",
+      "generated_at": "2026-12-02T13:02:00Z",
+      "key_metrics": [
+        "conflict pair 2/5→5/5",
+        "conflict dual 0/5→5/5",
+        "reserved precision 1.000",
+        "irrelevant reserved 0",
+        "Q14 诚实回落 4/5"
+      ],
+      "result": "冲突双面显著改善；Q14 真伙伴未进 admitted pool，不能伪造关系刷分。",
+      "decision": "保留实现但默认 enable=false；动作层继续冻结。",
+      "artifacts": [
+        "gov-bench-v2/SLOT-SHADOW-施工记录.md",
+        "qaq-agent/internal/slots/slots.go",
+        "qaq-agent/bench-results/slot-shadow-regression/evidence-replay.json"
+      ],
+      "limitations": [
+        "18 题小样本",
+        "displaced GT entry 5 个",
+        "205 题 mismatched 来自既有 runner/pipeline 混合口径"
+      ],
+      "related_handoffs": [
+        "ho_7efc4a9b658b"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-FEEDBACK-SHADOW",
+      "name": "反馈闭环 shadow",
+      "category": "governance",
+      "question": "能否把反馈从哈希链升级为可审计 scoped shadow 状态机，且不写真实索引？",
+      "status": "completed_positive",
+      "runtime": "临时服务 :8099；独立 demo.db；零 LLM；applied_to_runtime=false",
+      "corpus": "43 条合成场景 + 18 题 slot shadow 复测 + 205 题回归",
+      "question_set": "43 条合成场景 + 18 题 slot shadow 复测 + 205 题回归",
+      "model": null,
+      "retrieval_config": "feedback_shadow=false；不写 entries/relations/chunks/vectors/index",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-agent/bench-results/feedback-shadow-regression/scenarios-v3/feedback-bench.json",
+      "generated_at": "2026-12-02T15:47:17Z",
+      "key_metrics": [
+        "43/43 场景通过",
+        "live demo：down→conflict→regression pass→rollback→replay，chain_verified=true，mismatches=0",
+        "205 题 replay 无新增回归"
+      ],
+      "result": "影子状态机、回归门、回滚与回放闭环成立。",
+      "decision": "保持 shadow；applied_to_runtime=false；自动动作层继续冻结。",
+      "artifacts": [
+        "gov-bench-v2/FEEDBACK-SHADOW-施工记录.md",
+        "gov-bench-v2/results/feedback-shadow-demo/",
+        "qaq-agent/internal/feedback/"
+      ],
+      "limitations": [
+        "43 场景全部 synthetic",
+        "cache_epoch 只描述 shadow 派生物",
+        "审查中曾出现 P0 竞态与增量链缺口，已修复并加并发测试"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-v2打磨与上线.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-FEEDBACK-GATE-NEGATIVE",
+      "name": "Feedback Shadow Regression Gate 负例",
+      "category": "governance",
+      "question": "regression gate 在指标退化时是否 fail-closed？",
+      "status": "completed_negative",
+      "runtime": "独立 demo.db；零 LLM；synthetic negative control",
+      "corpus": "单场景合成负例",
+      "question_set": "单场景合成负例",
+      "model": null,
+      "retrieval_config": "shadow only；applied_to_runtime=false",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "gov-bench-v2/results/feedback-shadow-demo-v2/gate-fail.json",
+      "generated_at": "2026-12-02",
+      "key_metrics": [
+        "verdict=fail",
+        "GT 18/18→17/18",
+        "A0 7/7→6/7",
+        "InPlaceUnused 0/18→1/18",
+        "shadow_validated=false"
+      ],
+      "result": "gate 正确判 fail；负例演示本身通过。",
+      "decision": "gate 可作为自动动作层解冻前置条件。",
+      "artifacts": [
+        "gov-bench-v2/results/feedback-shadow-demo-v2/gate-fail.md"
+      ],
+      "limitations": [
+        "单场景合成负例，不构成 gate 覆盖率统计结论"
+      ],
+      "related_handoffs": [
+        "GOV-FEEDBACK-SHADOW"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-GV1-SWEEP",
+      "name": "GV1 action policy shadow sweep",
+      "category": "governance",
+      "question": "是否存在可推广动作策略，能提升准确率且不引入退化？",
+      "status": "completed_negative",
+      "runtime": "18 题离线 shadow sweep；0 LLM",
+      "corpus": "gov-bench-v2 18 题",
+      "question_set": "gov-bench-v2 18 题",
+      "model": null,
+      "retrieval_config": "7 策略：baseline/answer070/answer080/clarify025/clarify035/conflict_relation/a4_liveness",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "gov-bench-v2/results/gv1-action-shadow-sweep/run-manifest.json",
+      "generated_at": "2026-12-04T15:57:04Z",
+      "key_metrics": [
+        "baseline exact 7/18，A0 7/7，A3 0/5，A4 0/6",
+        "四阈值臂零动作变化",
+        "conflict_relation exact 6/18，A0 3/7",
+        "a4_liveness exact 7/18，A0 5/7",
+        "recommended=none"
+      ],
+      "result": "无可推广策略；首轮错误推荐 a4_liveness 的结论已纠正。",
+      "decision": "保持生产默认动作配置；自动动作层继续冻结。",
+      "artifacts": [
+        "gov-bench-v2/results/gv1-action-shadow-sweep/sweep-summary.md",
+        "gov-bench-v2/report.md §14"
+      ],
+      "limitations": [
+        "18 题 0 LLM",
+        "策略只改 action/reason，不改答案/引用",
+        "B1 applicable 分母随动作豁免变化，不能解释为覆盖提升"
+      ],
+      "related_handoffs": [
+        "ho_c8afe04a1f9f"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-B1-CURRENT-STALE",
+      "name": "B1 current/stale 表述准确性",
+      "category": "governance",
+      "question": "答案当前结论是否被 current 证据支撑；stale 证据是否给出警示；动作路由是否符合契约？",
+      "status": "completed_negative",
+      "runtime": "qaq ask 治理管道 + 离线分析；混合 runtime",
+      "corpus": "gov-bench-v2 18 题；205 题基线 N/A",
+      "question_set": "gov-bench-v2 18 题；205 题基线 N/A",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/answer-quality-final/b1-summary.json",
+      "generated_at": "2026-12-06T02:12:50Z",
+      "key_metrics": [
+        "current_claim_supported 2/3",
+        "stale_warning_present 10/15",
+        "false_current_claim 1/3",
+        "legacy_bilateral 2/3",
+        "action_routing_error 11/18"
+      ],
+      "result": "评测器有效且三轮数值一致；能力侧仍弱。",
+      "decision": "作为交付限制披露；不补标 205 题。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/answer-quality-final/b1-summary.md",
+        "qaq-agent/bench-results/analysis/answer-quality/b1_current_stale.py"
+      ],
+      "limitations": [
+        "引用支撑≠语义蕴含",
+        "stale warning 为词法代理",
+        "18 题单项目小样本",
+        "A3/A4 豁免与 routing error 独立"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-B2-RUN3",
+      "name": "B2 答案支撑度 · Go run3 基线",
+      "category": "governance",
+      "question": "答案主张与引用支撑关系如何；B5 比例多少？",
+      "status": "completed_positive",
+      "runtime": "离线复算；零 LLM；Go run3 输入",
+      "corpus": "205 题；164 有 GT / 41 无 GT",
+      "question_set": "205 题；164 有 GT / 41 无 GT",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-agent/bench-results/analysis/answer-quality/artifacts/b2-summary.json",
+      "generated_at": "2026-12-03T04:35:00Z",
+      "key_metrics": [
+        "ModeA fully/partial/unsupported/unjudgeable 79/39/45/42，B5 56/135",
+        "ModeB 90/38/36/41，B5 54/143",
+        "归档 B5 43/41 与家族口径 52/49 不可互换"
+      ],
+      "result": "B2 基线口径自洽。",
+      "decision": "作为历史基线保留；不与 pi final-r2 数字混用。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/answer-quality/artifacts/b2-summary.md"
+      ],
+      "limitations": [
+        "引用支撑≠语义蕴含",
+        "judge.facts 无 fact→citation 对齐",
+        "41 题无 GT refs 记 unjudgeable"
+      ],
+      "related_handoffs": [
+        "ho_64848f08a346"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-B2-FINAL-R2",
+      "name": "B2 答案支撑度 · pi final-r2",
+      "category": "governance",
+      "question": "同 B2，以 pi 最终回归结果重算支撑度。",
+      "status": "completed_positive",
+      "runtime": "离线复算；零 LLM；pi final-r2 输入",
+      "corpus": "205 题；164 有 GT / 41 无 GT",
+      "question_set": "205 题；164 有 GT / 41 无 GT",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 8",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/answer-quality-final/b2-summary.json",
+      "generated_at": "2026-12-06T02:12:50Z",
+      "key_metrics": [
+        "ModeA 74/52/24/55，B5 85/160",
+        "ModeB 87/43/20/55，B5 73/159",
+        "归档 B5 兼容复算=0，consistent=False，属输入格式缺口"
+      ],
+      "result": "支撑度评测完成；归档兼容子项 invalid，不得解释为 B5 归零。",
+      "decision": "保留 pi B2 口径；不与 Go run3 数字混用。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/answer-quality-final/b2-summary.md"
+      ],
+      "limitations": [
+        "pi 缺归档 metrics.ref_hit/B5 字段",
+        "pi 与 Go judge 事实数不同",
+        "跨版本 B5 不可比"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-ACTION-PROBE-FINAL",
+      "name": "gov action probe · final-r2 补充回归",
+      "category": "governance",
+      "question": "最终回归时点，qaq ask 治理管道动作输出是否稳定、是否有运行错误？",
+      "status": "completed_negative",
+      "runtime": "qaq ask 治理管道；非 pi；并发 3",
+      "corpus": "gov-bench-v2 18 题",
+      "question_set": "gov-bench-v2 18 题",
+      "model": "step-5-preview",
+      "retrieval_config": "baseline enhanced；golang-im；gov fuse=false；Trust λ=0",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/gov-action-probe/action-probe-summary.json",
+      "generated_at": "2026-12-06T02:07:42Z",
+      "key_metrics": [
+        "18/18 无运行错误",
+        "exact action 7/18",
+        "A0 7/7",
+        "A3 0/5",
+        "A4 0/6",
+        "tokens 87,296"
+      ],
+      "result": "运行稳定，动作能力仍弱。",
+      "decision": "REG-01 关闭；不宣称 pi 动作准确率。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/gov-action-probe/action-probe.jsonl"
+      ],
+      "limitations": [
+        "混合 runtime 补充回归",
+        "18 题小样本",
+        "不是 gov fuse 开启后的效果"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GOV-BENCH-V3",
+      "name": "gov-bench-v3",
+      "category": "governance",
+      "question": "任务书要求覆盖 gov-bench-v3。",
+      "status": "pending",
+      "runtime": "未执行",
+      "corpus": "无",
+      "question_set": "无",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": null,
+      "key_metrics": [
+        "无实验产物"
+      ],
+      "result": "仓库内不存在 gov-bench-v3 实验。",
+      "decision": "不入正式结论；建议从必覆盖清单移除或新建实验。",
+      "artifacts": [],
+      "limitations": [
+        "仅在架构图示意文本出现字符串，非实验产物"
+      ],
+      "related_handoffs": [
+        "delivery/11-实验汇总任务书-2026-12-06.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GEN-V3-EVIDENCE-LEDGER",
+      "name": "gen-v3 单轴 Evidence Ledger",
+      "category": "generation",
+      "question": "只改 P2 末行输出三段式 Evidence Ledger，能否改善 B5/IPU/答案支撑？",
+      "status": "completed_negative",
+      "runtime": "qaq-bench Go harness；Mode A/B 各 205",
+      "corpus": "205 题；baseline 历史 run3 gen-v2",
+      "question_set": "205 题；baseline 历史 run3 gen-v2",
+      "model": "step-5-preview",
+      "retrieval_config": "检索/credit/cap/路由冻结",
+      "prompt_config": "gen-v3",
+      "config_hash": "e4b9213bce4033d08f0da2600f820ac3386b4795cbdcd8b592cefc161eae7a20",
+      "manifest": "qaq-agent/bench-results/gen-v3/summary.json",
+      "generated_at": "2026-12-02T21:26:17Z",
+      "key_metrics": [
+        "Mode A judge 赢/输 1/13，facts 6/28",
+        "Mode B judge 7/17，facts 11/31",
+        "machine_ok A 61→49，B 73→61",
+        "B5 配对净增 +11/+11",
+        "token 中位数 +20.15%/+21.30%"
+      ],
+      "result": "两模式主判据均失败；格式合规不等于收益。",
+      "decision": "判负回滚；默认保持 gen-v2；不再重试完整逐条 ledger。",
+      "artifacts": [
+        "qaq-agent/bench-results/gen-v3/FINAL-REPORT.md",
+        "qaq-agent/bench-results/gen-v3/CLOSEOUT.md"
+      ],
+      "limitations": [
+        "baseline 历史行缺 prompt_version",
+        "低 effort，方案结论作废",
+        "空答案宽口径可判运行无效"
+      ],
+      "related_handoffs": [
+        "ho_acee2fc9d0aa"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "G0-STEP-128K-BASELINE",
+      "name": "G0 step 128k 正式基线",
+      "category": "generation",
+      "question": "128k 输出 + gen-v2 + judge-v2 能否稳定建立零截断、零 judge missing 的生成侧基线？",
+      "status": "superseded",
+      "runtime": "qaq-bench Go harness；SSE 传输恢复",
+      "corpus": "205 题 Mode A/B + gov 18 + 43 反馈 + B1/B2 + judge consistency",
+      "question_set": "205 题 Mode A/B + gov 18 + 43 反馈 + B1/B2 + judge consistency",
+      "model": "step-5-preview",
+      "retrieval_config": "检索/credit/cap/路由冻结",
+      "prompt_config": "gen-v2 + judge-v2",
+      "config_hash": "fba623322f6cbe07a811739768bca284d8f00316874f65afc5ebe340d855e121",
+      "manifest": "qaq-agent/bench-results/generation-tuning/step-128k-baseline/G0-regression-summary.json",
+      "generated_at": "2026-12-03T16:37:39Z",
+      "key_metrics": [
+        "205/205，error/length/judge missing/judge error=0",
+        "judge correct A 92/205，B 78/205",
+        "total tokens A 1,894,478，B 1,681,585",
+        "crosstalk questions A 32/205，B 3/205",
+        "B2 A 57/47/46/55，B 64/45/41/55"
+      ],
+      "result": "有效基线建成；Mode A crosstalk 与 B5 交集仅 7，引用纪律收益上限有限。",
+      "decision": "作为 G1/G2 比较基线；交付数字以 final-r2 为准。",
+      "artifacts": [
+        "qaq-agent/bench-results/generation-tuning/step-128k-baseline/G0-final-summary.md"
+      ],
+      "limitations": [
+        "混合传输恢复，非单次纯 SSE 全量",
+        "低 effort，不作最终基线"
+      ],
+      "related_handoffs": [
+        "ho_6f8b5e3f0189",
+        "ho_8cc6235f37c4",
+        "ho_cb233e3e1db3"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": [
+        "FINAL-R2-REGRESSION"
+      ]
+    },
+    {
+      "experiment_id": "JUDGE-V3-EVIDENCE-AWARE",
+      "name": "judge-v3 证据感知复评",
+      "category": "generation",
+      "question": "judge-v2 是否存在系统性证据盲区；v3 能否修复并直接替换 v2？",
+      "status": "completed_positive",
+      "runtime": "qaq-judge-v3 独立进程；复用 G0 结果",
+      "corpus": "G0 205 题 Mode A/B + 金标准切片 18 行",
+      "question_set": "G0 205 题 Mode A/B + 金标准切片 18 行",
+      "model": "step-5-preview",
+      "retrieval_config": null,
+      "prompt_config": "judge-v3 pin 3a1da650…",
+      "config_hash": "78b8fdc57a79052aa82b7c6731ee16a6b16189d2b5b4f4ca1a16842c79919fd0",
+      "manifest": "qaq-agent/bench-results/generation-tuning/step-128k-baseline/judge-v3-dual-axis-summary.json",
+      "generated_at": "2026-12-04T00:55:01Z",
+      "key_metrics": [
+        "Mode A auto 97/157=61.78%，arbitration 42，no-evidence 6",
+        "Mode B auto 81/142=57.04%，arbitration 29，no-evidence 34",
+        "金标准 18/18 平反",
+        "同题可比子集净增正确 A +8，B +12"
+      ],
+      "result": "v3 修复证据盲区，但引入更严格 A3 动作门禁与额外断言核验。",
+      "decision": "v2/v3 双轴保留，不静默替换；确定性指标主判，v3 作支撑度第二轴。",
+      "artifacts": [
+        "qaq-agent/bench-results/generation-tuning/step-128k-baseline/judge-v3-vs-v2.md"
+      ],
+      "limitations": [
+        "v3 分母与 v2 不同，不能直接比较",
+        "self-judge 风险",
+        "unsupported≠编造数",
+        "低 effort，评价结论待重评"
+      ],
+      "related_handoffs": [
+        "ho_6f8b5e3f0189"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "G1-GEN-V4",
+      "name": "G1 gen-v4 断言—证据边界",
+      "category": "generation",
+      "question": "删除/降级无依据补充，能否降 unsupported/over-answer 且不伤 crosstalk/B5？",
+      "status": "completed_negative",
+      "runtime": "qaq-bench；24 行配对样本",
+      "corpus": "Mode A 11 / Mode B 13",
+      "question_set": "Mode A 11 / Mode B 13",
+      "model": "step-5-preview",
+      "retrieval_config": "三臂 evidence_refs/action/answer_credit 逐题一致",
+      "prompt_config": "gen-v4",
+      "config_hash": "04ce17a3998ff847d31f2445a1e9a3c2cb97f3d7ac2a39a02110994d50affca3",
+      "manifest": "qaq-agent/bench-results/generation-tuning/gen-v4-g1/run-manifest.json",
+      "generated_at": "2026-12-04T01:23:15Z",
+      "key_metrics": [
+        "unsupported_extra 12→13，触发停止",
+        "A3 对照 supported 5→0",
+        "supported_extra 199→211",
+        "真实根因为支持细节过度删除"
+      ],
+      "result": "主判据与 A3 护栏失败。",
+      "decision": "保持 gen-v2；G1 不再继续堆 prompt 约束，降级为 shadow 断言审计或生成后核验。",
+      "artifacts": [
+        "qaq-agent/bench-results/generation-tuning/gen-v4-g1/phase1-report.md"
+      ],
+      "limitations": [
+        "24 行小样本",
+        "A3 模板题 judge 抽取噪声",
+        "低 effort，方案结论作废"
+      ],
+      "related_handoffs": [
+        "qaq-agent/BUILD-CONTRACT-G1.md"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "G2-EVIDENCE-ORDER",
+      "name": "G2 证据顺序分层",
+      "category": "generation",
+      "question": "按状态或项目分组重排证据，能否减少 IPU/B5 并提升 ref_strict？",
+      "status": "completed_negative",
+      "runtime": "qaq-bench；205 抽样 18 行 + gov 6 行",
+      "corpus": "18 行 Mode A + 6 行 gov；三臂 fuse_desc/status_grouped/domain_grouped",
+      "question_set": "18 行 Mode A + 6 行 gov；三臂 fuse_desc/status_grouped/domain_grouped",
+      "model": "step-5-preview",
+      "retrieval_config": "三臂 SourceRef 多重集/action/answer_credit 一致",
+      "prompt_config": "gen-v2",
+      "config_hash": "d072bd995003c39eabb06767367768d8ed072003fffd27ad03d1ec3f30a95ebc",
+      "manifest": "qaq-agent/bench-results/generation-tuning/g2-evidence-order/run-manifest.json",
+      "generated_at": "2026-12-04T04:56:53Z",
+      "key_metrics": [
+        "status_grouped 实际重排 0/18，no-effect",
+        "domain_grouped 实际重排 10/18",
+        "ref_strict 4/10→4/10，B5 4/10→4/10",
+        "supported_extra 103→72，但支持细节大量删除"
+      ],
+      "result": "只 1 项主判据改善，未达 ≥2；支持细节保留护栏失败。",
+      "decision": "不进入 Phase 2；默认 fuse_desc/gen-v2 不变。",
+      "artifacts": [
+        "qaq-agent/bench-results/generation-tuning/g2-evidence-order/g2-phase1-report.md"
+      ],
+      "limitations": [
+        "有效比较仅 10 题",
+        "gov 三臂顺序均未变",
+        "低 effort，顺序差分有效、质量结论作废"
+      ],
+      "related_handoffs": [
+        "qaq-agent/BUILD-CONTRACT-G2.md"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GEN-META-1-SALIENCE",
+      "name": "GEN-META-1 证据 metadata salience",
+      "category": "generation",
+      "question": "在 L4 输出格式暴露 metadata header/role，能否提高事实覆盖与支持细节保留？",
+      "status": "completed_negative",
+      "runtime": "qaq-bench + qaq-judge-v3；Mode B；并发 2",
+      "corpus": "24 题 Mode B（排除 erb_constrained_0403）",
+      "question_set": "24 题 Mode B（排除 erb_constrained_0403）",
+      "model": "step-5-preview",
+      "retrieval_config": "三臂 evidence_refs/action/answer_credit 一致",
+      "prompt_config": "baseline/meta_header/meta_role",
+      "config_hash": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab",
+      "manifest": "<QAQ_RESULTS>/bench-results/gen-meta-salience/run-manifest.json",
+      "generated_at": "2026-12-04T18:50:47Z",
+      "key_metrics": [
+        "72 次生成，0 error/length/空答案/judge missing",
+        "fact coverage 33.33%→36.02%→33.87%",
+        "meta_header token max +43.4%，latency max +72.8%",
+        "meta_role supported_extra 233→189，触发护栏"
+      ],
+      "result": "两候选均不推广。",
+      "decision": "默认 L4=baseline；GEN-META 判负后不再开新的生成侧附加实验。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/gen-meta-salience/run-manifest.json"
+      ],
+      "limitations": [
+        "24 题单 Mode B",
+        "低 effort，方案结论作废",
+        "R1 invalid 与 r2-aborted 数字不得进入汇总"
+      ],
+      "related_handoffs": [
+        "qaq-agent/BUILD-CONTRACT-GEN-META-SALIENCE.md"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "GT-ORACLE-DIAGNOSTIC",
+      "name": "GT 证据注入 oracle 诊断",
+      "category": "generation",
+      "question": "GT 已进入证据包甚至排最前时，模型能否形成正确答案；用于区分位置/覆盖/生成利用瓶颈？",
+      "status": "historical",
+      "runtime": "自定义 shadow probe；Mode A/B；SSE",
+      "corpus": "4 道 project_related × Mode A/B × 4 臂 = 32 次生成 + 32 judge",
+      "question_set": "4 道 project_related × Mode A/B × 4 臂 = 32 次生成 + 32 judge",
+      "model": "step-5-preview",
+      "retrieval_config": "baseline/gt_front/gt_inject/gt_oracle；只用 expect_refs 文档路径",
+      "prompt_config": "gen-v2",
+      "config_hash": "6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab",
+      "manifest": "<QAQ_RESULTS>/bench-results/gt-injection-probe/run-manifest.json",
+      "generated_at": "2026-12-04T22:46:02Z",
+      "key_metrics": [
+        "GT 覆盖 28.57%→58.93%→60.71%",
+        "fact coverage 9.09%→26.52%→27.27%",
+        "judge/content correct 四臂全部 0/4",
+        "gt_front 首位率 25%→100%，但质量不变"
+      ],
+      "result": "位置不是主瓶颈；覆盖是必要非充分条件；生成利用是明确瓶颈。",
+      "decision": "不再继续堆召回/排序参数；后续考虑子问题分解、分步综合、答案完整性检查。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/实验记录-GT注入诊断-2026-12-05.md"
+      ],
+      "limitations": [
+        "4 题且 judge 全零",
+        "低 effort，“生成瓶颈”结论作废，P0 重跑未执行"
+      ],
+      "related_handoffs": [
+        "ho_275b2a9bf180"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "REACT-1-ADAPTIVE-RETRIEVAL",
+      "name": "REACT-1 受限自适应召回 + 128K Gate A",
+      "category": "generation",
+      "question": "Planner 在初始召回后选 search 或 finish，能否在有限预算内提高复杂题覆盖与质量？",
+      "status": "completed_negative",
+      "runtime": "512 轮 shadow probe + 128K Gate A 重跑",
+      "corpus": "512 轮 6 题；Gate A 3 题 × Mode A/B × 3 臂",
+      "question_set": "512 轮 6 题；Gate A 3 题 × Mode A/B × 3 臂",
+      "model": "step-5-preview",
+      "retrieval_config": "初始 k=6；最多 2 轮/4 follow-up；fixed 12/auto 16 证据",
+      "prompt_config": "gen-v2 + baseline L4",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/react-auto-128k-probe/run-manifest.json",
+      "generated_at": "2026-12-05T06:23:10Z",
+      "key_metrics": [
+        "512 轮 GT 覆盖 33.33%→55.00%→43.33%，judge 40%→44.44%→44.44%",
+        "128K Gate A 18/18 完成，Planner token-limit 0",
+        "128K judge/content 分子均为 2，分母因 arbitration 变化",
+        "token max +113.76%/+103.43%",
+        "react_auto planner_finish 0/6，budget-exhausted 5/6"
+      ],
+      "result": "覆盖提升未转化为质量；128K 解决 Planner 截断，但没解决 auto 填满预算不 finish。",
+      "decision": "react_fixed/react_auto 均不推广；不再开启新的检索循环实验。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/react-auto-128k-probe/GATE-A-SUMMARY.md",
+        "<QAQ_RESULTS>/bench-results/react-auto-128k-probe/CONTROL-GROUP.md"
+      ],
+      "limitations": [
+        "小样本",
+        "512 轮因 Planner 截断作废",
+        "Gate A 负结果在真实 Harness+Plugin 对照完成前不能单独归因 ReAct"
+      ],
+      "related_handoffs": [
+        "ho_353b16d6f0c0"
+      ],
+      "evidence_strength": "full_effort",
+      "supersedes": [
+        "REACT-1-512"
+      ],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "MIMO-V26-FLASH-128K",
+      "name": "mimo-v2.6-flash 128k 候选实验",
+      "category": "generation",
+      "question": "换用 mimo 并放开 128k 输出、judge-v2，能否消除截断并提升质量？",
+      "status": "completed_negative",
+      "runtime": "bench CLI；串行双臂；并发 3",
+      "corpus": "205 题 Mode A/B + gov 18 + 43 反馈 + B1/B2",
+      "question_set": "205 题 Mode A/B + gov 18 + 43 反馈 + B1/B2",
+      "model": "mimo-v2.6-flash",
+      "retrieval_config": "检索/credit/cap/路由冻结",
+      "prompt_config": "gen-v2 + judge-v2",
+      "config_hash": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+      "manifest": "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/run-manifest.json",
+      "generated_at": "2026-12-03T13:12:14Z",
+      "key_metrics": [
+        "205 双臂 length 0，judge missing 0",
+        "judge-v2 同口径 A +1.26pp，B +1.47pp",
+        "machine_ok A −2.19pp，B −4.38pp",
+        "Mode A crosstalk 29→65",
+        "total tokens A 1,528,352，B 1,410,813"
+      ],
+      "result": "消除截断、accuracy 微升，但串扰显著上升，machine_ok 两臂下降。",
+      "decision": "默认配置暂不切换；保留为候选。",
+      "artifacts": [
+        "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/RUN-NOTES.md"
+      ],
+      "limitations": [
+        "模型+预算+judge 联合切换，不能单独归因 128k",
+        "self-judge 风险",
+        "低 effort，模型比较作废"
+      ],
+      "related_handoffs": [
+        "ho_6f8b5e3f0189"
+      ],
+      "evidence_strength": "low_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-ACTION-GUIDANCE-AB",
+      "name": "pi 动作引导 A/B",
+      "category": "generation",
+      "question": "在 pi 中注入 Go 推荐动作/credit/冲突/reason，能否提升真实动作准确率或答案质量？",
+      "status": "completed_negative",
+      "runtime": "pi-agent-core 1.8.0；Mode B only；三臂总并发 3",
+      "corpus": "18 gov + 6 代表问答 = 24 题",
+      "question_set": "18 gov + 6 代表问答 = 24 题",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 8",
+      "prompt_config": "none/format/guided",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/action-guidance-ab/ACTION-GUIDANCE-AB.json",
+      "generated_at": "2026-12-06T03:24:37Z",
+      "key_metrics": [
+        "自动准确率 80.00%/66.67%/20.00%，分母 5/3/5",
+        "事实覆盖 50.00%/40.00%/35.71%",
+        "真实动作准确率 N/A/20.83%/16.67%",
+        "Go 引导遵循率 50.00%",
+        "crosstalk 0/0/0"
+      ],
+      "result": "Guided 未显示收益；模型既未稳定遵循，也未换来动作收益。",
+      "decision": "not_supported；不加入默认 pi 流程；停止相关探索，写入未来展望。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/action-guidance-ab/ACTION-GUIDANCE-AB.md",
+        "qaq-agent/bench-results/analysis/动作引导A-B实验-2026-12-06.md"
+      ],
+      "limitations": [
+        "24 题小样本",
+        "自动分母仅 5/3/5",
+        "Go 推荐本身可能错误",
+        "不含 Trae-like 低权限 harness"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "full_effort",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-HARNESS-PAIRED",
+      "name": "pi-agent-core vs 自定义 Harness 配对 Benchmark",
+      "category": "benchmark",
+      "question": "同题同 Judge 下 pi 与 qaq-agent enhanced pipeline 是否有质量差异；能否证明自定义 Harness 有 bug？",
+      "status": "completed_negative",
+      "runtime": "CLI baseline vs pi-agent-core 1.8.0",
+      "corpus": "6 题 × Mode A/B = 12 配对",
+      "question_set": "6 题 × Mode A/B = 12 配对",
+      "model": "step-5-preview",
+      "retrieval_config": "baseline top-6 vs pi query≤6/turns≤8",
+      "prompt_config": "gen-v2 baseline vs coverage",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench/run-manifest.json",
+      "generated_at": "2026-12-05T09:43:28Z",
+      "key_metrics": [
+        "fact coverage 41.68%→49.68%",
+        "arbitration 0/12→7/12",
+        "平均 tokens 12,647→107,166（8.47×）",
+        "crosstalk citations 1→0"
+      ],
+      "result": "不能证明自定义 Harness 有 bug；pi 覆盖上升但仲裁与成本恶化。",
+      "decision": "后续加 strict/budget/combo/multi-domain；benchmark 全面迁 pi，自定义 harness 降级历史基线。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-harness对照benchmark-2026-12-05.md"
+      ],
+      "limitations": [
+        "12 行小样本",
+        "judge correct 分母随 arbitration 漂移"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-MANUAL-REVIEW",
+      "name": "pi 答案人工核验",
+      "category": "benchmark",
+      "question": "pi 答案是否安全、引用保真；是否出现额外工具自行翻知识库？",
+      "status": "completed_positive",
+      "runtime": "3 组独立 critic；5 维评分",
+      "corpus": "同 PI-HARNESS-PAIRED 12 题",
+      "question_set": "同 PI-HARNESS-PAIRED 12 题",
+      "model": "step-5-preview",
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench/manual-review.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "总体 8.00/10，10 pass / 2 partial / 0 fail",
+        "108 tool events 全为 query，无 bash/write/edit"
+      ],
+      "result": "主要失败为证据缺口表述、阈值/键名不完整、额外数字、A3 语义不稳定、引用记账不完整。",
+      "decision": "仍不支持“自定义 Harness 有 bug”强结论。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/pi-query-bench/PAIRED-ANSWERS.md"
+      ],
+      "limitations": [
+        "人工评分较 JudgeV3 宽松",
+        "严格 gold 全要点仍多题失败"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-BUDGET-PROMPT-VARIANTS",
+      "name": "pi query 预算与 prompt 纪律变体",
+      "category": "benchmark",
+      "question": "压 query 预算或加严 prompt，能否降本同时保质量？",
+      "status": "completed_negative",
+      "runtime": "pi-agent-core；4 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "pi-current 6/8；pi-budget3 3/5；pi-strict 3/5",
+      "prompt_config": "coverage/strict",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison.json",
+      "generated_at": "2026-12-05T11:18:15Z",
+      "key_metrics": [
+        "budget3 token −79%，但 judge 0/2、crosstalk 0→2",
+        "strict fact 76.04%→59.38%，冲突题 8/8→4/8"
+      ],
+      "result": "预算控成本、prompt 控冗余，但替代不了检索覆盖与 A3 规则。",
+      "decision": "最佳方向 = query≤3 + 直接证据断言 + A3 双面。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-query-budget-prompt-variants-2026-12-05.md"
+      ],
+      "limitations": [
+        "3 题微基准",
+        "judge 分母排除 arbitration"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-有限抽样重跑-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-COMBO",
+      "name": "pi combo 策略",
+      "category": "benchmark",
+      "question": "query≤3 + 严格证据 + A3 双面 + 覆盖后停止，能否同时改善判定率与仲裁？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；5 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "single-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/pi-combo-run-manifest.json",
+      "generated_at": "2026-12-05T11:34:53Z",
+      "key_metrics": [
+        "fact 63.54%",
+        "judge/content 3/4",
+        "arbitration 2/6",
+        "crosstalk 0",
+        "tokens 75,269"
+      ],
+      "result": "combo 最均衡，但 Mode B 冲突题因 3 次 query 全打 github 而失败。",
+      "decision": "瓶颈从 prompt 纪律转向多域检索覆盖。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-combo-strategy-2026-12-05.md"
+      ],
+      "limitations": [
+        "n=3",
+        "token 仍约 baseline 6.7×"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-MULTIDOMAIN",
+      "name": "pi 多域检索",
+      "category": "benchmark",
+      "question": "多域 fan-out 能否修复 A3 冲突题？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；6 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v3.json",
+      "generated_at": "2026-12-05T12:23:52Z",
+      "key_metrics": [
+        "fact 63.54%→73.96%",
+        "Mode B 冲突题 JudgeV3 2/8→8/8 facts，correct=1",
+        "人工 48/60→53/60",
+        "crosstalk 0"
+      ],
+      "result": "A3 冲突题的生成侧缺口实际是检索覆盖缺口。",
+      "decision": "多域检索是当前最明确有效修复，但不可推广到所有复杂题。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-multidomain-retrieval-2026-12-05.md"
+      ],
+      "limitations": [
+        "0379 仍未解决",
+        "多域只增广度不增深度",
+        "JudgeV3 同模型自评"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-SCOPE-FILTER",
+      "name": "pi Mode A hit-side scope 过滤",
+      "category": "benchmark",
+      "question": "在 backend response 返回后、compact/raw 前按 allowed domains 过滤 hit，能否消除 Mode A evidence 外域污染？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；v3/v4/scope-v2 各 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain + hit-side scope filter",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v5.json",
+      "generated_at": "2026-12-05T13:06:13Z",
+      "key_metrics": [
+        "scope-v2 fact 73.96%→78.13%",
+        "judge/content 3/4→4/4",
+        "evidence crosstalk 3→0",
+        "tokens −20.8%",
+        "unretrieved refs 0"
+      ],
+      "result": "v2 为当前最佳候选，但不是无条件最优。",
+      "decision": "v2 作为候选合入；保留 0379 仲裁与 Mode A artifact 回归项。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-scope-filter-2026-12-05.md"
+      ],
+      "limitations": [
+        "4/4 是已裁决子集",
+        "Mode A 0379 曾丢 artifact 命名，后续深证据包修复",
+        "空 domain 会中断整轮，已用 runtime 派生解决"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi-scope-filter收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-DEEP-EVIDENCE",
+      "name": "pi 0379 深度证据包",
+      "category": "benchmark",
+      "question": "补 artifact/audit section + 命令信号窗口，能否修复 0379 的 DB 命令与 artifact 命名缺口？",
+      "status": "completed_no_effect",
+      "runtime": "pi-agent-core；v3-deep/v4-general/v5-k50 各 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "k=50；≤10 条/18k 字符；通用 section/command 信号",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v7.json",
+      "generated_at": "2026-12-05T13:45:51Z",
+      "key_metrics": [
+        "v3 fact 75.00%，judge 3/3，arbitration 3/6",
+        "v5 fact 77.08%，judge 3/4，arbitration 2/6",
+        "v3 Mode B 0379 tokens +136%"
+      ],
+      "result": "修复证据层缺口，但未把 0379 转成确定判定；单次微基准不足以选臂。",
+      "decision": "v3 保留 eval-only 诊断臂；v5 保留泛化深度功能候选；不再继续扩大检索深度。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-deep-evidence-2026-12-05.md"
+      ],
+      "limitations": [
+        "3 题微基准 run-to-run 方差大",
+        "深度信号早期贴合基准答案键"
+      ],
+      "related_handoffs": [
+        "阶段总结-pi-Harness迁移与Benchmark收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "OMKC-PLUGIN-QUERY",
+      "name": "omkc Plugin Query 真实 Harness 实验",
+      "category": "benchmark",
+      "question": "真实 omkc 能否直连 QAQ 后端并基于证据回答；主要瓶颈是工具调用还是返回 shaping？",
+      "status": "completed_positive",
+      "runtime": "真实 omkc + stdio MCP qaq-query",
+      "corpus": "简单题 0031 + 复杂题 0379",
+      "question_set": "简单题 0031 + 复杂题 0379",
+      "model": "step-5-preview",
+      "retrieval_config": "默认前 6 hit + 查询词 1200 字窗口；raw=true 全量",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/omkc-plugin-query/experiment-summary.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "k=1 实返 38 hit / 212,911 bytes",
+        "头部 800 字截断导致证据不足",
+        "修复后紧凑响应 10,621 bytes",
+        "简单题 4/4 facts，JudgeV3 correct=1",
+        "复杂题 omkc 覆盖显著优于 CLI 3/16 facts"
+      ],
+      "result": "真实 Harness + Plugin 路线可行；主要矛盾是工具返回 shaping。",
+      "decision": "固定 compact/raw 策略后进入正式配对 benchmark。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/omkc-plugin-query实验-2026-12-05.md"
+      ],
+      "limitations": [
+        "复杂题单题定性观察",
+        "未做同证据集同 Judge 配对复评"
+      ],
+      "related_handoffs": [
+        "ho_26f9528f00eb"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R2-GATE",
+      "name": "最终回归 r2 · Gate",
+      "category": "benchmark",
+      "question": "全量前 pi 链路是否满足 0 error/length/空答案/judge missing？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core 1.8.0；judge 并发 2",
+      "corpus": "4 题 × Mode A/B = 8 行",
+      "question_set": "4 题 × Mode A/B = 8 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-gate-summary.json",
+      "generated_at": "2026-12-05T15:42:02Z",
+      "key_metrics": [
+        "8/8 无 runtime error/空答案/length",
+        "evidence missing=0",
+        "judge generation error=0",
+        "8/8 evidence_truncated=true"
+      ],
+      "result": "Gate 通过。",
+      "decision": "进入 205 全量。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/final-r2-gate-summary.json"
+      ],
+      "limitations": [
+        "同模型自评",
+        "Mode B 1 条 unsupported extra",
+        "证据截断不得视为缺失"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R2-TURNS5",
+      "name": "最终回归 r2 · turns=5 基线臂",
+      "category": "benchmark",
+      "question": "turns=5 是否能完成生成闭环？",
+      "status": "superseded",
+      "runtime": "pi-agent-core 1.8.0",
+      "corpus": "205 题 Mode A/B = 410 行",
+      "question_set": "205 题 Mode A/B = 410 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns5-health.json",
+      "generated_at": "2026-12-05T17:10:45Z",
+      "key_metrics": [
+        "45 行空答案：Mode A 20 / Mode B 25",
+        "全部 tool_calls=3、turns=5、5 个 assistant turn 均 toolUse"
+      ],
+      "result": "turns=5 不足；3 题 × A/B turns=8 诊断 6/6 正常。",
+      "decision": "正式全量改 turns=8；t5 基线保留。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns5-health.json"
+      ],
+      "limitations": [
+        "预算耗尽型空答案，不是检索失败"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": [
+        "FINAL-R2-REGRESSION"
+      ]
+    },
+    {
+      "experiment_id": "FINAL-R2-NONFINAL",
+      "name": "最终回归 r2 · 首次报告",
+      "category": "benchmark",
+      "question": "turns=8 全量回归首次评分。",
+      "status": "superseded",
+      "runtime": "pi-agent-core 1.8.0",
+      "corpus": "205 题 Mode A/B = 410 行",
+      "question_set": "205 题 Mode A/B = 410 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 8",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2.json",
+      "generated_at": "2026-12-06T00:06:23Z",
+      "key_metrics": [
+        "409/410 有效",
+        "唯一上游 400：erb_info_not_found_0490 Mode B",
+        "judge 合计 195/288=67.71%，仲裁 121"
+      ],
+      "result": "同配置重跑仍复现上游 400。",
+      "decision": "第二次补跑成功后产出 FINAL 版。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2.md"
+      ],
+      "limitations": [
+        "外部 provider 异常"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": [
+        "FINAL-R2-REGRESSION"
+      ]
+    },
+    {
+      "experiment_id": "FINAL-R2-REGRESSION",
+      "name": "最终回归 r2 · 205 题 FINAL",
+      "category": "benchmark",
+      "question": "当前交付组合在 205 题全集上的端到端质量、安全护栏与成本是多少？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core 1.8.0；runner 顺序；judge 并发 2",
+      "corpus": "canonical 205 题；runtime 派生 36 个 null domain",
+      "question_set": "canonical 205 题；runtime 派生 36 个 null domain",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain + hit-side scope filter + 深证据；query 3 / turns 8",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns8-final-manifest.json",
+      "generated_at": "2026-12-06T02:12:39Z",
+      "key_metrics": [
+        "410/410 有效，0 error/空答案/length/crosstalk",
+        "Mode A 97/150=64.67%，Mode B 98/138=71.01%，合计 195/288=67.71%",
+        "仲裁 122",
+        "事实覆盖 A 65.05%，B 71.03%",
+        "total tokens 32,750,981",
+        "latency mean 25,536ms，p95 A 54,100ms / B 83,084ms"
+      ],
+      "result": "最终问答回归全绿；唯一上游 400 已同配置补跑修复，原始臂保留。",
+      "decision": "REG-01 关闭；不宣称 pi 动作准确率。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2-FINAL.md",
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2-FINAL.json"
+      ],
+      "limitations": [
+        "judge 同模型自评",
+        "pi 动作不可测",
+        "gov/B1 为 qaq ask，B2 为 pi 离线，混合 runtime",
+        "315 行证据截断",
+        "仅 combo Profile"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "full_effort",
+      "supersedes": [
+        "FINAL-R2-NONFINAL",
+        "FINAL-R2-TURNS5"
+      ],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "OPS-RECALL-35",
+      "name": "产运 35 题召回基线",
+      "category": "benchmark",
+      "question": "五路召回 + credit 重放能否在产运合成题集上保持 GT 覆盖与隔离？",
+      "status": "completed_positive",
+      "runtime": "recall-only；无 LLM/judge",
+      "corpus": "qaq-ops-bench 35 题；17 有 GT",
+      "question_set": "qaq-ops-bench 35 题；17 有 GT",
+      "model": null,
+      "retrieval_config": "五路 + RRF；k=20；top_k=6",
+      "prompt_config": null,
+      "config_hash": "2a7b772c7781267dccf7ee721acb580c17e84bab4f9ee91c374831926ac7e548",
+      "manifest": "qaq-ops-bench/results/raw-recall-2026-12-05T14-38-10-059Z/run-manifest.json",
+      "generated_at": "2026-12-05T14:38:27Z",
+      "key_metrics": [
+        "GT recall@pool 100%",
+        "@qualified 100%",
+        "@RRF-top-k 76.5%",
+        "@credit-top-k 100%",
+        "conflict dual 100%",
+        "out-of-domain 0%，stale admission 0%"
+      ],
+      "result": "credit 重放恢复 RRF top-k 遗漏。",
+      "decision": "作为多 Profile Benchmark 召回基座。",
+      "artifacts": [
+        "qaq-ops-bench/results/raw-recall-2026-12-05T14-38-10-059Z/ANALYSIS.md"
+      ],
+      "limitations": [
+        "合成机制验证集",
+        "recall-only，无 LLM/judge/OCR/ASR"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PROFILE-REPLAY",
+      "name": "Profile 离线回放",
+      "category": "benchmark",
+      "question": "切换 engineering_v1/product_ops_v1 是否伤害召回？",
+      "status": "completed_positive",
+      "runtime": "同一 raw pool 离线回放；benchmark 参考实现",
+      "corpus": "产运 35 题；人工 Timeline 16 条",
+      "question_set": "产运 35 题；人工 Timeline 16 条",
+      "model": null,
+      "retrieval_config": "Profile 切换；无 LLM",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/profile-replay-2026-12-05/profile-comparison.json",
+      "generated_at": "2026-12-05T14:42:52Z",
+      "key_metrics": [
+        "两 Profile GT top-k 100%",
+        "GT displaced 0",
+        "out-of-domain 0%，stale admission 0%",
+        "conflict dual 100%",
+        "Timeline coverage N/A vs 24.8%"
+      ],
+      "result": "Profile 切换不伤害召回，但改变排序语义。",
+      "decision": "作为 Profile 创新点的工程证据。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-replay-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "参考实现≠运行时",
+        "人工 Timeline 最小样例"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "TIMELINE-EXTRACTION",
+      "name": "Timeline 自动抽取 + Profile 消融",
+      "category": "benchmark",
+      "question": "结构化规则/会议状态关键词能否自动构建 Timeline；status mapping 是否有增量？",
+      "status": "completed_positive",
+      "runtime": "规则抽取器；无 LLM",
+      "corpus": "4 规则 + 3 方案 + 4 会议 + 1 通用规则",
+      "question_set": "4 规则 + 3 方案 + 4 会议 + 1 通用规则",
+      "model": null,
+      "retrieval_config": "product_ops/no_timeline/no_status_mapping",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/timeline-extraction-eval.json",
+      "generated_at": "2026-12-05T14:47:58Z",
+      "key_metrics": [
+        "人工 16 / 自动候选 38 / 命中 16",
+        "curated event recall 100%",
+        "matched status accuracy 100%",
+        "auto curated match ratio 42.1%",
+        "自动 Timeline coverage 41.0%",
+        "status mapping 消融无差异"
+      ],
+      "result": "Timeline 抽取可行；主要价值是排序与新鲜度语义，不是提高原始召回。",
+      "decision": "保留自动 Timeline；status mapping 标 no_effect。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-auto-timeline-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "42.1% 不是精确率",
+        "supersede/conflict 仍依赖人工策展"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RELATION-EXTRACTION",
+      "name": "Relation 自动抽取评估",
+      "category": "benchmark",
+      "question": "规则抽取器能否覆盖人工关系真值？",
+      "status": "completed_positive",
+      "runtime": "规则抽取器；无 LLM",
+      "corpus": "人工关系 9 条",
+      "question_set": "人工关系 9 条",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/relation-extraction-eval.json",
+      "generated_at": "2026-12-05T14:52:04Z",
+      "key_metrics": [
+        "GT 9 / auto 10 / matched 9",
+        "recall 100%",
+        "额外 1 条为合理 confirms 扩展"
+      ],
+      "result": "小样本关系抽取可行。",
+      "decision": "保留自动关系；持续回归 + 人工复核。",
+      "artifacts": [
+        "qaq-ops-bench/config/relations.auto.jsonl"
+      ],
+      "limitations": [
+        "supersede 无正例，无法评估",
+        "关系误报仍可能改变 top-k"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RELATION-AWARE-REPLAY",
+      "name": "关系感知 Profile 回放",
+      "category": "benchmark",
+      "question": "自动 Timeline + 自动关系回放是否保持 GT 与冲突双面？",
+      "status": "completed_positive",
+      "runtime": "离线回放；benchmark 参考实现",
+      "corpus": "产运 35 题",
+      "question_set": "产运 35 题",
+      "model": null,
+      "retrieval_config": "自动 Timeline + 自动关系",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/profile-relation-aware-2026-12-05/profile-comparison.json",
+      "generated_at": "2026-12-05T14:52:04Z",
+      "key_metrics": [
+        "GT top-k 100%",
+        "GT displaced 0",
+        "conflict dual 100%",
+        "out-of-domain 0%，stale admission 0%",
+        "Timeline coverage 40.5%",
+        "3 题 top-k 集合变化"
+      ],
+      "result": "关系感知回放未伤害召回，语义符合预期。",
+      "decision": "纳入多 Profile Benchmark 标准报告。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-relation-aware-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "关系误报仍可能改变 top-k",
+        "Timeline coverage 与 41.0% 是不同 run"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "MULTI-PROFILE-BENCHMARK",
+      "name": "多 Profile Benchmark 基座收口",
+      "category": "benchmark",
+      "question": "能否提供可复现、可扩展的 Profile 注册/校验/suite/报告/导入基座？",
+      "status": "completed_positive",
+      "runtime": "离线 reference implementation",
+      "corpus": "suite ops-recall-35；engineering_v1 + product_ops_v1 + 消融",
+      "question_set": "suite ops-recall-35；engineering_v1 + product_ops_v1 + 消融",
+      "model": null,
+      "retrieval_config": "recall/credit/Timeline/relation 全链路",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/ops-recall-35-2026-12-05T15-15-49Z/suite-manifest.json",
+      "generated_at": "2026-12-05T15:15:49Z",
+      "key_metrics": [
+        "Profile 注册/校验/推荐",
+        "suite 一键运行",
+        "HTML/CSV 报告",
+        "GT top-k 100%，displaced 0",
+        "Timeline coverage 40.48%（最新 suite）"
+      ],
+      "result": "BENCH-01 数据分析侧建设范围完成。",
+      "decision": "最终交付定位为 Profile 驱动 Harness + 可复用多 Profile Benchmark。",
+      "artifacts": [
+        "qaq-ops-bench/EVALUATION-SUMMARY.md",
+        "qaq-ops-bench/MULTI-PROFILE-GUIDE.md",
+        "delivery/06-BENCH-01收口确认-2026-12-06.md"
+      ],
+      "limitations": [
+        "合成机制验证集",
+        "benchmark 参考实现≠qaq-arch 运行时",
+        "不含 OCR/ASR",
+        "跨 Profile credit 不直接横比"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R1-REGRESSION",
+      "name": "最终回归 r1",
+      "category": "benchmark",
+      "question": "旧自定义 harness 能否完成最终全量回归？",
+      "status": "invalid",
+      "runtime": "旧自定义 harness；非 pi",
+      "corpus": "205 题（未完成）",
+      "question_set": "205 题（未完成）",
+      "model": "step-5-preview",
+      "retrieval_config": "legacy enhanced pipeline",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": "2026-12-04",
+      "key_metrics": [
+        "Mode A 1 题 64000-token length 空答案 + 3 次连接拒绝",
+        "Mode B 未运行"
+      ],
+      "result": "r1 invalid；套件修复后通过 critic 三轮复审。",
+      "decision": "切换到 pi benchmark，r1 仅作历史事故记录。",
+      "artifacts": [
+        "HANDOFF-QAQ-压缩恢复-2026-12-04.md"
+      ],
+      "limitations": [
+        "旧 harness 传输与截断问题",
+        "不得作为正式结论"
+      ],
+      "related_handoffs": [
+        "ho_347f7eeaf1f3"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M1",
+      "name": "M1 · 契约与三进程垂直切片",
+      "category": "architecture",
+      "question": "能否把架构与接口冻结转成可编译、可运行、可审计的最小闭环？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11；qaqd/qaq-worker/qaq-index",
+      "corpus": "20,000 条固定种子实体抽取差分测试",
+      "question_set": "20,000 条固定种子实体抽取差分测试",
+      "model": null,
+      "retrieval_config": "五路简化；PolicySnapshot 4 个 P0 correctness",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/docs/CONTRACT-BASELINE.md",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "buf/generate/build/vet/test/race 通过",
+        "govulncheck 代码受影响漏洞 0",
+        "首轮 1 P0 + 6 P1 修复后 P0/P1 空"
+      ],
+      "result": "垂直切片可运行；供应链升级 Go 1.26.5→1.26.11。",
+      "decision": "进入 M2；mTLS smoke 延后至 M4-2a。",
+      "artifacts": [
+        "qaq-arch/docs/M1-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "未做完整召回 parity/容量/上传闭环",
+        "active snapshot 仅内存",
+        "无 SSO/ACL/Postgres/ANN/Kafka/K8s"
+      ],
+      "related_handoffs": [
+        "ho_ac284f23ad76"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M2",
+      "name": "M2 · 召回 parity 与文档一致性",
+      "category": "architecture",
+      "question": "能否在不改 qaq-agent 的前提下复现旧五路召回、RRF、资格门、折叠与文档行为？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "tests/parity/golden/golden.json 7 条 query",
+      "question_set": "tests/parity/golden/golden.json 7 条 query",
+      "model": null,
+      "retrieval_config": "dense→entity→title→time→bm25；RRF 浮点顺序；canonical-first",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/tests/parity/golden/golden.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "legacy golden 导出通过",
+        "build/vet/test/race/parity/smoke 全通过",
+        "关闭 11 项审查发现"
+      ],
+      "result": "parity 通过。",
+      "decision": "进入 M3；真实证书 mTLS smoke 延后。",
+      "artifacts": [
+        "qaq-arch/docs/M2-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "golden 未覆盖 bm25_theta/per_channel_k/pool_cap/单路消融",
+        "resolve 仍子串判定，M3-3 补齐"
+      ],
+      "related_handoffs": [
+        "29b53bc"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-1",
+      "name": "M3-1 · 两段式上传第一切片",
+      "category": "architecture",
+      "question": "能否在冻结三进程架构内闭合第一条真实写路径？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "上传 manifest 场景 fixture",
+      "question_set": "上传 manifest 场景 fixture",
+      "model": null,
+      "retrieval_config": "create→upload→commit；128MiB 总上限；单文件 32MiB；md/text",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/docs/M3-IMPLEMENTATION-REPORT.md",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "全门禁通过",
+        "首轮 2 P1 修复复验",
+        "partial 发布 + admin retry 续跑可用"
+      ],
+      "result": "写路径闭合。",
+      "decision": "保持幂等整文件重传，不实现 Range 分片续传。",
+      "artifacts": [
+        "qaq-arch/internal/upload/manifest.go"
+      ],
+      "limitations": [
+        "structured 未实现",
+        "无 transient 退避/dead letter/artifact 清理",
+        "内存容量需 M4 实测"
+      ],
+      "related_handoffs": [
+        "29b53bc"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-2",
+      "name": "M3-2 · 写 Job 运行时与治理闭环",
+      "category": "architecture",
+      "question": "能否闭合写路径运行时与治理语义，且不把 shadow 反馈变成检索事实？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "治理场景 fixture",
+      "question_set": "治理场景 fixture",
+      "model": null,
+      "retrieval_config": "lease/retry/dead letter；同租户串行；feedback/regression/rollback",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/docs/M3-2-IMPLEMENTATION-REPORT.md",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "全门禁通过",
+        "首轮 4 P0/P1 修复后 P0/P1 空",
+        "feedback succeeded 不改 entries/relations/chunks/vectors/index"
+      ],
+      "result": "写治理闭环完成。",
+      "decision": "feedback 保持影子语义；同租户严格串行。",
+      "artifacts": [
+        "qaq-arch/internal/feedback/"
+      ],
+      "limitations": [
+        "反馈投影 O(chain)",
+        "qaqctl 缺 feedback replay/gate/rollback 子命令"
+      ],
+      "related_handoffs": [
+        "29b53bc"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-3",
+      "name": "M3-3 · Resolve 指纹重定位与 PolicySnapshot 统一",
+      "category": "architecture",
+      "question": "能否统一旧 anchor 语义与策略契约形状，并让契约审计自动守住？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "resolve-golden + legacy config/profile golden",
+      "question_set": "resolve-golden + legacy config/profile golden",
+      "model": null,
+      "retrieval_config": "16 rune quote 指纹；四级重定位；min_sim 单源",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/tests/parity/golden/resolve-golden.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "首轮 4 P1 修复后 P0/P1=0",
+        "resolve 三态 smoke 通过",
+        "proto/schema/Go 三契约统一"
+      ],
+      "result": "resolve 与旧实现逐字等价。",
+      "decision": "PolicySnapshot 扁平化；旧 config 仅迁移子集。",
+      "artifacts": [
+        "qaq-arch/docs/M3-3-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "候选仅当前 active snapshot",
+        "旧 artifact 缺指纹退化正文包含",
+        "无 qaqctl 交互迁移命令"
+      ],
+      "related_handoffs": [
+        "29b53bc"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-4",
+      "name": "M3-4 · Tenant 迁移、ID 隔离与灰度回滚",
+      "category": "architecture",
+      "question": "能否保证新租户隔离，且 internal 历史 ID/hash/seq/SourceRef 不重算？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11；提交 feb26d6",
+      "corpus": "合成旧库：8 张表各 1–2 行，2 个事件",
+      "question_set": "合成旧库：8 张表各 1–2 行，2 个事件",
+      "model": null,
+      "retrieval_config": "internal v1 ID；非 internal tenant-aware v2；legacy/dual/new",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/var/migration-drill-report.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "源库校验和不变",
+        "8/8 表 matched",
+        "事件链 verified",
+        "switch→rollback→clear→switch→contract-plan 全通过",
+        "首轮 1 P0 + 6 P1 修复后 P0/P1=0"
+      ],
+      "result": "迁移与灰度回滚可演练可审计。",
+      "decision": "旧库物理隔离 + write freeze；迁移工具只读源库。",
+      "artifacts": [
+        "qaq-arch/docs/M3-4-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "全局 write freeze 依赖运维",
+        "backfill 不支持 project/scope 过滤",
+        "不支持迁移期双写",
+        "report 无 generated_at"
+      ],
+      "related_handoffs": [
+        "feb26d6",
+        "2f453d1"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-5",
+      "name": "M3-5 · 治理元数据与审计收口",
+      "category": "architecture",
+      "question": "能否让治理元数据在写路径不被幂等吞掉，并让契约审计自动守住？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "治理写路径 fixture + migration drill",
+      "question_set": "治理写路径 fixture + migration drill",
+      "model": null,
+      "retrieval_config": "十字段矩阵；qaq-ops 审计；12 类 trace",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/docs/GOVERNANCE-METADATA-MATRIX.md",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "首轮 4 P1 修复后 P0/P1=0",
+        "govulncheck 0",
+        "internal 历史事件链未被迁移审计修改"
+      ],
+      "result": "治理元数据全链路一致，审计链落地。",
+      "decision": "alias/conflict 不可原地改/删；qaqd 只读事实库。",
+      "artifacts": [
+        "qaq-arch/docs/M3-5-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "配置与 SQLite 审计非单一分布式事务",
+        "崩溃可能留未闭合审计记录",
+        "Windows SIGHUP 未实测"
+      ],
+      "related_handoffs": [
+        "2f453d1"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M3-6",
+      "name": "M3-6 · Knowledge Profile Phase 0/A",
+      "category": "architecture",
+      "question": "能否在默认 engineering_v1 下保持 /v1/retrieve 逐字等价，同时不改变五路召回/RRF？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "governance-golden 194 cases + retrieve-golden",
+      "question_set": "governance-golden 194 cases + retrieve-golden",
+      "model": null,
+      "retrieval_config": "credit-v1/selection/signals/liveness 纯函数；default→tenant→project",
+      "prompt_config": null,
+      "config_hash": "engineering_v1=41105cee2e28176b99cab0d8bb57cb8be730acf96bd6fe4f38ce7259b3aa1a5e；product_ops_v1=213190b84f86b74310d9a1759533128989e9e7dc1ab1c8c845c83dcac8b1eaef",
+      "manifest": "qaq-arch/tests/parity/golden/governance-golden.json",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "governance golden 194/194",
+        "A2 前 /v1/retrieve 原始响应字节不变",
+        "首轮 3 P1 修复后 P0/P1=0"
+      ],
+      "result": "Profile 身份进入 RequestContext/投影/trace/reload 审计/job 幂等哈希。",
+      "decision": "Phase 0 只移植纯核心；legacy 字节不变且不投影。",
+      "artifacts": [
+        "qaq-arch/docs/M3-6-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "reload 审计只走 trace",
+        "无跨 Provider 事务",
+        "product_ops 仅配置示例",
+        "Trust/Fuse 未移植"
+      ],
+      "related_handoffs": [
+        "2f453d1"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-1",
+      "name": "M4-1 · 可观测性与运维端点",
+      "category": "architecture",
+      "question": "能否在不改变业务响应、召回结果与 schema 的前提下补齐可观测性？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "代表性 trace 记录 + 真实 JSON Schema 校验",
+      "question_set": "代表性 trace 记录 + 真实 JSON Schema 校验",
+      "model": null,
+      "retrieval_config": "OTLP/HTTP 双写；W3C；Prometheus 低基数；admin/pprof",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/api/schemas/trace.schema.json",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "schema 51 字段与 emitter allowlist 一致",
+        "首轮 2 P1 修复后 P0/P1=0",
+        "默认 /v1/retrieve golden 不变"
+      ],
+      "result": "三进程 admin/metrics/pprof 与审计 trace 全通过。",
+      "decision": "JSONL 为审计权威；collector 故障不影响业务；admin 仅 loopback。",
+      "artifacts": [
+        "qaq-arch/docs/M4-1-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "真实证书 mTLS 未做（M4-2a 补齐）",
+        "告警阈值初值非 SLO",
+        "HTTP 指标未覆盖 401/403",
+        "模块仍有 2 个不被调用漏洞"
+      ],
+      "related_handoffs": [
+        "ho_ac284f23ad76"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-2A",
+      "name": "M4-2a · 运维入口与真实 mTLS 互联",
+      "category": "architecture",
+      "question": "能否补齐第一个可验证运维切片并跑通真实证书互联？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11；真实临时 CA + 四证书",
+      "corpus": "mTLS smoke + admin 401/403 + 跨租户负例",
+      "question_set": "mTLS smoke + admin 401/403 + 跨租户负例",
+      "model": null,
+      "retrieval_config": "qaqctl Profile/job retry；admin HTTP；qaq-ops 审计",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/scripts/smoke-mtls.sh",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "首轮 1 P0 + 5 P1 修复后 P0/P1=0",
+        "mTLS smoke 全项通过",
+        "M1 遗留真实证书互联退出项关闭"
+      ],
+      "result": "真实本地 mTLS 三进程互联成立。",
+      "decision": "审计下沉 worker；reload hash 校验与 reload 同锁。",
+      "artifacts": [
+        "qaq-arch/docs/M4-2a-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "只证明本地 mTLS",
+        "生产证书签发/轮换/吊销/秘密管理未实现",
+        "SIGHUP reload 只写 trace"
+      ],
+      "related_handoffs": [
+        "ho_ac284f23ad76"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-2B",
+      "name": "M4-2b · Config/Snapshot Admin API 与证书边界",
+      "category": "architecture",
+      "question": "能否补齐 config/snapshot 运维闭环，并明确生产证书能力边界？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "mTLS smoke 覆盖 config/validate/reload/snapshot/rollback/负例",
+      "question_set": "mTLS smoke 覆盖 config/validate/reload/snapshot/rollback/负例",
+      "model": null,
+      "retrieval_config": "config_hash 规范化 JSON；policy/profile/migration 可热更新；snapshot rollback 异步 Job",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/docs/PRODUCTION-CERTIFICATE-BOUNDARY.md",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "首轮 P1=2 修复后 P0/P1=0",
+        "默认 /v1/retrieve golden 不变",
+        "stale hash 409、immutable field、async rollback 全通过"
+      ],
+      "result": "config 与 snapshot 运维闭环可用。",
+      "decision": "snapshot rollback 采用异步 Job；tls.* 不可热更新。",
+      "artifacts": [
+        "qaq-arch/docs/M4-2b-IMPLEMENTATION-REPORT.md"
+      ],
+      "limitations": [
+        "config 先持久化后切内存，崩溃窗口存在",
+        "snapshot history 无分页",
+        "生产证书生命周期未实现"
+      ],
+      "related_handoffs": [
+        "ho_ac284f23ad76"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-3",
+      "name": "M4-3 · 备份恢复、Active Snapshot 持久化与故障演练",
+      "category": "architecture",
+      "question": "能否补齐可验证备份恢复闭环，并给出实测 RPO/RTO？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11",
+      "corpus": "合成 drill：3 文件 / 369,660 bytes / 1 active snapshot",
+      "question_set": "合成 drill：3 文件 / 369,660 bytes / 1 active snapshot",
+      "model": null,
+      "retrieval_config": "active_snapshots 指针；VACUUM INTO；restore 先 verify；默认拒绝覆盖",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/var/backup-restore-drill-report.json",
+      "generated_at": "2026-12-06",
+      "key_metrics": [
+        "RPO=0 events",
+        "RTO=946ms（报告）/ 669ms（最新 drill 产物）",
+        "integrity_check=ok",
+        "损坏备份/损坏 DB/无确认覆盖/无确认停服均拒绝",
+        "首轮 P1=1 修复后 P0/P1=0"
+      ],
+      "result": "备份—校验—恢复—回滚可演练可重复。",
+      "decision": "备份先 verify 再 restore；默认拒绝覆盖。",
+      "artifacts": [
+        "qaq-arch/docs/M4-3-IMPLEMENTATION-REPORT.md",
+        "qaq-arch/docs/BACKUP-RESTORE.md"
+      ],
+      "limitations": [
+        "全量复制，无增量/保留/对象存储",
+        "非跨 DB/artifacts 多文件事务",
+        "单 tenant orphan pointer 会使 index 整体失败关闭",
+        "RTO 来自合成小库"
+      ],
+      "related_handoffs": [
+        "ho_e456e9481f2d"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-4",
+      "name": "M4-4 · 容量与性能记录",
+      "category": "architecture",
+      "question": "2vCPU/4GB 下 13.8k→50k 语料的热查/唯一查/项目限定/全局查询/ingest 并发表现如何？",
+      "status": "pending",
+      "runtime": "目标环境未运行",
+      "corpus": "真实业务场景/复赛数据未到位",
+      "question_set": "真实业务场景/复赛数据未到位",
+      "model": null,
+      "retrieval_config": "拟测 Profile 投影/缓存隔离/默认 vs 显式 Profile",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": null,
+      "key_metrics": [
+        "无实测数字"
+      ],
+      "result": "未执行；不得用合成数据补写容量结论。",
+      "decision": "生产门继续阻塞；交付完成后有时间再做。",
+      "artifacts": [
+        "qaq-arch/docs/ROADMAP-M3-M5.md"
+      ],
+      "limitations": [
+        "生产门前置阻塞项",
+        "无真实数据/目标环境"
+      ],
+      "related_handoffs": [
+        "ho_e456e9481f2d"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-M4-5",
+      "name": "M4-5 · 发布与供应链加固",
+      "category": "architecture",
+      "question": "能否把可运行补成可重复构建、可校验、可交付，且不依赖 M4-4 合成容量压测？",
+      "status": "completed_positive",
+      "runtime": "Python 3.14.3 + Go 1.26.11 + Git Bash",
+      "corpus": "dist/qaq-delivery-dev-20261206T070117Z/ 17 files / 四二进制",
+      "question_set": "dist/qaq-delivery-dev-20261206T070117Z/ 17 files / 四二进制",
+      "model": null,
+      "retrieval_config": "trimpath/buildvcs=false；CI action SHA pin；manifest 记录源码状态",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/var/release-gate-report.json",
+      "generated_at": "2026-12-06T07:03:50Z",
+      "key_metrics": [
+        "统一演示门 21/21 命令 exit 0",
+        "Python 53 passed / 3 skipped",
+        "包内 smoke + verify 通过",
+        "manifest SHA 75fbf5f0…ccce6f",
+        "git_dirty=true，require_clean=false"
+      ],
+      "result": "内部演示门关闭；生产门仍 blocked。",
+      "decision": "本轮只关闭内部演示/发布候选门；不自动 commit/push。",
+      "artifacts": [
+        "qaq-arch/docs/M4-5-IMPLEMENTATION-REPORT.md",
+        "qaq-arch/delivery/RELEASE-GATE.md"
+      ],
+      "limitations": [
+        "dirty 工作树 dev 包",
+        "非干净提交 CI 发布候选",
+        "manifest 校验非密码学签名",
+        "M4-4 与生产证书生命周期未完成"
+      ],
+      "related_handoffs": [
+        "ho_e456e9481f2d"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "ARCH-DEMO-GATE",
+      "name": "内部演示门统一运行",
+      "category": "architecture",
+      "question": "当前提交能否重复构建、通过 correctness/运维门禁并生成可校验单机包？",
+      "status": "completed_positive",
+      "runtime": "Go 1.26.11 / Python 3.14.3 / Windows 11",
+      "corpus": "交付包自身 17 files",
+      "question_set": "交付包自身 17 files",
+      "model": null,
+      "retrieval_config": "tools→generate→check→test→parity→smoke→mtls→migration→backup→race→audit→package",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-arch/var/release-gate-report.json",
+      "generated_at": "2026-12-06T07:03:50Z",
+      "key_metrics": [
+        "21/21 命令 exit 0",
+        "parity report passed",
+        "证据 21 份命令日志归档"
+      ],
+      "result": "内部演示门通过；不等于生产就绪。",
+      "decision": "对外提交形态改为源码 + Dockerfile + Compose，不交 Windows exe。",
+      "artifacts": [
+        "qaq-arch/var/release-evidence/"
+      ],
+      "limitations": [
+        "dirty 工作树",
+        "dev 包",
+        "非抗篡改签名",
+        "不作为对外提交主体"
+      ],
+      "related_handoffs": [
+        "ho_e456e9481f2d"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-28→2026-11-30",
+      "phase": "召回与信用分层",
+      "events": [
+        "单向量 RAG 基线",
+        "五路召回 + RRF 落地",
+        "alias 折叠修复",
+        "WP1/WP2 判负",
+        "索引完整性审计全绿"
+      ],
+      "turning_point": "召回层达到上限，差异化转向 credit/治理层"
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "治理 benchmark 与冲突语义",
+      "events": [
+        "Store Gov 对照判负",
+        "gov-bench-v1/v2 建立",
+        "preserve 优于硬删",
+        "Adaptive RAG 路线提出"
+      ],
+      "turning_point": "冲突必须保留双面，Gov 定位审计/观测而非硬删"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "治理 shadow 闭环",
+      "events": [
+        "slot shadow 0/5→5/5",
+        "feedback shadow 43/43",
+        "gen-v3 判负",
+        "gov action probe 建立"
+      ],
+      "turning_point": "治理状态机可审计，但动作层仍弱"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "生成基线与评测方法",
+      "events": [
+        "G0 128K 基线",
+        "judge-v3 证据感知复评",
+        "B1/B2 口径建立",
+        "mimo 候选不切换"
+      ],
+      "turning_point": "judge-v2 证据盲区被发现，v2/v3 双轴保留"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "生成侧收敛与召回漏斗",
+      "events": [
+        "GV1 recommended=none",
+        "召回漏斗审计找到 top-6 剪枝瓶颈",
+        "budget probe 判负",
+        "G1/G2/GEN-META 判负",
+        "GT oracle/REACT-1 指向生成利用瓶颈",
+        "最终回归 r1 invalid"
+      ],
+      "turning_point": "停止穷举召回/prompt 参数，转向真实 harness 对照"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "pi harness 迁移与多域召回",
+      "events": [
+        "pi vs 自定义 harness 配对",
+        "omkc plugin 真实调用",
+        "budget/prompt/combo 策略",
+        "多域检索修复 A3 冲突题",
+        "scope filter 消除 evidence 外域",
+        "深度证据包保留诊断",
+        "最终 r2 Gate/全量",
+        "多 Profile Benchmark 完成"
+      ],
+      "turning_point": "生成侧缺口主要是检索覆盖与工具 shaping，benchmark 全面迁 pi"
+    },
+    {
+      "date": "2026-12-06",
+      "phase": "最终回归收口与交付集成",
+      "events": [
+        "turns=5→8 修复预算型空答案",
+        "唯一上游 400 补跑成功",
+        "gov/B1/B2 补充回归",
+        "动作引导 A/B not_supported",
+        "REG-01/BENCH-01 关闭",
+        "submission 骨架建立"
+      ],
+      "turning_point": "停止探索，冻结正/负结果，进入交付整理"
+    }
+  ],
+  "negative_results": [
+    "WP1-BM25-DEPTH-30",
+    "WP2-RRF-PARAM-SCAN",
+    "RECALL-BUDGET-PROBE",
+    "GOV-STORE-CONTROL",
+    "GOV-BENCH-V1",
+    "GOV-FEEDBACK-GATE-NEGATIVE",
+    "GOV-GV1-SWEEP",
+    "GOV-B1-CURRENT-STALE",
+    "GOV-ACTION-PROBE-FINAL",
+    "GEN-V3-EVIDENCE-LEDGER",
+    "G1-GEN-V4",
+    "G2-EVIDENCE-ORDER",
+    "GEN-META-1-SALIENCE",
+    "REACT-1-ADAPTIVE-RETRIEVAL",
+    "MIMO-V26-FLASH-128K",
+    "PI-ACTION-GUIDANCE-AB",
+    "PI-HARNESS-PAIRED",
+    "PI-BUDGET-PROMPT-VARIANTS"
+  ],
+  "invalid_or_superseded": [
+    "ADAPTIVE-RAG-ROADMAP",
+    "GOV-BENCH-V3",
+    "G0-STEP-128K-BASELINE",
+    "FINAL-R2-TURNS5",
+    "FINAL-R2-NONFINAL",
+    "FINAL-R1-REGRESSION",
+    "ARCH-M4-4"
+  ],
+  "consistency_notes": [
+    "不混用 Mode A/B、runtime、Profile、judge 分母。",
+    "低 effort 历史批次不作为方案最终判决；final-r2 与 pi 动作引导 A/B 为 full effort。",
+    "gov/B1 为 qaq ask 治理管道，B2 为 pi 离线复算，属混合 runtime 补充回归。",
+    "pi runner 当前不输出真实 action，不宣称 pi 动作准确率。",
+    "多 Profile Benchmark 为 recall-only 离线参考实现，不等于 qaq-arch 运行时。",
+    "当前缺乏产运侧真实语料资源，本次大部分调优仍使用开发侧文档语料；多 Profile 用于在获得产运语料后快速切换不同领域配置进行测试。",
+    "35 题产运集、gov-bench、205 题与反馈场景均为本地合成/治理题集，不外推真实企业效果。",
+    "config-step-128k-sse.toml 存在同名不同哈希版本，引用必须带哈希。",
+    "runner 现网哈希已漂移；复现 final-r2 应使用 manifest 中的 3cf5f3f4… 版本或 pre-action 备份。"
+  ]
+}

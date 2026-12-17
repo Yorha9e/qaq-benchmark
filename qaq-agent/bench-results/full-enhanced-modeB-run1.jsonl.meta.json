@@ -1,0 +1,16 @@
+{
+ "retro": true,
+ "note": "含 32 行网关事故(action=ERR)+6 行 judge 缺失；并发上限 5 是事后查明，疑当时并发超限",
+ "run_id": "full-enhanced-modeB-run1",
+ "started_at": "2026-11-28T13:07:53.972000",
+ "finished_at": "2026-11-28T13:29:54.761000",
+ "baseline": "enhanced",
+ "claims_mode": "modeB",
+ "mode": "full",
+ "order": "grouped",
+ "temperature": 0,
+ "n": 205,
+ "concurrency": null,
+ "concurrency_note": "历史运行未落盘；现行上限 5（网关 connection reset 阈值），重跑起默认 3",
+ "out": "bench-results/full-enhanced-modeB-run1.jsonl"
+}

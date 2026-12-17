@@ -1,0 +1,25 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "smoke 8/8 通过，0 处答案漂移。",
+        "tag": "markdown"
+      },
+      {
+        "content": "\u003cnote\u003eQAQ · 自动通知\u003c/note\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "blue",
+    "title": {
+      "content": "🧪 回归完成",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

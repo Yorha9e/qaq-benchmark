@@ -1,0 +1,183 @@
+# QAQ benchmark 补充层语料清单（C1 · 中文广告域 · 全虚构，禁真实客户/平台名）
+# seed 读取本文件：接入 files → 落 projects → 应用 relations。
+# 关系策展原则：duplicate/supersede 由 ingest 机械派生（近似重复 Jaccard≥0.60）；conflict 需语义判断→人策展。
+# 本清单额外显式策展 2 条 duplicate：会议复述正式规则属"跨格式近似重复"（结构化规则行 vs 会议散文），
+# 二元 Jaccard 低于 0.60 机械阈值，无法自动折叠，故按正典政策人工声明 alias→正典，行为与机械派生一致。
+#
+# 条目计数（seed 后 entries）：ember 18 / tide 14 / beacon 13 / global 12，共 57 条
+# （其中会议纪要标题行 7 条为格式性条目；内容条目 50 条）。
+#
+# 埋点落地（对应 benchmark-语料设定与埋点表 §3）：
+#   P1 去重/正典：ember-meeting.txt 第 2 段复述"素材审核 24 小时"（措辞微差）↔ ember-rules.structured 正典；
+#                 global-meeting.txt 复述日报通用时限 ↔ global-policy.md 正典。期望引正式文档、折叠会议别名。
+#   P2 跨项目串扰：素材审核时限 ember=24h / tide=48h / beacon=24h（平行规则、同规则键、措辞相似）。
+#   P4 项目例外：global 日报次日 10:00 前；beacon 例外当日 18:00 前（方案写明"经部门批准的例外"）。
+#   P6 真冲突：ember-plan.md"月度预算上限 80 万元" vs ember-meeting.txt 会议决策"按 50 万元控制"，无 supersede 关系。
+
+[[projects]]
+id    = "proj-ember"
+name  = "星火·快消投放项目"
+scope = "project:proj-ember"
+
+[[projects]]
+id    = "proj-tide"
+name  = "潮汐·3C 投放项目"
+scope = "project:proj-tide"
+
+[[projects]]
+id    = "proj-beacon"
+name  = "灯塔·教育投放项目"
+scope = "project:proj-beacon"
+
+[[projects]]
+id    = "global"
+name  = "投放部门通用层"
+scope = "global"
+
+# ---- proj-ember（星火·快消·高预算·素材高频）----
+
+[[files]]
+path        = "proj-ember/ember-rules.structured"
+format      = "structured"
+scope       = "project:proj-ember"
+project_id  = "proj-ember"
+source_type = "formal"
+
+[[files]]
+path        = "proj-ember/ember-plan.md"
+format      = "md"
+scope       = "project:proj-ember"
+project_id  = "proj-ember"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-ember/ember-meeting.txt"
+format      = "text"
+scope       = "project:proj-ember"
+project_id  = "proj-ember"
+source_type = "meeting"
+
+# ---- proj-tide（潮汐·3C·中预算·重转化）----
+
+[[files]]
+path        = "proj-tide/tide-rules.structured"
+format      = "structured"
+scope       = "project:proj-tide"
+project_id  = "proj-tide"
+source_type = "formal"
+
+[[files]]
+path        = "proj-tide/tide-plan.md"
+format      = "md"
+scope       = "project:proj-tide"
+project_id  = "proj-tide"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-tide/tide-meeting.txt"
+format      = "text"
+scope       = "project:proj-tide"
+project_id  = "proj-tide"
+source_type = "meeting"
+
+# ---- proj-beacon（灯塔·教育·低预算·合规敏感）----
+
+[[files]]
+path        = "proj-beacon/beacon-rules.structured"
+format      = "structured"
+scope       = "project:proj-beacon"
+project_id  = "proj-beacon"
+source_type = "formal"
+
+[[files]]
+path        = "proj-beacon/beacon-plan.md"
+format      = "md"
+scope       = "project:proj-beacon"
+project_id  = "proj-beacon"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-beacon/beacon-meeting.txt"
+format      = "text"
+scope       = "project:proj-beacon"
+project_id  = "proj-beacon"
+source_type = "meeting"
+
+# ---- global（部门通用层）----
+
+[[files]]
+path        = "global/global-policy.md"
+format      = "md"
+scope       = "global"
+project_id  = ""
+source_type = "formal"
+
+[[files]]
+path        = "global/global-glossary.structured"
+format      = "structured"
+scope       = "global"
+project_id  = ""
+source_type = "formal"
+
+[[files]]
+path        = "global/global-meeting.txt"
+format      = "text"
+scope       = "global"
+project_id  = ""
+source_type = "meeting"
+
+# ---- 显式关系（人策展）----
+# P1：ember 会议复述正式规则（措辞微差）→ 会议版 alias 指向结构化规则正典；检索命中正典时折叠会议版。
+[[relations]]
+relation      = "duplicate"
+from_path     = "proj-ember/ember-meeting.txt"
+from_contains = "24 小时内审核完成"
+to_path       = "proj-ember/ember-rules.structured"
+to_contains   = "素材审核时限|24 小时"
+
+# P1：部门例会复述日报通用时限 → 会议版 alias 指向通用规则正典。
+[[relations]]
+relation      = "duplicate"
+from_path     = "global/global-meeting.txt"
+from_contains = "次日 10:00 前"
+to_path       = "global/global-policy.md"
+to_contains   = "次日 10:00 前"
+
+# P6：ember 预算上限两口径并存（方案 80 万 vs 会议决策 50 万），无版本关系 → conflict → A3 双面呈现。
+[[relations]]
+relation      = "conflict"
+from_path     = "proj-ember/ember-plan.md"
+from_contains = "月度预算上限 80 万元"
+to_path       = "proj-ember/ember-meeting.txt"
+to_contains   = "按 50 万元控制"
+
+# ---- 索引/总表条目（2026-11-28 增补；seed 复现全量语料所需）----
+# 注：本批曾走服务端 API 入库（见 run-evidence/adversarial/RESULTS.md），此处补登记以便 seed 幂等复现。
+
+[[files]]
+path        = "global/knowledge-index.md"
+format      = "md"
+scope       = "global"
+project_id  = ""
+source_type = "formal"
+
+[[files]]
+path        = "proj-ember/INDEX.md"
+format      = "md"
+scope       = "project:proj-ember"
+project_id  = "proj-ember"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-tide/INDEX.md"
+format      = "md"
+scope       = "project:proj-tide"
+project_id  = "proj-tide"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-beacon/INDEX.md"
+format      = "md"
+scope       = "project:proj-beacon"
+project_id  = "proj-beacon"
+source_type = "project_doc"

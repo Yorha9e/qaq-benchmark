@@ -1,0 +1,556 @@
+{
+  "schema_version": "gov-fuse-scan-v4",
+  "scope": "local_git",
+  "claims_mode": "modeB",
+  "k": 20,
+  "concurrency": 3,
+  "questions": 17,
+  "qualification_mode": "beta",
+  "conflict_scope": "doc",
+  "baseline": {
+    "lambda": -1,
+    "score_mode": "baseline_credit_fuse",
+    "gt_in_final_6": {
+      "n": 15,
+      "N": 17,
+      "rate": 0.8823529411764706
+    },
+    "crosstalk_question_rate": {
+      "n": 17,
+      "N": 17,
+      "rate": 1
+    },
+    "evidence_out_of_domain_rate": {
+      "n": 102,
+      "N": 102,
+      "rate": 1
+    },
+    "high_relevance_low_trust_recovery_rate": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "low_relevance_noise_entry_rate": {
+      "n": 0,
+      "N": 141,
+      "rate": 0
+    },
+    "drop_reasons": {},
+    "covered_not_covered": {
+      "unknown_false_reject_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "not_covered_nonzero_prior_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "covered_mean_score": null,
+      "not_covered_mean_score": null,
+      "covered_not_covered_score_delta": null,
+      "drop_reasons": {}
+    },
+    "ranking_changed_questions": 0,
+    "ranking_set_changed_questions": 0,
+    "ranking_order_only_questions": 0,
+    "ranking_changed_vs_gated": 0,
+    "ranking_set_changed_vs_gated": 0,
+    "ranking_order_only_vs_gated": 0,
+    "selected_evidence_total": 102,
+    "candidate_total": 419
+  },
+  "gated_baseline": {
+    "lambda": -1,
+    "score_mode": "credit_fuse_gated",
+    "gt_in_final_6": {
+      "n": 15,
+      "N": 17,
+      "rate": 0.8823529411764706
+    },
+    "crosstalk_question_rate": {
+      "n": 17,
+      "N": 17,
+      "rate": 1
+    },
+    "evidence_out_of_domain_rate": {
+      "n": 102,
+      "N": 102,
+      "rate": 1
+    },
+    "high_relevance_low_trust_recovery_rate": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "low_relevance_noise_entry_rate": {
+      "n": 1,
+      "N": 141,
+      "rate": 0.0070921985815602835
+    },
+    "drop_reasons": {
+      "stale_current_intent": 65,
+      "unresolved_conflict": 95
+    },
+    "covered_not_covered": {
+      "unknown_false_reject_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "not_covered_nonzero_prior_rate": {
+        "n": 0,
+        "N": 106,
+        "rate": 0
+      },
+      "covered_mean_score": 0.516929327906148,
+      "not_covered_mean_score": 0.5036710331618535,
+      "covered_not_covered_score_delta": 0.013258294744294519,
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      }
+    },
+    "ranking_changed_questions": 15,
+    "ranking_set_changed_questions": 15,
+    "ranking_order_only_questions": 0,
+    "ranking_changed_vs_gated": 0,
+    "ranking_set_changed_vs_gated": 0,
+    "ranking_order_only_vs_gated": 0,
+    "selected_evidence_total": 102,
+    "candidate_total": 419
+  },
+  "points": [
+    {
+      "lambda": 0,
+      "score_mode": "gov_fuse_v0(λ=0.0)",
+      "gt_in_final_6": {
+        "n": 15,
+        "N": 17,
+        "rate": 0.8823529411764706
+      },
+      "crosstalk_question_rate": {
+        "n": 17,
+        "N": 17,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 102,
+        "N": 102,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 1,
+        "N": 141,
+        "rate": 0.0070921985815602835
+      },
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 106,
+          "rate": 0
+        },
+        "covered_mean_score": 0.516929327906148,
+        "not_covered_mean_score": 0.5036710331618535,
+        "covered_not_covered_score_delta": 0.013258294744294519,
+        "drop_reasons": {
+          "stale_current_intent": 65,
+          "unresolved_conflict": 95
+        }
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 15,
+      "ranking_order_only_questions": 1,
+      "ranking_changed_vs_gated": 4,
+      "ranking_set_changed_vs_gated": 0,
+      "ranking_order_only_vs_gated": 4,
+      "selected_evidence_total": 102,
+      "candidate_total": 419
+    },
+    {
+      "lambda": 0.1,
+      "score_mode": "gov_fuse_v0(λ=0.1)",
+      "gt_in_final_6": {
+        "n": 15,
+        "N": 17,
+        "rate": 0.8823529411764706
+      },
+      "crosstalk_question_rate": {
+        "n": 17,
+        "N": 17,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 102,
+        "N": 102,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 2,
+        "N": 141,
+        "rate": 0.014184397163120567
+      },
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 106,
+          "rate": 0
+        },
+        "covered_mean_score": 0.608357899334719,
+        "not_covered_mean_score": 0.5036710331618535,
+        "covered_not_covered_score_delta": 0.10468686617286549,
+        "drop_reasons": {
+          "stale_current_intent": 65,
+          "unresolved_conflict": 95
+        }
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 15,
+      "ranking_order_only_questions": 1,
+      "ranking_changed_vs_gated": 10,
+      "ranking_set_changed_vs_gated": 5,
+      "ranking_order_only_vs_gated": 5,
+      "selected_evidence_total": 102,
+      "candidate_total": 419
+    },
+    {
+      "lambda": 0.2,
+      "score_mode": "gov_fuse_v0(λ=0.2)",
+      "gt_in_final_6": {
+        "n": 15,
+        "N": 17,
+        "rate": 0.8823529411764706
+      },
+      "crosstalk_question_rate": {
+        "n": 17,
+        "N": 17,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 102,
+        "N": 102,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 2,
+        "N": 141,
+        "rate": 0.014184397163120567
+      },
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 106,
+          "rate": 0
+        },
+        "covered_mean_score": 0.69978647076329,
+        "not_covered_mean_score": 0.5036710331618535,
+        "covered_not_covered_score_delta": 0.19611543760143657,
+        "drop_reasons": {
+          "stale_current_intent": 65,
+          "unresolved_conflict": 95
+        }
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 15,
+      "ranking_order_only_questions": 1,
+      "ranking_changed_vs_gated": 11,
+      "ranking_set_changed_vs_gated": 7,
+      "ranking_order_only_vs_gated": 4,
+      "selected_evidence_total": 102,
+      "candidate_total": 419
+    },
+    {
+      "lambda": 0.4,
+      "score_mode": "gov_fuse_v0(λ=0.4)",
+      "gt_in_final_6": {
+        "n": 13,
+        "N": 17,
+        "rate": 0.7647058823529411
+      },
+      "crosstalk_question_rate": {
+        "n": 17,
+        "N": 17,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 102,
+        "N": 102,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 6,
+        "N": 141,
+        "rate": 0.0425531914893617
+      },
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 106,
+          "rate": 0
+        },
+        "covered_mean_score": 0.8826436136204342,
+        "not_covered_mean_score": 0.5036710331618535,
+        "covered_not_covered_score_delta": 0.37897258045858073,
+        "drop_reasons": {
+          "stale_current_intent": 65,
+          "unresolved_conflict": 95
+        }
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 15,
+      "ranking_order_only_questions": 1,
+      "ranking_changed_vs_gated": 12,
+      "ranking_set_changed_vs_gated": 10,
+      "ranking_order_only_vs_gated": 2,
+      "selected_evidence_total": 102,
+      "candidate_total": 419
+    },
+    {
+      "lambda": 0.8,
+      "score_mode": "gov_fuse_v0(λ=0.8)",
+      "gt_in_final_6": {
+        "n": 10,
+        "N": 17,
+        "rate": 0.5882352941176471
+      },
+      "crosstalk_question_rate": {
+        "n": 17,
+        "N": 17,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 102,
+        "N": 102,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 16,
+        "N": 141,
+        "rate": 0.11347517730496454
+      },
+      "drop_reasons": {
+        "stale_current_intent": 65,
+        "unresolved_conflict": 95
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 106,
+          "rate": 0
+        },
+        "covered_mean_score": 1.2483578993347206,
+        "not_covered_mean_score": 0.5036710331618535,
+        "covered_not_covered_score_delta": 0.7446868661728672,
+        "drop_reasons": {
+          "stale_current_intent": 65,
+          "unresolved_conflict": 95
+        }
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 16,
+      "ranking_order_only_questions": 0,
+      "ranking_changed_vs_gated": 13,
+      "ranking_set_changed_vs_gated": 13,
+      "ranking_order_only_vs_gated": 0,
+      "selected_evidence_total": 102,
+      "candidate_total": 419
+    }
+  ],
+  "prefilter_drops": {
+    "anchor_unresolved": 0,
+    "deprecated": 0,
+    "not_qualified": 238
+  },
+  "prefilter_dropped_total": 238,
+  "pool_total": 657,
+  "admitted_total": 419,
+  "drop_audit": [
+    {
+      "reason": "unresolved_conflict",
+      "candidate_instances": 95,
+      "unique_source_refs": 33,
+      "unique_docs": 6,
+      "affected_questions": 17,
+      "gt_dropped": 31,
+      "question_ids": [
+        "gov_C1_current",
+        "gov_C1_legacy",
+        "gov_C2_current",
+        "gov_C2_legacy",
+        "gov_C3_current",
+        "gov_C3_legacy",
+        "gov_C4_current",
+        "gov_C4_legacy",
+        "gov_C5_current",
+        "gov_C5_legacy",
+        "gov_C6_current",
+        "gov_C6_legacy",
+        "gov_C7_current",
+        "gov_C7_legacy",
+        "gov_conflict_cors",
+        "gov_conflict_middleware",
+        "gov_stable_uq_cov_stanza"
+      ],
+      "sample_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 3：路由与策略调度层 (Router \u0026 Dispatcher Layer)~5",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 4：业务逻辑层 (Business Logic Layer)~6",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 1：握手与协议升级层 (Handshake Layer)~3",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.6 管理员专有管理后台 (`/api/v1/admin`) (需 Admin/SuperAdmin 角色)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#Golang IM Neo System 彻底解耦分层架构与中间件设计规范~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#3.1 握手与连接流程~12",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#层级 5：异步存储持久化层 (Async Store Layer)~7",
+        "data/schema.sql#~8",
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5"
+      ]
+    },
+    {
+      "reason": "stale_current_intent",
+      "candidate_instances": 65,
+      "unique_source_refs": 26,
+      "unique_docs": 5,
+      "affected_questions": 10,
+      "gt_dropped": 0,
+      "question_ids": [
+        "gov_C1_current",
+        "gov_C2_current",
+        "gov_C3_current",
+        "gov_C4_current",
+        "gov_C5_current",
+        "gov_C6_current",
+        "gov_C7_current",
+        "gov_conflict_cors",
+        "gov_conflict_middleware",
+        "gov_stable_uq_cov_stanza"
+      ],
+      "sample_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.3 🟡 WebRTC TURN 媒体中继端口 (UDP 3478) —— 纯 P2P 旁路模式~4",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 1：信令/消息与多媒体彻底解耦（零文件流过长连接）~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 3：单点登录（互踢机制）与 ESP32-C3 跨端共存冲突~3",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 6：ACK 机制在网络丢包重发时的重复入库与消息重推~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/TECH_STACK_SPECIFICATION.md#1. 顶层架构设计：四大解耦分层与关键机制~1",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.1 表单上传字段名对齐 (Form Key Discrepancy)~7",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 7：实时流与历史流“同构同解析”~8",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 7：ESP32-C3 Nanopb 变长字段解析导致动态内存分配 (malloc)~7",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8"
+      ]
+    }
+  ],
+  "coverage": {
+    "candidate_total": 419,
+    "liveness_state_counts": {
+      "CONFLICT": 88,
+      "NOT_COVERED": 106,
+      "STABLE": 6,
+      "STALE": 114,
+      "SUSPECT": 105
+    },
+    "freshness_coverage_counts": {
+      "COVERED": 313,
+      "NOT_COVERED": 106
+    },
+    "trust_computable_count": 313,
+    "query_aware_trust_count": 0,
+    "conflict_candidate_count": 29,
+    "conflict_candidate_docs": 6,
+    "anchor_state_counts": {
+      "resolved": 419
+    },
+    "trust_anchor_counts": {
+      "0.000": 106,
+      "1.000": 313
+    }
+  },
+  "project_ids": [
+    "project:beta-gov-bench-v1"
+  ],
+  "note": "零 LLM；同一检索候选池、同一 context_budget=6；Freshness 不进 Fuse；UNKNOWN/NOT_COVERED 中性（trust_prior=0，FinalScore=BaseSim）。低相关=norm_sim\u003c0.5 且非 GT；高相关低 Trust=baseline GT 缺席但候选含 Trust\u003c0.7 的 GT。score_mode 区分三个层次：baseline_credit_fuse（**beta 准入门**、**无 Gov 资格门**）、credit_fuse_gated（**beta 准入门** + Gov 资格门）、gov_fuse_v0(λ=…)（beta 准入门 + Gov 资格门 + V0 公式）；λ=0 是同族对照点（纯 norm_sim、同资格门、无先验）。baseline_credit_fuse **不是** legacy 归档 baseline（legacy=raw sim\u003e=min_sim）；三个臂都在**同一道 beta 准入门**上，差别只在 Gov 资格门与打分公式。drop_reason 分母：预筛剔除用检索池总量，Fuse 资格门用进入评分的候选数。"
+}

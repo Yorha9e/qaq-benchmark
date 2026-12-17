@@ -1,0 +1,74 @@
+QAQ 最小闭环 · 端到端实跑证据摘要（对抗性审核 F1–F19 + 复审 R1–R5 修复后重跑）
+================================================================
+运行环境：本机开发机（Windows / Git Bash / Go 1.26.5）
+  LLM      = http://127.0.0.1:51142/compat/v1  model=step-5-preview（无 key）
+  Embedding= http://localhost:11434/v1          model=bge-m3 dim=1024（ollama）
+服务端：cmd/qaqd -config config.toml -seed demo-corpus -addr 127.0.0.1:8095
+客户端：cmd/qaq（ask/ingest/feedback/regress/export-snapshot/import-snapshot）
+本轮为 F1–F19 与复审 R1–R5 修复后的**全量重跑**（旧证据已整体替换）。
+
+----------------------------------------------------------------
+闭环：接入 → 问答 → 反馈 → 更新 → 回归
+----------------------------------------------------------------
+[接入] 00-server-seed.log
+        7 文件 / 30 条目 / 1 关系（conflict）；三格式 md/text/structured；
+        去重 alias 自动派生 1 次（会议版"代码评审"→ 正式文档正典）。
+        全部向量为真实 bge-m3 embedding 调用产生。
+
+[问答] 02-ask-A0.json / A2 / A3 / A4
+        A0 构建命令      → credit=0.940，引用可回查（resolve=resolved），token_usage=1373
+        A2 发布频率(无域) → P1 置信度 0.7<0.8 → gate=0 → 归属澄清（问 alpha 还是 beta）
+        A3 接口超时      → 60s vs 30s 未消解冲突 → **真实冲突对**双面呈现（见下）
+        A4 gamma 灾备RTO → 相关度不足→零合格证据→fail-closed + GAP 事件
+
+[反馈] 03-feedback-up.json
+        POST /v1/feedback type=up → event seq=10，追加进哈希链。
+
+[更新] 05-reingest-supersede.json
+        改语料 alpha-rules.structured 缓存TTL 10→15，再 ingest：
+        superseded=[旧版]，新版本生效，未变更行保留，永不原地覆盖。
+
+[回归] 01-regress-before.jsonl / 06-regress-after-diff.jsonl / 07-q8-answer-change.txt
+        q8 缓存TTL：更新前=10 分钟 → 更新后=15 分钟（答案随知识更新而变，闭环验证）。
+
+----------------------------------------------------------------
+修复项证据（本次重点）
+----------------------------------------------------------------
+10-review-fix-probes.txt   : 复审 R1–R5 实跑证据（去重槽位、错误路径 trace 终结行、
+                             citations 语义、文案口径、运行残留与 CLI 默认路径）
+09-fix-probes.txt          : F1/F2/F3/F4/F7/F10/F12/F13 针对性探针（curl 打真实端点）
+08-snapshot-and-degraded.txt: 快照隔离 + 降级 + 「403 不降级 / 换问题不拿旧证据」
+07-q8-answer-change.txt    : 同 source_ref 新旧两版 → 生效版 resolved / 历史版 drifted
+02-ask-A3.json             : A3 卡片渲染**真实冲突对**（60s 正式文档 × 30s 会议纪要），
+                             日期位为条目时间戳（2026-11-27），不再是版本号
+traces/                    : 每轮一份 JSONL；retrieve 记录五信号分解（fresh/auth/scope_fit/
+                             anchor/conflict）+ pool_size / dropped_by_min_sim /
+                             归一化前后 sim；turn_end 记 token usage（不再恒 0）；
+                             失败轮次补 turn_error + turn_end（不再留孤儿 trace）
+
+----------------------------------------------------------------
+关键不变量（机判）
+----------------------------------------------------------------
+04-hashchain-verify.txt : 事件哈希链 SHA256(payload‖0x1f‖prev_hash) 全程有效（CHAIN_VALID events=12）。
+                          篡改任一环 payload/prev_hash 即断链（单测覆盖）。
+traces/                 : 每轮一份 JSONL，含 prompt 版本 / hits / credit 分解 /
+                          动作 / token usage / correlation_id；失败轮次亦含终结行。
+权限硬门槛（服务端）    : resolve/ingest 均带 claims 校验 → 越权 403；
+                          global 层写入需 config 显式授权（token.global=true）。
+项目隔离               : dev-token-beta（仅 proj-beta）检索 proj-alpha 域只见 global，
+                          无 proj-alpha 内容泄露（服务端 Filter 谓词 ∧ claims 硬执行）。
+Filter 硬门槛          : 不支持的 filter 键/值类型 → ErrUnsupported（哨兵，绝不静默忽略）。
+证据去重口径           : 同 source_ref 新旧两版只按当前生效版计 n/mean/max
+                          （槽位索引表实现，见 10 号证据 R1）。
+
+----------------------------------------------------------------
+复现步骤
+----------------------------------------------------------------
+1) go build ./... && go test ./...
+2) /tmp/qaqd -config config.toml -seed demo-corpus -addr 127.0.0.1:8095 &
+3) qaq regress -set smoke-questions.jsonl            # 更新前
+4) 编辑 demo-corpus/proj-alpha/alpha-rules.structured（缓存 TTL 10→15 分钟）
+5) cd demo-corpus && qaq ingest -config ../config.toml -project proj-alpha \
+     -scope project:proj-alpha -source_type formal -format structured \
+     -file proj-alpha/alpha-rules.structured          # supersede
+6) qaq regress -set smoke-questions.jsonl -baseline <before.jsonl>   # 前后对比

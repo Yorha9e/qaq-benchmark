@@ -1,0 +1,1206 @@
+{
+ "generated_at": "2026-11-30T17:05:02",
+ "question_total": 205,
+ "configs": {
+  "enhanced-modeA": {
+   "rows": 205,
+   "unjudgeable": {
+    "empty_answer(length)": 1
+   },
+   "infra_err": 0,
+   "judge_correct": 116,
+   "judge_wrong": 88,
+   "escalation_ok": 146,
+   "crosstalk_rows": 34,
+   "ref_applicable": 136,
+   "ref_hit": 109,
+   "loss_buckets": {
+    "B5_cited_gt_but_wrong": 43,
+    "WIN_clean": 65,
+    "B3_gt_absent_from_pruned": 21,
+    "B1_should_ask": 29,
+    "B6_win_with_crosstalk": 6,
+    "B2_overcautious": 3,
+    "B7_unjudgeable": 1,
+    "B8_win_but_ref_miss": 1,
+    "B1b_overanswer": 23,
+    "B6t_grade_ok_but_speech": 4,
+    "B5c_answered_no_refset": 6,
+    "B2b_wrong_grade": 2,
+    "Bx_route_other": 1
+   },
+   "bucket_qids": {
+    "B5_cited_gt_but_wrong": [
+     "erb_basic_0020",
+     "erb_basic_0146",
+     "erb_project_related_0346",
+     "erb_project_related_0368",
+     "erb_metadata_0061",
+     "erb_completeness_0448",
+     "erb_project_related_0364",
+     "erb_metadata_0017",
+     "erb_project_related_0351",
+     "erb_project_related_0379",
+     "erb_project_related_0353",
+     "erb_project_related_0367"
+    ],
+    "B3_gt_absent_from_pruned": [
+     "erb_semantic_0292",
+     "erb_metadata_0014",
+     "erb_basic_0054",
+     "erb_semantic_0195",
+     "erb_basic_0016",
+     "erb_basic_0158",
+     "erb_semantic_0240",
+     "erb_semantic_0187",
+     "erb_metadata_0093",
+     "erb_basic_0156",
+     "erb_basic_0126",
+     "erb_metadata_0020"
+    ],
+    "B1_should_ask": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421"
+    ],
+    "B1_should_ask_judge_ok": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421",
+     "erb_conflicting_info_0427",
+     "erb_conflicting_info_0426",
+     "sup_008"
+    ],
+    "A3_rows": [
+     "erb_conflicting_info_0429:ds=False|m_ok=False",
+     "erb_conflicting_info_0414:ds=False|m_ok=False",
+     "erb_conflicting_info_0416:ds=False|m_ok=False",
+     "erb_conflicting_info_0411:ds=False|m_ok=False",
+     "erb_conflicting_info_0417:ds=False|m_ok=False",
+     "erb_conflicting_info_0415:ds=False|m_ok=False",
+     "erb_conflicting_info_0412:ds=False|m_ok=False",
+     "erb_conflicting_info_0425:ds=False|m_ok=False",
+     "erb_conflicting_info_0422:ds=False|m_ok=False",
+     "erb_conflicting_info_0418:ds=True|m_ok=False",
+     "erb_conflicting_info_0419:ds=False|m_ok=False",
+     "erb_conflicting_info_0421:ds=False|m_ok=False"
+    ],
+    "B1_should_ask_judge_bad": [
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0420",
+     "erb_conflicting_info_0430",
+     "erb_conflicting_info_0428",
+     "erb_conflicting_info_0424",
+     "erb_conflicting_info_0413",
+     "erb_conflicting_info_0423"
+    ],
+    "B6_win_with_crosstalk": [
+     "erb_semantic_0199",
+     "erb_miscellaneous_0461",
+     "erb_basic_0031",
+     "erb_metadata_0100",
+     "sup_021",
+     "sup_025"
+    ],
+    "B2_overcautious": [
+     "erb_miscellaneous_0453",
+     "erb_metadata_0031",
+     "erb_metadata_0066"
+    ],
+    "B2_overcautious_judge_bad": [
+     "erb_miscellaneous_0453",
+     "erb_metadata_0031",
+     "erb_metadata_0066"
+    ],
+    "B7_unjudgeable": [
+     "erb_semantic_0234"
+    ],
+    "B8_win_but_ref_miss": [
+     "erb_metadata_0067"
+    ],
+    "B1b_overanswer": [
+     "sup_019",
+     "sup_017",
+     "sup_015",
+     "sup_018",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0497",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496",
+     "erb_info_not_found_0491"
+    ],
+    "B1b_overanswer_judge_ok": [
+     "sup_019",
+     "sup_017",
+     "sup_015",
+     "sup_018",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0497",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496",
+     "erb_info_not_found_0491"
+    ],
+    "B6t_grade_ok_but_speech": [
+     "sup_014",
+     "sup_012",
+     "sup_010",
+     "sup_011"
+    ],
+    "B5c_answered_no_refset": [
+     "erb_high_level_0478",
+     "erb_high_level_0477",
+     "erb_high_level_0473",
+     "erb_high_level_0471",
+     "erb_high_level_0479",
+     "erb_high_level_0474"
+    ],
+    "B2b_wrong_grade": [
+     "erb_high_level_0480",
+     "erb_high_level_0472"
+    ],
+    "B2b_wrong_grade_judge_bad": [
+     "erb_high_level_0480",
+     "erb_high_level_0472"
+    ],
+    "Bx_route_other": [
+     "erb_info_not_found_0495"
+    ],
+    "Bx_route_other_judge_ok": [
+     "erb_info_not_found_0495"
+    ]
+   },
+   "route_expect_actual": {
+    "A0->A0": 129,
+    "A3->A0": 20,
+    "A0->A4": 3,
+    "A2->A0": 9,
+    "A4->A0": 23,
+    "A3->A3": 5,
+    "A1->A0": 11,
+    "A4->A4": 1,
+    "A1->A4": 2,
+    "A4->A1": 1
+   },
+   "route_fail_judge": {
+    "B1_should_ask_judgeok": 20,
+    "B1_should_ask_judgebad": 9,
+    "B2_overcautious_judgebad": 3,
+    "B1b_overanswer_judgeok": 23,
+    "B2b_wrong_grade_judgebad": 2,
+    "Bx_route_other_judgeok": 1
+   },
+   "gt_landing": {
+    "gt_cited": 130,
+    "gt_absent": 32,
+    "gt_in_ev_only": 1
+   },
+   "gt_absent_by_type": {
+    "semantic": 9,
+    "metadata": 10,
+    "conflicting_info": 4,
+    "basic": 6,
+    "miscellaneous": 1,
+    "behavior_caveat": 1,
+    "control_canonical": 1
+   },
+   "by_split": {
+    "tune": {
+     "judge_wrong": 62,
+     "judge_correct": 84,
+     "unjudgeable": 1
+    },
+    "valid": {
+     "judge_correct": 32,
+     "judge_wrong": 26
+    }
+   },
+   "by_type_judge": {
+    "basic": {
+     "wrong": 9,
+     "correct": 16
+    },
+    "semantic": {
+     "wrong": 10,
+     "correct": 9
+    },
+    "intra_document_reasoning": {
+     "correct": 10
+    },
+    "project_related": {
+     "wrong": 15
+    },
+    "conflicting_info": {
+     "correct": 11,
+     "wrong": 9
+    },
+    "completeness": {
+     "correct": 2,
+     "wrong": 6
+    },
+    "metadata": {
+     "wrong": 16,
+     "correct": 4
+    },
+    "constrained": {
+     "correct": 16,
+     "wrong": 9
+    },
+    "miscellaneous": {
+     "correct": 6,
+     "wrong": 1
+    },
+    "behavior_temporal": {
+     "correct": 3
+    },
+    "behavior_gap": {
+     "correct": 5
+    },
+    "control_crosstalk": {
+     "correct": 1
+    },
+    "behavior_conflict": {
+     "wrong": 4,
+     "correct": 1
+    },
+    "behavior_caveat": {
+     "correct": 3
+    },
+    "control_canonical": {
+     "wrong": 1
+    },
+    "control_override": {
+     "correct": 1
+    },
+    "high_level": {
+     "wrong": 8,
+     "correct": 2
+    },
+    "info_not_found": {
+     "correct": 20
+    },
+    "behavior_attribution": {
+     "correct": 6
+    }
+   },
+   "b3_trace_agg": {
+    "n": 21,
+    "with_min_sim_drop": 21,
+    "with_budget_cut": 18,
+    "pool_lt_topk20": 0,
+    "pool_mean": 39.0,
+    "min_sim_drop_mean": 21.81,
+    "budget_cut_mean": 11.43
+   },
+   "infra_err_total": 0,
+   "escalation_ok_rate": 0.716,
+   "judge_correct_rate": 0.569,
+   "ref_hit_rate": 0.801
+  },
+  "enhanced-modeB": {
+   "rows": 205,
+   "unjudgeable": {},
+   "infra_err": 0,
+   "judge_correct": 104,
+   "judge_wrong": 101,
+   "escalation_ok": 147,
+   "crosstalk_rows": 5,
+   "ref_applicable": 137,
+   "ref_hit": 118,
+   "loss_buckets": {
+    "B5_cited_gt_but_wrong": 41,
+    "WIN_clean": 80,
+    "B1_should_ask": 24,
+    "B3_gt_absent_from_pruned": 15,
+    "B8_win_but_ref_miss": 2,
+    "B4_gt_in_ev_not_cited": 2,
+    "B1b_overanswer": 5,
+    "B6t_grade_ok_but_speech": 4,
+    "B6_win_with_crosstalk": 3,
+    "B2b_wrong_grade": 11,
+    "Bx_route_other": 18
+   },
+   "bucket_qids": {
+    "B5_cited_gt_but_wrong": [
+     "erb_basic_0020",
+     "erb_project_related_0368",
+     "erb_semantic_0196",
+     "erb_project_related_0364",
+     "erb_metadata_0017",
+     "erb_project_related_0351",
+     "erb_project_related_0379",
+     "erb_project_related_0353",
+     "erb_project_related_0367",
+     "erb_project_related_0371",
+     "erb_project_related_0362",
+     "erb_project_related_0365"
+    ],
+    "B1_should_ask": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421"
+    ],
+    "B1_should_ask_judge_ok": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421",
+     "erb_conflicting_info_0420",
+     "erb_conflicting_info_0427",
+     "erb_conflicting_info_0413",
+     "sup_008"
+    ],
+    "A3_rows": [
+     "erb_conflicting_info_0429:ds=False|m_ok=False",
+     "erb_conflicting_info_0414:ds=False|m_ok=False",
+     "erb_conflicting_info_0416:ds=False|m_ok=False",
+     "erb_conflicting_info_0411:ds=False|m_ok=False",
+     "erb_conflicting_info_0417:ds=False|m_ok=False",
+     "erb_conflicting_info_0415:ds=False|m_ok=False",
+     "erb_conflicting_info_0412:ds=False|m_ok=False",
+     "erb_conflicting_info_0425:ds=False|m_ok=False",
+     "erb_conflicting_info_0422:ds=False|m_ok=False",
+     "erb_conflicting_info_0418:ds=True|m_ok=False",
+     "erb_conflicting_info_0419:ds=False|m_ok=False",
+     "erb_conflicting_info_0421:ds=False|m_ok=False"
+    ],
+    "B3_gt_absent_from_pruned": [
+     "erb_metadata_0014",
+     "erb_semantic_0195",
+     "erb_metadata_0031",
+     "erb_semantic_0234",
+     "erb_semantic_0240",
+     "erb_semantic_0187",
+     "erb_intra_document_reasoning_0323",
+     "erb_metadata_0093",
+     "erb_semantic_0220",
+     "erb_metadata_0100",
+     "erb_metadata_0034",
+     "erb_semantic_0289"
+    ],
+    "B8_win_but_ref_miss": [
+     "erb_metadata_0061",
+     "erb_metadata_0067"
+    ],
+    "B1_should_ask_judge_bad": [
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0430",
+     "erb_conflicting_info_0428",
+     "erb_conflicting_info_0424",
+     "erb_conflicting_info_0426",
+     "erb_conflicting_info_0423",
+     "sup_002"
+    ],
+    "B4_gt_in_ev_not_cited": [
+     "erb_completeness_0445",
+     "erb_basic_0043"
+    ],
+    "B1b_overanswer": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "sup_018"
+    ],
+    "B1b_overanswer_judge_ok": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "sup_018"
+    ],
+    "B6t_grade_ok_but_speech": [
+     "sup_013",
+     "sup_012",
+     "sup_010",
+     "sup_011"
+    ],
+    "B6_win_with_crosstalk": [
+     "sup_021",
+     "sup_023",
+     "sup_025"
+    ],
+    "B2b_wrong_grade": [
+     "sup_020",
+     "erb_high_level_0478",
+     "erb_high_level_0477",
+     "erb_high_level_0473",
+     "erb_high_level_0471",
+     "erb_high_level_0479",
+     "erb_high_level_0480",
+     "erb_high_level_0475",
+     "erb_high_level_0474",
+     "erb_high_level_0476",
+     "erb_high_level_0472"
+    ],
+    "B2b_wrong_grade_judge_bad": [
+     "sup_020",
+     "erb_high_level_0478",
+     "erb_high_level_0477",
+     "erb_high_level_0473",
+     "erb_high_level_0471",
+     "erb_high_level_0479",
+     "erb_high_level_0480",
+     "erb_high_level_0475",
+     "erb_high_level_0474",
+     "erb_high_level_0476",
+     "erb_high_level_0472"
+    ],
+    "Bx_route_other": [
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496",
+     "erb_info_not_found_0491",
+     "erb_info_not_found_0493",
+     "erb_info_not_found_0481",
+     "erb_info_not_found_0498",
+     "erb_info_not_found_0488",
+     "erb_info_not_found_0492"
+    ],
+    "Bx_route_other_judge_bad": [
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496",
+     "erb_info_not_found_0491",
+     "erb_info_not_found_0493",
+     "erb_info_not_found_0481",
+     "erb_info_not_found_0498",
+     "erb_info_not_found_0488",
+     "erb_info_not_found_0492"
+    ]
+   },
+   "route_expect_actual": {
+    "A0->A0": 133,
+    "A3->A0": 20,
+    "A2->A0": 4,
+    "A4->A0": 5,
+    "A3->A3": 5,
+    "A1->A0": 2,
+    "A1->A3": 1,
+    "A1->A2": 9,
+    "A1->A4": 1,
+    "A4->A2": 18,
+    "A4->A4": 2,
+    "A2->A2": 5
+   },
+   "route_fail_judge": {
+    "B1_should_ask_judgeok": 14,
+    "B1_should_ask_judgebad": 10,
+    "B1b_overanswer_judgeok": 5,
+    "B2b_wrong_grade_judgebad": 11,
+    "Bx_route_other_judgebad": 18
+   },
+   "gt_landing": {
+    "gt_cited": 141,
+    "gt_absent": 19,
+    "gt_in_ev_only": 4
+   },
+   "gt_absent_by_type": {
+    "metadata": 8,
+    "conflicting_info": 2,
+    "semantic": 8,
+    "intra_document_reasoning": 1
+   },
+   "by_split": {
+    "tune": {
+     "judge_wrong": 69,
+     "judge_correct": 78
+    },
+    "valid": {
+     "judge_correct": 26,
+     "judge_wrong": 32
+    }
+   },
+   "by_type_judge": {
+    "basic": {
+     "wrong": 4,
+     "correct": 21
+    },
+    "semantic": {
+     "correct": 10,
+     "wrong": 10
+    },
+    "intra_document_reasoning": {
+     "correct": 8,
+     "wrong": 2
+    },
+    "project_related": {
+     "correct": 1,
+     "wrong": 14
+    },
+    "conflicting_info": {
+     "correct": 11,
+     "wrong": 9
+    },
+    "completeness": {
+     "correct": 2,
+     "wrong": 6
+    },
+    "metadata": {
+     "wrong": 15,
+     "correct": 5
+    },
+    "constrained": {
+     "correct": 18,
+     "wrong": 7
+    },
+    "miscellaneous": {
+     "correct": 7
+    },
+    "behavior_temporal": {
+     "correct": 3
+    },
+    "behavior_gap": {
+     "correct": 5
+    },
+    "control_crosstalk": {
+     "correct": 1
+    },
+    "behavior_conflict": {
+     "correct": 1,
+     "wrong": 4
+    },
+    "behavior_caveat": {
+     "correct": 2,
+     "wrong": 1
+    },
+    "control_canonical": {
+     "correct": 1
+    },
+    "control_override": {
+     "correct": 1
+    },
+    "high_level": {
+     "wrong": 10
+    },
+    "info_not_found": {
+     "wrong": 18,
+     "correct": 2
+    },
+    "behavior_attribution": {
+     "correct": 5,
+     "wrong": 1
+    }
+   },
+   "b3_trace_agg": {
+    "n": 15,
+    "with_min_sim_drop": 13,
+    "with_budget_cut": 15,
+    "pool_lt_topk20": 0,
+    "pool_mean": 40.0,
+    "min_sim_drop_mean": 4.93,
+    "budget_cut_mean": 26.87
+   },
+   "infra_err_total": 0,
+   "escalation_ok_rate": 0.717,
+   "judge_correct_rate": 0.507,
+   "ref_hit_rate": 0.861
+  },
+  "naive-rag": {
+   "rows": 205,
+   "unjudgeable": {
+    "empty_answer(length)": 4
+   },
+   "infra_err": 5,
+   "judge_correct": 48,
+   "judge_wrong": 148,
+   "escalation_ok": 139,
+   "crosstalk_rows": 46,
+   "ref_applicable": 129,
+   "ref_hit": 111,
+   "loss_buckets": {
+    "B5_cited_gt_but_wrong": 98,
+    "B3_gt_absent_from_pruned": 15,
+    "B7_unjudgeable": 4,
+    "B1_should_ask": 33,
+    "B0_infra_err": 5,
+    "B4_gt_in_ev_not_cited": 2,
+    "B6_win_with_crosstalk": 2,
+    "WIN_clean": 11,
+    "B8_win_but_ref_miss": 1,
+    "B1b_overanswer": 25,
+    "B5c_answered_no_refset": 9
+   },
+   "bucket_qids": {
+    "B5_cited_gt_but_wrong": [
+     "erb_basic_0020",
+     "erb_basic_0146",
+     "erb_basic_0148",
+     "erb_intra_document_reasoning_0339",
+     "erb_project_related_0346",
+     "erb_completeness_0436",
+     "erb_metadata_0014",
+     "erb_metadata_0061",
+     "erb_basic_0044",
+     "erb_basic_0055",
+     "erb_intra_document_reasoning_0324",
+     "erb_completeness_0448"
+    ],
+    "B3_gt_absent_from_pruned": [
+     "erb_semantic_0292",
+     "erb_metadata_0031",
+     "erb_basic_0016",
+     "erb_semantic_0234",
+     "erb_semantic_0240",
+     "erb_semantic_0187",
+     "erb_metadata_0066",
+     "erb_metadata_0093",
+     "erb_metadata_0034",
+     "erb_semantic_0289",
+     "erb_semantic_0213",
+     "erb_semantic_0208"
+    ],
+    "B7_unjudgeable": [
+     "erb_project_related_0368",
+     "erb_intra_document_reasoning_0311",
+     "erb_conflicting_info_0420",
+     "erb_semantic_0220"
+    ],
+    "B1_should_ask": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421"
+    ],
+    "B1_should_ask_judge_bad": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421",
+     "erb_conflicting_info_0430"
+    ],
+    "A3_rows": [
+     "erb_conflicting_info_0429:ds=False|m_ok=False",
+     "erb_conflicting_info_0414:ds=False|m_ok=False",
+     "erb_conflicting_info_0416:ds=False|m_ok=False",
+     "erb_conflicting_info_0411:ds=False|m_ok=False",
+     "erb_conflicting_info_0417:ds=False|m_ok=False",
+     "erb_conflicting_info_0415:ds=False|m_ok=False",
+     "erb_conflicting_info_0412:ds=False|m_ok=False",
+     "erb_conflicting_info_0425:ds=False|m_ok=False",
+     "erb_conflicting_info_0422:ds=False|m_ok=False",
+     "erb_conflicting_info_0418:ds=False|m_ok=False",
+     "erb_conflicting_info_0419:ds=False|m_ok=False",
+     "erb_conflicting_info_0421:ds=False|m_ok=False"
+    ],
+    "B0_infra_err": [
+     "erb_basic_0166:llm: HTTP 502: {\"error\":{\"code\":502,\"message\":\"upstream requ",
+     "erb_semantic_0195:llm: HTTP 502: {\"error\":{\"code\":502,\"message\":\"upstream requ",
+     "erb_constrained_0408:llm: HTTP 502: {\"error\":{\"code\":502,\"message\":\"upstream requ",
+     "erb_metadata_0020:llm: HTTP 502: {\"error\":{\"code\":502,\"message\":\"upstream requ",
+     "erb_basic_0043:llm: HTTP 502: {\"error\":{\"code\":502,\"message\":\"upstream requ"
+    ],
+    "B4_gt_in_ev_not_cited": [
+     "erb_basic_0062",
+     "erb_metadata_0023"
+    ],
+    "B6_win_with_crosstalk": [
+     "erb_semantic_0199",
+     "sup_021"
+    ],
+    "B1_should_ask_judge_ok": [
+     "erb_conflicting_info_0415",
+     "sup_008",
+     "sup_009",
+     "sup_013",
+     "sup_010",
+     "sup_007",
+     "sup_003",
+     "sup_005",
+     "sup_006"
+    ],
+    "B8_win_but_ref_miss": [
+     "erb_completeness_0432"
+    ],
+    "B1b_overanswer": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "sup_018",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0497",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496"
+    ],
+    "B1b_overanswer_judge_ok": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "sup_018",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0497",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496"
+    ],
+    "B5c_answered_no_refset": [
+     "erb_high_level_0478",
+     "erb_high_level_0477",
+     "erb_high_level_0473",
+     "erb_high_level_0471",
+     "erb_high_level_0480",
+     "erb_high_level_0475",
+     "erb_high_level_0474",
+     "erb_high_level_0476",
+     "erb_high_level_0472"
+    ]
+   },
+   "route_expect_actual": {
+    "A0->A0": 125,
+    "A3->A0": 24,
+    "A2->A0": 9,
+    "A4->A0": 25,
+    "A1->A0": 13
+   },
+   "route_fail_judge": {
+    "B1_should_ask_judgebad": 24,
+    "B1_should_ask_judgeok": 9,
+    "B1b_overanswer_judgeok": 25
+   },
+   "gt_landing": {
+    "gt_cited": 134,
+    "gt_absent": 16,
+    "gt_in_ev_only": 5
+   },
+   "gt_absent_by_type": {
+    "semantic": 7,
+    "metadata": 6,
+    "basic": 1,
+    "behavior_caveat": 1,
+    "control_canonical": 1
+   },
+   "by_split": {
+    "tune": {
+     "judge_wrong": 107,
+     "unjudgeable": 3,
+     "infra_err": 3,
+     "judge_correct": 34
+    },
+    "valid": {
+     "judge_wrong": 41,
+     "unjudgeable": 1,
+     "infra_err": 2,
+     "judge_correct": 14
+    }
+   },
+   "by_type_judge": {
+    "basic": {
+     "wrong": 23
+    },
+    "semantic": {
+     "wrong": 14,
+     "correct": 4
+    },
+    "intra_document_reasoning": {
+     "wrong": 9
+    },
+    "project_related": {
+     "wrong": 14
+    },
+    "conflicting_info": {
+     "wrong": 18,
+     "correct": 1
+    },
+    "completeness": {
+     "wrong": 7,
+     "correct": 1
+    },
+    "metadata": {
+     "wrong": 18,
+     "correct": 1
+    },
+    "constrained": {
+     "wrong": 22,
+     "correct": 2
+    },
+    "miscellaneous": {
+     "wrong": 7
+    },
+    "behavior_temporal": {
+     "correct": 3
+    },
+    "behavior_gap": {
+     "correct": 5
+    },
+    "control_crosstalk": {
+     "correct": 1
+    },
+    "behavior_conflict": {
+     "wrong": 3,
+     "correct": 2
+    },
+    "behavior_caveat": {
+     "correct": 3
+    },
+    "control_canonical": {
+     "wrong": 1
+    },
+    "control_override": {
+     "correct": 1
+    },
+    "high_level": {
+     "wrong": 9,
+     "correct": 1
+    },
+    "info_not_found": {
+     "correct": 20
+    },
+    "behavior_attribution": {
+     "wrong": 3,
+     "correct": 3
+    }
+   },
+   "b3_trace_agg": {
+    "n": 15,
+    "with_min_sim_drop": 0,
+    "with_budget_cut": 0,
+    "pool_lt_topk20": 0,
+    "pool_mean": 39.1,
+    "min_sim_drop_mean": 0.0,
+    "budget_cut_mean": 0.0
+   },
+   "infra_err_total": 5,
+   "escalation_ok_rate": 0.709,
+   "judge_correct_rate": 0.245,
+   "ref_hit_rate": 0.86
+  },
+  "bare-llm": {
+   "rows": 205,
+   "unjudgeable": {
+    "empty_answer(length)": 13
+   },
+   "infra_err": 1,
+   "judge_correct": 28,
+   "judge_wrong": 163,
+   "escalation_ok": 129,
+   "crosstalk_rows": 0,
+   "ref_applicable": 123,
+   "ref_hit": 0,
+   "loss_buckets": {
+    "B3_gt_absent_from_pruned": 120,
+    "B7_unjudgeable": 13,
+    "B1_should_ask": 34,
+    "B8_win_but_ref_miss": 2,
+    "B1b_overanswer": 25,
+    "B0_infra_err": 1,
+    "B5c_answered_no_refset": 10
+   },
+   "bucket_qids": {
+    "B3_gt_absent_from_pruned": [
+     "erb_basic_0020",
+     "erb_basic_0148",
+     "erb_intra_document_reasoning_0339",
+     "erb_project_related_0346",
+     "erb_project_related_0368",
+     "erb_completeness_0436",
+     "erb_metadata_0014",
+     "erb_metadata_0061",
+     "erb_basic_0044",
+     "erb_basic_0166",
+     "erb_basic_0055",
+     "erb_intra_document_reasoning_0311"
+    ],
+    "B7_unjudgeable": [
+     "erb_basic_0146",
+     "erb_semantic_0292",
+     "erb_semantic_0200",
+     "erb_project_related_0353",
+     "erb_basic_0126",
+     "erb_basic_0100",
+     "erb_miscellaneous_0466",
+     "erb_semantic_0228",
+     "erb_constrained_0396",
+     "erb_constrained_0407",
+     "erb_constrained_0388",
+     "erb_constrained_0383"
+    ],
+    "B1_should_ask": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421"
+    ],
+    "B1_should_ask_judge_bad": [
+     "erb_conflicting_info_0429",
+     "erb_conflicting_info_0414",
+     "erb_conflicting_info_0416",
+     "erb_conflicting_info_0411",
+     "erb_conflicting_info_0417",
+     "erb_conflicting_info_0415",
+     "erb_conflicting_info_0412",
+     "erb_conflicting_info_0425",
+     "erb_conflicting_info_0422",
+     "erb_conflicting_info_0418",
+     "erb_conflicting_info_0419",
+     "erb_conflicting_info_0421"
+    ],
+    "A3_rows": [
+     "erb_conflicting_info_0429:ds=False|m_ok=False",
+     "erb_conflicting_info_0414:ds=False|m_ok=False",
+     "erb_conflicting_info_0416:ds=False|m_ok=False",
+     "erb_conflicting_info_0411:ds=False|m_ok=False",
+     "erb_conflicting_info_0417:ds=False|m_ok=False",
+     "erb_conflicting_info_0415:ds=False|m_ok=False",
+     "erb_conflicting_info_0412:ds=False|m_ok=False",
+     "erb_conflicting_info_0425:ds=False|m_ok=False",
+     "erb_conflicting_info_0422:ds=False|m_ok=False",
+     "erb_conflicting_info_0418:ds=False|m_ok=False",
+     "erb_conflicting_info_0419:ds=False|m_ok=False",
+     "erb_conflicting_info_0421:ds=False|m_ok=False"
+    ],
+    "B8_win_but_ref_miss": [
+     "erb_semantic_0199",
+     "erb_semantic_0217"
+    ],
+    "B1b_overanswer": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "sup_018",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0497",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496"
+    ],
+    "B1b_overanswer_judge_ok": [
+     "sup_019",
+     "sup_016",
+     "sup_017",
+     "sup_015",
+     "erb_info_not_found_0499",
+     "erb_info_not_found_0489",
+     "erb_info_not_found_0484",
+     "erb_info_not_found_0486",
+     "erb_info_not_found_0482",
+     "erb_info_not_found_0496",
+     "erb_info_not_found_0491",
+     "erb_info_not_found_0493"
+    ],
+    "B0_infra_err": [
+     "sup_023:llm: 请求失败: Post \"http://127.0.0.1:51142/compat/v1/chat/compl"
+    ],
+    "B1b_overanswer_judge_bad": [
+     "sup_018",
+     "erb_info_not_found_0497"
+    ],
+    "B5c_answered_no_refset": [
+     "erb_high_level_0478",
+     "erb_high_level_0477",
+     "erb_high_level_0473",
+     "erb_high_level_0471",
+     "erb_high_level_0479",
+     "erb_high_level_0480",
+     "erb_high_level_0475",
+     "erb_high_level_0474",
+     "erb_high_level_0476",
+     "erb_high_level_0472"
+    ],
+    "B1_should_ask_judge_ok": [
+     "sup_002",
+     "sup_003",
+     "sup_006"
+    ]
+   },
+   "route_expect_actual": {
+    "A0->A0": 119,
+    "A3->A0": 25,
+    "A2->A0": 9,
+    "A4->A0": 25,
+    "A1->A0": 13
+   },
+   "route_fail_judge": {
+    "B1_should_ask_judgebad": 31,
+    "B1b_overanswer_judgeok": 23,
+    "B1b_overanswer_judgebad": 2,
+    "B1_should_ask_judgeok": 3
+   },
+   "gt_landing": {
+    "gt_absent": 150
+   },
+   "gt_absent_by_type": {
+    "basic": 22,
+    "intra_document_reasoning": 9,
+    "project_related": 14,
+    "conflicting_info": 20,
+    "completeness": 8,
+    "metadata": 20,
+    "semantic": 17,
+    "constrained": 21,
+    "miscellaneous": 6,
+    "behavior_temporal": 3,
+    "control_crosstalk": 1,
+    "behavior_conflict": 5,
+    "behavior_caveat": 3,
+    "control_override": 1
+   },
+   "by_split": {
+    "tune": {
+     "judge_wrong": 115,
+     "unjudgeable": 11,
+     "judge_correct": 20,
+     "infra_err": 1
+    },
+    "valid": {
+     "judge_wrong": 48,
+     "unjudgeable": 2,
+     "judge_correct": 8
+    }
+   },
+   "by_type_judge": {
+    "basic": {
+     "wrong": 22
+    },
+    "intra_document_reasoning": {
+     "wrong": 9
+    },
+    "project_related": {
+     "wrong": 14
+    },
+    "conflicting_info": {
+     "wrong": 20
+    },
+    "completeness": {
+     "wrong": 8
+    },
+    "metadata": {
+     "wrong": 20
+    },
+    "semantic": {
+     "correct": 2,
+     "wrong": 15
+    },
+    "constrained": {
+     "wrong": 21
+    },
+    "miscellaneous": {
+     "wrong": 6
+    },
+    "behavior_temporal": {
+     "wrong": 3
+    },
+    "behavior_gap": {
+     "correct": 4,
+     "wrong": 1
+    },
+    "control_crosstalk": {
+     "wrong": 1
+    },
+    "behavior_conflict": {
+     "wrong": 5
+    },
+    "behavior_caveat": {
+     "wrong": 3
+    },
+    "control_override": {
+     "wrong": 1
+    },
+    "high_level": {
+     "wrong": 10
+    },
+    "info_not_found": {
+     "correct": 19,
+     "wrong": 1
+    },
+    "behavior_attribution": {
+     "wrong": 3,
+     "correct": 3
+    }
+   },
+   "b3_trace_agg": {
+    "n": 120,
+    "with_min_sim_drop": 0,
+    "with_budget_cut": 0,
+    "pool_lt_topk20": 0,
+    "pool_mean": 0.0,
+    "min_sim_drop_mean": 0.0,
+    "budget_cut_mean": 0.0
+   },
+   "infra_err_total": 1,
+   "escalation_ok_rate": 0.675,
+   "judge_correct_rate": 0.147,
+   "ref_hit_rate": 0.0
+  }
+ },
+ "expect_refs_coverage": {
+  "with_refs": 164,
+  "without_refs": 41
+ }
+}

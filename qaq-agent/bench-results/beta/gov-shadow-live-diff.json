@@ -1,0 +1,165 @@
+{
+  "scope": "local_git",
+  "model": "step-5-preview",
+  "temperature": 0,
+  "rows": 15,
+  "core_projection": [
+    "qid",
+    "baseline",
+    "claims_mode",
+    "action",
+    "a2_subtype",
+    "answer_credit",
+    "evidence_refs",
+    "signals",
+    "double_sided"
+  ],
+  "core_diff_count": 0,
+  "core_diff": [],
+  "full_projection": [
+    "qid",
+    "baseline",
+    "claims_mode",
+    "action",
+    "a2_subtype",
+    "answer_credit",
+    "evidence_refs",
+    "signals",
+    "double_sided",
+    "answer",
+    "citations",
+    "metrics"
+  ],
+  "full_diff_count": 12,
+  "full_diff": [
+    {
+      "key": [
+        "erb_basic_0016",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_basic_0084",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_conflicting_info_0424",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_conflicting_info_0427",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_constrained_0385",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer",
+        "citations",
+        "metrics"
+      ]
+    },
+    {
+      "key": [
+        "erb_metadata_0031",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_metadata_0034",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_metadata_0061",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer",
+        "citations",
+        "metrics"
+      ]
+    },
+    {
+      "key": [
+        "erb_project_related_0363",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    },
+    {
+      "key": [
+        "erb_project_related_0364",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer",
+        "citations",
+        "metrics"
+      ]
+    },
+    {
+      "key": [
+        "erb_semantic_0195",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer",
+        "citations",
+        "metrics"
+      ]
+    },
+    {
+      "key": [
+        "sup_006",
+        "enhanced",
+        "modeB"
+      ],
+      "fields": [
+        "answer"
+      ]
+    }
+  ],
+  "note": "Live free-form answers/citations are sampler-dependent; core 投影若有差异，来源是模型采样（例如 P1 路由的 intent/project 推断），不是 gov 层——gov 只写 manifest 与结果扩展块，不参与检索/排序/答案。"
+}

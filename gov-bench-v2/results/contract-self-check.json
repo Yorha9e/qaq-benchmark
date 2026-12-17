@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-01T17:11:36Z",
+  "items": [
+    {
+      "item": "seed 只含 15 份文档，无代码/schema/config/BENCHMARK_README/证书",
+      "status": "pass",
+      "evidence": "seed/corpus.toml; 15 distinct paths"
+    },
+    {
+      "item": "18 题覆盖 7 类漂移 + STABLE，current_doc_available 真值齐全",
+      "status": "pass",
+      "evidence": "questions/gov-bench-v2.jsonl; 9 true / 9 false"
+    },
+    {
+      "item": "machine/reference manifest 通过 loader，Freshness 不伪造",
+      "status": "pass",
+      "evidence": "results/validate-machine.json; results/validate-reference.json; freshness/machine_state preserved；overlay 生效看 results/validate-overlay.json（loader 只证明可解析）"
+    },
+    {
+      "item": "qaqd 8098 seed 成功，显式 conflict ≥6 且分类可核对",
+      "status": "pass",
+      "evidence": "257 entries / 257 chunks / 31 relations; 6 doc↔doc + 2 白皮书自冲突"
+    },
+    {
+      "item": "零 LLM 三轮对照 + 18 题动作探针完成（含 doc 口径敏感性臂）",
+      "status": "pass",
+      "evidence": "machine/reference preserve modeB k20 concurrency3; 3 arms; action probe 18/18; doc-scope sensitivity arm"
+    },
+    {
+      "item": "指标含 current_doc_available/stale_doc_admission/abstention_correctness/conflict_pair/dual",
+      "status": "pass",
+      "evidence": "results/analysis-summary.json; results/action-probe-summary.json"
+    },
+    {
+      "item": "报告披露无 current doc 的案例是语料事实",
+      "status": "pass",
+      "evidence": "report.md §1/§10"
+    },
+    {
+      "item": "离线策略不读真值标签；oracle 上界单列",
+      "status": "pass",
+      "evidence": "results/policy-vs-baseline.json: observable 8/18 / oracle 18/18"
+    },
+    {
+      "item": "corpus 标记 internal-only 且工作树打码（不改 Git 历史）",
+      "status": "pass",
+      "evidence": "corpus/INTERNAL-ONLY.md; git HEAD/commits 不变"
+    },
+    {
+      "item": "go build/test/vet 全绿；原 205 题与 full-*.jsonl 未改",
+      "status": "pass",
+      "evidence": "exit 0/0/0; original SHA-256 unchanged"
+    },
+    {
+      "item": "handoff 文件生成（未发送，按用户要求由父 agent 统一发）",
+      "status": "pass",
+      "evidence": "HANDOFF-DATA-ANALYSIS.md"
+    }
+  ]
+}

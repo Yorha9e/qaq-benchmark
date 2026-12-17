@@ -1,0 +1,15 @@
+{
+  "entries": 355,
+  "chunks": 355,
+  "relations": 57,
+  "relation_counts": {
+    "alias": 53,
+    "conflict": 4
+  },
+  "distinct_paths": 19,
+  "retrieve_hits": 39,
+  "pool_size": 40,
+  "projects": [
+    "golang-im"
+  ]
+}

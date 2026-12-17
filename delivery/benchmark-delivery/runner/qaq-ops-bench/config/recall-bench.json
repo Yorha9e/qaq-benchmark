@@ -1,0 +1,12 @@
+{
+  "server": "http://127.0.0.1:8096",
+  "token": "bench-token",
+  "k": 20,
+  "top_k": 6,
+  "questions": [
+    "questions/supplement-questions.jsonl",
+    "questions/adversarial-questions.jsonl"
+  ],
+  "out": "results",
+  "arm_name": "raw-recall"
+}

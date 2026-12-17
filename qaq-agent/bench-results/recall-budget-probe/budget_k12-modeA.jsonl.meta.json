@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeA",
+  "concurrency": 2,
+  "config": "config-recall-budget-k12.toml",
+  "expect": "",
+  "finished_at": "2026-12-04T22:12:04+08:00",
+  "mode": "full",
+  "n": 4,
+  "order": "grouped",
+  "origin": "",
+  "out": "<QAQ_ROOT>/qaq-agent\\bench-results\\recall-budget-probe\\budget_k12-modeA.jsonl",
+  "run_id": "recall-budget-budget_k12-modeA-r1",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "<QAQ_ROOT>/qaq-agent\\bench-results\\recall-budget-probe\\questions-4.jsonl",
+  "split": "",
+  "started_at": "2026-12-04T22:08:23+08:00",
+  "temperature": 0
+}

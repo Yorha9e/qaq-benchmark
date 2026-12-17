@@ -1,0 +1,42 @@
+{
+  "schema_version": "react-auto-128k-probe-v1",
+  "purpose": "Gate A: 3-question 128K full-config ReAct diagnostic",
+  "questions": "questions-3.jsonl",
+  "questions_sha256": "4a2d3cb079163fdd637db4f5eb8e431f00a6ca5d1899c9d6ef3116e2e92fedf0",
+  "qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0379",
+    "erb_basic_0031"
+  ],
+  "complex_qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0379"
+  ],
+  "simple_qids": [
+    "erb_basic_0031"
+  ],
+  "modes": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "baseline",
+    "react_fixed",
+    "react_auto"
+  ],
+  "top_k_initial": 6,
+  "max_rounds": 2,
+  "max_followup_queries": 4,
+  "max_evidence_auto": 16,
+  "max_evidence_fixed": 12,
+  "planner_max_tokens": 131072,
+  "planner_max_tokens_note": "用户明确覆盖历史 512 预算；Planner 与 Generator 统一使用 [llm] 的 max_output_tokens=131072。",
+  "react_loop_time_limit_ms": 120000,
+  "model": "step-5-preview",
+  "reasoning_effort": "max",
+  "context_window": 1000000,
+  "temperature": 0,
+  "stream": true,
+  "final_prompt": "gen-v2",
+  "runtime_root": "<QAQ_RESULTS>/bench-results/react-auto-128k-probe"
+}

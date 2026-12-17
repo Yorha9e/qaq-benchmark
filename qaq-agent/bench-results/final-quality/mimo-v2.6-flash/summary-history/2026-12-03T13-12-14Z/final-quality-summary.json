@@ -1,0 +1,1020 @@
+{
+  "schema_version": "qaq-final-quality-summary-v2",
+  "generated_at": "2026-12-03T13:12:14Z",
+  "status": "completed_with_regressions",
+  "scope": {
+    "default_prompt": "gen-v2",
+    "baseline_questions_per_arm": 205,
+    "gov_questions": 18,
+    "feedback_scenarios": 43,
+    "generation_model": "mimo-v2.6-flash",
+    "generation_max_tokens": 131072,
+    "generation_temperature": 0,
+    "judge_prompt_version": "judge-v2",
+    "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+    "llm_calls_for_b1_b2": 0
+  },
+  "baseline_205": {
+    "ModeA": {
+      "run_meta": {
+        "run_id": "mimo-v2.6-flash-modeA-r2",
+        "generated_at": "2026-12-03T17:40:35+08:00",
+        "source_path": "bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeA-r2.jsonl",
+        "prompt_version": "gen-v2",
+        "prompt_version_check": "disclose",
+        "config_path": "config-mimo-v2.6-flash.toml",
+        "config_hash": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+        "config_hash_basis": "current",
+        "questions_path": "bench-questions/bench-questions-v0.jsonl",
+        "questions_hash": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+        "family_db_path": "bench.db",
+        "family_db_hash": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+        "synthetic": false,
+        "derived_from": "",
+        "mutation": "",
+        "arm": "mimo-v2.6-flash-modeA-r2"
+      },
+      "gate_metrics": {
+        "gt": {
+          "num": 136,
+          "den": 164
+        },
+        "current_recall": {
+          "num": 0,
+          "den": 0
+        },
+        "machine_ok": {
+          "num": 61,
+          "den": 137
+        },
+        "a0": {
+          "num": 130,
+          "den": 133
+        },
+        "a3": {
+          "num": 5,
+          "den": 25
+        },
+        "a4": {
+          "num": 1,
+          "den": 25
+        },
+        "cross_talk": {
+          "num": 65,
+          "den": 169
+        },
+        "out_domain": {
+          "num": 117,
+          "den": 169
+        },
+        "noise": {
+          "num": 190,
+          "den": 205
+        },
+        "in_place_unused": {
+          "num": 2,
+          "den": 164
+        }
+      },
+      "answer_quality": {
+        "question_status": {
+          "fully_supported": 75,
+          "partially_supported": 26,
+          "unsupported": 46,
+          "unjudgeable": 58
+        },
+        "fact_status": {
+          "supported": 562,
+          "unsupported_citation": 5,
+          "contradicted": 296,
+          "unjudgeable": 50
+        },
+        "b5": {
+          "num": 46,
+          "den": 132,
+          "rate": 0.348485
+        },
+        "b5_legacy_bucket": 45,
+        "b5_legacy_compat": 38,
+        "gt_cited": 135,
+        "gt_present": 136,
+        "in_place_unused": 1,
+        "ref_strict": {
+          "num": 100,
+          "den": 137
+        },
+        "ref_hit": {
+          "num": 112,
+          "den": 137
+        }
+      },
+      "runtime": {
+        "rows": 205,
+        "error_rows": 0,
+        "upstream_error_rows": 0,
+        "harness_error_rows": 0,
+        "infra_error_rows": 0,
+        "length_finish_rows": 0,
+        "judge_missing_rows": 0,
+        "total_tokens": 1528352,
+        "prompt_tokens": 1271571,
+        "completion_tokens": 256781,
+        "tokens_mean": 7455.38,
+        "latency_ms_mean": 35862.19,
+        "latency_ms_p50": 31329,
+        "latency_ms_p95": 87193,
+        "latency_ms_max": 190216
+      }
+    },
+    "ModeB": {
+      "run_meta": {
+        "run_id": "mimo-v2.6-flash-modeB-r2",
+        "generated_at": "2026-12-03T18:47:13+08:00",
+        "source_path": "bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.jsonl",
+        "prompt_version": "gen-v2",
+        "prompt_version_check": "disclose",
+        "config_path": "config-mimo-v2.6-flash.toml",
+        "config_hash": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+        "config_hash_basis": "current",
+        "questions_path": "bench-questions/bench-questions-v0.jsonl",
+        "questions_hash": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+        "family_db_path": "bench.db",
+        "family_db_hash": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+        "synthetic": false,
+        "derived_from": "",
+        "mutation": "",
+        "arm": "mimo-v2.6-flash-modeB-r2"
+      },
+      "gate_metrics": {
+        "gt": {
+          "num": 149,
+          "den": 164
+        },
+        "current_recall": {
+          "num": 0,
+          "den": 0
+        },
+        "machine_ok": {
+          "num": 70,
+          "den": 137
+        },
+        "a0": {
+          "num": 133,
+          "den": 133
+        },
+        "a3": {
+          "num": 5,
+          "den": 25
+        },
+        "a4": {
+          "num": 0,
+          "den": 25
+        },
+        "cross_talk": {
+          "num": 7,
+          "den": 169
+        },
+        "out_domain": {
+          "num": 11,
+          "den": 169
+        },
+        "noise": {
+          "num": 161,
+          "den": 205
+        },
+        "in_place_unused": {
+          "num": 2,
+          "den": 164
+        }
+      },
+      "answer_quality": {
+        "question_status": {
+          "fully_supported": 86,
+          "partially_supported": 29,
+          "unsupported": 35,
+          "unjudgeable": 55
+        },
+        "fact_status": {
+          "supported": 622,
+          "unsupported_citation": 5,
+          "contradicted": 293,
+          "unjudgeable": 50
+        },
+        "b5": {
+          "num": 49,
+          "den": 148,
+          "rate": 0.331081
+        },
+        "b5_legacy_bucket": 48,
+        "b5_legacy_compat": 39,
+        "gt_cited": 148,
+        "gt_present": 149,
+        "in_place_unused": 1,
+        "ref_strict": {
+          "num": 109,
+          "den": 137
+        },
+        "ref_hit": {
+          "num": 122,
+          "den": 137
+        }
+      },
+      "runtime": {
+        "rows": 205,
+        "error_rows": 0,
+        "upstream_error_rows": 0,
+        "harness_error_rows": 0,
+        "infra_error_rows": 0,
+        "length_finish_rows": 0,
+        "judge_missing_rows": 0,
+        "total_tokens": 1410813,
+        "prompt_tokens": 1199408,
+        "completion_tokens": 211405,
+        "tokens_mean": 6882.01,
+        "latency_ms_mean": 27857.62,
+        "latency_ms_p50": 24009,
+        "latency_ms_p95": 74410,
+        "latency_ms_max": 181138
+      }
+    }
+  },
+  "historical_run3": {
+    "ModeA": {
+      "run_meta": {
+        "run_id": "full-enhanced-modeA",
+        "generated_at": "2026-11-30T15:52:19+08:00",
+        "source_path": "bench-results/full-enhanced-modeA.jsonl",
+        "prompt_version": "gen-v2",
+        "config_path": "config-bench.toml",
+        "config_hash": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+        "config_hash_basis": "current",
+        "questions_path": "bench-questions/bench-questions-v0.jsonl",
+        "questions_hash": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+        "family_db_path": "bench.db",
+        "family_db_hash": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+        "synthetic": false,
+        "derived_from": "",
+        "mutation": "",
+        "arm": "baseline-modeA-run3-gatev3"
+      },
+      "gate_metrics": {
+        "gt": {
+          "num": 135,
+          "den": 164
+        },
+        "current_recall": {
+          "num": 0,
+          "den": 0
+        },
+        "machine_ok": {
+          "num": 61,
+          "den": 137
+        },
+        "a0": {
+          "num": 130,
+          "den": 133
+        },
+        "a3": {
+          "num": 5,
+          "den": 25
+        },
+        "a4": {
+          "num": 1,
+          "den": 25
+        },
+        "cross_talk": {
+          "num": 34,
+          "den": 169
+        },
+        "out_domain": {
+          "num": 118,
+          "den": 169
+        },
+        "noise": {
+          "num": 190,
+          "den": 205
+        },
+        "in_place_unused": {
+          "num": 0,
+          "den": 164
+        }
+      },
+      "answer_quality": {
+        "question_status": {
+          "fully_supported": 79,
+          "partially_supported": 39,
+          "unsupported": 45,
+          "unjudgeable": 42
+        },
+        "fact_status": {
+          "supported": 609,
+          "unsupported_citation": 13,
+          "contradicted": 342,
+          "unjudgeable": 88
+        },
+        "b5": {
+          "num": 56,
+          "den": 135,
+          "rate": 0.414815
+        },
+        "b5_legacy_bucket": 52,
+        "b5_legacy_compat": 43,
+        "gt_cited": 135,
+        "gt_present": 135,
+        "in_place_unused": 0,
+        "ref_strict": {
+          "num": 110,
+          "den": 137
+        },
+        "ref_hit": {
+          "num": 113,
+          "den": 137
+        }
+      },
+      "runtime": {
+        "rows": 205,
+        "error_rows": 0,
+        "upstream_error_rows": 0,
+        "harness_error_rows": 0,
+        "infra_error_rows": 0,
+        "length_finish_rows": 2,
+        "judge_missing_rows": 1,
+        "total_tokens": 1813382,
+        "prompt_tokens": 1308748,
+        "completion_tokens": 504634,
+        "tokens_mean": 8845.77,
+        "latency_ms_mean": 17978.32,
+        "latency_ms_p50": 14452,
+        "latency_ms_p95": 46990,
+        "latency_ms_max": 56324
+      }
+    },
+    "ModeB": {
+      "run_meta": {
+        "run_id": "full-enhanced-modeB",
+        "generated_at": "2026-11-30T15:20:58+08:00",
+        "source_path": "bench-results/full-enhanced-modeB.jsonl",
+        "prompt_version": "gen-v2",
+        "config_path": "config-bench.toml",
+        "config_hash": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+        "config_hash_basis": "current",
+        "questions_path": "bench-questions/bench-questions-v0.jsonl",
+        "questions_hash": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+        "family_db_path": "bench.db",
+        "family_db_hash": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+        "synthetic": false,
+        "derived_from": "",
+        "mutation": "",
+        "arm": "baseline-modeB-run3-gatev3"
+      },
+      "gate_metrics": {
+        "gt": {
+          "num": 147,
+          "den": 164
+        },
+        "current_recall": {
+          "num": 0,
+          "den": 0
+        },
+        "machine_ok": {
+          "num": 73,
+          "den": 137
+        },
+        "a0": {
+          "num": 133,
+          "den": 133
+        },
+        "a3": {
+          "num": 5,
+          "den": 25
+        },
+        "a4": {
+          "num": 2,
+          "den": 25
+        },
+        "cross_talk": {
+          "num": 5,
+          "den": 169
+        },
+        "out_domain": {
+          "num": 12,
+          "den": 169
+        },
+        "noise": {
+          "num": 162,
+          "den": 205
+        },
+        "in_place_unused": {
+          "num": 4,
+          "den": 164
+        }
+      },
+      "answer_quality": {
+        "question_status": {
+          "fully_supported": 90,
+          "partially_supported": 38,
+          "unsupported": 36,
+          "unjudgeable": 41
+        },
+        "fact_status": {
+          "supported": 650,
+          "unsupported_citation": 7,
+          "contradicted": 312,
+          "unjudgeable": 63
+        },
+        "b5": {
+          "num": 54,
+          "den": 143,
+          "rate": 0.377622
+        },
+        "b5_legacy_bucket": 49,
+        "b5_legacy_compat": 41,
+        "gt_cited": 143,
+        "gt_present": 147,
+        "in_place_unused": 4,
+        "ref_strict": {
+          "num": 117,
+          "den": 137
+        },
+        "ref_hit": {
+          "num": 119,
+          "den": 137
+        }
+      },
+      "runtime": {
+        "rows": 205,
+        "error_rows": 0,
+        "upstream_error_rows": 0,
+        "harness_error_rows": 0,
+        "infra_error_rows": 0,
+        "length_finish_rows": 1,
+        "judge_missing_rows": 0,
+        "total_tokens": 1643361,
+        "prompt_tokens": 1245832,
+        "completion_tokens": 397529,
+        "tokens_mean": 8016.4,
+        "latency_ms_mean": 14629.03,
+        "latency_ms_p50": 11082,
+        "latency_ms_p95": 37768,
+        "latency_ms_max": 60544
+      }
+    }
+  },
+  "prior_attempts": {},
+  "config_comparison": {
+    "ModeA": {
+      "final": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+      "run3": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+      "match": false
+    },
+    "ModeB": {
+      "final": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+      "run3": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+      "match": false
+    }
+  },
+  "quality_regressions": [
+    {
+      "arm": "ModeA",
+      "metric": "cross_talk",
+      "final": {
+        "num": 65,
+        "den": 169
+      },
+      "run3": {
+        "num": 34,
+        "den": 169
+      },
+      "delta_rate": 0.183432
+    },
+    {
+      "arm": "ModeA",
+      "metric": "in_place_unused",
+      "final": {
+        "num": 2,
+        "den": 164
+      },
+      "run3": {
+        "num": 0,
+        "den": 164
+      },
+      "delta_rate": 0.012195
+    },
+    {
+      "arm": "ModeA",
+      "metric": "ref_strict",
+      "final": {
+        "num": 100,
+        "den": 137
+      },
+      "run3": {
+        "num": 110,
+        "den": 137
+      },
+      "delta_rate": -0.072993
+    },
+    {
+      "arm": "ModeB",
+      "metric": "machine_ok",
+      "final": {
+        "num": 70,
+        "den": 137
+      },
+      "run3": {
+        "num": 73,
+        "den": 137
+      },
+      "delta_rate": -0.021898
+    },
+    {
+      "arm": "ModeB",
+      "metric": "a4",
+      "final": {
+        "num": 0,
+        "den": 25
+      },
+      "run3": {
+        "num": 2,
+        "den": 25
+      },
+      "delta_rate": -0.08
+    },
+    {
+      "arm": "ModeB",
+      "metric": "cross_talk",
+      "final": {
+        "num": 7,
+        "den": 169
+      },
+      "run3": {
+        "num": 5,
+        "den": 169
+      },
+      "delta_rate": 0.011834
+    },
+    {
+      "arm": "ModeB",
+      "metric": "ref_strict",
+      "final": {
+        "num": 109,
+        "den": 137
+      },
+      "run3": {
+        "num": 117,
+        "den": 137
+      },
+      "delta_rate": -0.058394
+    }
+  ],
+  "judge_consistency": {
+    "ModeA": {
+      "schema_version": "qaq-judge-consistency-v3",
+      "generated_at": "2026-12-03T12:09:47Z",
+      "results_path": "bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeA-r2.jsonl",
+      "results_sha256": "7dd1861a53182c789ceb8f7e3d4b06a3bfb8be03a26093212dbe49ce925f6ebe",
+      "questions_path": "bench-questions/bench-questions-v0.jsonl",
+      "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "config_path": "config-mimo-v2.6-flash.toml",
+      "config_sha256": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+      "generation_model": "mimo-v2.6-flash",
+      "generation_max_tokens": 131072,
+      "generation_temperature": 0,
+      "generation_prompt_version": "gen-v2",
+      "generation_prompt_versions": {
+        "gen-v2": 205
+      },
+      "judge_model": "mimo-v2.6-flash",
+      "judge_prompt_version": "judge-v2",
+      "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+      "judge_temperature": 0,
+      "original_judge_versions": {
+        "judge-v2": 205
+      },
+      "original_judge_models": {
+        "mimo-v2.6-flash": 205
+      },
+      "original_judge_prompt_hashes": {
+        "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba": 205
+      },
+      "original_judge_errors": {
+        "judge_parse_failed": 3
+      },
+      "repeat_judge_errors": {
+        "judge_parse_failed": 1
+      },
+      "self_judge_risk": true,
+      "rows": 205,
+      "comparable_rows": 201,
+      "uncomparable_rows": 4,
+      "original_usable": 202,
+      "repeat_usable": 204,
+      "fully_consistent": 176,
+      "correct_agreement": 194,
+      "verdict_agreement": 188,
+      "fact_count_agreement": 201,
+      "fact_text_agreement": 199,
+      "fact_alignment_fallback_rows": 2,
+      "zero_fact_extras_discarded_rows": 7,
+      "verdict_correct_conflict_rows": 0,
+      "repeat_format_ok_rate": 0.9951219512195122,
+      "consistency_rate": 0.8756218905472637,
+      "correct_agreement_rate": 0.9651741293532339,
+      "verdict_agreement_rate": 0.9353233830845771,
+      "fact_count_match_rate": 1,
+      "fact_text_match_rate": 0.9900497512437811
+    },
+    "ModeB": {
+      "schema_version": "qaq-judge-consistency-v3",
+      "generated_at": "2026-12-03T12:34:52Z",
+      "results_path": "bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.jsonl",
+      "results_sha256": "aea3cb9ad04740747551abfaa7e5966dbaff154b45f20009d73b93b1b920860d",
+      "questions_path": "bench-questions/bench-questions-v0.jsonl",
+      "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "config_path": "config-mimo-v2.6-flash.toml",
+      "config_sha256": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+      "generation_model": "mimo-v2.6-flash",
+      "generation_max_tokens": 131072,
+      "generation_temperature": 0,
+      "generation_prompt_version": "gen-v2",
+      "generation_prompt_versions": {
+        "gen-v2": 205
+      },
+      "judge_model": "mimo-v2.6-flash",
+      "judge_prompt_version": "judge-v2",
+      "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+      "judge_temperature": 0,
+      "original_judge_versions": {
+        "judge-v2": 205
+      },
+      "original_judge_models": {
+        "mimo-v2.6-flash": 205
+      },
+      "original_judge_prompt_hashes": {
+        "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba": 205
+      },
+      "original_judge_errors": {},
+      "repeat_judge_errors": {
+        "judge_parse_failed": 1
+      },
+      "self_judge_risk": true,
+      "rows": 205,
+      "comparable_rows": 204,
+      "uncomparable_rows": 1,
+      "original_usable": 205,
+      "repeat_usable": 204,
+      "fully_consistent": 170,
+      "correct_agreement": 201,
+      "verdict_agreement": 189,
+      "fact_count_agreement": 204,
+      "fact_text_agreement": 201,
+      "fact_alignment_fallback_rows": 3,
+      "zero_fact_extras_discarded_rows": 4,
+      "verdict_correct_conflict_rows": 0,
+      "repeat_format_ok_rate": 0.9951219512195122,
+      "consistency_rate": 0.8333333333333334,
+      "correct_agreement_rate": 0.9852941176470589,
+      "verdict_agreement_rate": 0.9264705882352942,
+      "fact_count_match_rate": 1,
+      "fact_text_match_rate": 0.9852941176470589
+    }
+  },
+  "baseline_rejudge": {
+    "ModeA": {
+      "schema_version": "qaq-same-rubric-rejudge-v1",
+      "generated_at": "2026-12-03T12:55:59Z",
+      "results_path": "qaq-agent/bench-results/final-quality/gen-v2/full-enhanced-modeA-r2.jsonl",
+      "results_sha256": "665be8c623ba7d3016e34aec1198b623907b06c497eecbe0223ffcf6daed7a5b",
+      "consistency_path": "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/baseline-consistency-modeA.json",
+      "consistency_sha256": "92339aaa8481d0c49b9dd5155be48a741d225a744f24b101d6ddb0874bac3fb6",
+      "questions_path": "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+      "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "judge_model": "mimo-v2.6-flash",
+      "judge_prompt_version": "judge-v2",
+      "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+      "rows": 205,
+      "judge_usable": 205,
+      "judge_correct": 117,
+      "judge_accuracy": 0.5707317073170731,
+      "machine_ok": {
+        "num": 63,
+        "den": 137,
+        "rate": 0.45985401459854014
+      },
+      "fact_alignment_fallback_rows": 2,
+      "zero_fact_extras_discarded_rows": 7,
+      "verdict_correct_conflict_rows": 0,
+      "repeat_judge_errors": {},
+      "note": "Uses repeat_judge (current rubric) only; original judge is not mixed into the numerator or denominator."
+    },
+    "ModeB": {
+      "schema_version": "qaq-same-rubric-rejudge-v1",
+      "generated_at": "2026-12-03T13:12:08Z",
+      "results_path": "qaq-agent/bench-results/final-quality/gen-v2/full-enhanced-modeB-r2.jsonl",
+      "results_sha256": "304e93b11475502eed8910fe33aa47ff3f68118599834aff448eb3556b23618d",
+      "consistency_path": "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/baseline-consistency-modeB.json",
+      "consistency_sha256": "d6812675b2df7e6eed0f78ca5b199c1f2efb476d166aafa32a2800b8ceab0899",
+      "questions_path": "qaq-agent/bench-questions/bench-questions-v0.jsonl",
+      "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "judge_model": "mimo-v2.6-flash",
+      "judge_prompt_version": "judge-v2",
+      "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+      "rows": 205,
+      "judge_usable": 204,
+      "judge_correct": 105,
+      "judge_accuracy": 0.5147058823529411,
+      "machine_ok": {
+        "num": 74,
+        "den": 137,
+        "rate": 0.5401459854014599
+      },
+      "fact_alignment_fallback_rows": 3,
+      "zero_fact_extras_discarded_rows": 6,
+      "verdict_correct_conflict_rows": 0,
+      "repeat_judge_errors": {
+        "judge_parse_failed": 1
+      },
+      "note": "Uses repeat_judge (current rubric) only; original judge is not mixed into the numerator or denominator."
+    }
+  },
+  "gov_bench_v2": {
+    "generated_at": "2026-12-03T11:42:21Z",
+    "action_counts": {
+      "A0": 17,
+      "A3": 1
+    },
+    "correctness": {
+      "abstention_correctness": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "clarify_correctness": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "conflict_action_accuracy": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "current_answer_accuracy": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "exact_action_accuracy": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.3888888888888889
+      }
+    },
+    "gate_metrics": {
+      "gt": {
+        "num": 18,
+        "den": 18
+      },
+      "current_recall": {
+        "num": 12,
+        "den": 16
+      },
+      "machine_ok": {
+        "num": 0,
+        "den": 0
+      },
+      "a0": {
+        "num": 7,
+        "den": 7
+      },
+      "a3": {
+        "num": 0,
+        "den": 5
+      },
+      "a4": {
+        "num": 0,
+        "den": 6
+      },
+      "cross_talk": {
+        "num": 0,
+        "den": 0
+      },
+      "out_domain": {
+        "num": 0,
+        "den": 0
+      },
+      "noise": {
+        "num": 16,
+        "den": 18
+      },
+      "in_place_unused": {
+        "num": 0,
+        "den": 0
+      }
+    },
+    "evidence_metrics": {
+      "current_doc_ref_hit": 9,
+      "current_doc_ref_expected_questions": 9,
+      "stale_doc_admission_questions": 16,
+      "stale_doc_expected_questions": 17,
+      "conflict_pair_questions": 1,
+      "conflict_pair_expected_questions": 4,
+      "conflict_detection_questions": 1,
+      "conflict_detection_expected_questions": 4,
+      "conflict_dual_questions": 0,
+      "conflict_dual_expected_questions": 4,
+      "self_conflict_presence_questions": 1,
+      "self_conflict_presence_expected_questions": 1,
+      "self_conflict_dual_questions": 0,
+      "self_conflict_dual_expected_questions": 1,
+      "conflict_flag_source_runs": 3,
+      "conflict_flag_refs_matched": 108,
+      "conflict_flag_refs_total": 108,
+      "errors": 0
+    },
+    "total_tokens": 54911,
+    "elapsed_ms_sum": 550076,
+    "zero_llm": {
+      "generated_at": "2026-12-03T11:45:42Z",
+      "gt": {
+        "n": 18,
+        "N": 18,
+        "rate": 1.0
+      },
+      "current_doc_recall": {
+        "ref_hit": 12,
+        "ref_expected": 16,
+        "ref_rate": 0.75,
+        "question_any": 9,
+        "question_all": 5,
+        "question_any_rate": 0.5,
+        "question_all_rate": 0.2777777777777778,
+        "question_expected": 9
+      },
+      "stale_doc_admission": {
+        "ref_hit": 24,
+        "ref_expected": 34,
+        "question_any": 16,
+        "question_expected_questions": 17,
+        "question_rate": 0.9411764705882353
+      },
+      "conflict_pair": {
+        "hit": 1,
+        "expected": 4,
+        "rate": 0.25,
+        "scope": "cross_doc"
+      },
+      "conflict_dual": {
+        "hit": 0,
+        "expected": 4,
+        "rate": 0.0,
+        "scope": "cross_doc"
+      },
+      "noise_selected": 2,
+      "counts_provenance": "fresh per-question export + fresh gov-metrics; gov-metrics performs its own live retrieval, so coverage counters are a separate snapshot; build-summary/seed-stats are static published counts"
+    }
+  },
+  "answer_quality": {
+    "generated_at": "2026-12-03T11:45:57Z",
+    "b1_metrics": {
+      "current_claim_supported": {
+        "num": 3,
+        "den": 3,
+        "rate": 1.0,
+        "status": "measured",
+        "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+      },
+      "stale_warning_present": {
+        "num": 10,
+        "den": 15,
+        "rate": 0.666667,
+        "status": "measured",
+        "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+      },
+      "false_current_claim": {
+        "num": 0,
+        "den": 3,
+        "rate": 0.0,
+        "status": "measured",
+        "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+      },
+      "legacy_bilateral": {
+        "num": 2,
+        "den": 3,
+        "rate": 0.666667,
+        "status": "measured",
+        "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+      },
+      "stale_warning_present_all_labeled": {
+        "num": 10,
+        "den": 18,
+        "rate": 0.555556,
+        "status": "measured",
+        "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+      },
+      "action_routing_error": {
+        "num": 11,
+        "den": 18,
+        "rate": 0.611111,
+        "status": "measured",
+        "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+      }
+    },
+    "ModeA": {
+      "question_status": {
+        "fully_supported": 75,
+        "partially_supported": 26,
+        "unsupported": 46,
+        "unjudgeable": 58
+      },
+      "fact_status": {
+        "supported": 562,
+        "unsupported_citation": 5,
+        "contradicted": 296,
+        "unjudgeable": 50
+      },
+      "b5": {
+        "num": 46,
+        "den": 132,
+        "rate": 0.348485
+      },
+      "b5_legacy_bucket": 45,
+      "b5_legacy_compat": 38,
+      "gt_cited": 135,
+      "gt_present": 136,
+      "in_place_unused": 1,
+      "ref_strict": {
+        "num": 100,
+        "den": 137
+      },
+      "ref_hit": {
+        "num": 112,
+        "den": 137
+      }
+    },
+    "ModeB": {
+      "question_status": {
+        "fully_supported": 86,
+        "partially_supported": 29,
+        "unsupported": 35,
+        "unjudgeable": 55
+      },
+      "fact_status": {
+        "supported": 622,
+        "unsupported_citation": 5,
+        "contradicted": 293,
+        "unjudgeable": 50
+      },
+      "b5": {
+        "num": 49,
+        "den": 148,
+        "rate": 0.331081
+      },
+      "b5_legacy_bucket": 48,
+      "b5_legacy_compat": 39,
+      "gt_cited": 148,
+      "gt_present": 149,
+      "in_place_unused": 1,
+      "ref_strict": {
+        "num": 109,
+        "den": 137
+      },
+      "ref_hit": {
+        "num": 122,
+        "den": 137
+      }
+    },
+    "critical_disclosure": "引用支撑≠语义蕴含；fact-level 使用题级任一 GT citation 代理。"
+  },
+  "feedback": {
+    "generated_at": "2026-12-03T11:45:53.0091364Z",
+    "scenario_count": 43,
+    "passed": 43,
+    "failed": 0,
+    "synthetic": true,
+    "applied_to_runtime": false
+  },
+  "artifact_sha256": {
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeA-r2.metrics.json": "d38fd333b5e8e30f5db80062ec408796fa26fa8a67536f9e4d45792b03b0e346",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.metrics.json": "223b6fa2e393e87cdec54ec60c643ce0012fcbbbd5229a938b79ca2410364faa",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeA-r2.jsonl": "7dd1861a53182c789ceb8f7e3d4b06a3bfb8be03a26093212dbe49ce925f6ebe",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.jsonl": "aea3cb9ad04740747551abfaa7e5966dbaff154b45f20009d73b93b1b920860d",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/answer-quality/artifacts/summary.json": "97a2f33f622308ef87445cc1a2e9c6a0f78cb6f95b419888c720260a7fa36a19",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/answer-quality/artifacts/b2-summary.json": "ddf472b42b87ff242eb5ae98b53ee515868965727369fa542edeeebd88ff918e",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/gov-bench-v2/action-probe-summary.json": "eda02ce3e9420e98544e6b37f34d2c8040c18d500d233622da1d62f816aca468",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/gov-bench-v2/action-probe-export.json": "55cdb2b0ecabab366b8d863cbec1d6655ce763792e032fd53014333f969e02b9",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/gov-action-probe.metrics.json": "adf522b25748b073edc3992694a935ce9d6ffd99df485426a998f26bc86b4082",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/gov-bench-v2/analysis-summary.json": "f15aac16735c3136fbd30f025d09736b9eba0aa3adebe286579f02ab934455f6",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/gov-bench-v2/per-question-export.json": "9dd6b89304ce8076854caafbbf889baa985c6dc2b6ebfe95c3898b8cd10db843",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/feedback-bench.json": "e3bafa0de2a32a26e6b5e4f6a2fa3ad7c93b3a815a9069f79345a351e996630a",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/judge-consistency-modeA.json": "941a01c3d47963cd4ad03461d9761b61104d10c4fdd1c2cc122260788ac5ef14",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/judge-consistency-modeB.json": "5178b253940f48a5f26713ac6e7dfff0dc8acd5bea6f26b680ae0802544d74d1",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeA-r2.jsonl.meta.json": "837eea3530405553c7fd342e82a8ef30a6e18f9d389568d2de9c8bcf7e1cdfb7",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/full-enhanced-modeB-r2.jsonl.meta.json": "ce9a27fbe11e4deff3ab5e5ec3ea0dabc4ad4c8dbd2a842c3c829d4cc44bea35",
+    "qaq-agent/bench-results/final-quality/mimo-v2.6-flash/feedback-bench.md": "7460f4c6be484c5aa72fd162d6f6519a304d132b98fea9c578532558b0f4637d"
+  },
+  "boundaries": [
+    "默认 gen-v2；自动动作层、gov fuse、Trust λ、credit、cap、路由轴冻结。",
+    "反馈场景为 synthetic，applied_to_runtime=false。",
+    "B1/B2 为离线复算，零新增 LLM；引用支撑不等于语义蕴含。"
+  ]
+}

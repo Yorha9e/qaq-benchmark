@@ -1,0 +1,294 @@
+{
+  "project_id": "proj-gamma",
+  "token_hash": "7137e16f75a1",
+  "query_hash": "dd09944b10dd",
+  "ts": 1796545877498,
+  "hits": [
+    {
+      "chunk_id": "c_a75ed01f208753d1a575b9e0",
+      "entry_ids": [
+        "e_a75ed01f208753d1a575b9e0"
+      ],
+      "text": "规则: 反作弊阈值 = 0.85",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-gamma",
+        "project_id": "proj-gamma",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-gamma/gamma-rules.structured#~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.01639344262295082,
+        "qualified": false
+      },
+      "sim": 0.5164726504610936
+    },
+    {
+      "chunk_id": "c_809ef49bc2a5e258e3c1f797",
+      "entry_ids": [
+        "e_809ef49bc2a5e258e3c1f797"
+      ],
+      "text": "核心模块单元测试覆盖率不得低于 80%，合并前须全绿。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#测试门槛~5",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.016129032258064516,
+        "qualified": false
+      },
+      "sim": 0.463982436424074
+    },
+    {
+      "chunk_id": "c_9ee52701eed891d836600c13",
+      "entry_ids": [
+        "e_9ee52701eed891d836600c13"
+      ],
+      "text": "规则: 数据同步频率 = 每小时",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-gamma",
+        "project_id": "proj-gamma",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-gamma/gamma-rules.structured#~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015873015873015872,
+        "qualified": false
+      },
+      "sim": 0.46236181861637216
+    },
+    {
+      "chunk_id": "c_0548dfbe3204228d8974ef97",
+      "entry_ids": [
+        "e_0548dfbe3204228d8974ef97"
+      ],
+      "text": "规则: 特征平台 SLA = 99.9%",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-gamma",
+        "project_id": "proj-gamma",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-gamma/gamma-rules.structured#~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015625,
+        "qualified": false
+      },
+      "sim": 0.4453640577926046
+    },
+    {
+      "chunk_id": "c_a5a9cd3035ae1faa8c7e94d6",
+      "entry_ids": [
+        "e_a5a9cd3035ae1faa8c7e94d6"
+      ],
+      "text": "规则: 报表生成截止 = 次日 06:00",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-gamma",
+        "project_id": "proj-gamma",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-gamma/gamma-rules.structured#~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015384615384615385,
+        "qualified": false
+      },
+      "sim": 0.41143299702598757
+    },
+    {
+      "chunk_id": "c_b04b80654eaeea7d4963843a",
+      "entry_ids": [
+        "e_b04b80654eaeea7d4963843a"
+      ],
+      "text": "生产告警须在 15 分钟内响应，值班表按周轮换，交接需留书面记录。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#值班响应~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015151515151515152,
+        "qualified": false
+      },
+      "sim": 0.40645642594287357
+    },
+    {
+      "chunk_id": "c_501cf4999ef21b7d4fb750f1",
+      "entry_ids": [
+        "e_501cf4999ef21b7d4fb750f1"
+      ],
+      "text": "规则: 采样率 = 100%",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-gamma",
+        "project_id": "proj-gamma",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-gamma/gamma-rules.structured#~4",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014925373134328358,
+        "qualified": false
+      },
+      "sim": 0.40147973788106517
+    },
+    {
+      "chunk_id": "c_fb483f8d61e59c4ddb31acc8",
+      "entry_ids": [
+        "e_fb483f8d61e59c4ddb31acc8"
+      ],
+      "text": "第三方依赖升级须经安全扫描，禁止未经评审直接升级大版本。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#依赖升级~4",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014705882352941176,
+        "qualified": false
+      },
+      "sim": 0.39375184840151733
+    },
+    {
+      "chunk_id": "c_fafd2282b28eb8e7ff4d6fa5",
+      "entry_ids": [
+        "e_fafd2282b28eb8e7ff4d6fa5"
+      ],
+      "text": "服务日志默认保留 30 天，超期自动清理并压缩转冷存储。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#日志保留~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014492753623188406,
+        "qualified": false
+      },
+      "sim": 0.3608631629012637
+    },
+    {
+      "chunk_id": "c_e3aa5b77230df8beb196ffe7",
+      "entry_ids": [
+        "e_e3aa5b77230df8beb196ffe7"
+      ],
+      "text": "代码合并前须至少两人评审，Approver 不得为作者本人，评审意见 24 小时内处理完毕。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#代码评审~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014285714285714285,
+        "qualified": false
+      },
+      "sim": 0.3584699436663003
+    },
+    {
+      "chunk_id": "c_7e73ecba240773130738a839",
+      "entry_ids": [
+        "e_7e73ecba240773130738a839"
+      ],
+      "text": "密钥统一走密钥管理服务签发，禁止硬编码在代码仓库或配置文件中。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#密钥管理~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014084507042253521,
+        "qualified": false
+      },
+      "sim": 0.31128500098408074
+    }
+  ]
+}

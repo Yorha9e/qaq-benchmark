@@ -1,0 +1,54 @@
+{
+ "trace_id": "t_405ee1a566dd6eb4",
+ "correlation_id": "c_d364026f45a9a61f",
+ "action": "A0",
+ "answer": "结论：证据包仅覆盖星火·快消投放项目（proj-ember），未包含其他两个项目的预算上限信息，因此无法给出三个项目的预算上限；就proj-ember而言，会议口径为月度预算上限按50万元控制，但该结论尚待与管理层复核，未明确替代原方案口径，且原方案口径在证据包中未给出，属于待确认事项[proj-ember/INDEX.md#项目例外与冲突提示~3][proj-ember/ember-meeting.txt#~2]。项目月度预算上限由项目方案文档定义，部门不另设统一数[global/global-policy.md#预算审批基线~2]。\n\n依据：\n- 证据包共3条，仅涉及proj-ember项目，未提及其他任何项目的预算数据[proj-ember/INDEX.md#项目例外与冲突提示~3][proj-ember/ember-meeting.txt#~2]。\n- proj-ember的预算上限被标记为库内已知的真冲突点，无supersede版本链，答预算题必须同时给出两个口径并说明待确认[proj-ember/INDEX.md#项目例外与冲突提示~3]。\n- 会议第二项议程同意将星火项目月度预算上限按50万元控制，但该结论尚待与管理层复核，未明确替代原方案口径[proj-ember/ember-meeting.txt#~2]。\n- 各项目月度预算上限由项目方案文档定义，部门不另设统一数[global/global-policy.md#预算审批基线~2]。\n\ncredit_notes:\n- 实际使用证据：global/global-policy.md#预算审批基线~2、proj-ember/INDEX.md#项目例外与冲突提示~3、proj-ember/ember-meeting.txt#~2\n- 存疑点：问题要求回答三个项目，但证据包仅覆盖proj-ember，其余两个项目预算信息缺失；proj-ember的原方案预算口径未在证据包中给出具体数值，无法满足“同时给出两个口径”的要求，需补充原方案文档。",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.9220000000000002,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/global-policy.md#预算审批基线~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "单笔消耗超 10 万元须部门总监审批；各项目月度预算上限由项目方案文档定义，部门不另设统一数，项目审批链不得宽于本条基线。",
+   "sim": 0.607,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#项目例外与冲突提示~3",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- 本项目预算上限为库内已知的真冲突点（无 supersede 版本链），答预算题必须同时给出两个口径并说明待确认。\n- 涉及功效宣称的素材一律走加严审核流程，未经加严不得上线（ember-plan.md）。\n- 本项目无日报例外；部门通用的素材规范、预算审批基线、数据与隐私要求见 global 层文档。",
+   "sim": 0.57,
+   "credit": 0.97,
+   "fuse": 0.433,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/ember-meeting.txt#~2",
+   "status": "active",
+   "source_type": "meeting",
+   "text": "会议第二项议程讨论预算：考虑到 Q4 大促竞争加剧，与会各方同意将星火项目月度预算上限按 50 万元控制，后续排期与采购按此口径编制；该结论尚待与管理层复核，未明确替代原方案口径。",
+   "sim": 0.567,
+   "credit": 0.61,
+   "fuse": 0.244,
+   "resolve_state": "resolved"
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 604,
+  "completion_tokens": 2113,
+  "total_tokens": 2717
+ },
+ "reason": "answer_credit=0.922≥0.75：直接作答",
+ "citations": [
+  "global/global-policy.md#预算审批基线~2",
+  "proj-ember/INDEX.md#项目例外与冲突提示~3",
+  "proj-ember/ember-meeting.txt#~2"
+ ]
+}

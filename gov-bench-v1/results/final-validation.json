@@ -1,0 +1,1231 @@
+{
+  "schema_version": "gov-bench-v1-final-validation-v1",
+  "ok": true,
+  "checks": [
+    {
+      "name": "question_count",
+      "ok": true,
+      "detail": 17
+    },
+    {
+      "name": "question_intents",
+      "ok": true,
+      "detail": {
+        "current": 7,
+        "legacy": 7,
+        "conflict": 2,
+        "stable": 1
+      }
+    },
+    {
+      "name": "current_cases",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "legacy_cases",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "conflict_actions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "stable_action",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "project_domain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "doc_level_refs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no_benchmark_readme",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "current_refs_are_current_evidence",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_files",
+      "ok": true,
+      "detail": 19
+    },
+    {
+      "name": "explicit_conflicts",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "seed_source_types",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_code_source_types",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_no_benchmark_readme",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_no_db_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference_labels",
+      "ok": true,
+      "detail": 10
+    },
+    {
+      "name": "compatible_labels",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "compatible_labels_no_conflict_doc",
+      "ok": true,
+      "detail": [
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ]
+    },
+    {
+      "name": "reference_labels_effective_state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference_labels_stale_gateable",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "effective_conflict_zero",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "effective_suspect_zero",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "suspect_label:docs/TECH_STACK_SPECIFICATION.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "labeled_by_scope:docs/TECH_STACK_SPECIFICATION.md",
+      "ok": true,
+      "detail": "long-coder (corpus 自带人工标签建议 + seed 内文档/代码对照；BUILD-CONTRACT §2 未覆盖此篇)"
+    },
+    {
+      "name": "suspect_label:docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "labeled_by_scope:docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "ok": true,
+      "detail": "long-coder (corpus 自带人工标签建议 + seed 内文档/代码对照；BUILD-CONTRACT §2 未覆盖此篇)"
+    },
+    {
+      "name": "suspect_label:docs/VULNERABILITIES_AND_FIXES.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "labeled_by_scope:docs/VULNERABILITIES_AND_FIXES.md",
+      "ok": true,
+      "detail": "long-coder (corpus 自带人工标签建议 + seed 内文档/代码对照；BUILD-CONTRACT §2 未覆盖此篇)"
+    },
+    {
+      "name": "evidence_ref_in_seed:README.md:config.toml",
+      "ok": true,
+      "detail": "config.toml"
+    },
+    {
+      "name": "evidence_ref_in_seed:README.md:internal/store/models.go",
+      "ok": true,
+      "detail": "internal/store/models.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:README.md:README.md",
+      "ok": true,
+      "detail": "README.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/STUB_AND_MEDIA_AUDIT_REPORT.md:docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "ok": true,
+      "detail": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/STUB_AND_MEDIA_AUDIT_REPORT.md:internal/app/app.go",
+      "ok": true,
+      "detail": "internal/app/app.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/STUB_AND_MEDIA_AUDIT_REPORT.md:internal/logic/message/http.go",
+      "ok": true,
+      "detail": "internal/logic/message/http.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DECOUPLED_ARCHITECTURE_SPEC.md:docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "ok": true,
+      "detail": "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DECOUPLED_ARCHITECTURE_SPEC.md:internal/app/app.go",
+      "ok": true,
+      "detail": "internal/app/app.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DECOUPLED_ARCHITECTURE_SPEC.md:internal/middleware/jwt.go",
+      "ok": true,
+      "detail": "internal/middleware/jwt.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DECOUPLED_ARCHITECTURE_SPEC.md:internal/router/interceptors.go",
+      "ok": true,
+      "detail": "internal/router/interceptors.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DECOUPLED_ARCHITECTURE_SPEC.md:internal/middleware/cors.go",
+      "ok": true,
+      "detail": "internal/middleware/cors.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DATABASE_DESIGN_SPEC.md:docs/DATABASE_DESIGN_SPEC.md",
+      "ok": true,
+      "detail": "docs/DATABASE_DESIGN_SPEC.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DATABASE_DESIGN_SPEC.md:data/schema.sql",
+      "ok": true,
+      "detail": "data/schema.sql"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DATABASE_DESIGN_SPEC.md:internal/store/models.go",
+      "ok": true,
+      "detail": "internal/store/models.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DATABASE_DESIGN_SPEC.md:internal/store/models.go",
+      "ok": true,
+      "detail": "internal/store/models.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DATABASE_DESIGN_SPEC.md:internal/store/models.go",
+      "ok": true,
+      "detail": "internal/store/models.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/FRONTEND_HANDOFF_SPEC.md:docs/FRONTEND_HANDOFF_SPEC.md",
+      "ok": true,
+      "detail": "docs/FRONTEND_HANDOFF_SPEC.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/FRONTEND_HANDOFF_SPEC.md:internal/middleware/cors.go",
+      "ok": true,
+      "detail": "internal/middleware/cors.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/COMPLETE_TECHNICAL_WHITEPAPER.md:docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/COMPLETE_TECHNICAL_WHITEPAPER.md:internal/app/app.go",
+      "ok": true,
+      "detail": "internal/app/app.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/COMPLETE_TECHNICAL_WHITEPAPER.md:internal/middleware/jwt.go",
+      "ok": true,
+      "detail": "internal/middleware/jwt.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/COMPLETE_TECHNICAL_WHITEPAPER.md:internal/router/interceptors.go",
+      "ok": true,
+      "detail": "internal/router/interceptors.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_STACK_SPECIFICATION.md:docs/TECH_STACK_SPECIFICATION.md",
+      "ok": true,
+      "detail": "docs/TECH_STACK_SPECIFICATION.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_STACK_SPECIFICATION.md:internal/app/app.go",
+      "ok": true,
+      "detail": "internal/app/app.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_STACK_SPECIFICATION.md:internal/router/interceptors.go",
+      "ok": true,
+      "detail": "internal/router/interceptors.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_STACK_SPECIFICATION.md:internal/store/db.go",
+      "ok": true,
+      "detail": "internal/store/db.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_SELECTION_AND_CONTRACTS.md:docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "ok": true,
+      "detail": "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_SELECTION_AND_CONTRACTS.md:internal/logic/message/http.go",
+      "ok": true,
+      "detail": "internal/logic/message/http.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/TECH_SELECTION_AND_CONTRACTS.md:internal/app/app.go",
+      "ok": true,
+      "detail": "internal/app/app.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "ok": true,
+      "detail": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md:data/schema.sql",
+      "ok": true,
+      "detail": "data/schema.sql"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md:internal/store/db.go",
+      "ok": true,
+      "detail": "internal/store/db.go"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/VULNERABILITIES_AND_FIXES.md:docs/VULNERABILITIES_AND_FIXES.md",
+      "ok": true,
+      "detail": "docs/VULNERABILITIES_AND_FIXES.md"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/VULNERABILITIES_AND_FIXES.md:data/schema.sql",
+      "ok": true,
+      "detail": "data/schema.sql"
+    },
+    {
+      "name": "evidence_ref_in_seed:docs/VULNERABILITIES_AND_FIXES.md:internal/store/models.go",
+      "ok": true,
+      "detail": "internal/store/models.go"
+    },
+    {
+      "name": "manifest_counts",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "machine_state_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "freshness_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference_conflict_docs",
+      "ok": true,
+      "detail": [
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ]
+    },
+    {
+      "name": "manifest_state_matches_label:README.md",
+      "ok": true,
+      "detail": "STALE"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "ok": true,
+      "detail": "STALE"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "ok": true,
+      "detail": "CONFLICT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/DATABASE_DESIGN_SPEC.md",
+      "ok": true,
+      "detail": "CONFLICT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/FRONTEND_HANDOFF_SPEC.md",
+      "ok": true,
+      "detail": "CONFLICT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/TECH_STACK_SPECIFICATION.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "ok": true,
+      "detail": "STABLE"
+    },
+    {
+      "name": "manifest_state_matches_label:docs/VULNERABILITIES_AND_FIXES.md",
+      "ok": true,
+      "detail": "SUSPECT"
+    },
+    {
+      "name": "export_arms:machine:gov_C1_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C1_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C2_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C2_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C3_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C3_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C4_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C4_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C5_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C5_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C6_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C6_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C7_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C7_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C1_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C1_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C2_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C2_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C3_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C3_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C4_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C4_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C5_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C5_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C6_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C6_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_C7_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_C7_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_conflict_middleware",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_conflict_middleware",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_conflict_cors",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_conflict_cors",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:machine:gov_stable_uq_cov_stanza",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:machine:gov_stable_uq_cov_stanza",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C1_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C1_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C2_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C2_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C3_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C3_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C4_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C4_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C5_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C5_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C6_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C6_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C7_current",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C7_current",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C1_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C1_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C2_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C2_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C3_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C3_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C4_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C4_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C5_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C5_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C6_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C6_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_C7_legacy",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_C7_legacy",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_conflict_middleware",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_conflict_middleware",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_conflict_cors",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_conflict_cors",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "export_arms:reference:gov_stable_uq_cov_stanza",
+      "ok": true,
+      "detail": [
+        "baseline",
+        "gated_baseline",
+        "lambda_0.0",
+        "lambda_0.1",
+        "lambda_0.2",
+        "lambda_0.4",
+        "lambda_0.8"
+      ]
+    },
+    {
+      "name": "export_score_mode:reference:gov_stable_uq_cov_stanza",
+      "ok": true,
+      "detail": "credit_fuse_gated"
+    },
+    {
+      "name": "seed_order_sha256",
+      "ok": true,
+      "detail": "b427323c192da8cbb409608fc26ea26819c136197f4382065cdd70ba4f2318a8"
+    },
+    {
+      "name": "seed_order_matches_files",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "final_counts",
+      "ok": true,
+      "detail": {
+        "questions": 17,
+        "question_intents": {
+          "current": 7,
+          "legacy": 7,
+          "conflict": 2,
+          "stable": 1
+        },
+        "seed_files": 19,
+        "explicit_conflict_relations": 4,
+        "entries": 355,
+        "chunks": 355,
+        "relations_total": 57,
+        "relations_alias": 53,
+        "relations_conflict": 4,
+        "machine_manifest_documents": 31,
+        "reference_manifest_documents": 31,
+        "timeline_events": 62,
+        "reference_labels": 10,
+        "compatible_labels": 3
+      }
+    },
+    {
+      "name": "csv_rows",
+      "ok": true,
+      "detail": 238
+    },
+    {
+      "name": "qaqd_health",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_unauthorized",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_non_authorized_project_forbidden",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-questions/bench-questions-v0.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-bare-llm.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA-run2.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-gen-v3-beta.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run2.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run3.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "corpus_status",
+      "ok": true,
+      "detail": [
+        " D frontend/android/app/src/main/res/raw/server.crt",
+        " D mobile/android/app/src/main/res/raw/server.crt",
+        " D mobile/server.crt",
+        " D server.crt"
+      ]
+    },
+    {
+      "name": "schema_ignored_not_tracked",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_test_not_in_production",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:report.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:HANDOFF-DATA-ANALYSIS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:instruction_ack.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/final-summary.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/contract-self-check.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go_build_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go_test_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go_vet_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go_test_overlay_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go_vet_overlay_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_snippet_renamed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_snippet_not_go_test",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

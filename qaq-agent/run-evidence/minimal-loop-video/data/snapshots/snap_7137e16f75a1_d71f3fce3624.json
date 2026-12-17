@@ -1,0 +1,477 @@
+{
+  "project_id": "proj-alpha",
+  "token_hash": "7137e16f75a1",
+  "query_hash": "d71f3fce3624",
+  "ts": 1796549521934,
+  "hits": [
+    {
+      "chunk_id": "c_4215cb069ea46ddb0060e074",
+      "entry_ids": [
+        "e_4215cb069ea46ddb0060e074"
+      ],
+      "text": "proj-alpha 对外接口默认超时 60 秒，失败重试至多 2 次后返回降级结果。",
+      "meta": {
+        "status": "active",
+        "source_type": "project_doc",
+        "auth": 0.9,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": true,
+        "conflict_with": [
+          "e_a584b97b9f0af3e6e87a65b3"
+        ],
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-build.md#接口超时~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity",
+          "title"
+        ],
+        "rrf": 0.06530936012691699,
+        "bm25": 10.983358864079166,
+        "qualified": true
+      },
+      "sim": 0.8148404562302454
+    },
+    {
+      "chunk_id": "c_1af288c32b8914db94caa9ab",
+      "entry_ids": [
+        "e_1af288c32b8914db94caa9ab"
+      ],
+      "text": "proj-alpha 关键接口错误率超过 1% 触发告警，通知到值班群并 @ 值班人。",
+      "meta": {
+        "status": "active",
+        "source_type": "project_doc",
+        "auth": 0.9,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-build.md#监控告警~4",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity"
+        ],
+        "rrf": 0.04813947436898257,
+        "bm25": 3.78608429653114,
+        "qualified": true
+      },
+      "sim": 0.6256095592815972
+    },
+    {
+      "chunk_id": "c_67577f1bee8081c66a26b128",
+      "entry_ids": [
+        "e_67577f1bee8081c66a26b128"
+      ],
+      "text": "proj-alpha 因广告合规审计要求，日志保留 90 天，覆盖通用 30 天基线。",
+      "meta": {
+        "status": "active",
+        "source_type": "project_doc",
+        "auth": 0.9,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-build.md#日志保留~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity"
+        ],
+        "rrf": 0.04664224664224664,
+        "bm25": 1.5799940067371414,
+        "qualified": true
+      },
+      "sim": 0.5922082885731867
+    },
+    {
+      "chunk_id": "c_9eaaae7607ea4648714ca250",
+      "entry_ids": [
+        "e_9eaaae7607ea4648714ca250"
+      ],
+      "text": "proj-alpha 11 月工程评审会纪要（参会：架构组、平台组）",
+      "meta": {
+        "status": "active",
+        "source_type": "meeting",
+        "auth": 0.7,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-meeting.txt#~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity"
+        ],
+        "rrf": 0.045715497737556565,
+        "bm25": 1.7968900571493243,
+        "qualified": true
+      },
+      "sim": 0.5136125530000412
+    },
+    {
+      "chunk_id": "c_8c061b4e455497d2cc4bd48b",
+      "entry_ids": [
+        "e_8c061b4e455497d2cc4bd48b"
+      ],
+      "text": "proj-alpha 构建命令为 make build，产物输出到 dist/ 目录，发布由 CI 流水线自动完成。",
+      "meta": {
+        "status": "active",
+        "source_type": "project_doc",
+        "auth": 0.9,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-build.md#构建与发布~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity"
+        ],
+        "rrf": 0.04570188828584351,
+        "bm25": 1.5188811377708746,
+        "qualified": true
+      },
+      "sim": 0.5252963870471294
+    },
+    {
+      "chunk_id": "c_cb96a69ededad51bedead41f",
+      "entry_ids": [
+        "e_cb96a69ededad51bedead41f"
+      ],
+      "text": "proj-alpha 采用每日发布，每个工作日合并窗口关闭后自动发版一次。",
+      "meta": {
+        "status": "active",
+        "source_type": "project_doc",
+        "auth": 0.9,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-build.md#发布频率~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "entity"
+        ],
+        "rrf": 0.04570188828584351,
+        "bm25": 1.4900639143011156,
+        "qualified": true
+      },
+      "sim": 0.6180242136803477
+    },
+    {
+      "chunk_id": "c_a584b97b9f0af3e6e87a65b3",
+      "entry_ids": [
+        "e_a584b97b9f0af3e6e87a65b3"
+      ],
+      "text": "架构组讨论：对外接口超时拟从 60 秒降到 30 秒以降低下游连锁等待，该调整尚未定稿，暂按现行 60 秒执行，待下周复评审确认。",
+      "meta": {
+        "status": "active",
+        "source_type": "meeting",
+        "auth": 0.7,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": true,
+        "conflict_with": [
+          "e_4215cb069ea46ddb0060e074"
+        ],
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-meeting.txt#~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "bm25",
+          "dense"
+        ],
+        "rrf": 0.03225806451612903,
+        "bm25": 8.824957081820141,
+        "qualified": true
+      },
+      "sim": 0.6504701620729733
+    },
+    {
+      "chunk_id": "c_dc29cb5da87767c14181f448",
+      "entry_ids": [
+        "e_dc29cb5da87767c14181f448"
+      ],
+      "text": "规则: 缓存 TTL = 10 分钟",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-rules.structured#~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.015151515151515152,
+        "qualified": true
+      },
+      "sim": 0.5644283142594778
+    },
+    {
+      "chunk_id": "c_e3aa5b77230df8beb196ffe7",
+      "entry_ids": [
+        "e_e3aa5b77230df8beb196ffe7"
+      ],
+      "text": "代码合并前须至少两人评审，Approver 不得为作者本人，评审意见 24 小时内处理完毕。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#代码评审~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014492753623188406,
+        "qualified": false
+      },
+      "sim": 0.4933845925679008
+    },
+    {
+      "chunk_id": "c_cfa236c754375699f35db8d3",
+      "entry_ids": [
+        "e_cfa236c754375699f35db8d3"
+      ],
+      "text": "规则: 灰度发布批次 = 5% → 50% → 100%",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-rules.structured#~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014285714285714285,
+        "qualified": false
+      },
+      "sim": 0.4904626553707977
+    },
+    {
+      "chunk_id": "c_fafd2282b28eb8e7ff4d6fa5",
+      "entry_ids": [
+        "e_fafd2282b28eb8e7ff4d6fa5"
+      ],
+      "text": "服务日志默认保留 30 天，超期自动清理并压缩转冷存储。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#日志保留~1",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.014084507042253521,
+        "qualified": false
+      },
+      "sim": 0.4858115252353381
+    },
+    {
+      "chunk_id": "c_fb483f8d61e59c4ddb31acc8",
+      "entry_ids": [
+        "e_fb483f8d61e59c4ddb31acc8"
+      ],
+      "text": "第三方依赖升级须经安全扫描，禁止未经评审直接升级大版本。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#依赖升级~4",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.013888888888888888,
+        "qualified": false
+      },
+      "sim": 0.4808841788917644
+    },
+    {
+      "chunk_id": "c_e6ecbd1845d418061df79649",
+      "entry_ids": [
+        "e_e6ecbd1845d418061df79649"
+      ],
+      "text": "规则: 数据库连接池上限 = 200",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-rules.structured#~0",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.0136986301369863,
+        "qualified": false
+      },
+      "sim": 0.4752860820806584
+    },
+    {
+      "chunk_id": "c_809ef49bc2a5e258e3c1f797",
+      "entry_ids": [
+        "e_809ef49bc2a5e258e3c1f797"
+      ],
+      "text": "核心模块单元测试覆盖率不得低于 80%，合并前须全绿。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#测试门槛~5",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.013513513513513514,
+        "qualified": false
+      },
+      "sim": 0.46115840704597527
+    },
+    {
+      "chunk_id": "c_b04b80654eaeea7d4963843a",
+      "entry_ids": [
+        "e_b04b80654eaeea7d4963843a"
+      ],
+      "text": "生产告警须在 15 分钟内响应，值班表按周轮换，交接需留书面记录。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#值班响应~2",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.013157894736842105,
+        "qualified": false
+      },
+      "sim": 0.4404167057961378
+    },
+    {
+      "chunk_id": "c_1e8c4a5d0976beb8cbb62209",
+      "entry_ids": [
+        "e_1e8c4a5d0976beb8cbb62209"
+      ],
+      "text": "平台组同步：本周完成连接池参数梳理，数据库连接池上限拟按压测结果上调，具体数值以结构化规则文件为准。",
+      "meta": {
+        "status": "active",
+        "source_type": "meeting",
+        "auth": 0.7,
+        "anchor_state": "resolved",
+        "scope": "project:proj-alpha",
+        "project_id": "proj-alpha",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "proj-alpha/alpha-meeting.txt#~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.012987012987012988,
+        "qualified": false
+      },
+      "sim": 0.43365021701485584
+    },
+    {
+      "chunk_id": "c_7e73ecba240773130738a839",
+      "entry_ids": [
+        "e_7e73ecba240773130738a839"
+      ],
+      "text": "密钥统一走密钥管理服务签发，禁止硬编码在代码仓库或配置文件中。",
+      "meta": {
+        "status": "active",
+        "source_type": "formal",
+        "auth": 1,
+        "anchor_state": "resolved",
+        "scope": "global",
+        "project_id": "",
+        "conflict": false,
+        "alias": false,
+        "version": 1,
+        "source_ref": "global/common-rules.md#密钥管理~3",
+        "date": "2026-12-06",
+        "matched_by": [
+          "dense"
+        ],
+        "rrf": 0.01282051282051282,
+        "qualified": false
+      },
+      "sim": 0.36345345315939687
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "files": 15,
+  "entries": 257,
+  "chunks": 257,
+  "relations": 31,
+  "relation_counts": {
+    "alias": 23,
+    "conflict": 8
+  },
+  "distinct_paths": 15,
+  "paths": [
+    "README.md",
+    "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+    "docs/DATABASE_DESIGN_SPEC.md",
+    "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+    "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+    "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+    "docs/FRONTEND_HANDOFF_SPEC.md",
+    "docs/FRONTEND_MODIFICATION_SPEC.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+    "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+    "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+    "docs/TECH_SELECTION_AND_CONTRACTS.md",
+    "docs/TECH_STACK_SPECIFICATION.md",
+    "docs/VULNERABILITIES_AND_FIXES.md"
+  ],
+  "projects": [
+    "golang-im"
+  ],
+  "conflict_entries": 8,
+  "explicit_conflict_relations": 8,
+  "generated_at": "2026-12-01T16:44:47Z"
+}

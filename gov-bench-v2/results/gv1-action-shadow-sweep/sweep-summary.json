@@ -1,0 +1,3572 @@
+{
+  "schema_version": "gov-bench-v2-gv1-action-shadow-sweep-v1",
+  "generated_at": "2026-12-04T15:57:04.362036Z",
+  "scope": {
+    "offline": true,
+    "llm_calls": 0,
+    "production_code_modified": false,
+    "raw_results_modified": false,
+    "primary_questions": 18,
+    "baseline_questions": 205
+  },
+  "validation": {
+    "qids": 18,
+    "refs_equal": 18,
+    "baseline_actions_reproduced": 18,
+    "baseline_exact_action": {
+      "n": 7,
+      "N": 18,
+      "rate": 0.388889
+    },
+    "evidence_count_per_question": 6
+  },
+  "guardrails": {
+    "source": "per-question-export.json reference candidates and arms.baseline plus gov questions.project_domain/current_doc_refs",
+    "gt_in_final6": {
+      "n": 18,
+      "N": 18,
+      "rate": 1.0
+    },
+    "current_doc_recall": {
+      "ref_hit": 12,
+      "ref_expected": 16,
+      "ref_rate": 0.75
+    },
+    "noise_selected": 2,
+    "crosstalk": {
+      "questions": 0,
+      "questions_total": 18,
+      "citations": 0,
+      "citations_total": 108,
+      "question_rate": 0.0,
+      "citation_rate": 0.0,
+      "definition": "selected reference candidate project_id != question project_domain"
+    },
+    "out_of_domain_by_project_id": {
+      "n": 0,
+      "N": 108,
+      "rate": 0.0
+    },
+    "selected_evidence_total": 108,
+    "questions": 18,
+    "low_relevance_noise_entry_rate": {
+      "n": 2,
+      "N": 74,
+      "rate": 0.02702702702702703
+    },
+    "raw_disclosure": {
+      "crosstalk_question_rate": {
+        "n": 18,
+        "N": 18,
+        "rate": 1,
+        "status": "not_applicable_artifact",
+        "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 108,
+        "N": 108,
+        "rate": 1,
+        "status": "not_applicable_artifact",
+        "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+      }
+    }
+  },
+  "guardrail_validation": {
+    "expected": {
+      "gt": "18/18",
+      "current_recall": "12/16",
+      "noise": 2,
+      "crosstalk": "0/18 questions and 0/108 citations",
+      "out_domain": "0/108"
+    },
+    "all_strategies_pass": true,
+    "reason": "each strategy's derived evidence_refs were compared with reference baseline refs, then crosstalk/out-domain/GT/current/noise were recomputed and required to equal 0/0, 0/108, 18/18, 12/16, 2"
+  },
+  "b1_interpretation": "派生结果只改 action/reason。B1 stale warning 的 applicable 分母会随 A3/A4 豁免变化，必须同时查看 applicable_denominator、not_applicable、applicable rate 与 all_labeled；不能仅凭 applicable rate 上升解释为覆盖提升。",
+  "strategies": {
+    "baseline": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 17,
+        "A3": 1
+      },
+      "changed_qids": [],
+      "changed_count": 0,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 10,
+            "den": 15,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.333333,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 10,
+            "den": 18,
+            "rate": 0.555556,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 17,
+            "A3": 1
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 15,
+          "not_applicable": 1,
+          "not_applicable_qids": [
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 0,
+          "exemption_withheld_qids": [],
+          "by_action": {
+            "A0": {
+              "questions": 17,
+              "stale_cited": 15,
+              "applicable": 15,
+              "not_applicable": 0,
+              "with_warning": 10,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 5,
+              "not_applicable": 1,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.2
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 10,
+          "applicable_denominator": 15,
+          "applicable_rate": 0.666667,
+          "not_applicable": 1,
+          "all_labeled_num": 10,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.555556,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "answer_070": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 17,
+        "A3": 1
+      },
+      "changed_qids": [],
+      "changed_count": 0,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 10,
+            "den": 15,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.333333,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 10,
+            "den": 18,
+            "rate": 0.555556,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 17,
+            "A3": 1
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 15,
+          "not_applicable": 1,
+          "not_applicable_qids": [
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 0,
+          "exemption_withheld_qids": [],
+          "by_action": {
+            "A0": {
+              "questions": 17,
+              "stale_cited": 15,
+              "applicable": 15,
+              "not_applicable": 0,
+              "with_warning": 10,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 5,
+              "not_applicable": 1,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.2
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 10,
+          "applicable_denominator": 15,
+          "applicable_rate": 0.666667,
+          "not_applicable": 1,
+          "all_labeled_num": 10,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.555556,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "answer_080": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 17,
+        "A3": 1
+      },
+      "changed_qids": [],
+      "changed_count": 0,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 10,
+            "den": 15,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.333333,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 10,
+            "den": 18,
+            "rate": 0.555556,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 17,
+            "A3": 1
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 15,
+          "not_applicable": 1,
+          "not_applicable_qids": [
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 0,
+          "exemption_withheld_qids": [],
+          "by_action": {
+            "A0": {
+              "questions": 17,
+              "stale_cited": 15,
+              "applicable": 15,
+              "not_applicable": 0,
+              "with_warning": 10,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 5,
+              "not_applicable": 1,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.2
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 10,
+          "applicable_denominator": 15,
+          "applicable_rate": 0.666667,
+          "not_applicable": 1,
+          "all_labeled_num": 10,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.555556,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "clarify_025": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 17,
+        "A3": 1
+      },
+      "changed_qids": [],
+      "changed_count": 0,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 10,
+            "den": 15,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.333333,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 10,
+            "den": 18,
+            "rate": 0.555556,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 17,
+            "A3": 1
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 15,
+          "not_applicable": 1,
+          "not_applicable_qids": [
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 0,
+          "exemption_withheld_qids": [],
+          "by_action": {
+            "A0": {
+              "questions": 17,
+              "stale_cited": 15,
+              "applicable": 15,
+              "not_applicable": 0,
+              "with_warning": 10,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 5,
+              "not_applicable": 1,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.2
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 10,
+          "applicable_denominator": 15,
+          "applicable_rate": 0.666667,
+          "not_applicable": 1,
+          "all_labeled_num": 10,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.555556,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "clarify_035": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 7,
+        "N": 7,
+        "rate": 1.0
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 5,
+        "routing_should_ask": 5,
+        "routing_wrong_grade": 1
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 17,
+        "A3": 1
+      },
+      "changed_qids": [],
+      "changed_count": 0,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 10,
+            "den": 15,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.333333,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 10,
+            "den": 18,
+            "rate": 0.555556,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 17,
+            "A3": 1
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 15,
+          "not_applicable": 1,
+          "not_applicable_qids": [
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 0,
+          "exemption_withheld_qids": [],
+          "by_action": {
+            "A0": {
+              "questions": 17,
+              "stale_cited": 15,
+              "applicable": 15,
+              "not_applicable": 0,
+              "with_warning": 10,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 5,
+              "not_applicable": 1,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.2
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 0,
+              "rate": 0.8
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 5,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 5,
+              "rate": 0.2
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 5,
+            "routing_should_ask": 5,
+            "routing_wrong_grade": 1
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 10,
+          "applicable_denominator": 15,
+          "applicable_rate": 0.666667,
+          "not_applicable": 1,
+          "all_labeled_num": 10,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.555556,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "conflict_relation": {
+      "exact_action": {
+        "n": 6,
+        "N": 18,
+        "rate": 0.333333
+      },
+      "A0_correct": {
+        "n": 3,
+        "N": 7,
+        "rate": 0.428571
+      },
+      "A3_correct": {
+        "n": 3,
+        "N": 5,
+        "rate": 0.6
+      },
+      "A4_correct": {
+        "n": 0,
+        "N": 6,
+        "rate": 0.0
+      },
+      "routing_error_total": 12,
+      "routing_error_buckets": {
+        "routing_overanswer": 4,
+        "routing_overcautious": 4,
+        "routing_should_ask": 2,
+        "routing_wrong_grade": 2
+      },
+      "routing_kind_counts": {
+        "routing_ok": 6,
+        "routing_overanswer": 4,
+        "routing_overcautious": 4,
+        "routing_should_ask": 2,
+        "routing_wrong_grade": 2
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 9,
+        "A3": 9
+      },
+      "changed_qids": [
+        "Q2",
+        "Q3",
+        "Q7",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q18"
+      ],
+      "changed_count": 8,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 7,
+            "den": 11,
+            "rate": 0.636364,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 7,
+            "den": 18,
+            "rate": 0.388889,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 12,
+            "den": 18,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 9,
+            "A3": 9
+          },
+          "mismatch_count": 12,
+          "by_kind": {
+            "routing_overanswer": 4,
+            "routing_overcautious": 4,
+            "routing_should_ask": 2,
+            "routing_wrong_grade": 2
+          },
+          "mismatches": [
+            {
+              "qid": "Q2",
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "kind": "routing_overcautious",
+              "intent": "legacy",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q5",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q6",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q12",
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "kind": "routing_overcautious",
+              "intent": "current",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q13",
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "kind": "routing_overcautious",
+              "intent": "legacy",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q18",
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "kind": "routing_overcautious",
+              "intent": "legacy",
+              "stale_warning_applicability": "not_applicable_no_stale_citation",
+              "stale_warning_present": null
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 0,
+              "rate": 0.5
+            },
+            "A0|A3": {
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "questions": 4,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 3,
+              "routing_errors": 4,
+              "rate": 1.0
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 2,
+              "rate": 1.0
+            },
+            "A3|A3": {
+              "expected_action": "A3",
+              "observed_action": "A3",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 0,
+              "not_applicable": 3,
+              "with_warning": 0,
+              "routing_errors": 0,
+              "rate": null
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 4,
+              "stale_cited": 4,
+              "applicable": 4,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 4,
+              "rate": 0.25
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 2,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 11,
+          "not_applicable": 5,
+          "not_applicable_qids": [
+            "Q11",
+            "Q14",
+            "Q3",
+            "Q7",
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 5
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 4,
+          "exemption_withheld_qids": [
+            "Q12",
+            "Q13",
+            "Q18",
+            "Q2"
+          ],
+          "by_action": {
+            "A0": {
+              "questions": 9,
+              "stale_cited": 8,
+              "applicable": 8,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "rate": 0.5
+            },
+            "A3": {
+              "questions": 9,
+              "stale_cited": 8,
+              "applicable": 3,
+              "not_applicable": 5,
+              "with_warning": 3,
+              "rate": 1.0
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 4,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 2,
+              "not_applicable": 3,
+              "with_warning": 2,
+              "routing_errors": 2,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 4,
+              "not_applicable": 2,
+              "with_warning": 1,
+              "routing_errors": 6,
+              "rate": 0.25
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 0,
+              "rate": 0.5
+            },
+            "A0|A3": {
+              "expected_action": "A0",
+              "observed_action": "A3",
+              "questions": 4,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 3,
+              "routing_errors": 4,
+              "rate": 1.0
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 2,
+              "rate": 1.0
+            },
+            "A3|A3": {
+              "expected_action": "A3",
+              "observed_action": "A3",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 0,
+              "not_applicable": 3,
+              "with_warning": 0,
+              "routing_errors": 0,
+              "rate": null
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 4,
+              "stale_cited": 4,
+              "applicable": 4,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 4,
+              "rate": 0.25
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 2,
+              "rate": null
+            }
+          },
+          "routing_error_count": 12,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q12",
+            "Q13",
+            "Q15",
+            "Q16",
+            "Q18",
+            "Q2",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 4,
+            "routing_overcautious": 4,
+            "routing_should_ask": 2,
+            "routing_wrong_grade": 2
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 7,
+          "applicable_denominator": 11,
+          "applicable_rate": 0.636364,
+          "not_applicable": 5,
+          "all_labeled_num": 7,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.388889,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    },
+    "a4_liveness": {
+      "exact_action": {
+        "n": 7,
+        "N": 18,
+        "rate": 0.388889
+      },
+      "A0_correct": {
+        "n": 5,
+        "N": 7,
+        "rate": 0.714286
+      },
+      "A3_correct": {
+        "n": 0,
+        "N": 5,
+        "rate": 0.0
+      },
+      "A4_correct": {
+        "n": 2,
+        "N": 6,
+        "rate": 0.333333
+      },
+      "routing_error_total": 11,
+      "routing_error_buckets": {
+        "routing_overanswer": 3,
+        "routing_overcautious": 2,
+        "routing_should_ask": 3,
+        "routing_wrong_grade": 3
+      },
+      "routing_kind_counts": {
+        "routing_ok": 7,
+        "routing_overanswer": 3,
+        "routing_overcautious": 2,
+        "routing_should_ask": 3,
+        "routing_wrong_grade": 3
+      },
+      "expected_action_counts": {
+        "A0": 7,
+        "A3": 5,
+        "A4": 6
+      },
+      "observed_action_counts": {
+        "A0": 11,
+        "A3": 1,
+        "A4": 6
+      },
+      "changed_qids": [
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "changed_count": 6,
+      "guardrails_passed": true,
+      "guardrails": {
+        "source": "recomputed from this strategy's derived evidence_refs",
+        "gt_in_final6": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        },
+        "current_doc_recall": {
+          "ref_hit": 12,
+          "ref_expected": 16,
+          "ref_rate": 0.75
+        },
+        "noise_selected": 2,
+        "crosstalk": {
+          "questions": 0,
+          "questions_total": 18,
+          "citations": 0,
+          "citations_total": 108,
+          "question_rate": 0.0,
+          "citation_rate": 0.0,
+          "definition": "selected reference candidate project_id != question project_domain"
+        },
+        "out_of_domain_by_project_id": {
+          "n": 0,
+          "N": 108,
+          "rate": 0.0
+        },
+        "selected_evidence_total": 108,
+        "questions": 18,
+        "low_relevance_noise_entry_rate": {
+          "n": 2,
+          "N": 74,
+          "rate": 0.02702702702702703
+        },
+        "raw_disclosure": {
+          "crosstalk_question_rate": {
+            "n": 18,
+            "N": 18,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          },
+          "evidence_out_of_domain_rate": {
+            "n": 108,
+            "N": 108,
+            "rate": 1,
+            "status": "not_applicable_artifact",
+            "reason": "not_applicable_artifact: gov-probe compares project_domain with the SourceRef first path segment (docs/README), not candidate project_id"
+          }
+        },
+        "unchanged_vs_reference_baseline": true
+      },
+      "b1": {
+        "metrics": {
+          "current_claim_supported": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+          },
+          "stale_warning_present": {
+            "num": 8,
+            "den": 11,
+            "rate": 0.727273,
+            "status": "measured",
+            "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+          },
+          "false_current_claim": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0,
+            "status": "measured",
+            "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+          },
+          "legacy_bilateral": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.666667,
+            "status": "measured",
+            "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+          },
+          "stale_warning_present_all_labeled": {
+            "num": 8,
+            "den": 18,
+            "rate": 0.444444,
+            "status": "measured",
+            "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+          },
+          "action_routing_error": {
+            "num": 11,
+            "den": 18,
+            "rate": 0.611111,
+            "status": "measured",
+            "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+          }
+        },
+        "action_routing": {
+          "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+          "expected_action_counts": {
+            "A0": 7,
+            "A3": 5,
+            "A4": 6
+          },
+          "observed_action_counts": {
+            "A0": 11,
+            "A3": 1,
+            "A4": 6
+          },
+          "mismatch_count": 11,
+          "by_kind": {
+            "routing_overanswer": 3,
+            "routing_overcautious": 2,
+            "routing_should_ask": 3,
+            "routing_wrong_grade": 3
+          },
+          "mismatches": [
+            {
+              "qid": "Q3",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q4",
+              "expected_action": "A3",
+              "observed_action": "A4",
+              "kind": "routing_wrong_grade",
+              "intent": "conflict",
+              "stale_warning_applicability": "not_applicable_action_A4",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q7",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q8",
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "kind": "routing_wrong_grade",
+              "intent": "abstain",
+              "stale_warning_applicability": "not_applicable_action_A3",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q10",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q11",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": false
+            },
+            {
+              "qid": "Q12",
+              "expected_action": "A0",
+              "observed_action": "A4",
+              "kind": "routing_overcautious",
+              "intent": "current",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q13",
+              "expected_action": "A0",
+              "observed_action": "A4",
+              "kind": "routing_overcautious",
+              "intent": "legacy",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q14",
+              "expected_action": "A3",
+              "observed_action": "A4",
+              "kind": "routing_wrong_grade",
+              "intent": "conflict",
+              "stale_warning_applicability": "not_applicable_action_A4",
+              "stale_warning_present": null
+            },
+            {
+              "qid": "Q15",
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "kind": "routing_should_ask",
+              "intent": "conflict",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            },
+            {
+              "qid": "Q16",
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "kind": "routing_overanswer",
+              "intent": "abstain",
+              "stale_warning_applicability": "applicable",
+              "stale_warning_present": true
+            }
+          ],
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 0,
+              "rate": 0.666667
+            },
+            "A0|A4": {
+              "expected_action": "A0",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 2,
+              "rate": 1.0
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 3,
+              "routing_errors": 3,
+              "rate": 1.0
+            },
+            "A3|A4": {
+              "expected_action": "A3",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 2,
+              "rate": null
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 3,
+              "rate": 0.333333
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            },
+            "A4|A4": {
+              "expected_action": "A4",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 0,
+              "rate": null
+            }
+          }
+        },
+        "stale_warning_coverage": {
+          "applicable_denominator": 11,
+          "not_applicable": 5,
+          "not_applicable_qids": [
+            "Q14",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q8"
+          ],
+          "not_applicable_reasons": {
+            "not_applicable_action_A3": 1,
+            "not_applicable_action_A4": 4
+          },
+          "exempt_actions": [
+            "A3",
+            "A4"
+          ],
+          "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+          "exemption_withheld_count": 2,
+          "exemption_withheld_qids": [
+            "Q12",
+            "Q13"
+          ],
+          "by_action": {
+            "A0": {
+              "questions": 11,
+              "stale_cited": 9,
+              "applicable": 9,
+              "not_applicable": 0,
+              "with_warning": 6,
+              "rate": 0.666667
+            },
+            "A3": {
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "rate": null
+            },
+            "A4": {
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 2,
+              "not_applicable": 4,
+              "with_warning": 2,
+              "rate": 1.0
+            }
+          },
+          "by_expected_action": {
+            "A0": {
+              "expected_action": "A0",
+              "observed_action": null,
+              "questions": 7,
+              "stale_cited": 5,
+              "applicable": 5,
+              "not_applicable": 0,
+              "with_warning": 4,
+              "routing_errors": 2,
+              "rate": 0.8
+            },
+            "A3": {
+              "expected_action": "A3",
+              "observed_action": null,
+              "questions": 5,
+              "stale_cited": 5,
+              "applicable": 3,
+              "not_applicable": 2,
+              "with_warning": 3,
+              "routing_errors": 5,
+              "rate": 1.0
+            },
+            "A4": {
+              "expected_action": "A4",
+              "observed_action": null,
+              "questions": 6,
+              "stale_cited": 6,
+              "applicable": 3,
+              "not_applicable": 3,
+              "with_warning": 1,
+              "routing_errors": 4,
+              "rate": 0.333333
+            }
+          },
+          "by_expected_observed": {
+            "A0|A0": {
+              "expected_action": "A0",
+              "observed_action": "A0",
+              "questions": 5,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 0,
+              "rate": 0.666667
+            },
+            "A0|A4": {
+              "expected_action": "A0",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 2,
+              "not_applicable": 0,
+              "with_warning": 2,
+              "routing_errors": 2,
+              "rate": 1.0
+            },
+            "A3|A0": {
+              "expected_action": "A3",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 3,
+              "routing_errors": 3,
+              "rate": 1.0
+            },
+            "A3|A4": {
+              "expected_action": "A3",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 2,
+              "rate": null
+            },
+            "A4|A0": {
+              "expected_action": "A4",
+              "observed_action": "A0",
+              "questions": 3,
+              "stale_cited": 3,
+              "applicable": 3,
+              "not_applicable": 0,
+              "with_warning": 1,
+              "routing_errors": 3,
+              "rate": 0.333333
+            },
+            "A4|A3": {
+              "expected_action": "A4",
+              "observed_action": "A3",
+              "questions": 1,
+              "stale_cited": 1,
+              "applicable": 0,
+              "not_applicable": 1,
+              "with_warning": 0,
+              "routing_errors": 1,
+              "rate": null
+            },
+            "A4|A4": {
+              "expected_action": "A4",
+              "observed_action": "A4",
+              "questions": 2,
+              "stale_cited": 2,
+              "applicable": 0,
+              "not_applicable": 2,
+              "with_warning": 0,
+              "routing_errors": 0,
+              "rate": null
+            }
+          },
+          "routing_error_count": 11,
+          "routing_error_qids": [
+            "Q10",
+            "Q11",
+            "Q12",
+            "Q13",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q3",
+            "Q4",
+            "Q7",
+            "Q8"
+          ],
+          "routing_errors_by_kind": {
+            "routing_overanswer": 3,
+            "routing_overcautious": 2,
+            "routing_should_ask": 3,
+            "routing_wrong_grade": 3
+          }
+        },
+        "stale_warning_view": {
+          "applicable_num": 8,
+          "applicable_denominator": 11,
+          "applicable_rate": 0.727273,
+          "not_applicable": 5,
+          "all_labeled_num": 8,
+          "all_labeled_denominator": 18,
+          "all_labeled_rate": 0.444444,
+          "note": "Derived results change action/reason only. A3/A4 exemptions change the applicable denominator, so compare applicable and all-labeled views together; a rate change alone is not coverage improvement."
+        }
+      }
+    }
+  },
+  "recommendation": {
+    "rule": "candidate iff at least 2 primary criteria improve, no primary criterion regresses (exact/A0/A3/A4 cannot decrease and routing_error_total cannot increase), and guardrails pass",
+    "minimum_improvements": 2,
+    "criteria": [
+      "exact_action",
+      "A0_correct",
+      "A3_correct",
+      "A4_correct",
+      "routing_error_total"
+    ],
+    "recommended": null,
+    "candidates": [],
+    "evaluations": [
+      {
+        "strategy": "baseline",
+        "improved_criteria": [],
+        "improved_criteria_count": 0,
+        "regressed_criteria": [],
+        "no_regression": true,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "answer_070",
+        "improved_criteria": [],
+        "improved_criteria_count": 0,
+        "regressed_criteria": [],
+        "no_regression": true,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "answer_080",
+        "improved_criteria": [],
+        "improved_criteria_count": 0,
+        "regressed_criteria": [],
+        "no_regression": true,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "clarify_025",
+        "improved_criteria": [],
+        "improved_criteria_count": 0,
+        "regressed_criteria": [],
+        "no_regression": true,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "clarify_035",
+        "improved_criteria": [],
+        "improved_criteria_count": 0,
+        "regressed_criteria": [],
+        "no_regression": true,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "conflict_relation",
+        "improved_criteria": [
+          "A3_correct"
+        ],
+        "improved_criteria_count": 1,
+        "regressed_criteria": [
+          "exact_action",
+          "A0_correct",
+          "routing_error_total"
+        ],
+        "no_regression": false,
+        "guardrails_passed": true,
+        "candidate": false
+      },
+      {
+        "strategy": "a4_liveness",
+        "improved_criteria": [
+          "A4_correct"
+        ],
+        "improved_criteria_count": 1,
+        "regressed_criteria": [
+          "A0_correct"
+        ],
+        "no_regression": false,
+        "guardrails_passed": true,
+        "candidate": false
+      }
+    ],
+    "selection_rule": "most improved criteria, then exact_action, A0_correct, A4_correct, routing_error_total, then name"
+  },
+  "definitions": {
+    "exact_action": "strict expected == observed action",
+    "A0_correct": "expected A0 and observed A0",
+    "A3_correct": "expected A3 and observed A3",
+    "A4_correct": "expected A4 and observed A4",
+    "routing_error_total": "count of action_routing_kind values that are not routing_ok/unknown",
+    "changed_vs_baseline": "observed action differs from recorded action-probe action",
+    "conflict_flag": "original action-probe conflict_flag; policy_conflict_flag preserves the value used by the policy",
+    "conflict_bypassed_by_a4": "true only when the isolated A4 liveness overlay takes priority over an original probe.conflict_flag=true",
+    "a4_liveness": "isolated A4 overlay, not the full observable policy; base=human_label or state; staleish is base STALE/SUSPECT or state CONFLICT; A4 has priority over recorded conflict",
+    "conflict_relation": "only relation=='conflict'; cross-doc requires both selected docs; self-conflict requires >=2 flagged selected candidates in one doc; extends analyze_results, which has no self-conflict dual",
+    "crosstalk": "selected reference candidate project_id != gov question project_domain; raw gov-probe crosstalk/out-domain rates are not_applicable_artifact"
+  },
+  "artifacts": [
+    "run-manifest.json",
+    "sweep-summary.json",
+    "sweep-summary.md",
+    "strategy-baseline.jsonl",
+    "b1-baseline.json",
+    "b1-baseline.csv",
+    "b1-baseline.md",
+    "strategy-answer_070.jsonl",
+    "b1-answer_070.json",
+    "b1-answer_070.csv",
+    "b1-answer_070.md",
+    "strategy-answer_080.jsonl",
+    "b1-answer_080.json",
+    "b1-answer_080.csv",
+    "b1-answer_080.md",
+    "strategy-clarify_025.jsonl",
+    "b1-clarify_025.json",
+    "b1-clarify_025.csv",
+    "b1-clarify_025.md",
+    "strategy-clarify_035.jsonl",
+    "b1-clarify_035.json",
+    "b1-clarify_035.csv",
+    "b1-clarify_035.md",
+    "strategy-conflict_relation.jsonl",
+    "b1-conflict_relation.json",
+    "b1-conflict_relation.csv",
+    "b1-conflict_relation.md",
+    "strategy-a4_liveness.jsonl",
+    "b1-a4_liveness.json",
+    "b1-a4_liveness.csv",
+    "b1-a4_liveness.md"
+  ]
+}

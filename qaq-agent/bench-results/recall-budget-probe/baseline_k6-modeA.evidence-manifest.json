@@ -1,0 +1,14 @@
+{
+  "schema_version": "qaq-evidence-sidecar-v2",
+  "results_path": "<QAQ_ROOT>/qaq-agent\\bench-results\\recall-budget-probe\\baseline_k6-modeA.jsonl",
+  "results_sha256": "9b17daac3d9bb9ffffc1d1f75fb077c2df67ec38b814b98b3415ae61a19bee54",
+  "questions_path": "<QAQ_ROOT>/qaq-agent\\bench-results\\recall-budget-probe\\questions-4.jsonl",
+  "questions_sha256": "21528014d60d98a4f1bcd17fe3150858e9ee5d769e08d6c564a3f9dd4025ec29",
+  "db_path": "<QAQ_ROOT>/qaq-agent\\bench.db",
+  "db_entries_sha256": "1ba3ba0fb397f78a71db375b9ad547cd3186cf3b353e85f45d161067a1011d27",
+  "evidence_sha256": "5e492fb4f3809ccd189ddf0ff1a76aa442f5bfa3a497366f527054e222b6d3ce",
+  "rows": 4,
+  "docs": 24,
+  "missing": 0,
+  "generated_at": "2026-12-04T13:58:56.5871226Z"
+}

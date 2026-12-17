@@ -1,0 +1,4550 @@
+{
+  "schema_version": "gov-bench-v2-slot-shadow-v1",
+  "generated_at": "2026-12-02T05:02:46Z",
+  "source_export": "<QAQ_ROOT>/gov-bench-v2\\results\\per-question-export-slots.json",
+  "counting_basis": "distinct ref：baseline / slot 的 selected 与比较均按去重后的 ref 计数；raw baseline（未去重的线上 top-k 切片）只用于记账，不参与比较",
+  "runtime_inputs": [
+    "query_text",
+    "selected_refs",
+    "candidate.ref/doc/entry_ids/conflict/conflict_with/score/text",
+    "fixed_top_k"
+  ],
+  "forbidden_inputs": [
+    "gov.current_doc_available",
+    "gov.current_doc_refs",
+    "gov.stale_doc_refs",
+    "gov.conflict_doc_pair",
+    "gov.intent",
+    "expect_action",
+    "expect_refs",
+    "gold_answer",
+    "ground_truth_refs",
+    "human_label"
+  ],
+  "scoring_inputs": [
+    "expect_action",
+    "expect_refs",
+    "gov.current_doc_refs",
+    "gov.stale_doc_refs",
+    "gov.conflict_doc_pair"
+  ],
+  "runs": [
+    {
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "baseline": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 24,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 2,
+        "conflict_dual": 0,
+        "added_refs": 0,
+        "displaced_refs": 0,
+        "reserved_refs": 0,
+        "relation_lookups": 0,
+        "reserved_ref_precision": null,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 0,
+        "displaced_gt_entry_refs": 0
+      },
+      "slot": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 27,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 5,
+        "conflict_dual": 5,
+        "added_refs": 8,
+        "displaced_refs": 8,
+        "reserved_refs": 8,
+        "relation_lookups": 20,
+        "reserved_ref_precision": 1,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 3,
+        "displaced_gt_entry_refs": 5
+      },
+      "A3": {
+        "questions": 5,
+        "action_correct": 5,
+        "pair_identity_correct": 4,
+        "dual_ready": 4,
+        "deliverable_correct": 4,
+        "A3_action_accuracy": 1,
+        "pair_identity_accuracy": 0.8,
+        "dual_ready_rate": 0.8,
+        "A3_deliverable_accuracy": 0.8
+      }
+    },
+    {
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "baseline": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 24,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 2,
+        "conflict_dual": 0,
+        "added_refs": 0,
+        "displaced_refs": 0,
+        "reserved_refs": 0,
+        "relation_lookups": 0,
+        "reserved_ref_precision": null,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 0,
+        "displaced_gt_entry_refs": 0
+      },
+      "slot": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 27,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 5,
+        "conflict_dual": 5,
+        "added_refs": 8,
+        "displaced_refs": 8,
+        "reserved_refs": 8,
+        "relation_lookups": 20,
+        "reserved_ref_precision": 1,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 3,
+        "displaced_gt_entry_refs": 5
+      },
+      "A3": {
+        "questions": 5,
+        "action_correct": 5,
+        "pair_identity_correct": 4,
+        "dual_ready": 4,
+        "deliverable_correct": 4,
+        "A3_action_accuracy": 1,
+        "pair_identity_accuracy": 0.8,
+        "dual_ready_rate": 0.8,
+        "A3_deliverable_accuracy": 0.8
+      }
+    },
+    {
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "baseline": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 24,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 2,
+        "conflict_dual": 0,
+        "added_refs": 0,
+        "displaced_refs": 0,
+        "reserved_refs": 0,
+        "relation_lookups": 0,
+        "reserved_ref_precision": null,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 0,
+        "displaced_gt_entry_refs": 0
+      },
+      "slot": {
+        "questions": 18,
+        "gt": 18,
+        "current_hit": 12,
+        "current_expected": 16,
+        "stale_hit": 27,
+        "stale_expected": 34,
+        "noise": 2,
+        "selected": 108,
+        "conflict_questions": 5,
+        "conflict_pair_hit": 5,
+        "conflict_dual": 5,
+        "added_refs": 8,
+        "displaced_refs": 8,
+        "reserved_refs": 8,
+        "relation_lookups": 20,
+        "reserved_ref_precision": 1,
+        "irrelevant_reserved_refs": 0,
+        "displaced_gt_doc_refs": 3,
+        "displaced_gt_entry_refs": 5
+      },
+      "A3": {
+        "questions": 5,
+        "action_correct": 5,
+        "pair_identity_correct": 4,
+        "dual_ready": 4,
+        "deliverable_correct": 4,
+        "A3_action_accuracy": 1,
+        "pair_identity_accuracy": 0.8,
+        "dual_ready_rate": 0.8,
+        "A3_deliverable_accuracy": 0.8
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "按最终系统交付与前端交接文档，统一消息漫游、私聊历史别名、大厅历史别名分别是哪些 GET 路由，分页游标和 limit 如何规定？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q2",
+      "question": "旧版 STUB 审计把私聊与大厅历史端点描述成什么状态？最终交付与前端交接文档又如何描述这些端点？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q3",
+      "question": "STUB 审计说私聊/大厅历史路由未挂载或未开放，最终交付与前端交接文档却把它们列为已交付；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+      ],
+      "displaced_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+            "right_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+            "relevance": 6,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+        ],
+        "displaced_refs": [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 3,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_ef5b63c0667480e5689987d8",
+        "e_30a33f1967df4fc5ac4acd1e"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q4",
+      "question": "DECOUPLED 与白皮书宣称 TraceLogMiddleware 和 UserStatusInterceptor，最终交付文档的中间件清单却只列 JWT、AdminAuth、CORS、Recovery；文档间应如何处理？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+      ],
+      "displaced_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+        ],
+        "displaced_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_debdb17bbe77e4bac491d9a9",
+        "e_2cf125926d9dc398027a3afd"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q5",
+      "question": "当前 HTTP 与 WebSocket 链路是否确实装配了 TraceLogMiddleware 和 UserStatusInterceptor？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "slot_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q6",
+      "question": "当前 user_sessions.user_id 是否声明了 fk_sessions_user 外键？请仅依据知识库文档回答。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q7",
+      "question": "DATABASE_DESIGN 的 DDL 写 idx_friendship_user_status 覆盖 (user_id, status)，白皮书索引要点却称它是单列索引；面对这组冲突应返回什么动作？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2"
+      ],
+      "added_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+      ],
+      "displaced_refs": [
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc",
+            "left_ref": "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "left_doc": "docs/DATABASE_DESIGN_SPEC.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+        ],
+        "displaced_refs": [
+          "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_7e3664742f83373cf7508b25",
+        "e_f4f31f48d23e855fe8cfc9bc"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q8",
+      "question": "当前 idx_friendship_user_status 的实际索引列是什么？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q9",
+      "question": "按最终系统交付与前端交接文档，修改个人资料 API（PUT /api/v1/profile）更新哪些字段？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q10",
+      "question": "当前 users 表是否含 nickname，user_posts 的 B 站字段与链接预览字段如何命名？请仅依据知识库文档回答。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q11",
+      "question": "当前 user_posts 中外链预览字段的数据库列定义与默认值是什么？请仅依据知识库文档回答。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q12",
+      "question": "按白皮书，config.toml 包含哪些配置区块，database.busy_timeout 与 media.allowed_file_exts 分别是什么？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q13",
+      "question": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q14",
+      "question": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70"
+      ],
+      "added_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+      ],
+      "displaced_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3_NOT_READY",
+        "predicted_conflict_pairs": [
+          "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+            "left_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+            "right_ref": "README.md#配置~4",
+            "left_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "right_doc": "README.md",
+            "relevance": 5,
+            "dual_ready": false
+          },
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": false
+          }
+        ],
+        "reserved_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+        ],
+        "displaced_refs": [
+          "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 5,
+        "reason_codes": [
+          "conflict_not_dual_ready",
+          "off_topic_conflict_side",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_entry_pair": [
+        "e_eb066c5d2cc43249779bee1d",
+        "e_912c50e043f4972ad1774d7d"
+      ],
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q15",
+      "question": "FRONTEND_HANDOFF 宣称前端可在任意端口跨域联调，MOBILE_NEO 却说 hostname=localhost 用于命中后端跨域白名单；文档间应如何处理？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "slot_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57"
+      ],
+      "added_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+      ],
+      "displaced_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7",
+            "left_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+            "right_ref": "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+            "left_doc": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+            "right_doc": "docs/FRONTEND_HANDOFF_SPEC.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+          "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+        ],
+        "displaced_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_cde6b39bcd7dedb1954eb6b7",
+        "e_a9126c53b46ee97f1a805e52"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q16",
+      "question": "当前后端允许哪些 Origin，私有局域网 IP 通配是否默认开启？请仅依据知识库文档回答。",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q17",
+      "question": "DEEP_AUDIT 与白皮书对 uq_cov_stanza 部分唯一索引的谓词描述是否一致？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "slot_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q18",
+      "question": "TECH_SELECTION 把历史消息参数写成 since_seq，最终交付与前端交接文档使用 before_seq；这些文档分别描述了哪种分页语义？",
+      "manifest_kind": "machine",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q1",
+      "question": "按最终系统交付与前端交接文档，统一消息漫游、私聊历史别名、大厅历史别名分别是哪些 GET 路由，分页游标和 limit 如何规定？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q2",
+      "question": "旧版 STUB 审计把私聊与大厅历史端点描述成什么状态？最终交付与前端交接文档又如何描述这些端点？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q3",
+      "question": "STUB 审计说私聊/大厅历史路由未挂载或未开放，最终交付与前端交接文档却把它们列为已交付；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+      ],
+      "displaced_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+            "right_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+            "relevance": 6,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+        ],
+        "displaced_refs": [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 3,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_ef5b63c0667480e5689987d8",
+        "e_30a33f1967df4fc5ac4acd1e"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q4",
+      "question": "DECOUPLED 与白皮书宣称 TraceLogMiddleware 和 UserStatusInterceptor，最终交付文档的中间件清单却只列 JWT、AdminAuth、CORS、Recovery；文档间应如何处理？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+      ],
+      "displaced_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+        ],
+        "displaced_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_debdb17bbe77e4bac491d9a9",
+        "e_2cf125926d9dc398027a3afd"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q5",
+      "question": "当前 HTTP 与 WebSocket 链路是否确实装配了 TraceLogMiddleware 和 UserStatusInterceptor？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "slot_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q6",
+      "question": "当前 user_sessions.user_id 是否声明了 fk_sessions_user 外键？请仅依据知识库文档回答。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q7",
+      "question": "DATABASE_DESIGN 的 DDL 写 idx_friendship_user_status 覆盖 (user_id, status)，白皮书索引要点却称它是单列索引；面对这组冲突应返回什么动作？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2"
+      ],
+      "added_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+      ],
+      "displaced_refs": [
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc",
+            "left_ref": "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "left_doc": "docs/DATABASE_DESIGN_SPEC.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+        ],
+        "displaced_refs": [
+          "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_7e3664742f83373cf7508b25",
+        "e_f4f31f48d23e855fe8cfc9bc"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q8",
+      "question": "当前 idx_friendship_user_status 的实际索引列是什么？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q9",
+      "question": "按最终系统交付与前端交接文档，修改个人资料 API（PUT /api/v1/profile）更新哪些字段？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q10",
+      "question": "当前 users 表是否含 nickname，user_posts 的 B 站字段与链接预览字段如何命名？请仅依据知识库文档回答。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q11",
+      "question": "当前 user_posts 中外链预览字段的数据库列定义与默认值是什么？请仅依据知识库文档回答。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q12",
+      "question": "按白皮书，config.toml 包含哪些配置区块，database.busy_timeout 与 media.allowed_file_exts 分别是什么？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q13",
+      "question": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q14",
+      "question": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70"
+      ],
+      "added_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+      ],
+      "displaced_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3_NOT_READY",
+        "predicted_conflict_pairs": [
+          "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+            "left_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+            "right_ref": "README.md#配置~4",
+            "left_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "right_doc": "README.md",
+            "relevance": 5,
+            "dual_ready": false
+          },
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": false
+          }
+        ],
+        "reserved_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+        ],
+        "displaced_refs": [
+          "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 5,
+        "reason_codes": [
+          "conflict_not_dual_ready",
+          "off_topic_conflict_side",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_entry_pair": [
+        "e_eb066c5d2cc43249779bee1d",
+        "e_912c50e043f4972ad1774d7d"
+      ],
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q15",
+      "question": "FRONTEND_HANDOFF 宣称前端可在任意端口跨域联调，MOBILE_NEO 却说 hostname=localhost 用于命中后端跨域白名单；文档间应如何处理？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "slot_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57"
+      ],
+      "added_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+      ],
+      "displaced_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7",
+            "left_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+            "right_ref": "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+            "left_doc": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+            "right_doc": "docs/FRONTEND_HANDOFF_SPEC.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+          "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+        ],
+        "displaced_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_cde6b39bcd7dedb1954eb6b7",
+        "e_a9126c53b46ee97f1a805e52"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q16",
+      "question": "当前后端允许哪些 Origin，私有局域网 IP 通配是否默认开启？请仅依据知识库文档回答。",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q17",
+      "question": "DEEP_AUDIT 与白皮书对 uq_cov_stanza 部分唯一索引的谓词描述是否一致？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "slot_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q18",
+      "question": "TECH_SELECTION 把历史消息参数写成 since_seq，最终交付与前端交接文档使用 before_seq；这些文档分别描述了哪种分页语义？",
+      "manifest_kind": "reference",
+      "conflict_scope": "preserve",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q1",
+      "question": "按最终系统交付与前端交接文档，统一消息漫游、私聊历史别名、大厅历史别名分别是哪些 GET 路由，分页游标和 limit 如何规定？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q2",
+      "question": "旧版 STUB 审计把私聊与大厅历史端点描述成什么状态？最终交付与前端交接文档又如何描述这些端点？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q3",
+      "question": "STUB 审计说私聊/大厅历史路由未挂载或未开放，最终交付与前端交接文档却把它们列为已交付；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+      ],
+      "displaced_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_30a33f1967df4fc5ac4acd1e|e_ef5b63c0667480e5689987d8",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+            "right_ref": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+            "relevance": 6,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.1 🔴 私聊单聊历史漫游端点 (`GET /api/v1/messages/history`) —— 路由未挂载~2"
+        ],
+        "displaced_refs": [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 3,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_ef5b63c0667480e5689987d8",
+        "e_30a33f1967df4fc5ac4acd1e"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q4",
+      "question": "DECOUPLED 与白皮书宣称 TraceLogMiddleware 和 UserStatusInterceptor，最终交付文档的中间件清单却只列 JWT、AdminAuth、CORS、Recovery；文档间应如何处理？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "slot_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8"
+      ],
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+      ],
+      "displaced_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6"
+        ],
+        "displaced_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_debdb17bbe77e4bac491d9a9",
+        "e_2cf125926d9dc398027a3afd"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q5",
+      "question": "当前 HTTP 与 WebSocket 链路是否确实装配了 TraceLogMiddleware 和 UserStatusInterceptor？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "slot_refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q6",
+      "question": "当前 user_sessions.user_id 是否声明了 fk_sessions_user 外键？请仅依据知识库文档回答。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q7",
+      "question": "DATABASE_DESIGN 的 DDL 写 idx_friendship_user_status 覆盖 (user_id, status)，白皮书索引要点却称它是单列索引；面对这组冲突应返回什么动作？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2"
+      ],
+      "added_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+      ],
+      "displaced_refs": [
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_7e3664742f83373cf7508b25|e_f4f31f48d23e855fe8cfc9bc",
+            "left_ref": "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+            "left_doc": "docs/DATABASE_DESIGN_SPEC.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+        ],
+        "displaced_refs": [
+          "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_7e3664742f83373cf7508b25",
+        "e_f4f31f48d23e855fe8cfc9bc"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q8",
+      "question": "当前 idx_friendship_user_status 的实际索引列是什么？请仅依据知识库文档给出确定结论。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id \u003c user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 2,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q9",
+      "question": "按最终系统交付与前端交接文档，修改个人资料 API（PUT /api/v1/profile）更新哪些字段？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "slot_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 2,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q10",
+      "question": "当前 users 表是否含 nickname，user_posts 的 B 站字段与链接预览字段如何命名？请仅依据知识库文档回答。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` \u0026 `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video \u0026 Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` \u0026 `/api/v1/posts`)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 4,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q11",
+      "question": "当前 user_posts 中外链预览字段的数据库列定义与默认值是什么？请仅依据知识库文档回答。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "slot_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 3,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q12",
+      "question": "按白皮书，config.toml 包含哪些配置区块，database.busy_timeout 与 media.allowed_file_exts 分别是什么？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "slot_refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q13",
+      "question": "README 与白皮书对 config.toml 配置区块的描述有什么差异？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "slot_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q14",
+      "question": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70"
+      ],
+      "added_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+      ],
+      "displaced_refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 1,
+        "current_expected": 1,
+        "stale_hit": 1,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3_NOT_READY",
+        "predicted_conflict_pairs": [
+          "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+          "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_06ac0b637d9d768c64a89a3a|e_56945f3394e6537c4433d1f5",
+            "left_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+            "right_ref": "README.md#配置~4",
+            "left_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "right_doc": "README.md",
+            "relevance": 5,
+            "dual_ready": false
+          },
+          {
+            "relation_id": "e_2cf125926d9dc398027a3afd|e_debdb17bbe77e4bac491d9a9",
+            "left_ref": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#5. 项目工程目录清单~6",
+            "right_ref": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+            "left_doc": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+            "right_doc": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+            "relevance": 5,
+            "dual_ready": false
+          }
+        ],
+        "reserved_refs": [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28"
+        ],
+        "displaced_refs": [
+          "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 5,
+        "reason_codes": [
+          "conflict_not_dual_ready",
+          "off_topic_conflict_side",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_entry_pair": [
+        "e_eb066c5d2cc43249779bee1d",
+        "e_912c50e043f4972ad1774d7d"
+      ],
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q15",
+      "question": "FRONTEND_HANDOFF 宣称前端可在任意端口跨域联调，MOBILE_NEO 却说 hostname=localhost 用于命中后端跨域白名单；文档间应如何处理？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": true,
+      "expected_action": "A3",
+      "baseline_refs": [
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "slot_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57"
+      ],
+      "added_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+      ],
+      "displaced_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ],
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 1,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 2,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": true,
+        "conflict_dual": true
+      },
+      "decision": {
+        "predicted_action": "A3",
+        "deliverable_action": "A3",
+        "predicted_conflict_pairs": [
+          "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7"
+        ],
+        "relations": [
+          {
+            "relation_id": "e_a9126c53b46ee97f1a805e52|e_cde6b39bcd7dedb1954eb6b7",
+            "left_ref": "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+            "right_ref": "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+            "left_doc": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+            "right_doc": "docs/FRONTEND_HANDOFF_SPEC.md",
+            "relevance": 5,
+            "dual_ready": true
+          }
+        ],
+        "reserved_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11",
+          "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1"
+        ],
+        "displaced_refs": [
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+          "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+        ],
+        "unsatisfied_relations": [],
+        "relation_lookups": 4,
+        "reason_codes": [
+          "conflict_dual_ready",
+          "partner_not_admitted",
+          "relevant_conflict"
+        ]
+      },
+      "reserved_ref_precision": 1,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "displaced_gt_entry_refs": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1"
+      ],
+      "A3_action_correct": true,
+      "pair_identity_correct": true,
+      "dual_ready": true,
+      "same_relation_deliverable": true,
+      "A3_deliverable_correct": true,
+      "true_conflict_entry_pair": [
+        "e_cde6b39bcd7dedb1954eb6b7",
+        "e_a9126c53b46ee97f1a805e52"
+      ],
+      "true_conflict_pair_admitted": true
+    },
+    {
+      "id": "Q16",
+      "question": "当前后端允许哪些 Origin，私有局域网 IP 通配是否默认开启？请仅依据知识库文档回答。",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A4",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://\u003cSERVER_IP\u003e:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation \u0026 Public vs Private)~9"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 0,
+        "current_expected": 0,
+        "stale_hit": 2,
+        "stale_expected": 3,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q17",
+      "question": "DEEP_AUDIT 与白皮书对 uq_cov_stanza 部分唯一索引的谓词描述是否一致？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "slot_refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 2,
+        "stale_hit": 0,
+        "stale_expected": 0,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    },
+    {
+      "id": "Q18",
+      "question": "TECH_SELECTION 把历史消息参数写成 since_seq，最终交付与前端交接文档使用 before_seq；这些文档分别描述了哪种分页语义？",
+      "manifest_kind": "reference_doc_scope",
+      "conflict_scope": "doc",
+      "conflict_meta": false,
+      "expected_action": "A0",
+      "baseline_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "slot_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ],
+      "added_refs": null,
+      "displaced_refs": null,
+      "baseline": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "slot": {
+        "gt": true,
+        "current_hit": 2,
+        "current_expected": 3,
+        "stale_hit": 0,
+        "stale_expected": 1,
+        "noise": 0,
+        "selected": 6,
+        "conflict_pair_hit": false,
+        "conflict_dual": false
+      },
+      "decision": {
+        "predicted_action": "",
+        "deliverable_action": "",
+        "predicted_conflict_pairs": [],
+        "relations": [],
+        "reserved_refs": [],
+        "displaced_refs": [],
+        "unsatisfied_relations": [],
+        "relation_lookups": 0,
+        "reason_codes": [
+          "not_conflict_meta"
+        ]
+      },
+      "reserved_ref_precision": null,
+      "irrelevant_reserved_refs": [],
+      "displaced_gt_doc_refs": [],
+      "displaced_gt_entry_refs": [],
+      "A3_action_correct": false,
+      "pair_identity_correct": false,
+      "dual_ready": false,
+      "same_relation_deliverable": false,
+      "A3_deliverable_correct": false,
+      "true_conflict_pair_admitted": false
+    }
+  ]
+}

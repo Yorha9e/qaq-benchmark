@@ -1,0 +1,80 @@
+{
+  "schema_version": "gov-bench-v2-action-probe-v1",
+  "generated_at": "2026-12-01T17:06:38Z",
+  "pipeline": "qaq ask / baseline enhanced / explicit project golang-im",
+  "gov_fuse_enabled": false,
+  "trust_lambda": 0,
+  "concurrency": 3,
+  "questions": 18,
+  "action_counts": {
+    "A0": 17,
+    "A3": 1
+  },
+  "expected_action_counts": {
+    "A0": 7,
+    "A3": 5,
+    "A4": 6
+  },
+  "correctness": {
+    "abstention_correctness": {
+      "n": 0,
+      "N": 6,
+      "rate": 0.0
+    },
+    "clarify_correctness": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "conflict_action_accuracy": {
+      "n": 0,
+      "N": 5,
+      "rate": 0.0
+    },
+    "current_answer_accuracy": {
+      "n": 7,
+      "N": 7,
+      "rate": 1.0
+    },
+    "exact_action_accuracy": {
+      "n": 7,
+      "N": 18,
+      "rate": 0.3888888888888889
+    }
+  },
+  "evidence_metrics": {
+    "current_doc_ref_hit": 9,
+    "current_doc_ref_expected_questions": 9,
+    "stale_doc_admission_questions": 16,
+    "stale_doc_expected_questions": 17,
+    "conflict_pair_questions": 1,
+    "conflict_pair_expected_questions": 4,
+    "conflict_detection_questions": 1,
+    "conflict_detection_expected_questions": 4,
+    "conflict_dual_questions": 0,
+    "conflict_dual_expected_questions": 4,
+    "self_conflict_presence_questions": 1,
+    "self_conflict_presence_expected_questions": 1,
+    "self_conflict_dual_questions": 0,
+    "self_conflict_dual_expected_questions": 1,
+    "conflict_flag_source_runs": 3,
+    "conflict_flag_refs_matched": 108,
+    "conflict_flag_refs_total": 108,
+    "errors": 0
+  },
+  "total_prompt_tokens": 34722,
+  "total_completion_tokens": 50399,
+  "total_tokens": 85121,
+  "elapsed_ms_sum": 334650,
+  "definitions": {
+    "conflict_pair_questions": "**跨文档**冲突对的两篇文档都出现在证据里（检索层双面在场）。",
+    "conflict_detection_questions": "冲突检出率（同 conflict_pair_questions 的口径别名）：冲突对是否双面在场；与动作层的 conflict_action_accuracy 分列。",
+    "conflict_dual_questions": "**跨文档**条目级：冲突对两侧的证据条目都带 conflict=true 标记。",
+    "self_conflict_presence_questions": "自冲突题：冲突所在文档是否出现在证据里（两侧同文档，文档级只能看在场）。",
+    "self_conflict_dual_questions": "自冲突条目级：该文档内是否至少有 2 条带 conflict=true 的证据条目。",
+    "conflict_action_accuracy_caveat": "5 道 conflict 题都是**元问题**（问『面对这组冲突应返回什么动作』），conflict_action_accuracy 衡量的是**对元问题措辞的应答**，不等于纯冲突检出能力；冲突检出看 conflict_detection_questions。",
+    "conflict_flag_source": "零 LLM 逐题导出 results/per-question-export.json 的候选 conflict 标记（同一 qaqd、同一检索口径，证据 ref 完全一致）。",
+    "stale_doc_expected_questions": "分母 = 有 stale refs 的题数（与零 LLM 口径一致）。"
+  },
+  "note": "这是 baseline 管道动作探针，不是 gov fuse 开启后的效果；reference manifest 只用于离线对照。"
+}

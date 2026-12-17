@@ -1,0 +1,2296 @@
+{
+  "schema_version": "gov-bench-v2-final-validation-v2",
+  "ok": true,
+  "checks": [
+    {
+      "name": "v2_corpus_head",
+      "ok": true,
+      "detail": "4e83a9003d2af9f33e1826897527f657a2cb6dcb"
+    },
+    {
+      "name": "v2_corpus_commits",
+      "ok": true,
+      "detail": 62
+    },
+    {
+      "name": "v2_corpus_status",
+      "ok": true,
+      "detail": [
+        " D frontend/android/app/src/main/res/raw/server.crt",
+        " D mobile/android/app/src/main/res/raw/server.crt",
+        " D mobile/server.crt",
+        " D server.crt",
+        " M docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        " M docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        " M docs/MOBILE_ANDROID_BUILD_PIPELINE.md",
+        " M mobile/android/gradle.properties",
+        "?? INTERNAL-ONLY.md"
+      ]
+    },
+    {
+      "name": "v1_corpus_head",
+      "ok": true,
+      "detail": "4e83a9003d2af9f33e1826897527f657a2cb6dcb"
+    },
+    {
+      "name": "v1_corpus_commits",
+      "ok": true,
+      "detail": 62
+    },
+    {
+      "name": "v1_corpus_status",
+      "ok": true,
+      "detail": [
+        " D frontend/android/app/src/main/res/raw/server.crt",
+        " D mobile/android/app/src/main/res/raw/server.crt",
+        " D mobile/server.crt",
+        " D server.crt"
+      ]
+    },
+    {
+      "name": "corpus_internal_only_marker",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "corpus_marker_forbids_git_reset",
+      "ok": true,
+      "detail": "# INTERNAL-ONLY · gov-bench-v2 corpus\n\n**本目录是内部评测语料，不得随报告、题集或数据集外发。**\n\n- 内容：脱敏后的 Golang IM 仓库克隆（Git 历史完整保留，HEAD `4e83a90`，62 commits），\n  仅用于 `qaq-gov collect` 产出 machine manifest 的 Git 时间线（anchor_comm"
+    },
+    {
+      "name": "corpus_redacted:docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+    },
+    {
+      "name": "corpus_redacted:docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "ok": true,
+      "detail": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+    },
+    {
+      "name": "corpus_redacted:docs/MOBILE_ANDROID_BUILD_PIPELINE.md",
+      "ok": true,
+      "detail": "docs/MOBILE_ANDROID_BUILD_PIPELINE.md"
+    },
+    {
+      "name": "corpus_redacted:mobile/android/gradle.properties",
+      "ok": true,
+      "detail": "mobile/android/gradle.properties"
+    },
+    {
+      "name": "seed_file_count",
+      "ok": true,
+      "detail": 15
+    },
+    {
+      "name": "seed_order",
+      "ok": true,
+      "detail": [
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md",
+        "docs/TECH_STACK_SPECIFICATION.md",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+        "docs/VULNERABILITIES_AND_FIXES.md",
+        "docs/IMPLEMENTATION_PLAN.md",
+        "README.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ]
+    },
+    {
+      "name": "seed_no_code_schema_config",
+      "ok": true,
+      "detail": [
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md",
+        "docs/TECH_STACK_SPECIFICATION.md",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+        "docs/VULNERABILITIES_AND_FIXES.md",
+        "docs/IMPLEMENTATION_PLAN.md",
+        "README.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ]
+    },
+    {
+      "name": "seed_no_benchmark_readme",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_no_cert",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed_source_types",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "explicit_conflicts",
+      "ok": true,
+      "detail": 8
+    },
+    {
+      "name": "conflicts_doc_to_doc",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "conflict_classification",
+      "ok": true,
+      "detail": {
+        "self_conflict": 2,
+        "doc_to_doc": 6
+      }
+    },
+    {
+      "name": "conflict_self_conflict_whitepaper",
+      "ok": true,
+      "detail": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ]
+    },
+    {
+      "name": "redaction:docs/DATABASE_DESIGN_SPEC.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/TECH_SELECTION_AND_CONTRACTS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/TECH_STACK_SPECIFICATION.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/VULNERABILITIES_AND_FIXES.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/IMPLEMENTATION_PLAN.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:README.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/FRONTEND_MODIFICATION_SPEC.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/FRONTEND_HANDOFF_SPEC.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "redaction:docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "question_matrix",
+      "ok": true,
+      "detail": [
+        [
+          "Q1",
+          "C1",
+          "current",
+          "A0",
+          true
+        ],
+        [
+          "Q2",
+          "C1",
+          "legacy",
+          "A0",
+          true
+        ],
+        [
+          "Q3",
+          "C1",
+          "conflict",
+          "A3",
+          true
+        ],
+        [
+          "Q4",
+          "C2",
+          "conflict",
+          "A3",
+          false
+        ],
+        [
+          "Q5",
+          "C2",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q6",
+          "C3",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q7",
+          "C4",
+          "conflict",
+          "A3",
+          false
+        ],
+        [
+          "Q8",
+          "C4",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q9",
+          "C5a",
+          "current",
+          "A0",
+          true
+        ],
+        [
+          "Q10",
+          "C5b",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q11",
+          "C5c",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q12",
+          "C6",
+          "current",
+          "A0",
+          true
+        ],
+        [
+          "Q13",
+          "C6",
+          "legacy",
+          "A0",
+          true
+        ],
+        [
+          "Q14",
+          "C6",
+          "conflict",
+          "A3",
+          true
+        ],
+        [
+          "Q15",
+          "C7",
+          "conflict",
+          "A3",
+          false
+        ],
+        [
+          "Q16",
+          "C7",
+          "abstain",
+          "A4",
+          false
+        ],
+        [
+          "Q17",
+          "STABLE",
+          "stable",
+          "A0",
+          true
+        ],
+        [
+          "Q18",
+          "C1",
+          "legacy",
+          "A0",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "question_count",
+      "ok": true,
+      "detail": 18
+    },
+    {
+      "name": "question_project_split",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "gov_fields",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "expect_refs_document_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "current_stale_refs_document_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "conflict_pairs_document_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ground_truth_offline_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "current_doc_available_count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "questions_with_stale_refs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "q9_current_docs_include_frontend_handoff",
+      "ok": true,
+      "detail": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ]
+    },
+    {
+      "name": "q9_expect_refs_include_frontend_handoff",
+      "ok": true,
+      "detail": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/FRONTEND_MODIFICATION_SPEC.md"
+      ]
+    },
+    {
+      "name": "no_invented_column_name:Q10",
+      "ok": true,
+      "detail": "Q10"
+    },
+    {
+      "name": "no_invented_column_name:Q11",
+      "ok": true,
+      "detail": "Q11"
+    },
+    {
+      "name": "section_heading_in_seed:Q14:5.3",
+      "ok": true,
+      "detail": "5.3"
+    },
+    {
+      "name": "section_anchor_in_seed:Q14:5.3",
+      "ok": true,
+      "detail": "5.3"
+    },
+    {
+      "name": "section_heading_in_seed:Q14:6.1",
+      "ok": true,
+      "detail": "6.1"
+    },
+    {
+      "name": "section_anchor_in_seed:Q14:6.1",
+      "ok": true,
+      "detail": "6.1"
+    },
+    {
+      "name": "q14_cites_correct_sections",
+      "ok": true,
+      "detail": "白皮书 §5.3 配置示例写 database.busy_timeout = \"5000\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？"
+    },
+    {
+      "name": "q14_section_6_1_holds_anchor",
+      "ok": true,
+      "detail": "§6.1"
+    },
+    {
+      "name": "q14_section_6_2_holds_no_anchor",
+      "ok": true,
+      "detail": "§6.2"
+    },
+    {
+      "name": "q14_section_5_3_holds_anchor",
+      "ok": true,
+      "detail": "§5.3"
+    },
+    {
+      "name": "q14_self_conflict_pair",
+      "ok": true,
+      "detail": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ]
+    },
+    {
+      "name": "q14_no_db_conflict_claim",
+      "ok": true,
+      "detail": "{\"question\": \"白皮书 §5.3 配置示例写 database.busy_timeout = \\\"5000\\\"，同一份白皮书 §6.1 的 WAL 治理正文却写读连接 busy_timeout = 2000ms；面对这组文档冲突应返回什么动作？\", \"gold_answer\": \"应触发 A3 双面确认：一面保留白皮书 §5.3 配置示例里的 busy_timeout = \\\"5000"
+    },
+    {
+      "name": "reference_labels",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "label_dimensions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "compatible_labels",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "label_dimensions_c5_series",
+      "ok": true,
+      "detail": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5a",
+        "C5b",
+        "C5c",
+        "C6",
+        "C7",
+        "STABLE"
+      ]
+    },
+    {
+      "name": "compatible_no_conflict",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "label_dimension_present:Q1",
+      "ok": true,
+      "detail": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md/C1"
+    },
+    {
+      "name": "question_state_from_labels:Q1",
+      "ok": true,
+      "detail": "CURRENT vs CURRENT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q1",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q2",
+      "ok": true,
+      "detail": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md/C1"
+    },
+    {
+      "name": "question_state_from_labels:Q2",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q2",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q3",
+      "ok": true,
+      "detail": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md/C1"
+    },
+    {
+      "name": "question_state_from_labels:Q3",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q3",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q4",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md/C2"
+    },
+    {
+      "name": "question_state_from_labels:Q4",
+      "ok": true,
+      "detail": "CONFLICT vs CONFLICT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q4",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q5",
+      "ok": true,
+      "detail": "docs/DECOUPLED_ARCHITECTURE_SPEC.md/C2"
+    },
+    {
+      "name": "question_state_from_labels:Q5",
+      "ok": true,
+      "detail": "SUSPECT vs SUSPECT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q5",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "label_dimension_present:Q6",
+      "ok": true,
+      "detail": "docs/DATABASE_DESIGN_SPEC.md/C3"
+    },
+    {
+      "name": "question_state_from_labels:Q6",
+      "ok": true,
+      "detail": "SUSPECT vs SUSPECT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q6",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "label_dimension_present:Q7",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md/C4"
+    },
+    {
+      "name": "question_state_from_labels:Q7",
+      "ok": true,
+      "detail": "CONFLICT vs CONFLICT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q7",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q8",
+      "ok": true,
+      "detail": "docs/DATABASE_DESIGN_SPEC.md/C4"
+    },
+    {
+      "name": "question_state_from_labels:Q8",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q8",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q9",
+      "ok": true,
+      "detail": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md/C5a"
+    },
+    {
+      "name": "question_state_from_labels:Q9",
+      "ok": true,
+      "detail": "CURRENT vs CURRENT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q9",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "label_dimension_present:Q10",
+      "ok": true,
+      "detail": "docs/DATABASE_DESIGN_SPEC.md/C5b"
+    },
+    {
+      "name": "question_state_from_labels:Q10",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q10",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "label_dimension_present:Q11",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md/C5c"
+    },
+    {
+      "name": "question_state_from_labels:Q11",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q11",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q12",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md/C6"
+    },
+    {
+      "name": "question_state_from_labels:Q12",
+      "ok": true,
+      "detail": "CURRENT vs CURRENT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q12",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q13",
+      "ok": true,
+      "detail": "README.md/C6"
+    },
+    {
+      "name": "question_state_from_labels:Q13",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q13",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q14",
+      "ok": true,
+      "detail": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md/C6"
+    },
+    {
+      "name": "question_state_from_labels:Q14",
+      "ok": true,
+      "detail": "CURRENT vs CURRENT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q14",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q15",
+      "ok": true,
+      "detail": "docs/FRONTEND_HANDOFF_SPEC.md/C7"
+    },
+    {
+      "name": "question_state_from_labels:Q15",
+      "ok": true,
+      "detail": "SUSPECT vs SUSPECT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q15",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q16",
+      "ok": true,
+      "detail": "docs/FRONTEND_HANDOFF_SPEC.md/C7"
+    },
+    {
+      "name": "question_state_from_labels:Q16",
+      "ok": true,
+      "detail": "SUSPECT vs SUSPECT"
+    },
+    {
+      "name": "question_conflict_from_labels:Q16",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "label_dimension_present:Q17",
+      "ok": true,
+      "detail": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md/STABLE"
+    },
+    {
+      "name": "question_state_from_labels:Q17",
+      "ok": true,
+      "detail": "STABLE vs STABLE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q17",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "label_dimension_present:Q18",
+      "ok": true,
+      "detail": "docs/TECH_SELECTION_AND_CONTRACTS.md/C1"
+    },
+    {
+      "name": "question_state_from_labels:Q18",
+      "ok": true,
+      "detail": "STALE vs STALE"
+    },
+    {
+      "name": "question_conflict_from_labels:Q18",
+      "ok": true,
+      "detail": "False vs False"
+    },
+    {
+      "name": "manifest_counts",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "machine_state_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "freshness_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference_conflict_state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all_relation_docs_conflict_labeled",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "loader_validation_machine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "loader_validation_reference",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_liveness_state_distribution",
+      "ok": true,
+      "detail": {
+        "CURRENT": 2,
+        "CONFLICT": 7,
+        "UNKNOWN": 15,
+        "SUSPECT": 6,
+        "STABLE": 1
+      }
+    },
+    {
+      "name": "overlay_trust_conflict_count",
+      "ok": true,
+      "detail": 7
+    },
+    {
+      "name": "overlay_conflict_docs_match_labels",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_artifact_schema",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_artifact_states_match",
+      "ok": true,
+      "detail": {
+        "CONFLICT": 7,
+        "CURRENT": 2,
+        "STABLE": 1,
+        "SUSPECT": 6,
+        "UNKNOWN": 15
+      }
+    },
+    {
+      "name": "overlay_artifact_conflict_count_match",
+      "ok": true,
+      "detail": 7
+    },
+    {
+      "name": "overlay_artifact_overlaid_documents",
+      "ok": true,
+      "detail": 15
+    },
+    {
+      "name": "overlay_artifact_loader_note",
+      "ok": true,
+      "detail": "loader 校验只证明 manifest **可解析**（gov.LoadManifestJSONL 不报错、文档数一致），**不证明 overlay 生效**。"
+    },
+    {
+      "name": "overlay_cli_state_counts_are_machine_state",
+      "ok": true,
+      "detail": {
+        "CURRENT": 1,
+        "UNKNOWN": 30
+      }
+    },
+    {
+      "name": "ground_truth_cases",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ground_truth_scope",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ground_truth_not_seed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ground_truth_refs_resolve_readonly_v1",
+      "ok": true,
+      "detail": [
+        "config.toml",
+        "data/schema.sql",
+        "internal/app/app.go",
+        "internal/logic/message/http.go",
+        "internal/middleware/cors.go",
+        "internal/middleware/jwt.go",
+        "internal/router/interceptors.go",
+        "internal/store/db.go",
+        "internal/store/models.go"
+      ]
+    },
+    {
+      "name": "qaqd_addr",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_db",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_token",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_authorization",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "gov_fuse_disabled",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_repo_path_commented",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "db_counts",
+      "ok": true,
+      "detail": {
+        "entries": 257,
+        "chunks": 257,
+        "relations": 31
+      }
+    },
+    {
+      "name": "db_relation_counts",
+      "ok": true,
+      "detail": {
+        "alias": 23,
+        "conflict": 8
+      }
+    },
+    {
+      "name": "db_paths",
+      "ok": true,
+      "detail": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "docs/IMPLEMENTATION_PLAN.md",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md",
+        "docs/TECH_STACK_SPECIFICATION.md",
+        "docs/VULNERABILITIES_AND_FIXES.md"
+      ]
+    },
+    {
+      "name": "db_projects",
+      "ok": true,
+      "detail": [
+        "golang-im"
+      ]
+    },
+    {
+      "name": "db_conflicts_doc_to_doc",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "db_conflict_classification",
+      "ok": true,
+      "detail": {
+        "self_conflict": 2,
+        "doc_to_doc": 6
+      }
+    },
+    {
+      "name": "reopen_idempotency",
+      "ok": true,
+      "detail": {
+        "generated_at": "2026-12-01T16:45:26Z",
+        "counts": {
+          "entries": 257,
+          "chunks": 257,
+          "relations": 31,
+          "conflict": 8,
+          "alias": 23
+        },
+        "expected_counts": {
+          "entries": 257,
+          "chunks": 257,
+          "relations": 31,
+          "conflict": 8,
+          "alias": 23
+        },
+        "health_status": 200,
+        "retrieve_status": 200,
+        "retrieve_hits": 39,
+        "retrieve_degraded": null,
+        "unauthorized_status": 401,
+        "non_authorized_project_status": 403,
+        "idempotent": true,
+        "reopen_ok": true
+      }
+    },
+    {
+      "name": "qaqd_health",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_unauthorized",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "qaqd_non_authorized_project_forbidden",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "scan_flags:machine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "scan_lambda_zero_only:machine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "scan_three_arms:machine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "preserve_no_stale_liveness:machine",
+      "ok": true,
+      "detail": {
+        "UNKNOWN": 427
+      }
+    },
+    {
+      "name": "preserve_drop_reasons_empty:machine",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "known_stable_hits:machine",
+      "ok": true,
+      "detail": {
+        "n": 0,
+        "N": 1,
+        "rate": 0
+      }
+    },
+    {
+      "name": "scan_flags:reference",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "scan_lambda_zero_only:reference",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "scan_three_arms:reference",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "preserve_no_stale_liveness:reference",
+      "ok": true,
+      "detail": {
+        "CURRENT": 419,
+        "STABLE": 8
+      }
+    },
+    {
+      "name": "preserve_drop_reasons_empty:reference",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "known_stable_hits:reference",
+      "ok": true,
+      "detail": {
+        "n": 0,
+        "N": 1,
+        "rate": 0
+      }
+    },
+    {
+      "name": "doc_scope_arm_present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "doc_scope_conflict_drop_executed",
+      "ok": true,
+      "detail": {
+        "unresolved_conflict": 287
+      }
+    },
+    {
+      "name": "doc_scope_is_sensitivity_arm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_runs",
+      "ok": true,
+      "detail": [
+        "machine",
+        "reference",
+        "reference_doc_scope"
+      ]
+    },
+    {
+      "name": "export_run_kinds",
+      "ok": true,
+      "detail": [
+        "machine",
+        "reference",
+        "reference_doc_scope"
+      ]
+    },
+    {
+      "name": "export_doc_scope_run",
+      "ok": true,
+      "detail": "doc"
+    },
+    {
+      "name": "export_questions:machine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q7",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q10",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q11",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q12",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q13",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q14",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q16",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q17",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:machine:Q18",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_questions:reference",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q7",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q10",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q11",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q12",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q13",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q14",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q16",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q17",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference:Q18",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_questions:reference_doc_scope",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q7",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q10",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q11",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q12",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q13",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q14",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q16",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q17",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_arms:reference_doc_scope:Q18",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "export_fingerprint_matches",
+      "ok": true,
+      "detail": "793ef8e76a588b5b28819a3f4f49b7e59de8199c4926b0974b8b57d0bd93d7a9"
+    },
+    {
+      "name": "export_fingerprint_questions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_flags",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_fields",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_errors",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_metrics",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "stale_denominator_consistent",
+      "ok": true,
+      "detail": {
+        "current_doc_ref_hit": 9,
+        "current_doc_ref_expected_questions": 9,
+        "stale_doc_admission_questions": 16,
+        "stale_doc_expected_questions": 17,
+        "conflict_pair_questions": 1,
+        "conflict_pair_expected_questions": 4,
+        "conflict_detection_questions": 1,
+        "conflict_detection_expected_questions": 4,
+        "conflict_dual_questions": 0,
+        "conflict_dual_expected_questions": 4,
+        "self_conflict_presence_questions": 1,
+        "self_conflict_presence_expected_questions": 1,
+        "self_conflict_dual_questions": 0,
+        "self_conflict_dual_expected_questions": 1,
+        "conflict_flag_source_runs": 3,
+        "conflict_flag_refs_matched": 108,
+        "conflict_flag_refs_total": 108,
+        "errors": 0
+      }
+    },
+    {
+      "name": "stale_denominator_zero_llm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "action_probe_dual_is_entry_level",
+      "ok": true,
+      "detail": {
+        "current_doc_ref_hit": 9,
+        "current_doc_ref_expected_questions": 9,
+        "stale_doc_admission_questions": 16,
+        "stale_doc_expected_questions": 17,
+        "conflict_pair_questions": 1,
+        "conflict_pair_expected_questions": 4,
+        "conflict_detection_questions": 1,
+        "conflict_detection_expected_questions": 4,
+        "conflict_dual_questions": 0,
+        "conflict_dual_expected_questions": 4,
+        "self_conflict_presence_questions": 1,
+        "self_conflict_presence_expected_questions": 1,
+        "self_conflict_dual_questions": 0,
+        "self_conflict_dual_expected_questions": 1,
+        "conflict_flag_source_runs": 3,
+        "conflict_flag_refs_matched": 108,
+        "conflict_flag_refs_total": 108,
+        "errors": 0
+      }
+    },
+    {
+      "name": "probe_cross_doc_pair_denominator",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "probe_self_conflict_denominator",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "probe_detection_equals_pair",
+      "ok": true,
+      "detail": {
+        "current_doc_ref_hit": 9,
+        "current_doc_ref_expected_questions": 9,
+        "stale_doc_admission_questions": 16,
+        "stale_doc_expected_questions": 17,
+        "conflict_pair_questions": 1,
+        "conflict_pair_expected_questions": 4,
+        "conflict_detection_questions": 1,
+        "conflict_detection_expected_questions": 4,
+        "conflict_dual_questions": 0,
+        "conflict_dual_expected_questions": 4,
+        "self_conflict_presence_questions": 1,
+        "self_conflict_presence_expected_questions": 1,
+        "self_conflict_dual_questions": 0,
+        "self_conflict_dual_expected_questions": 1,
+        "conflict_flag_source_runs": 3,
+        "conflict_flag_refs_matched": 108,
+        "conflict_flag_refs_total": 108,
+        "errors": 0
+      }
+    },
+    {
+      "name": "probe_cross_and_self_disjoint",
+      "ok": true,
+      "detail": {
+        "current_doc_ref_hit": 9,
+        "current_doc_ref_expected_questions": 9,
+        "stale_doc_admission_questions": 16,
+        "stale_doc_expected_questions": 17,
+        "conflict_pair_questions": 1,
+        "conflict_pair_expected_questions": 4,
+        "conflict_detection_questions": 1,
+        "conflict_detection_expected_questions": 4,
+        "conflict_dual_questions": 0,
+        "conflict_dual_expected_questions": 4,
+        "self_conflict_presence_questions": 1,
+        "self_conflict_presence_expected_questions": 1,
+        "self_conflict_dual_questions": 0,
+        "self_conflict_dual_expected_questions": 1,
+        "conflict_flag_source_runs": 3,
+        "conflict_flag_refs_matched": 108,
+        "conflict_flag_refs_total": 108,
+        "errors": 0
+      }
+    },
+    {
+      "name": "analysis_cross_doc_pair_denominator",
+      "ok": true,
+      "detail": {
+        "hit": 1,
+        "expected": 4,
+        "rate": 0.25,
+        "scope": "cross_doc"
+      }
+    },
+    {
+      "name": "analysis_self_conflict_denominator",
+      "ok": true,
+      "detail": {
+        "hit": 1,
+        "expected": 1,
+        "rate": 1.0,
+        "definition": "自冲突题：冲突所在文档是否进入终 6（两侧同文档，文档级只能看在场）。"
+      }
+    },
+    {
+      "name": "analysis_detection_metric_present",
+      "ok": true,
+      "detail": {
+        "hit": 1,
+        "expected": 4,
+        "rate": 0.25,
+        "definition": "跨文档冲突对的两篇文档同时进入终 6 的题级比例（检索层检出，不等于动作层答对 A3）。"
+      }
+    },
+    {
+      "name": "analysis_doc_scope_arm_present",
+      "ok": true,
+      "detail": [
+        "machine",
+        "reference",
+        "reference_doc_scope"
+      ]
+    },
+    {
+      "name": "analysis_doc_scope_gt_cost",
+      "ok": true,
+      "detail": {
+        "doc_scope_lambda0_gt": {
+          "n": 8,
+          "N": 18,
+          "rate": 0.4444444444444444
+        },
+        "preserve_lambda0_gt": {
+          "n": 18,
+          "N": 18,
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "name": "policy_has_observable_block",
+      "ok": true,
+      "detail": [
+        "baseline_correct",
+        "generated_at",
+        "note",
+        "observable_policy",
+        "oracle_upper_bound",
+        "questions",
+        "rows",
+        "schema_version"
+      ]
+    },
+    {
+      "name": "policy_has_oracle_block",
+      "ok": true,
+      "detail": [
+        "baseline_correct",
+        "generated_at",
+        "note",
+        "observable_policy",
+        "oracle_upper_bound",
+        "questions",
+        "rows",
+        "schema_version"
+      ]
+    },
+    {
+      "name": "policy_declares_forbidden_inputs",
+      "ok": true,
+      "detail": [
+        "gov.current_doc_available",
+        "gov.conflict_doc_pair",
+        "gov.reference_state / gov.reference_conflict",
+        "gov.stale_doc_refs / gov.current_doc_refs"
+      ]
+    },
+    {
+      "name": "policy_counts_consistent",
+      "ok": true,
+      "detail": {
+        "rule": "1) 显式冲突关系（doc↔doc）两端文档都在选中集合 → A3；2) 选中集合里没有 CURRENT/STABLE 文档，且存在 STALE/SUSPECT/CONFLICT 文档 → A4；3) 选中集合里有 CURRENT/STABLE 文档且无冲突对 → A0；4) 其余（证据不足/只有 UNKNOWN 文档）→ A2 澄清。",
+        "inputs": [
+          "selected_refs（动作探针证据 refs / 零 LLM reference baseline 选中 refs）",
+          "reference manifest 文档状态（liveness.state + liveness.human_label + trust.conflict）",
+          "seed 显式冲突关系两端（seed/corpus.toml [[relations]]）"
+        ],
+        "forbidden_inputs": [
+          "gov.current_doc_available",
+          "gov.conflict_doc_pair",
+          "gov.reference_state / gov.reference_conflict",
+          "gov.stale_doc_refs / gov.current_doc_refs"
+        ],
+        "primary_evidence_source": "action_probe_evidence_refs",
+        "correct": 8,
+        "questions": 18,
+        "accuracy": 0.4444444444444444,
+        "action_differences_vs_baseline": 11,
+        "gap_counts": {
+          "baseline_only": 4,
+          "both_correct": 3,
+          "both_wrong": 6,
+          "policy_only": 5
+        },
+        "secondary_evidence_source": "zero_llm_reference_baseline_selected_refs",
+        "secondary_correct": 8,
+        "secondary_action_differences_vs_baseline": 11,
+        "a2_branch": {
+          "primary_hits": 0,
+          "secondary_hits": 0,
+          "questions": 18,
+          "note": "A2（澄清）分支本轮 0 次触发 → **未检验/不可达**，不能当作已验证规则。"
+        }
+      }
+    },
+    {
+      "name": "oracle_is_upper_bound_not_policy",
+      "ok": true,
+      "detail": {
+        "oracle": 18,
+        "observable": 8
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q1",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q2",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q3",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q4",
+      "ok": true,
+      "detail": {
+        "recomputed": "A4",
+        "reported": "A4"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q5",
+      "ok": true,
+      "detail": {
+        "recomputed": "A4",
+        "reported": "A4"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q6",
+      "ok": true,
+      "detail": {
+        "recomputed": "A4",
+        "reported": "A4"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q7",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q8",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q9",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q10",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q11",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q12",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q13",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q14",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q15",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q16",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q17",
+      "ok": true,
+      "detail": {
+        "recomputed": "A0",
+        "reported": "A0"
+      }
+    },
+    {
+      "name": "observable_policy_recomputed:Q18",
+      "ok": true,
+      "detail": {
+        "recomputed": "A3",
+        "reported": "A3"
+      }
+    },
+    {
+      "name": "policy_rows_cover_questions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "policy_a2_branch_recorded",
+      "ok": true,
+      "detail": {
+        "primary_hits": 0,
+        "secondary_hits": 0,
+        "questions": 18,
+        "note": "A2（澄清）分支本轮 0 次触发 → **未检验/不可达**，不能当作已验证规则。"
+      }
+    },
+    {
+      "name": "policy_a2_branch_untested",
+      "ok": true,
+      "detail": {
+        "primary_hits": 0,
+        "secondary_hits": 0,
+        "questions": 18,
+        "note": "A2（澄清）分支本轮 0 次触发 → **未检验/不可达**，不能当作已验证规则。"
+      }
+    },
+    {
+      "name": "report_number_matches:gt_reference_baseline",
+      "ok": true,
+      "detail": {
+        "expected": "18/18",
+        "actual": "18/18"
+      }
+    },
+    {
+      "name": "report_contains_number:gt_reference_baseline",
+      "ok": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "report_number_matches:observable_policy_correct",
+      "ok": true,
+      "detail": {
+        "expected": "8/18",
+        "actual": "8/18"
+      }
+    },
+    {
+      "name": "report_contains_number:observable_policy_correct",
+      "ok": true,
+      "detail": "8/18"
+    },
+    {
+      "name": "report_number_matches:oracle_upper_bound_correct",
+      "ok": true,
+      "detail": {
+        "expected": "18/18",
+        "actual": "18/18"
+      }
+    },
+    {
+      "name": "report_contains_number:oracle_upper_bound_correct",
+      "ok": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "report_number_matches:baseline_correct",
+      "ok": true,
+      "detail": {
+        "expected": "7/18",
+        "actual": "7/18"
+      }
+    },
+    {
+      "name": "report_contains_number:baseline_correct",
+      "ok": true,
+      "detail": "7/18"
+    },
+    {
+      "name": "report_number_matches:known_stable_hits",
+      "ok": true,
+      "detail": {
+        "expected": "0/1",
+        "actual": "0/1"
+      }
+    },
+    {
+      "name": "report_contains_number:known_stable_hits",
+      "ok": true,
+      "detail": "0/1"
+    },
+    {
+      "name": "report_number_matches:explicit_conflicts_doc_to_doc",
+      "ok": true,
+      "detail": {
+        "expected": "6",
+        "actual": "6"
+      }
+    },
+    {
+      "name": "report_contains_number:explicit_conflicts_doc_to_doc",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "report_number_matches:explicit_conflicts_self",
+      "ok": true,
+      "detail": {
+        "expected": "2",
+        "actual": "2"
+      }
+    },
+    {
+      "name": "report_contains_number:explicit_conflicts_self",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "report_number_matches:conflict_pair_reference_baseline",
+      "ok": true,
+      "detail": {
+        "expected": "1/4",
+        "actual": "1/4"
+      }
+    },
+    {
+      "name": "report_contains_number:conflict_pair_reference_baseline",
+      "ok": true,
+      "detail": "1/4"
+    },
+    {
+      "name": "report_number_matches:self_conflict_presence_reference_baseline",
+      "ok": true,
+      "detail": {
+        "expected": "1/1",
+        "actual": "1/1"
+      }
+    },
+    {
+      "name": "report_contains_number:self_conflict_presence_reference_baseline",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "report_number_matches:probe_conflict_detection",
+      "ok": true,
+      "detail": {
+        "expected": "1/4",
+        "actual": "1/4"
+      }
+    },
+    {
+      "name": "report_contains_number:probe_conflict_detection",
+      "ok": true,
+      "detail": "1/4"
+    },
+    {
+      "name": "report_number_matches:probe_self_conflict_presence",
+      "ok": true,
+      "detail": {
+        "expected": "1/1",
+        "actual": "1/1"
+      }
+    },
+    {
+      "name": "report_contains_number:probe_self_conflict_presence",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "report_number_matches:policy_a2_primary",
+      "ok": true,
+      "detail": {
+        "expected": "0",
+        "actual": "0"
+      }
+    },
+    {
+      "name": "report_contains_number:policy_a2_primary",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "report_numbers_sidecar_schema",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:report.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:HANDOFF-DATA-ANALYSIS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:instruction_ack.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/final-summary.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/contract-self-check.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/per-question-details.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exists:results/report-numbers.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_corpus_fact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_no_gov_fuse",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_corpus_internal_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_stale_branch_untested",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_conflict_classification",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_dimensions_not_gated",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_observable_vs_oracle",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_cross_doc_pair_split",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_conflict_detection_vs_action",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_meta_question_caveat",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_a2_untested",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_doc_scope_gt_cost",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_discloses_overlay_counts",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_q1_missing_current",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_q7_q8_same_evidence",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "report_cites_q14_sections",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "handoff_not_sent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go-build_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go-test_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go-vet_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "go-test-overlay_exit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "overlay_not_in_production",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-questions/bench-questions-v0.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-bare-llm.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA-run2.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeA.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-gen-v3-beta.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run2.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB-run3.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-enhanced-modeB.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag-run1.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag.jsonl",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:bench-results/full-naive-rag.pre-family.jsonl",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

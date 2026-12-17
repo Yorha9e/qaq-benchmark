@@ -1,0 +1,144 @@
+{
+  "schema_version": "gov-v2",
+  "scope": "local_git",
+  "summary": {
+    "schema_version": "gov-v2",
+    "total_documents": 31,
+    "timeline_project_coverage": {
+      "n": 1,
+      "N": 1,
+      "rate": 1
+    },
+    "anchor_binding_rate": {
+      "n": 31,
+      "N": 31,
+      "rate": 1
+    },
+    "trust_computable_rate": {
+      "n": 31,
+      "N": 31,
+      "rate": 1
+    },
+    "freshness_computable_rate": {
+      "n": 31,
+      "N": 31,
+      "rate": 1
+    },
+    "liveness_computable_rate": {
+      "n": 31,
+      "N": 31,
+      "rate": 1
+    },
+    "not_covered_rate": {
+      "n": 0,
+      "N": 31,
+      "rate": 0
+    },
+    "unknown_rate": {
+      "n": 30,
+      "N": 31,
+      "rate": 0.967741935483871
+    },
+    "state_counts": {
+      "CONFLICT": 0,
+      "CURRENT": 1,
+      "NOT_COVERED": 0,
+      "STABLE": 0,
+      "STALE": 0,
+      "SUSPECT": 0,
+      "UNKNOWN": 30
+    },
+    "projects": [
+      {
+        "project_id": "project:beta-gov-bench-v1",
+        "documents": 31,
+        "covered_documents": 31
+      }
+    ],
+    "labels": {
+      "matched": 3,
+      "stable_total": 1,
+      "stale_total": 2,
+      "known_stable_hits": {
+        "n": 0,
+        "N": 1,
+        "rate": 0
+      },
+      "known_stale_hits": {
+        "n": 0,
+        "N": 2,
+        "rate": 0
+      },
+      "stable_mislabel_rate": {
+        "n": 0,
+        "N": 1,
+        "rate": 0
+      },
+      "stale_miss_rate": {
+        "n": 2,
+        "N": 2,
+        "rate": 1
+      },
+      "suspect_precision": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "predicted_stable_false_positive_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "details": [
+        {
+          "project_id": "project:beta-gov-bench-v1",
+          "doc_path": "README.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-bench-v1",
+          "doc_path": "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-bench-v1",
+          "doc_path": "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        }
+      ]
+    }
+  },
+  "result_coverage": {
+    "results_with_gov": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "evidence_with_trust": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "evidence_with_freshness": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "evidence_with_liveness": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "evidence_with_fuse": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    }
+  }
+}

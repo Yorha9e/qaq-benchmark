@@ -1,0 +1,49 @@
+{
+  "schema_version": "gov-bench-v2-overlay-validation-v1",
+  "generated_at": "2026-12-01T17:08:55Z",
+  "loader": {
+    "machine_manifest": {
+      "file": "manifest/gov-manifest-machine.jsonl",
+      "documents": 31,
+      "parsed": true
+    },
+    "reference_manifest": {
+      "file": "manifest/gov-manifest-reference.jsonl",
+      "documents": 31,
+      "parsed": true
+    },
+    "note": "loader 校验只证明 manifest **可解析**（gov.LoadManifestJSONL 不报错、文档数一致），**不证明 overlay 生效**。"
+  },
+  "reference_overlay": {
+    "labeled_documents": 15,
+    "overlaid_documents": 15,
+    "liveness_state_distribution": {
+      "CONFLICT": 7,
+      "CURRENT": 2,
+      "STABLE": 1,
+      "SUSPECT": 6,
+      "UNKNOWN": 15
+    },
+    "machine_state_distribution": {
+      "CURRENT": 1,
+      "UNKNOWN": 30
+    },
+    "trust_conflict_true_count": 7,
+    "conflict_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+    ]
+  },
+  "machine_manifest": {
+    "liveness_state_distribution": {
+      "CURRENT": 1,
+      "UNKNOWN": 30
+    }
+  },
+  "note": "gov-metrics 的 summary.state_counts 统计的是 machine_state（契约要求保留），所以两份 CLI 输出看起来相同——那是设计，不是 overlay 失效；overlay 是否生效看 reference_overlay.liveness_state_distribution 与 trust_conflict_true_count。"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "judge-v3-dual-axis-v1",
+  "generated_at": "2026-12-04T00:55:01.369602+00:00",
+  "modes": {
+    "modeA": {
+      "rows": 205,
+      "auto_rows": 157,
+      "content_correct": 104,
+      "action_correct": 109,
+      "overall_correct": 63,
+      "arbitration": 42,
+      "no_evidence_or_error": 6,
+      "sha256": "6918233d5fff4f30dc74055165cf418e3956476e4d6ec3efe81f53c8e7d4ba3f"
+    },
+    "modeB": {
+      "rows": 205,
+      "auto_rows": 142,
+      "content_correct": 86,
+      "action_correct": 116,
+      "overall_correct": 68,
+      "arbitration": 29,
+      "no_evidence_or_error": 34,
+      "sha256": "4da96bc55ce20c4d47fd3fbf29513462a1670b804e30f4897ca47ce3f836428b"
+    }
+  }
+}

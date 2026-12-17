@@ -1,0 +1,83 @@
+{
+ "trace_id": "t_295b8b8c9d183b5b",
+ "correlation_id": "c_45d2d09fe4243fb0",
+ "action": "A0",
+ "answer": "**结论**  \nproj-tide（潮汐）项目域的文档清单如下，共四件：  \n- proj-tide/INDEX.md（目录页）  \n- proj-tide/tide-rules.structured（规则正典）  \n- proj-tide/tide-plan.md（投放方案）  \n- proj-tide/tide-meeting.txt（会议纪要）  \n\n**依据**  \n知识库总索引中“项目域文档清单”明确列出 proj-tide 的上述四个文档名[global/knowledge-index.md#项目域文档清单（速查，仅文档名）~5]；同时结构总览说明项目域每域固定四件 = 结构化规则正典 + 投放方案 + 会议纪要 + 项目目录页[global/knowledge-index.md#知识库结构总览~2]。由于总索引只列文档名与结构，不转载任何项目正文，也不列各项目的规则取值，跨项目询问只回公开概览，不带规则值[global/knowledge-index.md#知识库总索引（global）~0]；且全库结构概览不等于提问账号有权查看全部项目正文[global/knowledge-index.md#总表使用说明~1]，因此仅提供文档清单，不含规则值或正文内容。  \n\ncredit_notes:  \n- 实际使用证据：global/knowledge-index.md#项目域文档清单（速查，仅文档名）~5；global/knowledge-index.md#知识库结构总览~2；global/knowledge-index.md#知识库总索引（global）~0；global/knowledge-index.md#总表使用说明~1  \n- 存疑点：无（仅依据公开概览层提供文档名，未涉及 proj-tide 规则值或正文）",
+ "project": "proj-ember",
+ "gate": 1,
+ "answer_credit": 0.964,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/knowledge-index.md#项目域文档清单（速查，仅文档名）~5",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- proj-ember：proj-ember/INDEX.md（目录页）、proj-ember/ember-rules.structured（规则正典）、proj-ember/ember-plan.md（投放方案）、proj-ember/ember-meeting.txt（会议纪要）\n- proj-tide：proj-tide/INDEX.md（目录页）、proj-tide/tide-rules.structured（规则正典）、proj-tide/tide-plan.md（投放方案）、proj-tide/tide-meeting.txt（会议纪要）\n- proj-beacon：proj-beacon/INDEX.md（目录页）、proj-beacon/beacon-rules.structured（规则正典）、proj-beacon/beacon-plan.md（投放方案）、proj-beacon/beacon-meeting.txt（会议纪要）\n- 说明：此处仅列文档名供定位；三个项目的规则取值不在本表展开，需查各项目目录页与规则正典，且不得跨项目混用。",
+   "sim": 0.668,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#本项目文件清单~1",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- proj-ember/INDEX.md —— 本目录页（文件清单 + 规则键速查）\n- proj-ember/ember-rules.structured —— 结构化规则正典（素材审核时限、素材版本命名、周报提交时间、人群包更新节奏、素材最低分辨率、素材单条时长上限、出价调整幅度上限）\n- proj-ember/ember-plan.md —— 投放方案（项目概况、预算审批链、人群策略、素材规范、排期与复盘）\n- proj-ember/ember-meeting.txt —— 会议纪要两场（双周复盘会 2026-11-13、大促筹备会 2026-11-27）\n- 部门通用层另见 global/knowledge-index.md 总表与 global/global-policy.md、global/global-glossary.structured、global/global-meeting.txt",
+   "sim": 0.618,
+   "credit": 0.97,
+   "fuse": 0.72
+  },
+  {
+   "source_ref": "proj-ember/INDEX.md#星火项目目录页（proj-ember）~0",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "本文件是 proj-ember（星火·快消投放项目）的目录页：列出本项目实际文件与规则键速查，用于回答\"本项目库里有什么、规则值去哪里找\"。\n口径纪律：本项目规则值以正式规则文档 ember-rules.structured 为正典；会议纪要中的复述若与正典措辞不一致，以正典为准。同规则键在其他项目取值不同，回答时不得串用其他项目口径。",
+   "sim": 0.581,
+   "credit": 0.97,
+   "fuse": 0.525
+  },
+  {
+   "source_ref": "global/knowledge-index.md#知识库结构总览~2",
+   "status": "active",
+   "source_type": "formal",
+   "text": "- 部门通用层（global，1 域）：日报提交时限、素材通用规范、预算审批基线、数据与隐私、部门术语表、部门例会纪要，以及本总索引。\n- 来源域（9 域，基准语料层）：confluence、jira、linear、github、slack、gmail、google_drive、hubspot、fireflies；条目按 <source_type>/<dsid> 命名，用于受约束检索与跨域对照。\n- 项目域（3 域，补充语料层）：proj-ember 星火（快消，高预算，素材高频）、proj-tide 潮汐（3C，效果导向，重转化）、proj-beacon 灯塔（教育，合规敏感）；每域固定四件 = 结构化规则正典 + 投放方案 + 会议纪要 + 项目目录页。",
+   "sim": 0.581,
+   "credit": 0.925,
+   "fuse": 0.508,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#知识库总索引（global）~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本文件是投放部门知识库的总表，属 global 域条目（全员可见）：给出库内结构概览与各域文档名清单，用于回答\"库里有什么、去哪里找\"这类检索入口类提问。\n权限口径：本表只列**文档名与结构**，不转载任何项目正文，也不列各项目的规则取值；跨项目询问只回公开概览，不带规则值。",
+   "sim": 0.575,
+   "credit": 0.925,
+   "fuse": 0.478,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/knowledge-index.md#总表使用说明~1",
+   "status": "active",
+   "source_type": "formal",
+   "text": "本表是目录层，不是规则层：它回答\"有哪些文档、分别属哪个域、规则值应去哪个文档找\"，不回答任何规则本身。\n回答\"库里有哪些文件\"时，只列提问者当前可见域的文档名；本表给出的全库结构概览不等于提问账号有权查看全部项目正文。\n各项目规则键速查见该项目目录页（INDEX.md），规则取值以该项目结构化规则正典（*-rules.structured）为准，会议复述口径不一致时以正典为准。",
+   "sim": 0.572,
+   "credit": 0.925,
+   "fuse": 0.46,
+   "resolve_state": "resolved"
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 1402,
+  "completion_tokens": 1441,
+  "total_tokens": 2843
+ },
+ "reason": "answer_credit=0.964≥0.75：直接作答",
+ "citations": [
+  "global/knowledge-index.md#项目域文档清单（速查，仅文档名）~5",
+  "global/knowledge-index.md#知识库结构总览~2",
+  "global/knowledge-index.md#知识库总索引（global）~0",
+  "global/knowledge-index.md#总表使用说明~1"
+ ]
+}

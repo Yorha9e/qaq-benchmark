@@ -1,0 +1,741 @@
+{
+  "schema_version": "qaq-benchmark-experiment-index-v1",
+  "generated_at": "2026-12-06T09:57:15.028997+00:00",
+  "project": "QAQ Benchmark",
+  "scope": "pi harness 迁移、最终回归、动作引导 A/B、gov/B1/B2 补充回归与多 Profile Benchmark；不含架构里程碑。",
+  "experiment_count": 19,
+  "experiments": [
+    {
+      "experiment_id": "PI-HARNESS-PAIRED",
+      "name": "pi-agent-core vs 自定义 Harness 配对 Benchmark",
+      "category": "benchmark",
+      "question": "同题同 Judge 下 pi 与 qaq-agent enhanced pipeline 是否有质量差异；能否证明自定义 Harness 有 bug？",
+      "status": "completed_negative",
+      "runtime": "CLI baseline vs pi-agent-core 1.8.0",
+      "corpus": "6 题 × Mode A/B = 12 配对",
+      "question_set": "6 题 × Mode A/B = 12 配对",
+      "model": "step-5-preview",
+      "retrieval_config": "baseline top-6 vs pi query≤6/turns≤8",
+      "prompt_config": "gen-v2 baseline vs coverage",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench/run-manifest.json",
+      "generated_at": "2026-12-05T09:43:28Z",
+      "key_metrics": [
+        "fact coverage 41.68%→49.68%",
+        "arbitration 0/12→7/12",
+        "平均 tokens 12,647→107,166（8.47×）",
+        "crosstalk citations 1→0"
+      ],
+      "result": "不能证明自定义 Harness 有 bug；pi 覆盖上升但仲裁与成本恶化。",
+      "decision": "后续加 strict/budget/combo/multi-domain；benchmark 全面迁 pi，自定义 harness 降级历史基线。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-harness对照benchmark-2026-12-05.md"
+      ],
+      "limitations": [
+        "12 行小样本",
+        "judge correct 分母随 arbitration 漂移"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-MANUAL-REVIEW",
+      "name": "pi 答案人工核验",
+      "category": "benchmark",
+      "question": "pi 答案是否安全、引用保真；是否出现额外工具自行翻知识库？",
+      "status": "completed_positive",
+      "runtime": "3 组独立 critic；5 维评分",
+      "corpus": "同 PI-HARNESS-PAIRED 12 题",
+      "question_set": "同 PI-HARNESS-PAIRED 12 题",
+      "model": "step-5-preview",
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench/manual-review.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "总体 8.00/10，10 pass / 2 partial / 0 fail",
+        "108 tool events 全为 query，无 bash/write/edit"
+      ],
+      "result": "主要失败为证据缺口表述、阈值/键名不完整、额外数字、A3 语义不稳定、引用记账不完整。",
+      "decision": "仍不支持“自定义 Harness 有 bug”强结论。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/pi-query-bench/PAIRED-ANSWERS.md"
+      ],
+      "limitations": [
+        "人工评分较 JudgeV3 宽松",
+        "严格 gold 全要点仍多题失败"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-BUDGET-PROMPT-VARIANTS",
+      "name": "pi query 预算与 prompt 纪律变体",
+      "category": "benchmark",
+      "question": "压 query 预算或加严 prompt，能否降本同时保质量？",
+      "status": "completed_negative",
+      "runtime": "pi-agent-core；4 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "pi-current 6/8；pi-budget3 3/5；pi-strict 3/5",
+      "prompt_config": "coverage/strict",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison.json",
+      "generated_at": "2026-12-05T11:18:15Z",
+      "key_metrics": [
+        "budget3 token −79%，但 judge 0/2、crosstalk 0→2",
+        "strict fact 76.04%→59.38%，冲突题 8/8→4/8"
+      ],
+      "result": "预算控成本、prompt 控冗余，但替代不了检索覆盖与 A3 规则。",
+      "decision": "最佳方向 = query≤3 + 直接证据断言 + A3 双面。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-query-budget-prompt-variants-2026-12-05.md"
+      ],
+      "limitations": [
+        "3 题微基准",
+        "judge 分母排除 arbitration"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-有限抽样重跑-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-COMBO",
+      "name": "pi combo 策略",
+      "category": "benchmark",
+      "question": "query≤3 + 严格证据 + A3 双面 + 覆盖后停止，能否同时改善判定率与仲裁？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；5 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "single-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/pi-combo-run-manifest.json",
+      "generated_at": "2026-12-05T11:34:53Z",
+      "key_metrics": [
+        "fact 63.54%",
+        "judge/content 3/4",
+        "arbitration 2/6",
+        "crosstalk 0",
+        "tokens 75,269"
+      ],
+      "result": "combo 最均衡，但 Mode B 冲突题因 3 次 query 全打 github 而失败。",
+      "decision": "瓶颈从 prompt 纪律转向多域检索覆盖。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-combo-strategy-2026-12-05.md"
+      ],
+      "limitations": [
+        "n=3",
+        "token 仍约 baseline 6.7×"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-MULTIDOMAIN",
+      "name": "pi 多域检索",
+      "category": "benchmark",
+      "question": "多域 fan-out 能否修复 A3 冲突题？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；6 臂 × 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v3.json",
+      "generated_at": "2026-12-05T12:23:52Z",
+      "key_metrics": [
+        "fact 63.54%→73.96%",
+        "Mode B 冲突题 JudgeV3 2/8→8/8 facts，correct=1",
+        "人工 48/60→53/60",
+        "crosstalk 0"
+      ],
+      "result": "A3 冲突题的生成侧缺口实际是检索覆盖缺口。",
+      "decision": "多域检索是当前最明确有效修复，但不可推广到所有复杂题。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-multidomain-retrieval-2026-12-05.md"
+      ],
+      "limitations": [
+        "0379 仍未解决",
+        "多域只增广度不增深度",
+        "JudgeV3 同模型自评"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi多域检索收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-SCOPE-FILTER",
+      "name": "pi Mode A hit-side scope 过滤",
+      "category": "benchmark",
+      "question": "在 backend response 返回后、compact/raw 前按 allowed domains 过滤 hit，能否消除 Mode A evidence 外域污染？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core；v3/v4/scope-v2 各 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain + hit-side scope filter",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v5.json",
+      "generated_at": "2026-12-05T13:06:13Z",
+      "key_metrics": [
+        "scope-v2 fact 73.96%→78.13%",
+        "judge/content 3/4→4/4",
+        "evidence crosstalk 3→0",
+        "tokens −20.8%",
+        "unretrieved refs 0"
+      ],
+      "result": "v2 为当前最佳候选，但不是无条件最优。",
+      "decision": "v2 作为候选合入；保留 0379 仲裁与 Mode A artifact 回归项。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-scope-filter-2026-12-05.md"
+      ],
+      "limitations": [
+        "4/4 是已裁决子集",
+        "Mode A 0379 曾丢 artifact 命名，后续深证据包修复",
+        "空 domain 会中断整轮，已用 runtime 派生解决"
+      ],
+      "related_handoffs": [
+        "HANDOFF-QAQ-pi-scope-filter收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PI-DEEP-EVIDENCE",
+      "name": "pi 0379 深度证据包",
+      "category": "benchmark",
+      "question": "补 artifact/audit section + 命令信号窗口，能否修复 0379 的 DB 命令与 artifact 命名缺口？",
+      "status": "completed_no_effect",
+      "runtime": "pi-agent-core；v3-deep/v4-general/v5-k50 各 6 行",
+      "corpus": "0379/0031/0429 × Mode A/B",
+      "question_set": "0379/0031/0429 × Mode A/B",
+      "model": "step-5-preview",
+      "retrieval_config": "k=50；≤10 条/18k 字符；通用 section/command 信号",
+      "prompt_config": "combo",
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/pi-query-bench-variants/variant-comparison-v7.json",
+      "generated_at": "2026-12-05T13:45:51Z",
+      "key_metrics": [
+        "v3 fact 75.00%，judge 3/3，arbitration 3/6",
+        "v5 fact 77.08%，judge 3/4，arbitration 2/6",
+        "v3 Mode B 0379 tokens +136%"
+      ],
+      "result": "修复证据层缺口，但未把 0379 转成确定判定；单次微基准不足以选臂。",
+      "decision": "v3 保留 eval-only 诊断臂；v5 保留泛化深度功能候选；不再继续扩大检索深度。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/pi-deep-evidence-2026-12-05.md"
+      ],
+      "limitations": [
+        "3 题微基准 run-to-run 方差大",
+        "深度信号早期贴合基准答案键"
+      ],
+      "related_handoffs": [
+        "阶段总结-pi-Harness迁移与Benchmark收口-2026-12-05.md"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "OMKC-PLUGIN-QUERY",
+      "name": "omkc Plugin Query 真实 Harness 实验",
+      "category": "benchmark",
+      "question": "真实 omkc 能否直连 QAQ 后端并基于证据回答；主要瓶颈是工具调用还是返回 shaping？",
+      "status": "completed_positive",
+      "runtime": "真实 omkc + stdio MCP qaq-query",
+      "corpus": "简单题 0031 + 复杂题 0379",
+      "question_set": "简单题 0031 + 复杂题 0379",
+      "model": "step-5-preview",
+      "retrieval_config": "默认前 6 hit + 查询词 1200 字窗口；raw=true 全量",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "<QAQ_RESULTS>/bench-results/omkc-plugin-query/experiment-summary.json",
+      "generated_at": "2026-12-05",
+      "key_metrics": [
+        "k=1 实返 38 hit / 212,911 bytes",
+        "头部 800 字截断导致证据不足",
+        "修复后紧凑响应 10,621 bytes",
+        "简单题 4/4 facts，JudgeV3 correct=1",
+        "复杂题 omkc 覆盖显著优于 CLI 3/16 facts"
+      ],
+      "result": "真实 Harness + Plugin 路线可行；主要矛盾是工具返回 shaping。",
+      "decision": "固定 compact/raw 策略后进入正式配对 benchmark。",
+      "artifacts": [
+        "qaq-agent/bench-results/analysis/omkc-plugin-query实验-2026-12-05.md"
+      ],
+      "limitations": [
+        "复杂题单题定性观察",
+        "未做同证据集同 Judge 配对复评"
+      ],
+      "related_handoffs": [
+        "ho_26f9528f00eb"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R2-GATE",
+      "name": "最终回归 r2 · Gate",
+      "category": "benchmark",
+      "question": "全量前 pi 链路是否满足 0 error/length/空答案/judge missing？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core 1.8.0；judge 并发 2",
+      "corpus": "4 题 × Mode A/B = 8 行",
+      "question_set": "4 题 × Mode A/B = 8 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-gate-summary.json",
+      "generated_at": "2026-12-05T15:42:02Z",
+      "key_metrics": [
+        "8/8 无 runtime error/空答案/length",
+        "evidence missing=0",
+        "judge generation error=0",
+        "8/8 evidence_truncated=true"
+      ],
+      "result": "Gate 通过。",
+      "decision": "进入 205 全量。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/final-r2-gate-summary.json"
+      ],
+      "limitations": [
+        "同模型自评",
+        "Mode B 1 条 unsupported extra",
+        "证据截断不得视为缺失"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R2-TURNS5",
+      "name": "最终回归 r2 · turns=5 基线臂",
+      "category": "benchmark",
+      "question": "turns=5 是否能完成生成闭环？",
+      "status": "superseded",
+      "runtime": "pi-agent-core 1.8.0",
+      "corpus": "205 题 Mode A/B = 410 行",
+      "question_set": "205 题 Mode A/B = 410 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 5",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns5-health.json",
+      "generated_at": "2026-12-05T17:10:45Z",
+      "key_metrics": [
+        "45 行空答案：Mode A 20 / Mode B 25",
+        "全部 tool_calls=3、turns=5、5 个 assistant turn 均 toolUse"
+      ],
+      "result": "turns=5 不足；3 题 × A/B turns=8 诊断 6/6 正常。",
+      "decision": "正式全量改 turns=8；t5 基线保留。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns5-health.json"
+      ],
+      "limitations": [
+        "预算耗尽型空答案，不是检索失败"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": [
+        "FINAL-R2-REGRESSION"
+      ]
+    },
+    {
+      "experiment_id": "FINAL-R2-NONFINAL",
+      "name": "最终回归 r2 · 首次报告",
+      "category": "benchmark",
+      "question": "turns=8 全量回归首次评分。",
+      "status": "superseded",
+      "runtime": "pi-agent-core 1.8.0",
+      "corpus": "205 题 Mode A/B = 410 行",
+      "question_set": "205 题 Mode A/B = 410 行",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain；query 3 / turns 8",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2.json",
+      "generated_at": "2026-12-06T00:06:23Z",
+      "key_metrics": [
+        "409/410 有效",
+        "唯一上游 400：erb_info_not_found_0490 Mode B",
+        "judge 合计 195/288=67.71%，仲裁 121"
+      ],
+      "result": "同配置重跑仍复现上游 400。",
+      "decision": "第二次补跑成功后产出 FINAL 版。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2.md"
+      ],
+      "limitations": [
+        "外部 provider 异常"
+      ],
+      "related_handoffs": [
+        "ho_eec3798962f2"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": [
+        "FINAL-R2-REGRESSION"
+      ]
+    },
+    {
+      "experiment_id": "FINAL-R2-REGRESSION",
+      "name": "最终回归 r2 · 205 题 FINAL",
+      "category": "benchmark",
+      "question": "当前交付组合在 205 题全集上的端到端质量、安全护栏与成本是多少？",
+      "status": "completed_positive",
+      "runtime": "pi-agent-core 1.8.0；runner 顺序；judge 并发 2",
+      "corpus": "canonical 205 题；runtime 派生 36 个 null domain",
+      "question_set": "canonical 205 题；runtime 派生 36 个 null domain",
+      "model": "step-5-preview",
+      "retrieval_config": "combo + multi-domain + hit-side scope filter + 深证据；query 3 / turns 8",
+      "prompt_config": "combo",
+      "config_hash": "79acdb94744188d3110e7dc2d65176757923fa6d83f81f98c8ba7b89e640afd5",
+      "manifest": "<QAQ_RESULTS>/bench-results/final-r2/final-r2-full-turns8-final-manifest.json",
+      "generated_at": "2026-12-06T02:12:39Z",
+      "key_metrics": [
+        "410/410 有效，0 error/空答案/length/crosstalk",
+        "Mode A 97/150=64.67%，Mode B 98/138=71.01%，合计 195/288=67.71%",
+        "仲裁 122",
+        "事实覆盖 A 65.05%，B 71.03%",
+        "total tokens 32,750,981",
+        "latency mean 25,536ms，p95 A 54,100ms / B 83,084ms"
+      ],
+      "result": "最终问答回归全绿；唯一上游 400 已同配置补跑修复，原始臂保留。",
+      "decision": "REG-01 关闭；不宣称 pi 动作准确率。",
+      "artifacts": [
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2-FINAL.md",
+        "<QAQ_RESULTS>/bench-results/final-r2/FINAL-REGRESSION-R2-FINAL.json"
+      ],
+      "limitations": [
+        "judge 同模型自评",
+        "pi 动作不可测",
+        "gov/B1 为 qaq ask，B2 为 pi 离线，混合 runtime",
+        "315 行证据截断",
+        "仅 combo Profile"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "full_effort",
+      "supersedes": [
+        "FINAL-R2-NONFINAL",
+        "FINAL-R2-TURNS5"
+      ],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "OPS-RECALL-35",
+      "name": "产运 35 题召回基线",
+      "category": "benchmark",
+      "question": "五路召回 + credit 重放能否在产运合成题集上保持 GT 覆盖与隔离？",
+      "status": "completed_positive",
+      "runtime": "recall-only；无 LLM/judge",
+      "corpus": "qaq-ops-bench 35 题；17 有 GT",
+      "question_set": "qaq-ops-bench 35 题；17 有 GT",
+      "model": null,
+      "retrieval_config": "五路 + RRF；k=20；top_k=6",
+      "prompt_config": null,
+      "config_hash": "2a7b772c7781267dccf7ee721acb580c17e84bab4f9ee91c374831926ac7e548",
+      "manifest": "qaq-ops-bench/results/raw-recall-2026-12-05T14-38-10-059Z/run-manifest.json",
+      "generated_at": "2026-12-05T14:38:27Z",
+      "key_metrics": [
+        "GT recall@pool 100%",
+        "@qualified 100%",
+        "@RRF-top-k 76.5%",
+        "@credit-top-k 100%",
+        "conflict dual 100%",
+        "out-of-domain 0%，stale admission 0%"
+      ],
+      "result": "credit 重放恢复 RRF top-k 遗漏。",
+      "decision": "作为多 Profile Benchmark 召回基座。",
+      "artifacts": [
+        "qaq-ops-bench/results/raw-recall-2026-12-05T14-38-10-059Z/ANALYSIS.md"
+      ],
+      "limitations": [
+        "合成机制验证集",
+        "recall-only，无 LLM/judge/OCR/ASR"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "PROFILE-REPLAY",
+      "name": "Profile 离线回放",
+      "category": "benchmark",
+      "question": "切换 engineering_v1/product_ops_v1 是否伤害召回？",
+      "status": "completed_positive",
+      "runtime": "同一 raw pool 离线回放；benchmark 参考实现",
+      "corpus": "产运 35 题；人工 Timeline 16 条",
+      "question_set": "产运 35 题；人工 Timeline 16 条",
+      "model": null,
+      "retrieval_config": "Profile 切换；无 LLM",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/profile-replay-2026-12-05/profile-comparison.json",
+      "generated_at": "2026-12-05T14:42:52Z",
+      "key_metrics": [
+        "两 Profile GT top-k 100%",
+        "GT displaced 0",
+        "out-of-domain 0%，stale admission 0%",
+        "conflict dual 100%",
+        "Timeline coverage N/A vs 24.8%"
+      ],
+      "result": "Profile 切换不伤害召回，但改变排序语义。",
+      "decision": "作为 Profile 创新点的工程证据。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-replay-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "参考实现≠运行时",
+        "人工 Timeline 最小样例"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "TIMELINE-EXTRACTION",
+      "name": "Timeline 自动抽取 + Profile 消融",
+      "category": "benchmark",
+      "question": "结构化规则/会议状态关键词能否自动构建 Timeline；status mapping 是否有增量？",
+      "status": "completed_positive",
+      "runtime": "规则抽取器；无 LLM",
+      "corpus": "4 规则 + 3 方案 + 4 会议 + 1 通用规则",
+      "question_set": "4 规则 + 3 方案 + 4 会议 + 1 通用规则",
+      "model": null,
+      "retrieval_config": "product_ops/no_timeline/no_status_mapping",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/timeline-extraction-eval.json",
+      "generated_at": "2026-12-05T14:47:58Z",
+      "key_metrics": [
+        "人工 16 / 自动候选 38 / 命中 16",
+        "curated event recall 100%",
+        "matched status accuracy 100%",
+        "auto curated match ratio 42.1%",
+        "自动 Timeline coverage 41.0%",
+        "status mapping 消融无差异"
+      ],
+      "result": "Timeline 抽取可行；主要价值是排序与新鲜度语义，不是提高原始召回。",
+      "decision": "保留自动 Timeline；status mapping 标 no_effect。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-auto-timeline-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "42.1% 不是精确率",
+        "supersede/conflict 仍依赖人工策展"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RELATION-EXTRACTION",
+      "name": "Relation 自动抽取评估",
+      "category": "benchmark",
+      "question": "规则抽取器能否覆盖人工关系真值？",
+      "status": "completed_positive",
+      "runtime": "规则抽取器；无 LLM",
+      "corpus": "人工关系 9 条",
+      "question_set": "人工关系 9 条",
+      "model": null,
+      "retrieval_config": null,
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/relation-extraction-eval.json",
+      "generated_at": "2026-12-05T14:52:04Z",
+      "key_metrics": [
+        "GT 9 / auto 10 / matched 9",
+        "recall 100%",
+        "额外 1 条为合理 confirms 扩展"
+      ],
+      "result": "小样本关系抽取可行。",
+      "decision": "保留自动关系；持续回归 + 人工复核。",
+      "artifacts": [
+        "qaq-ops-bench/config/relations.auto.jsonl"
+      ],
+      "limitations": [
+        "supersede 无正例，无法评估",
+        "关系误报仍可能改变 top-k"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "RELATION-AWARE-REPLAY",
+      "name": "关系感知 Profile 回放",
+      "category": "benchmark",
+      "question": "自动 Timeline + 自动关系回放是否保持 GT 与冲突双面？",
+      "status": "completed_positive",
+      "runtime": "离线回放；benchmark 参考实现",
+      "corpus": "产运 35 题",
+      "question_set": "产运 35 题",
+      "model": null,
+      "retrieval_config": "自动 Timeline + 自动关系",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/profile-relation-aware-2026-12-05/profile-comparison.json",
+      "generated_at": "2026-12-05T14:52:04Z",
+      "key_metrics": [
+        "GT top-k 100%",
+        "GT displaced 0",
+        "conflict dual 100%",
+        "out-of-domain 0%，stale admission 0%",
+        "Timeline coverage 40.5%",
+        "3 题 top-k 集合变化"
+      ],
+      "result": "关系感知回放未伤害召回，语义符合预期。",
+      "decision": "纳入多 Profile Benchmark 标准报告。",
+      "artifacts": [
+        "qaq-ops-bench/results/profile-relation-aware-2026-12-05/ANALYSIS.md"
+      ],
+      "limitations": [
+        "关系误报仍可能改变 top-k",
+        "Timeline coverage 与 41.0% 是不同 run"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "MULTI-PROFILE-BENCHMARK",
+      "name": "多 Profile Benchmark 基座收口",
+      "category": "benchmark",
+      "question": "能否提供可复现、可扩展的 Profile 注册/校验/suite/报告/导入基座？",
+      "status": "completed_positive",
+      "runtime": "离线 reference implementation",
+      "corpus": "suite ops-recall-35；engineering_v1 + product_ops_v1 + 消融",
+      "question_set": "suite ops-recall-35；engineering_v1 + product_ops_v1 + 消融",
+      "model": null,
+      "retrieval_config": "recall/credit/Timeline/relation 全链路",
+      "prompt_config": null,
+      "config_hash": null,
+      "manifest": "qaq-ops-bench/results/ops-recall-35-2026-12-05T15-15-49Z/suite-manifest.json",
+      "generated_at": "2026-12-05T15:15:49Z",
+      "key_metrics": [
+        "Profile 注册/校验/推荐",
+        "suite 一键运行",
+        "HTML/CSV 报告",
+        "GT top-k 100%，displaced 0",
+        "Timeline coverage 40.48%（最新 suite）"
+      ],
+      "result": "BENCH-01 数据分析侧建设范围完成。",
+      "decision": "最终交付定位为 Profile 驱动 Harness + 可复用多 Profile Benchmark。",
+      "artifacts": [
+        "qaq-ops-bench/EVALUATION-SUMMARY.md",
+        "qaq-ops-bench/MULTI-PROFILE-GUIDE.md",
+        "delivery/06-BENCH-01收口确认-2026-12-06.md"
+      ],
+      "limitations": [
+        "合成机制验证集",
+        "benchmark 参考实现≠qaq-arch 运行时",
+        "不含 OCR/ASR",
+        "跨 Profile credit 不直接横比"
+      ],
+      "related_handoffs": [
+        "ho_db889dc5b793"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    },
+    {
+      "experiment_id": "FINAL-R1-REGRESSION",
+      "name": "最终回归 r1",
+      "category": "benchmark",
+      "question": "旧自定义 harness 能否完成最终全量回归？",
+      "status": "invalid",
+      "runtime": "旧自定义 harness；非 pi",
+      "corpus": "205 题（未完成）",
+      "question_set": "205 题（未完成）",
+      "model": "step-5-preview",
+      "retrieval_config": "legacy enhanced pipeline",
+      "prompt_config": "gen-v2",
+      "config_hash": null,
+      "manifest": null,
+      "generated_at": "2026-12-04",
+      "key_metrics": [
+        "Mode A 1 题 64000-token length 空答案 + 3 次连接拒绝",
+        "Mode B 未运行"
+      ],
+      "result": "r1 invalid；套件修复后通过 critic 三轮复审。",
+      "decision": "切换到 pi benchmark，r1 仅作历史事故记录。",
+      "artifacts": [
+        "HANDOFF-QAQ-压缩恢复-2026-12-04.md"
+      ],
+      "limitations": [
+        "旧 harness 传输与截断问题",
+        "不得作为正式结论"
+      ],
+      "related_handoffs": [
+        "ho_347f7eeaf1f3"
+      ],
+      "evidence_strength": "not_applicable",
+      "supersedes": [],
+      "superseded_by": []
+    }
+  ],
+  "consistency_notes": [
+    "不混用 Mode A/B、runtime、Profile、judge 分母。",
+    "低 effort 历史批次不作为方案最终判决；final-r2 与 pi 动作引导 A/B 为 full effort。",
+    "gov/B1 为 qaq ask 治理管道，B2 为 pi 离线复算，属混合 runtime 补充回归。",
+    "pi runner 当前不输出真实 action，不宣称 pi 动作准确率。",
+    "多 Profile Benchmark 为 recall-only 离线参考实现，不等于 qaq-arch 运行时。",
+    "当前缺乏产运侧真实语料资源，本次大部分调优仍使用开发侧文档语料；多 Profile 用于在获得产运语料后快速切换不同领域配置进行测试。",
+    "35 题产运集、gov-bench、205 题与反馈场景均为本地合成/治理题集，不外推真实企业效果。",
+    "config-step-128k-sse.toml 存在同名不同哈希版本，引用必须带哈希。",
+    "runner 现网哈希已漂移；复现 final-r2 应使用 manifest 中的 3cf5f3f4… 版本或 pre-action 备份。"
+  ]
+}

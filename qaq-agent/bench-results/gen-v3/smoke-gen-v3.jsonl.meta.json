@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeA",
+  "concurrency": 1,
+  "config": "config-gen-v3.toml",
+  "expect": "",
+  "finished_at": "2026-12-03T03:17:40+08:00",
+  "mode": "full",
+  "n": 1,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/gen-v3/smoke-gen-v3.jsonl",
+  "run_id": "gen-v3-smoke",
+  "sample": 1,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-questions/bench-questions-v0.jsonl",
+  "split": "",
+  "started_at": "2026-12-03T03:16:52+08:00",
+  "temperature": 0
+}

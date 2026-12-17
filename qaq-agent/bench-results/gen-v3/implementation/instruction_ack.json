@@ -1,0 +1,37 @@
+{
+  "task": "gen-v3 单轴 Evidence Ledger 实验入口实现",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-02T16:54:13Z",
+  "status": "completed",
+  "contract_read_first": true,
+  "contracts_read": [
+    "BUILD-CONTRACT-GEN-V3.md",
+    "prompts/prompt-suite-v1.md",
+    "internal/prompt/prompt.go",
+    "internal/config/config.go",
+    "internal/pipeline/pipeline.go",
+    "internal/bench/runner.go"
+  ],
+  "git_mutation_performed": false,
+  "full_llm_run_performed": false,
+  "acknowledgments": [
+    "gen-v3 只替换 gen-v2 L1 的最后一段输出契约，前 4 条硬约束、L2-L6 与 tpl-v1 保持不变。",
+    "AssembleGen 保留为 gen-v2 兼容入口；AssembleGenWithVersion 显式选择版本。",
+    "[prompt] gen_version 缺省 gen-v2，仅允许 gen-v2|gen-v3，非法值 fail-closed。",
+    "旧 gen-v3 beta 四约束已判负，gen-v3 候选不得恢复或回滚到该四约束方案。",
+    "pipeline 与 bench 的 turn_start 记录实际 prompt_version，TurnResult 与 bench.Result 记录行级 provenance。",
+    "默认 config.toml 与 config-bench.toml 均保持 gen-v2，不启用 gen-v3。",
+    "未运行 205/gov-bench/反馈场景全量 LLM 对照，也未生成或覆盖已发布 benchmark 结果。"
+  ],
+  "frozen_untouched": [
+    "retrieval/recall/credit/cap/路由/治理信号/冲突 preserve/A3 逻辑",
+    "tpl-v1 模板",
+    "bench-results/full-*.jsonl",
+    "gov-bench-v2 已发布 results"
+  ],
+  "notes": [
+    "仓库内未找到 TASKS.md 或 BRIEFING.md；以用户指定合同与源码为验收依据。",
+    "工作目录不是 git 仓库；未执行任何 git mutation。",
+    "本目录文件仅记录实现与验证，不代表 gen-v3 live 对照实验已经执行或通过阈值。"
+  ]
+}

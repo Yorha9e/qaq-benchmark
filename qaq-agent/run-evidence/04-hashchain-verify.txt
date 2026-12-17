@@ -1,0 +1,4 @@
+CHAIN_VALID events=12
+  校验方式：internal/events.Verify(SHA256(payload‖0x1f‖prev_hash)) 全链重算
+  事件：7 次 seed ingest + 1 次 supersede ingest + 1 次 feedback + 3 次 GAP 反馈
+  结论：事件流 append-only + 哈希链全程有效（篡改任一环即断链，单测覆盖）

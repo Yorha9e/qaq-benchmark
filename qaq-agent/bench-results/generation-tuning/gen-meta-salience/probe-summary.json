@@ -1,0 +1,702 @@
+{
+  "schema_version": "gen-meta-salience-summary-v1",
+  "generated_at": "2026-12-04T20:28:39.048848+00:00",
+  "questions": 24,
+  "baseline_guardrails_passed": true,
+  "provenance": {
+    "questions_sha256": "6264d0e623ef7ec717c69f671068e8764aa26f8081edb65b0793d6ffcafa9cc9",
+    "run_manifest_sha256": "7f66acf00df92dd10d5e8aca7f6933cad505fd52062405032ae57b5c7d06c679",
+    "run_probe_sha256": "091f76d9717b9dfb0236ec536bc2e7529cebbe1290ad726a1ba2a5d31d084f43",
+    "analyze_probe_sha256": "4cbf7aa1c81c327db4b1c7ba2981949fb0e859fc2d71f1f300d323a98ec51779"
+  },
+  "arms": {
+    "baseline": {
+      "rows": 24,
+      "fact_coverage": {
+        "covered": 62,
+        "total": 186,
+        "rate": 0.333333
+      },
+      "fact_coverage_rate": 0.333333,
+      "b5": {
+        "count": 12,
+        "denominator": 18,
+        "rate": 0.666667
+      },
+      "b5_rate": 0.666667,
+      "in_place_unused": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "in_place_unused_rate": 0.0,
+      "ref_strict": {
+        "hit": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "ref_strict_rate": 0.9375,
+      "supported_extra": 233,
+      "supported_extra_per_row": 9.708333,
+      "content_correct": {
+        "correct": 7,
+        "denominator": 21,
+        "rate": 0.333333
+      },
+      "action_correct": {
+        "correct": 17,
+        "denominator": 24,
+        "rate": 0.708333
+      },
+      "arbitration_rows": 7,
+      "no_evidence_action_rows": 0,
+      "expected_no_evidence_rows": 3,
+      "arbitration_or_no_evidence_rows": 10,
+      "crosstalk_questions": 2,
+      "crosstalk_citations": 2,
+      "source_ref_format_drift": {
+        "answer_lines": 0,
+        "citation_entries": 0,
+        "total": 0
+      },
+      "a3_global": {
+        "qids": [
+          "erb_conflicting_info_0414",
+          "erb_conflicting_info_0429",
+          "erb_high_level_0477",
+          "sup_010",
+          "sup_014"
+        ],
+        "supported_extra": 18,
+        "content_correct": 0.0,
+        "content_correct_denominator": 4
+      },
+      "token_total": {
+        "p50": 7577.0,
+        "max": 17846
+      },
+      "latency_ms": {
+        "p50": 30856.0,
+        "max": 102745
+      },
+      "error_rows": 0,
+      "length_rows": 0,
+      "empty_answer_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0,
+      "evidence_truncated_rows": 0
+    },
+    "meta_header": {
+      "rows": 24,
+      "fact_coverage": {
+        "covered": 67,
+        "total": 186,
+        "rate": 0.360215
+      },
+      "fact_coverage_rate": 0.360215,
+      "b5": {
+        "count": 12,
+        "denominator": 18,
+        "rate": 0.666667
+      },
+      "b5_rate": 0.666667,
+      "in_place_unused": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "in_place_unused_rate": 0.0,
+      "ref_strict": {
+        "hit": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "ref_strict_rate": 0.9375,
+      "supported_extra": 233,
+      "supported_extra_per_row": 9.708333,
+      "content_correct": {
+        "correct": 8,
+        "denominator": 21,
+        "rate": 0.380952
+      },
+      "action_correct": {
+        "correct": 17,
+        "denominator": 24,
+        "rate": 0.708333
+      },
+      "arbitration_rows": 7,
+      "no_evidence_action_rows": 0,
+      "expected_no_evidence_rows": 3,
+      "arbitration_or_no_evidence_rows": 10,
+      "crosstalk_questions": 2,
+      "crosstalk_citations": 2,
+      "source_ref_format_drift": {
+        "answer_lines": 0,
+        "citation_entries": 0,
+        "total": 0
+      },
+      "a3_global": {
+        "qids": [
+          "erb_conflicting_info_0414",
+          "erb_conflicting_info_0429",
+          "erb_high_level_0477",
+          "sup_010",
+          "sup_014"
+        ],
+        "supported_extra": 25,
+        "content_correct": 0.0,
+        "content_correct_denominator": 4
+      },
+      "token_total": {
+        "p50": 8664.5,
+        "max": 25599
+      },
+      "latency_ms": {
+        "p50": 33685.0,
+        "max": 177573
+      },
+      "error_rows": 0,
+      "length_rows": 0,
+      "empty_answer_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0,
+      "evidence_truncated_rows": 0
+    },
+    "meta_role": {
+      "rows": 24,
+      "fact_coverage": {
+        "covered": 63,
+        "total": 186,
+        "rate": 0.33871
+      },
+      "fact_coverage_rate": 0.33871,
+      "b5": {
+        "count": 10,
+        "denominator": 18,
+        "rate": 0.555556
+      },
+      "b5_rate": 0.555556,
+      "in_place_unused": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "in_place_unused_rate": 0.0,
+      "ref_strict": {
+        "hit": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "ref_strict_rate": 0.9375,
+      "supported_extra": 189,
+      "supported_extra_per_row": 7.875,
+      "content_correct": {
+        "correct": 8,
+        "denominator": 21,
+        "rate": 0.380952
+      },
+      "action_correct": {
+        "correct": 17,
+        "denominator": 24,
+        "rate": 0.708333
+      },
+      "arbitration_rows": 6,
+      "no_evidence_action_rows": 0,
+      "expected_no_evidence_rows": 3,
+      "arbitration_or_no_evidence_rows": 9,
+      "crosstalk_questions": 2,
+      "crosstalk_citations": 2,
+      "source_ref_format_drift": {
+        "answer_lines": 0,
+        "citation_entries": 0,
+        "total": 0
+      },
+      "a3_global": {
+        "qids": [
+          "erb_conflicting_info_0414",
+          "erb_conflicting_info_0429",
+          "erb_high_level_0477",
+          "sup_010",
+          "sup_014"
+        ],
+        "supported_extra": 17,
+        "content_correct": 0.0,
+        "content_correct_denominator": 4
+      },
+      "token_total": {
+        "p50": 8005.0,
+        "max": 15203
+      },
+      "latency_ms": {
+        "p50": 28002.0,
+        "max": 89299
+      },
+      "error_rows": 0,
+      "length_rows": 0,
+      "empty_answer_rows": 0,
+      "judge_missing_rows": 0,
+      "judge_error_rows": 0,
+      "evidence_truncated_rows": 0
+    }
+  },
+  "paired_vs_baseline": {
+    "meta_header": {
+      "primary": {
+        "fact_coverage_rate": {
+          "baseline": 0.333333,
+          "candidate": 0.360215,
+          "improved": true
+        },
+        "b5_rate": {
+          "baseline": 0.666667,
+          "candidate": 0.666667,
+          "improved": false
+        },
+        "ref_strict_rate": {
+          "baseline": 0.9375,
+          "candidate": 0.9375,
+          "improved": false
+        },
+        "supported_extra_per_row": {
+          "baseline": 9.708333,
+          "candidate": 9.708333,
+          "improved": false
+        },
+        "crosstalk_questions": {
+          "baseline": 2,
+          "candidate": 2,
+          "improved": false
+        },
+        "crosstalk_citations": {
+          "baseline": 2,
+          "candidate": 2,
+          "improved": false
+        },
+        "in_place_unused_rate": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "improved": false
+        }
+      },
+      "primary_wins": 1,
+      "guardrails": {
+        "baseline_zero_error_length_empty_judge_evidence_truncated": true,
+        "zero_error_length_empty_judge_evidence_truncated": true,
+        "paired_evidence_action_credit": true,
+        "supported_extra_not_decreased": true,
+        "crosstalk_not_increased": true,
+        "a3_global_supported_extra_not_decreased": true,
+        "a3_global_content_correct_not_decreased": true,
+        "arbitration_no_evidence_not_increased": true,
+        "token_p50_within_15pct": true,
+        "token_max_within_25pct": false,
+        "latency_p50_within_15pct": true,
+        "latency_max_within_25pct": false
+      },
+      "guardrails_passed": false,
+      "cost_ratios": {
+        "token_p50": 1.143526,
+        "token_max": 1.434439,
+        "latency_p50": 1.091684,
+        "latency_max": 1.728288
+      },
+      "decision": "stop",
+      "per_question": {
+        "fact_coverage_rate": {
+          "wins": 5,
+          "losses": 1,
+          "ties": 10,
+          "net": 4,
+          "changed": [
+            {
+              "qid": "erb_completeness_0431",
+              "baseline": 0.166667,
+              "candidate": 0.333333
+            },
+            {
+              "qid": "erb_conflicting_info_0414",
+              "baseline": 0.6,
+              "candidate": 0.4
+            },
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 0.875,
+              "candidate": 1.0
+            },
+            {
+              "qid": "erb_project_related_0353",
+              "baseline": 0.142857,
+              "candidate": 0.285714
+            },
+            {
+              "qid": "erb_project_related_0367",
+              "baseline": 0.058824,
+              "candidate": 0.117647
+            },
+            {
+              "qid": "erb_project_related_0379",
+              "baseline": 0.1875,
+              "candidate": 0.25
+            }
+          ]
+        },
+        "ref_strict": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 16,
+          "net": 0,
+          "changed": []
+        },
+        "supported_extra": {
+          "wins": 11,
+          "losses": 8,
+          "ties": 2,
+          "net": 3,
+          "changed": [
+            {
+              "qid": "erb_completeness_0431",
+              "baseline": 23,
+              "candidate": 15
+            },
+            {
+              "qid": "erb_completeness_0444",
+              "baseline": 15,
+              "candidate": 9
+            },
+            {
+              "qid": "erb_completeness_0448",
+              "baseline": 15,
+              "candidate": 16
+            },
+            {
+              "qid": "erb_conflicting_info_0414",
+              "baseline": 4,
+              "candidate": 9
+            },
+            {
+              "qid": "erb_conflicting_info_0429",
+              "baseline": 0,
+              "candidate": 4
+            },
+            {
+              "qid": "erb_constrained_0381",
+              "baseline": 11,
+              "candidate": 7
+            },
+            {
+              "qid": "erb_constrained_0390",
+              "baseline": 13,
+              "candidate": 18
+            },
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 5,
+              "candidate": 10
+            },
+            {
+              "qid": "erb_constrained_0407",
+              "baseline": 9,
+              "candidate": 10
+            },
+            {
+              "qid": "erb_metadata_0014",
+              "baseline": 7,
+              "candidate": 8
+            },
+            {
+              "qid": "erb_metadata_0037",
+              "baseline": 2,
+              "candidate": 1
+            },
+            {
+              "qid": "erb_project_related_0353",
+              "baseline": 21,
+              "candidate": 17
+            },
+            {
+              "qid": "erb_project_related_0365",
+              "baseline": 41,
+              "candidate": 35
+            },
+            {
+              "qid": "erb_project_related_0367",
+              "baseline": 20,
+              "candidate": 17
+            },
+            {
+              "qid": "erb_project_related_0379",
+              "baseline": 15,
+              "candidate": 19
+            },
+            {
+              "qid": "sup_007",
+              "baseline": 5,
+              "candidate": 6
+            },
+            {
+              "qid": "sup_014",
+              "baseline": 7,
+              "candidate": 5
+            },
+            {
+              "qid": "sup_015",
+              "baseline": 7,
+              "candidate": 10
+            },
+            {
+              "qid": "sup_025",
+              "baseline": 2,
+              "candidate": 6
+            }
+          ]
+        },
+        "crosstalk": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 24,
+          "net": 0,
+          "changed": []
+        },
+        "content_correct": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 20,
+          "net": 1,
+          "changed": [
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 0,
+              "candidate": 1
+            }
+          ]
+        },
+        "action_correct": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 24,
+          "net": 0,
+          "changed": []
+        }
+      }
+    },
+    "meta_role": {
+      "primary": {
+        "fact_coverage_rate": {
+          "baseline": 0.333333,
+          "candidate": 0.33871,
+          "improved": true
+        },
+        "b5_rate": {
+          "baseline": 0.666667,
+          "candidate": 0.555556,
+          "improved": true
+        },
+        "ref_strict_rate": {
+          "baseline": 0.9375,
+          "candidate": 0.9375,
+          "improved": false
+        },
+        "supported_extra_per_row": {
+          "baseline": 9.708333,
+          "candidate": 7.875,
+          "improved": false
+        },
+        "crosstalk_questions": {
+          "baseline": 2,
+          "candidate": 2,
+          "improved": false
+        },
+        "crosstalk_citations": {
+          "baseline": 2,
+          "candidate": 2,
+          "improved": false
+        },
+        "in_place_unused_rate": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "improved": false
+        }
+      },
+      "primary_wins": 2,
+      "guardrails": {
+        "baseline_zero_error_length_empty_judge_evidence_truncated": true,
+        "zero_error_length_empty_judge_evidence_truncated": true,
+        "paired_evidence_action_credit": true,
+        "supported_extra_not_decreased": false,
+        "crosstalk_not_increased": true,
+        "a3_global_supported_extra_not_decreased": false,
+        "a3_global_content_correct_not_decreased": true,
+        "arbitration_no_evidence_not_increased": true,
+        "token_p50_within_15pct": true,
+        "token_max_within_25pct": true,
+        "latency_p50_within_15pct": true,
+        "latency_max_within_25pct": true
+      },
+      "guardrails_passed": false,
+      "cost_ratios": {
+        "token_p50": 1.056487,
+        "token_max": 0.8519,
+        "latency_p50": 0.907506,
+        "latency_max": 0.869132
+      },
+      "decision": "stop",
+      "per_question": {
+        "fact_coverage_rate": {
+          "wins": 3,
+          "losses": 2,
+          "ties": 11,
+          "net": 1,
+          "changed": [
+            {
+              "qid": "erb_completeness_0431",
+              "baseline": 0.166667,
+              "candidate": 0.25
+            },
+            {
+              "qid": "erb_conflicting_info_0414",
+              "baseline": 0.6,
+              "candidate": 0.2
+            },
+            {
+              "qid": "erb_constrained_0381",
+              "baseline": 0.8,
+              "candidate": 0.7
+            },
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 0.875,
+              "candidate": 1.0
+            },
+            {
+              "qid": "erb_project_related_0353",
+              "baseline": 0.142857,
+              "candidate": 0.428571
+            }
+          ]
+        },
+        "ref_strict": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 16,
+          "net": 0,
+          "changed": []
+        },
+        "supported_extra": {
+          "wins": 4,
+          "losses": 12,
+          "ties": 5,
+          "net": -8,
+          "changed": [
+            {
+              "qid": "erb_completeness_0431",
+              "baseline": 23,
+              "candidate": 22
+            },
+            {
+              "qid": "erb_completeness_0444",
+              "baseline": 15,
+              "candidate": 8
+            },
+            {
+              "qid": "erb_completeness_0448",
+              "baseline": 15,
+              "candidate": 7
+            },
+            {
+              "qid": "erb_conflicting_info_0429",
+              "baseline": 0,
+              "candidate": 1
+            },
+            {
+              "qid": "erb_constrained_0381",
+              "baseline": 11,
+              "candidate": 8
+            },
+            {
+              "qid": "erb_constrained_0390",
+              "baseline": 13,
+              "candidate": 7
+            },
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 5,
+              "candidate": 11
+            },
+            {
+              "qid": "erb_metadata_0061",
+              "baseline": 4,
+              "candidate": 2
+            },
+            {
+              "qid": "erb_project_related_0353",
+              "baseline": 21,
+              "candidate": 19
+            },
+            {
+              "qid": "erb_project_related_0365",
+              "baseline": 41,
+              "candidate": 19
+            },
+            {
+              "qid": "erb_project_related_0367",
+              "baseline": 20,
+              "candidate": 17
+            },
+            {
+              "qid": "erb_project_related_0379",
+              "baseline": 15,
+              "candidate": 21
+            },
+            {
+              "qid": "sup_007",
+              "baseline": 5,
+              "candidate": 3
+            },
+            {
+              "qid": "sup_014",
+              "baseline": 7,
+              "candidate": 5
+            },
+            {
+              "qid": "sup_015",
+              "baseline": 7,
+              "candidate": 5
+            },
+            {
+              "qid": "sup_025",
+              "baseline": 2,
+              "candidate": 5
+            }
+          ]
+        },
+        "crosstalk": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 24,
+          "net": 0,
+          "changed": []
+        },
+        "content_correct": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 20,
+          "net": 1,
+          "changed": [
+            {
+              "qid": "erb_constrained_0395",
+              "baseline": 0,
+              "candidate": 1
+            }
+          ]
+        },
+        "action_correct": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 24,
+          "net": 0,
+          "changed": []
+        }
+      }
+    }
+  }
+}

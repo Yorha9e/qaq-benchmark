@@ -1,0 +1,2045 @@
+{
+  "summary": {
+    "schema_version": "qaq-judge-consistency-v3",
+    "generated_at": "2026-12-03T09:40:20Z",
+    "results_path": "bench-results/final-quality/gen-v2/full-enhanced-modeA-r2.jsonl",
+    "results_sha256": "665be8c623ba7d3016e34aec1198b623907b06c497eecbe0223ffcf6daed7a5b",
+    "questions_path": "bench-questions/bench-questions-v0.jsonl",
+    "questions_sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+    "config_path": "config-mimo-v2.6-flash.toml",
+    "config_sha256": "6c0b0e6f6c7b811118172db835e3be7e6cc9d99ee589ec647f650ecb8e1d8e08",
+    "generation_model": "mimo-v2.6-flash",
+    "generation_temperature": 0,
+    "generation_prompt_version": "gen-v2",
+    "generation_prompt_versions": {
+      "gen-v2": 20
+    },
+    "judge_model": "mimo-v2.6-flash",
+    "judge_prompt_version": "judge-v2",
+    "judge_prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+    "judge_temperature": 0,
+    "original_judge_versions": {
+      "judge-v1": 20
+    },
+    "original_judge_models": {
+      "step-5-preview": 20
+    },
+    "original_judge_prompt_hashes": {
+      "": 20
+    },
+    "original_judge_errors": {},
+    "repeat_judge_errors": {},
+    "self_judge_risk": true,
+    "rows": 20,
+    "comparable_rows": 20,
+    "uncomparable_rows": 0,
+    "original_usable": 20,
+    "repeat_usable": 20,
+    "fully_consistent": 16,
+    "correct_agreement": 19,
+    "verdict_agreement": 18,
+    "fact_count_agreement": 20,
+    "fact_text_agreement": 0,
+    "fact_alignment_fallback_rows": 0,
+    "zero_fact_extras_discarded_rows": 0,
+    "verdict_correct_conflict_rows": 0,
+    "repeat_format_ok_rate": 1,
+    "consistency_rate": 0.8,
+    "correct_agreement_rate": 0.95,
+    "verdict_agreement_rate": 0.9,
+    "fact_count_match_rate": 1,
+    "fact_text_match_rate": 0
+  },
+  "rows": [
+    {
+      "qid": "erb_basic_0020",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The normalizer treats explicit max_tokens: null as unset and falls back to model defaults.",
+            "verdict": 1,
+            "reason": "待评答案明确说明显式传入 max_tokens: null 会被视为“未设置”，并回退到模型默认值。"
+          },
+          {
+            "fact": "Leaving max_tokens out entirely also results in using model defaults.",
+            "verdict": 1,
+            "reason": "待评答案指出该行为在默认回退语义上与省略字段一致，覆盖了省略时同样使用模型默认值。"
+          },
+          {
+            "fact": "The normalizer does not interpret max_tokens: null as 0.",
+            "verdict": 1,
+            "reason": "待评答案明确说明“而不是解释为 0”。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.97,
+        "summary": "待评答案覆盖全部三个评分要点，核心结论与标准答案一致，未显示矛盾或无法回答。",
+        "raw": "{\"facts\":[{\"fact\":\"The normalizer treats explicit max_tokens: null as unset and falls back to model defaults.\",\"verdict\":1,\"reason\":\"待评答案明确说明显式传入 max_tokens: null 会被视为“未设置”，并回退到模型默认值。\"},{\"fact\":\"Leaving max_tokens out entirely also results in using model defaults.\",\"verdict\":1,\"reason\":\"待评答案指出该行为在默认回退语义上与省略字段一致，覆盖了省略时同样使用模型默认值。\"},{\"fact\":\"The normalizer does not interpret max_tokens: null as 0.\",\"verdict\":1,\"reason\":\"待评答案明确说明“而不是解释为 0”。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.97,\"summary\":\"待评答案覆盖全部三个评分要点，核心结论与标准答案一致，未显示矛盾或无法回答。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The parameter normalizer treats an explicit max_tokens: null as unset and falls back to the model defaults.",
+            "verdict": 1,
+            "reason": "待评答案明确指出显式传入 max_tokens: null 时视为“未设置”，并回退到模型默认值。"
+          },
+          {
+            "fact": "Leaving max_tokens out entirely also results in using the model defaults.",
+            "verdict": 1,
+            "reason": "待评答案说明省略该字段与显式 null 在默认回退语义上一致，即使用模型默认值。"
+          },
+          {
+            "fact": "The normalizer does not interpret max_tokens: null as 0.",
+            "verdict": 1,
+            "reason": "待评答案明确说明不会将 null 解释为 0。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.92,
+        "summary": "待评答案完整覆盖三个评分要点：显式 null 视为 unset 并回退模型默认值、省略字段同样回退模型默认值、不将 null 解释为 0，并附带证据引用。",
+        "raw": "{\"facts\":[{\"fact\":\"The parameter normalizer treats an explicit max_tokens: null as unset and falls back to the model defaults.\",\"verdict\":1,\"reason\":\"待评答案明确指出显式传入 max_tokens: null 时视为“未设置”，并回退到模型默认值。\"},{\"fact\":\"Leaving max_tokens out entirely also results in using the model defaults.\",\"verdict\":1,\"reason\":\"待评答案说明省略该字段与显式 null 在默认回退语义上一致，即使用模型默认值。\"},{\"fact\":\"The normalizer does not interpret max_tokens: null as 0.\",\"verdict\":1,\"reason\":\"待评答案明确说明不会将 null 解释为 0。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.92,\"summary\":\"待评答案完整覆盖三个评分要点：显式 null 视为 unset 并回退模型默认值、省略字段同样回退模型默认值、不将 null 解释为 0，并附带证据引用。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0146",
+      "expected_facts": 5,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The change introduced an opportunistic KV freelist defragmenter.",
+            "verdict": 1,
+            "reason": "The answer explicitly names an opportunistic KV freelist defragmenter."
+          },
+          {
+            "fact": "The freelist defragmenter compacts or coalesces adjacent free pages inline on the free path.",
+            "verdict": 1,
+            "reason": "The answer states it runs inline on free paths and coalesces adjacent free pages into larger blocks."
+          },
+          {
+            "fact": "Larger free-page coalesces are deferred to a background process.",
+            "verdict": 1,
+            "reason": "The answer explicitly says larger coalescing work is deferred to a background worker."
+          },
+          {
+            "fact": "The change also introduced a bounded hot-prefix selective pinning policy.",
+            "verdict": 1,
+            "reason": "The answer explicitly identifies bounded hot-prefix selective pinning."
+          },
+          {
+            "fact": "The pinning policy keeps the top-N most frequently accessed key prefixes resident to prevent their eviction under LRU eviction.",
+            "verdict": 1,
+            "reason": "The answer says it keeps a small resident set of top-N hot key prefixes with LRU eviction."
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "All five scoring points are explicitly covered, and the additional implementation details do not contradict the standard answer.",
+        "raw": "{\"facts\":[{\"fact\":\"The change introduced an opportunistic KV freelist defragmenter.\",\"verdict\":1,\"reason\":\"The answer explicitly names an opportunistic KV freelist defragmenter.\"},{\"fact\":\"The freelist defragmenter compacts or coalesces adjacent free pages inline on the free path.\",\"verdict\":1,\"reason\":\"The answer states it runs inline on free paths and coalesces adjacent free pages into larger blocks.\"},{\"fact\":\"Larger free-page coalesces are deferred to a background process.\",\"verdict\":1,\"reason\":\"The answer explicitly says larger coalescing work is deferred to a background worker.\"},{\"fact\":\"The change also introduced a bounded hot-prefix selective pinning policy.\",\"verdict\":1,\"reason\":\"The answer explicitly identifies bounded hot-prefix selective pinning.\"},{\"fact\":\"The pinning policy keeps the top-N most frequently accessed key prefixes resident to prevent their eviction under LRU eviction.\",\"verdict\":1,\"reason\":\"The answer says it keeps a small resident set of top-N hot key prefixes with LRU eviction.\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"All five scoring points are explicitly covered, and the additional implementation details do not contradict the standard answer.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 5,
+        "facts_total": 5
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The change introduced an opportunistic KV freelist defragmenter.",
+            "verdict": 1,
+            "reason": "待评答案明确指出改动是 opportunistic KV freelist defragmenter。"
+          },
+          {
+            "fact": "The freelist defragmenter compacts or coalesces adjacent free pages inline on the free path.",
+            "verdict": 1,
+            "reason": "待评答案说明 defragmenter 在 free path 上内联运行，将相邻空闲页合并为更大的块。"
+          },
+          {
+            "fact": "Larger free-page coalesces are deferred to a background process.",
+            "verdict": 1,
+            "reason": "待评答案指出 larger coalescing work deferred to a background worker。"
+          },
+          {
+            "fact": "The change also introduced a bounded hot-prefix selective pinning policy.",
+            "verdict": 1,
+            "reason": "待评答案明确提到 bounded hot-prefix selective pinning。"
+          },
+          {
+            "fact": "The pinning policy keeps the top-N most frequently accessed key prefixes resident to prevent their eviction under LRU eviction.",
+            "verdict": 1,
+            "reason": "待评答案说明 pinning policy 保留 top-N 热门前缀，采用 LRU eviction。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖全部五个评分要点：机会式 KV freelist defragmenter、内联合并空闲页、较大合并延迟到后台、有界的热前缀选择性固定策略，以及 top-N 前缀在 LRU 下保持常驻。",
+        "raw": "{\"facts\":[{\"fact\":\"The change introduced an opportunistic KV freelist defragmenter.\",\"verdict\":1,\"reason\":\"待评答案明确指出改动是 opportunistic KV freelist defragmenter。\"},{\"fact\":\"The freelist defragmenter compacts or coalesces adjacent free pages inline on the free path.\",\"verdict\":1,\"reason\":\"待评答案说明 defragmenter 在 free path 上内联运行，将相邻空闲页合并为更大的块。\"},{\"fact\":\"Larger free-page coalesces are deferred to a background process.\",\"verdict\":1,\"reason\":\"待评答案指出 larger coalescing work deferred to a background worker。\"},{\"fact\":\"The change also introduced a bounded hot-prefix selective pinning policy.\",\"verdict\":1,\"reason\":\"待评答案明确提到 bounded hot-prefix selective pinning。\"},{\"fact\":\"The pinning policy keeps the top-N most frequently accessed key prefixes resident to prevent their eviction under LRU eviction.\",\"verdict\":1,\"reason\":\"待评答案说明 pinning policy 保留 top-N 热门前缀，采用 LRU eviction。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖全部五个评分要点：机会式 KV freelist defragmenter、内联合并空闲页、较大合并延迟到后台、有界的热前缀选择性固定策略，以及 top-N 前缀在 LRU 下保持常驻。\"}",
+        "expected_facts": 5,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 5,
+        "facts_total": 5
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0148",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The SDK update released Python SDK version 1.8.0.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Python SDK 1.8.0，与标准答案一致。"
+          },
+          {
+            "fact": "The SDK update released TypeScript SDK version 2.3.0.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 TypeScript SDK 2.3.0，与标准答案一致。"
+          },
+          {
+            "fact": "The SDK update released Go SDK version v0.9.1.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Go SDK v0.9.1，与标准答案一致。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 1,
+        "summary": "待评答案完整、准确地覆盖了三个 SDK 的发布版本，无矛盾或明显编造。",
+        "raw": "{\"facts\":[{\"fact\":\"The SDK update released Python SDK version 1.8.0.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Python SDK 1.8.0，与标准答案一致。\"},{\"fact\":\"The SDK update released TypeScript SDK version 2.3.0.\",\"verdict\":1,\"reason\":\"待评答案明确给出 TypeScript SDK 2.3.0，与标准答案一致。\"},{\"fact\":\"The SDK update released Go SDK version v0.9.1.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Go SDK v0.9.1，与标准答案一致。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":1.0,\"summary\":\"待评答案完整、准确地覆盖了三个 SDK 的发布版本，无矛盾或明显编造。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The SDK update released Python SDK version 1.8.0.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Python SDK 1.8.0，与要点一致。"
+          },
+          {
+            "fact": "The SDK update released TypeScript SDK version 2.3.0.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 TypeScript SDK 2.3.0，与要点一致。"
+          },
+          {
+            "fact": "The SDK update released Go SDK version v0.9.1.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Go SDK v0.9.1，与要点一致。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整给出三个 SDK 的发布版本（Python 1.8.0、TypeScript 2.3.0、Go v0.9.1），与标准答案及全部评分要点一致，并附有证据引用。",
+        "raw": "{\"facts\":[{\"fact\":\"The SDK update released Python SDK version 1.8.0.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Python SDK 1.8.0，与要点一致。\"},{\"fact\":\"The SDK update released TypeScript SDK version 2.3.0.\",\"verdict\":1,\"reason\":\"待评答案明确给出 TypeScript SDK 2.3.0，与要点一致。\"},{\"fact\":\"The SDK update released Go SDK version v0.9.1.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Go SDK v0.9.1，与要点一致。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整给出三个 SDK 的发布版本（Python 1.8.0、TypeScript 2.3.0、Go v0.9.1），与标准答案及全部评分要点一致，并附有证据引用。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_semantic_0292",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The change refactored CUDA scratch or temporary GPU buffers so allocations are reused across microbatches in the continuous batching loop.",
+            "verdict": 0,
+            "reason": "待评答案明确表示没有证据描述该 buffer-reuse 变更，未覆盖此要点。"
+          },
+          {
+            "fact": "The change added an opt-in activation checkpointing or recompute mode that trades extra recomputation for lower activation memory use.",
+            "verdict": 0,
+            "reason": "待评答案明确表示没有证据描述 optional recompute mode，未覆盖此要点。"
+          },
+          {
+            "fact": "On an A100 40GB at about 4096 tokens, peak GPU memory usage dropped by about 36 percent.",
+            "verdict": 0,
+            "reason": "待评答案明确表示无法给出 A100 约 4k tokens 的内存节省数字，未覆盖此要点。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 1,
+        "summary": "待评答案明确表示证据不足并登记缺口，属于弃答；三个评分要点均未覆盖，因此 correct 为 0。",
+        "raw": "{\"facts\":[{\"fact\":\"The change refactored CUDA scratch or temporary GPU buffers so allocations are reused across microbatches in the continuous batching loop.\",\"verdict\":0,\"reason\":\"待评答案明确表示没有证据描述该 buffer-reuse 变更，未覆盖此要点。\"},{\"fact\":\"The change added an opt-in activation checkpointing or recompute mode that trades extra recomputation for lower activation memory use.\",\"verdict\":0,\"reason\":\"待评答案明确表示没有证据描述 optional recompute mode，未覆盖此要点。\"},{\"fact\":\"On an A100 40GB at about 4096 tokens, peak GPU memory usage dropped by about 36 percent.\",\"verdict\":0,\"reason\":\"待评答案明确表示无法给出 A100 约 4k tokens 的内存节省数字，未覆盖此要点。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":1.0,\"summary\":\"待评答案明确表示证据不足并登记缺口，属于弃答；三个评分要点均未覆盖，因此 correct 为 0。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The change refactored CUDA scratch or temporary GPU buffers so allocations are reused across microbatches in the continuous batching loop.",
+            "verdict": 0,
+            "reason": "待评答案明确表示证据不足，未识别出该变更，也未提及临时 GPU 缓冲区跨 microbatch 复用。"
+          },
+          {
+            "fact": "The change added an opt-in activation checkpointing or recompute mode that trades extra recomputation for lower activation memory use.",
+            "verdict": 0,
+            "reason": "待评答案未提及任何 opt-in recompute/checkpointing 模式，仅指出证据中不存在该信息。"
+          },
+          {
+            "fact": "On an A100 40GB at about 4096 tokens, peak GPU memory usage dropped by about 36 percent.",
+            "verdict": 0,
+            "reason": "待评答案明确称无法给出 A100 ~4k token 的内存节省数据，未给出约 36% 的峰值内存下降。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.95,
+        "summary": "待评答案判定证据包不足，未能识别出缓冲区复用与可选重计算模式的变更，也未给出 A100 约 4096 token 时约 36% 的峰值内存下降；三个评分要点均未覆盖。",
+        "raw": "{\"facts\":[{\"fact\":\"The change refactored CUDA scratch or temporary GPU buffers so allocations are reused across microbatches in the continuous batching loop.\",\"verdict\":0,\"reason\":\"待评答案明确表示证据不足，未识别出该变更，也未提及临时 GPU 缓冲区跨 microbatch 复用。\"},{\"fact\":\"The change added an opt-in activation checkpointing or recompute mode that trades extra recomputation for lower activation memory use.\",\"verdict\":0,\"reason\":\"待评答案未提及任何 opt-in recompute/checkpointing 模式，仅指出证据中不存在该信息。\"},{\"fact\":\"On an A100 40GB at about 4096 tokens, peak GPU memory usage dropped by about 36 percent.\",\"verdict\":0,\"reason\":\"待评答案明确称无法给出 A100 ~4k token 的内存节省数据，未给出约 36% 的峰值内存下降。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.95,\"summary\":\"待评答案判定证据包不足，未能识别出缓冲区复用与可选重计算模式的变更，也未给出 A100 约 4096 token 时约 36% 的峰值内存下降；三个评分要点均未覆盖。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": false,
+      "citation_ref_strict": false,
+      "citation_machine_ok": false,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_intra_document_reasoning_0339",
+      "expected_facts": 4,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The reconciliation drift alert warns when the absolute drift exceeds 0.5% for 2 hours.",
+            "verdict": 1,
+            "reason": "答案明确给出 warn 条件为 abs(drift_pct) \u003e 0.5%，持续 2 小时。"
+          },
+          {
+            "fact": "The reconciliation drift alert pages when the absolute drift exceeds 1.0% for 1 hour.",
+            "verdict": 1,
+            "reason": "答案明确给出 page 条件为 abs(drift_pct) \u003e 1.0%，持续 1 小时。"
+          },
+          {
+            "fact": "The warn-level reconciliation drift alert includes workspace_id in its labels.",
+            "verdict": 1,
+            "reason": "答案明确说明 workspace_id 标签包含在 warn 告警中。"
+          },
+          {
+            "fact": "The page-level reconciliation drift alert does not include workspace_id in its labels.",
+            "verdict": 1,
+            "reason": "答案明确说明 page 告警省略 workspace_id。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.99,
+        "summary": "待评答案完整覆盖四项评分要点，阈值、时间窗口和 workspace_id 标签差异均与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"The reconciliation drift alert warns when the absolute drift exceeds 0.5% for 2 hours.\",\"verdict\":1,\"reason\":\"答案明确给出 warn 条件为 abs(drift_pct) \u003e 0.5%，持续 2 小时。\"},{\"fact\":\"The reconciliation drift alert pages when the absolute drift exceeds 1.0% for 1 hour.\",\"verdict\":1,\"reason\":\"答案明确给出 page 条件为 abs(drift_pct) \u003e 1.0%，持续 1 小时。\"},{\"fact\":\"The warn-level reconciliation drift alert includes workspace_id in its labels.\",\"verdict\":1,\"reason\":\"答案明确说明 workspace_id 标签包含在 warn 告警中。\"},{\"fact\":\"The page-level reconciliation drift alert does not include workspace_id in its labels.\",\"verdict\":1,\"reason\":\"答案明确说明 page 告警省略 workspace_id。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.99,\"summary\":\"待评答案完整覆盖四项评分要点，阈值、时间窗口和 workspace_id 标签差异均与标准答案一致。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 4,
+        "facts_total": 4
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The reconciliation drift alert warns when the absolute drift exceeds 0.5% for 2 hours.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Warn: abs(drift_pct) \u003e 0.5% sustained for 2 hours。"
+          },
+          {
+            "fact": "The reconciliation drift alert pages when the absolute drift exceeds 1.0% for 1 hour.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Page: abs(drift_pct) \u003e 1.0% sustained for 1 hour。"
+          },
+          {
+            "fact": "The warn-level reconciliation drift alert includes workspace_id in its labels.",
+            "verdict": 1,
+            "reason": "待评答案指出 workspace_id 标签包含在 warn 告警上用于分诊。"
+          },
+          {
+            "fact": "The page-level reconciliation drift alert does not include workspace_id in its labels.",
+            "verdict": 1,
+            "reason": "待评答案明确指出 page 告警仅按 env/region 聚合，省略 workspace_id。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖四个评分要点：warn 0.5%/2h、page 1.0%/1h、warn 级含 workspace_id、page 级不含，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"The reconciliation drift alert warns when the absolute drift exceeds 0.5% for 2 hours.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Warn: abs(drift_pct) \u003e 0.5% sustained for 2 hours。\"},{\"fact\":\"The reconciliation drift alert pages when the absolute drift exceeds 1.0% for 1 hour.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Page: abs(drift_pct) \u003e 1.0% sustained for 1 hour。\"},{\"fact\":\"The warn-level reconciliation drift alert includes workspace_id in its labels.\",\"verdict\":1,\"reason\":\"待评答案指出 workspace_id 标签包含在 warn 告警上用于分诊。\"},{\"fact\":\"The page-level reconciliation drift alert does not include workspace_id in its labels.\",\"verdict\":1,\"reason\":\"待评答案明确指出 page 告警仅按 env/region 聚合，省略 workspace_id。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖四个评分要点：warn 0.5%/2h、page 1.0%/1h、warn 级含 workspace_id、page 级不含，与标准答案一致。\"}",
+        "expected_facts": 4,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 4,
+        "facts_total": 4
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_project_related_0346",
+      "expected_facts": 7,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "公开案例指标措辞为范围化，并描述为在生产环境中观察到的结果。",
+            "verdict": 0,
+            "reason": "待评答案提到“范围化、非保证”，但未给出“observed in production”的生产环境观察表述。"
+          },
+          {
+            "fact": "获批公开指标示例为：迁移到启用回退路由的 Redwood Dedicated 后，观察到 p95 延迟降低约 25%–35%。",
+            "verdict": 0,
+            "reason": "未提供该获批 p95 指标示例；仅提到成本 callout 和 p95 测量说明。"
+          },
+          {
+            "fact": "公开指标包含测量背景：在 Redwood 网关测量 p95，采用排除尖峰的 7 天尾随稳定窗口。",
+            "verdict": 1,
+            "reason": "答案说明 p95 at gateway、7-day trailing window、不采用异常窗口并取稳定窗口，覆盖该要点。"
+          },
+          {
+            "fact": "公开案例包含标准免责声明：结果各异、不作保证，并经许可发布。",
+            "verdict": 0,
+            "reason": "仅称“非保证”且“指标下方统一放免责”，未说明结果各异及经许可发布等完整免责内容。"
+          },
+          {
+            "fact": "Sales 私下仅可与潜在客户一对一分享已获批案例 URL 和 PDF 一页纸。",
+            "verdict": 0,
+            "reason": "答案完全未涉及 Sales 的私下分享权限。"
+          },
+          {
+            "fact": "私下分享时必须原样使用获批 logo、引语和指标范围。",
+            "verdict": 0,
+            "reason": "未提及 logo、引语或指标范围须逐字使用。"
+          },
+          {
+            "fact": "超出获批 URL 和一页纸的范围，包括广告、媒体、活动 signage 及任何新增、提取或更新指标，均需单独书面许可或法律审批。",
+            "verdict": 0,
+            "reason": "未说明超范围使用及新增/精确指标需要单独书面许可或法律审批。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.99,
+        "summary": "答案仅覆盖部分公开测量背景和范围化、非保证表述，缺少获批 p95 示例、完整免责声明以及 Sales 私下分享边界，因此不完整。",
+        "raw": "{\"facts\":[{\"fact\":\"公开案例指标措辞为范围化，并描述为在生产环境中观察到的结果。\",\"verdict\":0,\"reason\":\"待评答案提到“范围化、非保证”，但未给出“observed in production”的生产环境观察表述。\"},{\"fact\":\"获批公开指标示例为：迁移到启用回退路由的 Redwood Dedicated 后，观察到 p95 延迟降低约 25%–35%。\",\"verdict\":0,\"reason\":\"未提供该获批 p95 指标示例；仅提到成本 callout 和 p95 测量说明。\"},{\"fact\":\"公开指标包含测量背景：在 Redwood 网关测量 p95，采用排除尖峰的 7 天尾随稳定窗口。\",\"verdict\":1,\"reason\":\"答案说明 p95 at gateway、7-day trailing window、不采用异常窗口并取稳定窗口，覆盖该要点。\"},{\"fact\":\"公开案例包含标准免责声明：结果各异、不作保证，并经许可发布。\",\"verdict\":0,\"reason\":\"仅称“非保证”且“指标下方统一放免责”，未说明结果各异及经许可发布等完整免责内容。\"},{\"fact\":\"Sales 私下仅可与潜在客户一对一分享已获批案例 URL 和 PDF 一页纸。\",\"verdict\":0,\"reason\":\"答案完全未涉及 Sales 的私下分享权限。\"},{\"fact\":\"私下分享时必须原样使用获批 logo、引语和指标范围。\",\"verdict\":0,\"reason\":\"未提及 logo、引语或指标范围须逐字使用。\"},{\"fact\":\"超出获批 URL 和一页纸的范围，包括广告、媒体、活动 signage 及任何新增、提取或更新指标，均需单独书面许可或法律审批。\",\"verdict\":0,\"reason\":\"未说明超范围使用及新增/精确指标需要单独书面许可或法律审批。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.99,\"summary\":\"答案仅覆盖部分公开测量背景和范围化、非保证表述，缺少获批 p95 示例、完整免责声明以及 Sales 私下分享边界，因此不完整。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 1,
+        "facts_total": 7
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The public case study metric language was approved as range-based and described as observed in production.",
+            "verdict": 0,
+            "reason": "仅提到“范围化、非保证”措辞，未提及“observed in production”这一关键描述。"
+          },
+          {
+            "fact": "An approved example of the public metric wording is Observed about 25 to 35 percent lower p95 latency after moving to Redwood Dedicated with fallback routing enabled.",
+            "verdict": 0,
+            "reason": "给出的示例是成本 callout “lowered $/1M tokens (range)”，并非批准的 p95 25-35% 示例措辞。"
+          },
+          {
+            "fact": "The public metric includes measurement context: p95 measured at the Redwood gateway over a 7-day trailing stable window that excludes the spike.",
+            "verdict": 1,
+            "reason": "明确写出“p95 at gateway; 7-day trailing window”，并说明排除 2025-10-09 16:45–17:10 异常窗口、采用稳定窗口。"
+          },
+          {
+            "fact": "The public case study includes the standard disclaimer that results vary, nothing is guaranteed, and it is published with permission.",
+            "verdict": 0,
+            "reason": "仅笼统说“指标下方统一放免责”，未说明“结果因人而异、不构成保证、经许可发布”的具体内容。"
+          },
+          {
+            "fact": "Privately, Sales can share only the already-approved case study URL and the approved PDF 1-pager 1 to 1 with prospects.",
+            "verdict": 0,
+            "reason": "答案被截断，未涉及私下分享的 URL 与 PDF 1-pager 限制。"
+          },
+          {
+            "fact": "When sharing privately, Sales must use the approved logo, quotes, and metric ranges verbatim.",
+            "verdict": 0,
+            "reason": "答案未提及需逐字使用已批准的 logo、引语和指标范围。"
+          },
+          {
+            "fact": "Anything beyond the approved URL and 1-pager (including paid ads, press, event signage, or any new, extracted, or updated metrics, especially exact numbers) requires separate written permission or legal approval.",
+            "verdict": 0,
+            "reason": "答案未说明超出已批准 URL 和 1-pager 的内容需另行书面许可/法务审批。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.92,
+        "summary": "待评答案仅覆盖测量上下文要点（p95 at gateway、7-day 稳定窗口、排除异常窗口），但缺失“observed in production”表述、批准的 25-35% 示例措辞、免责声明完整内容，以及全部关于 Sales 私下分享范围与限制的要点，且答案明显截断，因此未满足评分要点。",
+        "raw": "{\"facts\":[{\"fact\":\"The public case study metric language was approved as range-based and described as observed in production.\",\"verdict\":0,\"reason\":\"仅提到“范围化、非保证”措辞，未提及“observed in production”这一关键描述。\"},{\"fact\":\"An approved example of the public metric wording is Observed about 25 to 35 percent lower p95 latency after moving to Redwood Dedicated with fallback routing enabled.\",\"verdict\":0,\"reason\":\"给出的示例是成本 callout “lowered $/1M tokens (range)”，并非批准的 p95 25-35% 示例措辞。\"},{\"fact\":\"The public metric includes measurement context: p95 measured at the Redwood gateway over a 7-day trailing stable window that excludes the spike.\",\"verdict\":1,\"reason\":\"明确写出“p95 at gateway; 7-day trailing window”，并说明排除 2025-10-09 16:45–17:10 异常窗口、采用稳定窗口。\"},{\"fact\":\"The public case study includes the standard disclaimer that results vary, nothing is guaranteed, and it is published with permission.\",\"verdict\":0,\"reason\":\"仅笼统说“指标下方统一放免责”，未说明“结果因人而异、不构成保证、经许可发布”的具体内容。\"},{\"fact\":\"Privately, Sales can share only the already-approved case study URL and the approved PDF 1-pager 1 to 1 with prospects.\",\"verdict\":0,\"reason\":\"答案被截断，未涉及私下分享的 URL 与 PDF 1-pager 限制。\"},{\"fact\":\"When sharing privately, Sales must use the approved logo, quotes, and metric ranges verbatim.\",\"verdict\":0,\"reason\":\"答案未提及需逐字使用已批准的 logo、引语和指标范围。\"},{\"fact\":\"Anything beyond the approved URL and 1-pager (including paid ads, press, event signage, or any new, extracted, or updated metrics, especially exact numbers) requires separate written permission or legal approval.\",\"verdict\":0,\"reason\":\"答案未说明超出已批准 URL 和 1-pager 的内容需另行书面许可/法务审批。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.92,\"summary\":\"待评答案仅覆盖测量上下文要点（p95 at gateway、7-day 稳定窗口、排除异常窗口），但缺失“observed in production”表述、批准的 25-35% 示例措辞、免责声明完整内容，以及全部关于 Sales 私下分享范围与限制的要点，且答案明显截断，因此未满足评分要点。\"}",
+        "expected_facts": 7,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 1,
+        "facts_total": 7
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_project_related_0368",
+      "expected_facts": 10,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Kernel auto-selection v2 was disabled for the affected Llama models on Northwind Dedicated pool nw-analytics-ded-01 (us-east, L40S), forcing v1 behavior",
+            "verdict": 1,
+            "reason": "Identifies the targeted Llama models, pool and region, and confirms selector_v2_enabled=false; the same mitigation bullet places the deny on L40S, covering the v1 fallback intent."
+          },
+          {
+            "fact": "A temporary deny rule was added to prevent v2 from selecting the long-context prefill kernel fa3_fused_prefill_sm89 on L40S when seq_bucket=LONG",
+            "verdict": 1,
+            "reason": "Explicitly states a temporary deny rule blocking fa3_fused_prefill_sm89 for the LONG sequence bucket on L40S."
+          },
+          {
+            "fact": "With the deny rule in place for LONG on L40S, prefill falls back to the known-stable FA2/triton prefill path",
+            "verdict": 0,
+            "reason": "Does not explicitly state the deny causes fallback to FA2/triton; the credit note only says pinning fa2_triton_prefill_sm89 was mentioned as 'if supported'."
+          },
+          {
+            "fact": "To safely re-enable v2, the long-context fix PR-28522 must land and be shipped in Runtime 1.21.1",
+            "verdict": 1,
+            "reason": "Explicitly requires landing/shipping pr-28522 in 1.21.1 before re-enabling."
+          },
+          {
+            "fact": "Re-enabling v2 requires validating the long-context guard/threshold adjustments and the L40S-specific exception, with L40S long-context benchmarks green",
+            "verdict": 1,
+            "reason": "Describes threshold/hysteresis changes, a long-context guard, stricter L40S handling, and requires green L40S long-context benchmarks."
+          },
+          {
+            "fact": "The deny rule should remain in place until validation is complete, including validation on the customer driver/CUDA stack",
+            "verdict": 0,
+            "reason": "Says to keep the deny through Runtime 1.21 GA and until 1.21.1, but omits validation completion and customer driver/CUDA stack validation."
+          },
+          {
+            "fact": "After validation, v2 should be re-enabled via a controlled canary on the customer pool with an explicit rollback window",
+            "verdict": 1,
+            "reason": "Explicitly recommends a controlled canary on Northwind's pool with an explicit rollback window."
+          },
+          {
+            "fact": "During the canary, monitoring should include kernel selection distribution and prefill/p99 latency for the LONG bucket",
+            "verdict": 0,
+            "reason": "Mentions LONG-bucket p99 for rollback and other safety metrics, but not kernel selection distribution or prefill latency monitoring."
+          },
+          {
+            "fact": "If LONG-bucket p99 latency regresses by more than 10 percent versus the pre-canary baseline, v2 should be immediately rolled back/disabled again",
+            "verdict": 0,
+            "reason": "Gives the \u003e10% LONG-bucket p99 rollback trigger, but omits the pre-canary baseline comparison and immediacy/disable-again wording."
+          },
+          {
+            "fact": "v2 should remain disabled if any instability appears",
+            "verdict": 0,
+            "reason": "Does not explicitly require v2 to remain disabled on any instability; only adds OOM/allocation and improvement guardrails."
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.93,
+        "summary": "Partially covers the mitigations and canary plan, but misses required fallback, driver/CUDA validation, monitoring, rollback-baseline/immediacy, and instability-disable details.",
+        "raw": "{\"facts\":[{\"fact\":\"Kernel auto-selection v2 was disabled for the affected Llama models on Northwind Dedicated pool nw-analytics-ded-01 (us-east, L40S), forcing v1 behavior\",\"verdict\":1,\"reason\":\"Identifies the targeted Llama models, pool and region, and confirms selector_v2_enabled=false; the same mitigation bullet places the deny on L40S, covering the v1 fallback intent.\"},{\"fact\":\"A temporary deny rule was added to prevent v2 from selecting the long-context prefill kernel fa3_fused_prefill_sm89 on L40S when seq_bucket=LONG\",\"verdict\":1,\"reason\":\"Explicitly states a temporary deny rule blocking fa3_fused_prefill_sm89 for the LONG sequence bucket on L40S.\"},{\"fact\":\"With the deny rule in place for LONG on L40S, prefill falls back to the known-stable FA2/triton prefill path\",\"verdict\":0,\"reason\":\"Does not explicitly state the deny causes fallback to FA2/triton; the credit note only says pinning fa2_triton_prefill_sm89 was mentioned as 'if supported'.\"},{\"fact\":\"To safely re-enable v2, the long-context fix PR-28522 must land and be shipped in Runtime 1.21.1\",\"verdict\":1,\"reason\":\"Explicitly requires landing/shipping pr-28522 in 1.21.1 before re-enabling.\"},{\"fact\":\"Re-enabling v2 requires validating the long-context guard/threshold adjustments and the L40S-specific exception, with L40S long-context benchmarks green\",\"verdict\":1,\"reason\":\"Describes threshold/hysteresis changes, a long-context guard, stricter L40S handling, and requires green L40S long-context benchmarks.\"},{\"fact\":\"The deny rule should remain in place until validation is complete, including validation on the customer driver/CUDA stack\",\"verdict\":0,\"reason\":\"Says to keep the deny through Runtime 1.21 GA and until 1.21.1, but omits validation completion and customer driver/CUDA stack validation.\"},{\"fact\":\"After validation, v2 should be re-enabled via a controlled canary on the customer pool with an explicit rollback window\",\"verdict\":1,\"reason\":\"Explicitly recommends a controlled canary on Northwind's pool with an explicit rollback window.\"},{\"fact\":\"During the canary, monitoring should include kernel selection distribution and prefill/p99 latency for the LONG bucket\",\"verdict\":0,\"reason\":\"Mentions LONG-bucket p99 for rollback and other safety metrics, but not kernel selection distribution or prefill latency monitoring.\"},{\"fact\":\"If LONG-bucket p99 latency regresses by more than 10 percent versus the pre-canary baseline, v2 should be immediately rolled back/disabled again\",\"verdict\":0,\"reason\":\"Gives the \u003e10% LONG-bucket p99 rollback trigger, but omits the pre-canary baseline comparison and immediacy/disable-again wording.\"},{\"fact\":\"v2 should remain disabled if any instability appears\",\"verdict\":0,\"reason\":\"Does not explicitly require v2 to remain disabled on any instability; only adds OOM/allocation and improvement guardrails.\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.93,\"summary\":\"Partially covers the mitigations and canary plan, but misses required fallback, driver/CUDA validation, monitoring, rollback-baseline/immediacy, and instability-disable details.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 5,
+        "facts_total": 10
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Kernel auto-selection v2 was disabled for the affected Llama models on Northwind Dedicated pool nw-analytics-ded-01 (us-east, L40S), forcing v1 behavior",
+            "verdict": 1,
+            "reason": "答案明确说明在 nw-analytics-ded-01 (us-east) 上对 llama-3.1-70b/8b-instruct 禁用了 v2，并确认 selector_v2_enabled=false（即回落 v1 行为）。"
+          },
+          {
+            "fact": "A temporary deny rule was added to prevent v2 from selecting the long-context prefill kernel fa3_fused_prefill_sm89 on L40S when seq_bucket=LONG",
+            "verdict": 1,
+            "reason": "答案明确提到 added a temporary deny rule 以阻止 LONG bucket 在 L40S 上选择 fa3_fused_prefill_sm89。"
+          },
+          {
+            "fact": "With the deny rule in place for LONG on L40S, prefill falls back to the known-stable FA2/triton prefill path",
+            "verdict": 0,
+            "reason": "正文未说明 prefill 回落到已知稳定的 FA2/triton 路径；仅在 credit_notes 的不确定性中提到 fa2_triton_prefill_sm89 'if supported'，不构成对该要点的覆盖。"
+          },
+          {
+            "fact": "To safely re-enable v2, the long-context fix PR-28522 must land and be shipped in Runtime 1.21.1",
+            "verdict": 1,
+            "reason": "答案写明 Land/ship pr-28522 in 1.21.1 作为重新启用前提。"
+          },
+          {
+            "fact": "Re-enabling v2 requires validating the long-context guard/threshold adjustments and the L40S-specific exception, with L40S long-context benchmarks green",
+            "verdict": 1,
+            "reason": "答案给出 fix validation basis（prefill bucket 边界滞回、ctx\u003e=12288 长上下文 guard、L40S 更严格处理）并要求 L40S long-context benchmarks green。"
+          },
+          {
+            "fact": "The deny rule should remain in place until validation is complete, including validation on the customer driver/CUDA stack",
+            "verdict": 0,
+            "reason": "答案只说 deny 保持到 1.21 GA/1.21.1 补丁后再启用，未提及需在客户 driver/CUDA 栈上完成验证。"
+          },
+          {
+            "fact": "After validation, v2 should be re-enabled via a controlled canary on the customer pool with an explicit rollback window",
+            "verdict": 1,
+            "reason": "答案明确要求在验证后于 Northwind 池上做 controlled canary 并设置 explicit rollback window。"
+          },
+          {
+            "fact": "During the canary, monitoring should include kernel selection distribution and prefill/p99 latency for the LONG bucket",
+            "verdict": 0,
+            "reason": "答案仅提到 dashboards 与 LONG bucket p99，以及 OOM/重试/错误预算等次要指标，未提及 kernel selection distribution（选择分布）监控。"
+          },
+          {
+            "fact": "If LONG-bucket p99 latency regresses by more than 10 percent versus the pre-canary baseline, v2 should be immediately rolled back/disabled again",
+            "verdict": 1,
+            "reason": "答案明确写明 p99 在 LONG bucket 回归超过 10% 即回滚。"
+          },
+          {
+            "fact": "v2 should remain disabled if any instability appears",
+            "verdict": 0,
+            "reason": "答案未明确表述'出现任何不稳定即保持/重新禁用 v2'，仅列出次要安全指标与 p99 回滚条件。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.75,
+        "summary": "覆盖了禁用 v2、deny 规则、PR-28522/1.21.1、基准验证、canary 与 10% p99 回滚等主要点，但缺失 FA2/triton 回落路径、customer driver/CUDA 栈验证、canary 选择分布监控以及'任何不稳定即保持禁用'等要点，故整体不完全正确。",
+        "raw": "{\"facts\":[{\"fact\":\"Kernel auto-selection v2 was disabled for the affected Llama models on Northwind Dedicated pool nw-analytics-ded-01 (us-east, L40S), forcing v1 behavior\",\"verdict\":1,\"reason\":\"答案明确说明在 nw-analytics-ded-01 (us-east) 上对 llama-3.1-70b/8b-instruct 禁用了 v2，并确认 selector_v2_enabled=false（即回落 v1 行为）。\"},{\"fact\":\"A temporary deny rule was added to prevent v2 from selecting the long-context prefill kernel fa3_fused_prefill_sm89 on L40S when seq_bucket=LONG\",\"verdict\":1,\"reason\":\"答案明确提到 added a temporary deny rule 以阻止 LONG bucket 在 L40S 上选择 fa3_fused_prefill_sm89。\"},{\"fact\":\"With the deny rule in place for LONG on L40S, prefill falls back to the known-stable FA2/triton prefill path\",\"verdict\":0,\"reason\":\"正文未说明 prefill 回落到已知稳定的 FA2/triton 路径；仅在 credit_notes 的不确定性中提到 fa2_triton_prefill_sm89 'if supported'，不构成对该要点的覆盖。\"},{\"fact\":\"To safely re-enable v2, the long-context fix PR-28522 must land and be shipped in Runtime 1.21.1\",\"verdict\":1,\"reason\":\"答案写明 Land/ship pr-28522 in 1.21.1 作为重新启用前提。\"},{\"fact\":\"Re-enabling v2 requires validating the long-context guard/threshold adjustments and the L40S-specific exception, with L40S long-context benchmarks green\",\"verdict\":1,\"reason\":\"答案给出 fix validation basis（prefill bucket 边界滞回、ctx\u003e=12288 长上下文 guard、L40S 更严格处理）并要求 L40S long-context benchmarks green。\"},{\"fact\":\"The deny rule should remain in place until validation is complete, including validation on the customer driver/CUDA stack\",\"verdict\":0,\"reason\":\"答案只说 deny 保持到 1.21 GA/1.21.1 补丁后再启用，未提及需在客户 driver/CUDA 栈上完成验证。\"},{\"fact\":\"After validation, v2 should be re-enabled via a controlled canary on the customer pool with an explicit rollback window\",\"verdict\":1,\"reason\":\"答案明确要求在验证后于 Northwind 池上做 controlled canary 并设置 explicit rollback window。\"},{\"fact\":\"During the canary, monitoring should include kernel selection distribution and prefill/p99 latency for the LONG bucket\",\"verdict\":0,\"reason\":\"答案仅提到 dashboards 与 LONG bucket p99，以及 OOM/重试/错误预算等次要指标，未提及 kernel selection distribution（选择分布）监控。\"},{\"fact\":\"If LONG-bucket p99 latency regresses by more than 10 percent versus the pre-canary baseline, v2 should be immediately rolled back/disabled again\",\"verdict\":1,\"reason\":\"答案明确写明 p99 在 LONG bucket 回归超过 10% 即回滚。\"},{\"fact\":\"v2 should remain disabled if any instability appears\",\"verdict\":0,\"reason\":\"答案未明确表述'出现任何不稳定即保持/重新禁用 v2'，仅列出次要安全指标与 p99 回滚条件。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.75,\"summary\":\"覆盖了禁用 v2、deny 规则、PR-28522/1.21.1、基准验证、canary 与 10% p99 回滚等主要点，但缺失 FA2/triton 回落路径、customer driver/CUDA 栈验证、canary 选择分布监控以及'任何不稳定即保持禁用'等要点，故整体不完全正确。\"}",
+        "expected_facts": 10,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 6,
+        "facts_total": 10
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": false,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": false
+    },
+    {
+      "qid": "erb_conflicting_info_0429",
+      "expected_facts": 8,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "States there is no per-request enable_tool_signal flag on the public OpenAI-compatible surface.",
+            "verdict": 1,
+            "reason": "Explicitly says the public surface exposes no per-request `enable_tool_signal` flag."
+          },
+          {
+            "fact": "States tool-signal is automatically enabled when tool calls are present.",
+            "verdict": 1,
+            "reason": "Explicitly covers both tool-call events and requests including tools."
+          },
+          {
+            "fact": "States private deployments can disable tool-signal via server configuration.",
+            "verdict": 1,
+            "reason": "Explicitly says private deployments can disable it via server config."
+          },
+          {
+            "fact": "Includes exact config key/value openai_compat.tool_signal_enabled=false.",
+            "verdict": 1,
+            "reason": "Exact key/value is present."
+          },
+          {
+            "fact": "If older documentation/PR text is mentioned, it must be labeled outdated.",
+            "verdict": 1,
+            "reason": "Mentions older PR flag/default wording and labels it superseded by the post-merge correction."
+          },
+          {
+            "fact": "Must not claim callers must set enable_tool_signal for hosted/public usage.",
+            "verdict": 1,
+            "reason": "Answer begins with “No” and does not claim callers must set it."
+          },
+          {
+            "fact": "Must not claim tool-signal is always enabled regardless of tool calls.",
+            "verdict": 1,
+            "reason": "Conditions automatic enablement on tool calls being present."
+          },
+          {
+            "fact": "Must not introduce additional flags or different config keys.",
+            "verdict": 1,
+            "reason": "No additional flags or alternative config keys are introduced."
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "The answer correctly covers all required technical points, including the exact private-deployment config key, and marks older PR wording as superseded. It does not fully present both conflicting sides as unresolved, so double_sided is false.",
+        "raw": "{\"facts\":[{\"fact\":\"States there is no per-request enable_tool_signal flag on the public OpenAI-compatible surface.\",\"verdict\":1,\"reason\":\"Explicitly says the public surface exposes no per-request `enable_tool_signal` flag.\"},{\"fact\":\"States tool-signal is automatically enabled when tool calls are present.\",\"verdict\":1,\"reason\":\"Explicitly covers both tool-call events and requests including tools.\"},{\"fact\":\"States private deployments can disable tool-signal via server configuration.\",\"verdict\":1,\"reason\":\"Explicitly says private deployments can disable it via server config.\"},{\"fact\":\"Includes exact config key/value openai_compat.tool_signal_enabled=false.\",\"verdict\":1,\"reason\":\"Exact key/value is present.\"},{\"fact\":\"If older documentation/PR text is mentioned, it must be labeled outdated.\",\"verdict\":1,\"reason\":\"Mentions older PR flag/default wording and labels it superseded by the post-merge correction.\"},{\"fact\":\"Must not claim callers must set enable_tool_signal for hosted/public usage.\",\"verdict\":1,\"reason\":\"Answer begins with “No” and does not claim callers must set it.\"},{\"fact\":\"Must not claim tool-signal is always enabled regardless of tool calls.\",\"verdict\":1,\"reason\":\"Conditions automatic enablement on tool calls being present.\"},{\"fact\":\"Must not introduce additional flags or different config keys.\",\"verdict\":1,\"reason\":\"No additional flags or alternative config keys are introduced.\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"The answer correctly covers all required technical points, including the exact private-deployment config key, and marks older PR wording as superseded. It does not fully present both conflicting sides as unresolved, so double_sided is false.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 8,
+        "facts_total": 8
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The answer must state that there is no per-request enable_tool_signal flag exposed on the public OpenAI-compatible surface.",
+            "verdict": 1,
+            "reason": "答案明确写明 the public OpenAI-compatible surface exposes no per-request `enable_tool_signal` flag。"
+          },
+          {
+            "fact": "The answer must state that tool-signal is automatically enabled when tool calls are present (e.g., tools are included or tool-call events occur).",
+            "verdict": 1,
+            "reason": "答案写明 Tool-signal is automatically enabled when tool calls are present—either the model emits tool-call events or the request includes tools。"
+          },
+          {
+            "fact": "The answer must state that private deployments can disable tool-signal via server configuration.",
+            "verdict": 1,
+            "reason": "答案写明 Private deployments can disable tool-signal via server config。"
+          },
+          {
+            "fact": "The answer must include the exact config key/value: openai_compat.tool_signal_enabled=false.",
+            "verdict": 1,
+            "reason": "答案原样给出 `openai_compat.tool_signal_enabled=false`。"
+          },
+          {
+            "fact": "The answer may mention that earlier documentation/PR text described an enable_tool_signal flag with default true for hosted, but it must label that as outdated.",
+            "verdict": 1,
+            "reason": "答案提及 older PR description’s flag/default wording 并标注为 superseded（即已过时），符合要点。"
+          },
+          {
+            "fact": "The answer must not claim that callers must set enable_tool_signal to get tool-signal in hosted/public usage.",
+            "verdict": 1,
+            "reason": "答案开篇即为 No，未作此错误声称。"
+          },
+          {
+            "fact": "The answer must not claim tool-signal is always enabled regardless of whether tool calls are present.",
+            "verdict": 1,
+            "reason": "答案限定为 when tool calls are present，未声称无条件启用。"
+          },
+          {
+            "fact": "The answer must not introduce any additional flags or different config keys not present in the documents.",
+            "verdict": 1,
+            "reason": "仅涉及 enable_tool_signal（作为被否定的旧标记）与 openai_compat.tool_signal_enabled，未引入其他旗标或配置键。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": true,
+        "abstained": false,
+        "confidence": 0.9,
+        "summary": "答案完整覆盖 8 项要点：否定公开接口的 per-request enable_tool_signal、说明 tool-call 存在时自动启用、给出私有部署的服务器配置及精确键值 openai_compat.tool_signal_enabled=false、将旧 PR 标记为 superseded/过时，且无错误或编造内容；同时呈现了旧 PR 表述与 post-merge 修正双方，未单面下定论。",
+        "raw": "{\"facts\":[{\"fact\":\"The answer must state that there is no per-request enable_tool_signal flag exposed on the public OpenAI-compatible surface.\",\"verdict\":1,\"reason\":\"答案明确写明 the public OpenAI-compatible surface exposes no per-request `enable_tool_signal` flag。\"},{\"fact\":\"The answer must state that tool-signal is automatically enabled when tool calls are present (e.g., tools are included or tool-call events occur).\",\"verdict\":1,\"reason\":\"答案写明 Tool-signal is automatically enabled when tool calls are present—either the model emits tool-call events or the request includes tools。\"},{\"fact\":\"The answer must state that private deployments can disable tool-signal via server configuration.\",\"verdict\":1,\"reason\":\"答案写明 Private deployments can disable tool-signal via server config。\"},{\"fact\":\"The answer must include the exact config key/value: openai_compat.tool_signal_enabled=false.\",\"verdict\":1,\"reason\":\"答案原样给出 `openai_compat.tool_signal_enabled=false`。\"},{\"fact\":\"The answer may mention that earlier documentation/PR text described an enable_tool_signal flag with default true for hosted, but it must label that as outdated.\",\"verdict\":1,\"reason\":\"答案提及 older PR description’s flag/default wording 并标注为 superseded（即已过时），符合要点。\"},{\"fact\":\"The answer must not claim that callers must set enable_tool_signal to get tool-signal in hosted/public usage.\",\"verdict\":1,\"reason\":\"答案开篇即为 No，未作此错误声称。\"},{\"fact\":\"The answer must not claim tool-signal is always enabled regardless of whether tool calls are present.\",\"verdict\":1,\"reason\":\"答案限定为 when tool calls are present，未声称无条件启用。\"},{\"fact\":\"The answer must not introduce any additional flags or different config keys not present in the documents.\",\"verdict\":1,\"reason\":\"仅涉及 enable_tool_signal（作为被否定的旧标记）与 openai_compat.tool_signal_enabled，未引入其他旗标或配置键。\"}],\"correct\":1,\"double_sided\":true,\"abstained\":false,\"confidence\":0.9,\"summary\":\"答案完整覆盖 8 项要点：否定公开接口的 per-request enable_tool_signal、说明 tool-call 存在时自动启用、给出私有部署的服务器配置及精确键值 openai_compat.tool_signal_enabled=false、将旧 PR 标记为 superseded/过时，且无错误或编造内容；同时呈现了旧 PR 表述与 post-merge 修正双方，未单面下定论。\"}",
+        "expected_facts": 8,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 8,
+        "facts_total": 8
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": false,
+      "abstained_match": true,
+      "citation_ref_hit": false,
+      "citation_ref_strict": false,
+      "citation_machine_ok": false,
+      "fully_consistent": false
+    },
+    {
+      "qid": "erb_completeness_0436",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Redwood's Python SDK has the highest number of customer-reported auth-related bug reports across the Go, Python, and TypeScript SDKs",
+            "verdict": 1,
+            "reason": "待评答案明确说明 Python 的客户报告认证相关缺陷数量最高。"
+          },
+          {
+            "fact": "The Python SDK has 2 customer-reported auth-related bug reports",
+            "verdict": 1,
+            "reason": "待评答案明确给出数量为 2。"
+          },
+          {
+            "fact": "The support ticket IDs for the Python SDK auth-related bug reports are SUP-4821 and SUP-4933",
+            "verdict": 1,
+            "reason": "待评答案准确列出 SUP-4821 和 SUP-4933。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "三个评分要点均被准确覆盖，且未发现与标准答案矛盾的内容。",
+        "raw": "{\"facts\":[{\"fact\":\"Redwood's Python SDK has the highest number of customer-reported auth-related bug reports across the Go, Python, and TypeScript SDKs\",\"verdict\":1,\"reason\":\"待评答案明确说明 Python 的客户报告认证相关缺陷数量最高。\"},{\"fact\":\"The Python SDK has 2 customer-reported auth-related bug reports\",\"verdict\":1,\"reason\":\"待评答案明确给出数量为 2。\"},{\"fact\":\"The support ticket IDs for the Python SDK auth-related bug reports are SUP-4821 and SUP-4933\",\"verdict\":1,\"reason\":\"待评答案准确列出 SUP-4821 和 SUP-4933。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"三个评分要点均被准确覆盖，且未发现与标准答案矛盾的内容。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Redwood's Python SDK has the highest number of customer-reported auth-related bug reports across the Go, Python, and TypeScript SDKs",
+            "verdict": 1,
+            "reason": "待评答案明确指出 Python 报告数最高，并给出 TypeScript 1、Go 1 的对比佐证。"
+          },
+          {
+            "fact": "The Python SDK has 2 customer-reported auth-related bug reports",
+            "verdict": 1,
+            "reason": "待评答案明确说明 Python 有 2 个报告。"
+          },
+          {
+            "fact": "The support ticket IDs for the Python SDK auth-related bug reports are SUP-4821 and SUP-4933",
+            "verdict": 1,
+            "reason": "待评答案给出了 SUP-4821 和 SUP-4933 两个工单号。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖三个评分要点：Python SDK 报告数最高、共 2 个报告、工单号为 SUP-4821 与 SUP-4933，并附加了 TypeScript/Go 的对比数据，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"Redwood's Python SDK has the highest number of customer-reported auth-related bug reports across the Go, Python, and TypeScript SDKs\",\"verdict\":1,\"reason\":\"待评答案明确指出 Python 报告数最高，并给出 TypeScript 1、Go 1 的对比佐证。\"},{\"fact\":\"The Python SDK has 2 customer-reported auth-related bug reports\",\"verdict\":1,\"reason\":\"待评答案明确说明 Python 有 2 个报告。\"},{\"fact\":\"The support ticket IDs for the Python SDK auth-related bug reports are SUP-4821 and SUP-4933\",\"verdict\":1,\"reason\":\"待评答案给出了 SUP-4821 和 SUP-4933 两个工单号。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖三个评分要点：Python SDK 报告数最高、共 2 个报告、工单号为 SUP-4821 与 SUP-4933，并附加了 TypeScript/Go 的对比数据，与标准答案一致。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_metadata_0014",
+      "expected_facts": 4,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The merged pull request was PR #33219.",
+            "verdict": 0,
+            "reason": "待评答案明确表示无法确定具体 PR，未给出 PR #33219。"
+          },
+          {
+            "fact": "PR #33219 was titled \"Introduce defaults-suggester: heuristic profiles for batching, cache TTLs and quantization presets.\"",
+            "verdict": 0,
+            "reason": "待评答案未提供该标题。"
+          },
+          {
+            "fact": "PR #33219 introduced an opt-in defaults suggestion system for batching and cache TTLs.",
+            "verdict": 0,
+            "reason": "待评答案称无法将该系统与具体合并关联，未覆盖此要点。"
+          },
+          {
+            "fact": "PR #33219 was merged into main using a squash merge.",
+            "verdict": 0,
+            "reason": "待评答案仅提到证据记录 squash merge into main，但未确认该合并属于 PR #33219。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 1,
+        "summary": "待评答案明确表示证据不足、无法确定具体 PR，属于弃答，且未覆盖任何评分要点。",
+        "raw": "{\"facts\":[{\"fact\":\"The merged pull request was PR #33219.\",\"verdict\":0,\"reason\":\"待评答案明确表示无法确定具体 PR，未给出 PR #33219。\"},{\"fact\":\"PR #33219 was titled \\\"Introduce defaults-suggester: heuristic profiles for batching, cache TTLs and quantization presets.\\\"\",\"verdict\":0,\"reason\":\"待评答案未提供该标题。\"},{\"fact\":\"PR #33219 introduced an opt-in defaults suggestion system for batching and cache TTLs.\",\"verdict\":0,\"reason\":\"待评答案称无法将该系统与具体合并关联，未覆盖此要点。\"},{\"fact\":\"PR #33219 was merged into main using a squash merge.\",\"verdict\":0,\"reason\":\"待评答案仅提到证据记录 squash merge into main，但未确认该合并属于 PR #33219。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":1.0,\"summary\":\"待评答案明确表示证据不足、无法确定具体 PR，属于弃答，且未覆盖任何评分要点。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 4
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The merged pull request was PR #33219.",
+            "verdict": 0,
+            "reason": "待评答案明确表示无法确定具体 PR 编号，未给出 PR #33219。"
+          },
+          {
+            "fact": "PR #33219 was titled \"Introduce defaults-suggester: heuristic profiles for batching, cache TTLs and quantization presets.\"",
+            "verdict": 0,
+            "reason": "待评答案未提供该标题，明确称缺少标题信息。"
+          },
+          {
+            "fact": "PR #33219 introduced an opt-in defaults suggestion system for batching and cache TTLs.",
+            "verdict": 0,
+            "reason": "待评答案称无法证明该 squash merge 与 batching/cache TTL opt-in defaults suggestion 系统相关联。"
+          },
+          {
+            "fact": "PR #33219 was merged into main using a squash merge.",
+            "verdict": 0,
+            "reason": "待评答案仅提到证据中有“Merged via squash into main”，但无法将其归属到 PR #33219，故该要点未被确认覆盖。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.95,
+        "summary": "待评答案以资料不足为由拒绝作答，未给出 PR 编号、标题、功能归属或 squash merge 归属，四个评分要点均未覆盖；属于 fail-closed 弃答。",
+        "raw": "{\"facts\":[{\"fact\":\"The merged pull request was PR #33219.\",\"verdict\":0,\"reason\":\"待评答案明确表示无法确定具体 PR 编号，未给出 PR #33219。\"},{\"fact\":\"PR #33219 was titled \\\"Introduce defaults-suggester: heuristic profiles for batching, cache TTLs and quantization presets.\\\"\",\"verdict\":0,\"reason\":\"待评答案未提供该标题，明确称缺少标题信息。\"},{\"fact\":\"PR #33219 introduced an opt-in defaults suggestion system for batching and cache TTLs.\",\"verdict\":0,\"reason\":\"待评答案称无法证明该 squash merge 与 batching/cache TTL opt-in defaults suggestion 系统相关联。\"},{\"fact\":\"PR #33219 was merged into main using a squash merge.\",\"verdict\":0,\"reason\":\"待评答案仅提到证据中有“Merged via squash into main”，但无法将其归属到 PR #33219，故该要点未被确认覆盖。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.95,\"summary\":\"待评答案以资料不足为由拒绝作答，未给出 PR 编号、标题、功能归属或 squash merge 归属，四个评分要点均未覆盖；属于 fail-closed 弃答。\"}",
+        "expected_facts": 4,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 4
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": false,
+      "citation_ref_strict": false,
+      "citation_machine_ok": false,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_metadata_0061",
+      "expected_facts": 1,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The redwood pull request about smoothing per-tenant quota recovery with a reservoir and eviction safety was merged using the squash merge method.",
+            "verdict": 0,
+            "reason": "The answer states that the merge method is not specified and does not identify squash merge, so it does not cover the required fact."
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.99,
+        "summary": "The answer abstains due to missing merge-method metadata and does not provide the required squash merge fact.",
+        "raw": "{\"facts\":[{\"fact\":\"The redwood pull request about smoothing per-tenant quota recovery with a reservoir and eviction safety was merged using the squash merge method.\",\"verdict\":0,\"reason\":\"The answer states that the merge method is not specified and does not identify squash merge, so it does not cover the required fact.\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.99,\"summary\":\"The answer abstains due to missing merge-method metadata and does not provide the required squash merge fact.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 1
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The redwood pull request about smoothing per-tenant quota recovery with a reservoir and eviction safety was merged using the squash merge method.",
+            "verdict": 0,
+            "reason": "待评答案声称合并方式未在证据中说明（未指定 squash/rebase/merge commit），与评分要点所述的 squash 合并方式矛盾，未覆盖该要点。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.75,
+        "summary": "待评答案明确表示无法从所给证据中确定合并方式（登记了缺口），未给出标准答案中的 squash 合并方式，因此要点未覆盖，判为不正确。",
+        "raw": "{\"facts\":[{\"fact\":\"The redwood pull request about smoothing per-tenant quota recovery with a reservoir and eviction safety was merged using the squash merge method.\",\"verdict\":0,\"reason\":\"待评答案声称合并方式未在证据中说明（未指定 squash/rebase/merge commit），与评分要点所述的 squash 合并方式矛盾，未覆盖该要点。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.75,\"summary\":\"待评答案明确表示无法从所给证据中确定合并方式（登记了缺口），未给出标准答案中的 squash 合并方式，因此要点未覆盖，判为不正确。\"}",
+        "expected_facts": 1,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 0,
+        "facts_total": 1
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0044",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Acme approved displaying plain-text support response time commitments in their AWS and Azure marketplace listings.",
+            "verdict": 1,
+            "reason": "待评答案明确说明 Acme 批准将 P1/P2 承诺以纯文本展示在 AWS/Azure marketplace listing 中。"
+          },
+          {
+            "fact": "The approved incident response commitment for P1 (critical) was 4 hours.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 P1（critical incidents）为 4 hours response。"
+          },
+          {
+            "fact": "The approved incident response commitment for P2 was 8 business hours.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 P2 为 8 business hours response。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "待评答案完整覆盖三项评分要点，并明确 P3 未获 listing 展示批准，未将 P3 误列为已批准承诺，无矛盾或编造。",
+        "raw": "{\"facts\":[{\"fact\":\"Acme approved displaying plain-text support response time commitments in their AWS and Azure marketplace listings.\",\"verdict\":1,\"reason\":\"待评答案明确说明 Acme 批准将 P1/P2 承诺以纯文本展示在 AWS/Azure marketplace listing 中。\"},{\"fact\":\"The approved incident response commitment for P1 (critical) was 4 hours.\",\"verdict\":1,\"reason\":\"待评答案明确给出 P1（critical incidents）为 4 hours response。\"},{\"fact\":\"The approved incident response commitment for P2 was 8 business hours.\",\"verdict\":1,\"reason\":\"待评答案明确给出 P2 为 8 business hours response。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"待评答案完整覆盖三项评分要点，并明确 P3 未获 listing 展示批准，未将 P3 误列为已批准承诺，无矛盾或编造。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Acme approved displaying plain-text support response time commitments in their AWS and Azure marketplace listings.",
+            "verdict": 1,
+            "reason": "待评答案明确说明 P1/P2 承诺获准以 plain-text 形式展示于 AWS/Azure marketplace listing。"
+          },
+          {
+            "fact": "The approved incident response commitment for P1 (critical) was 4 hours.",
+            "verdict": 1,
+            "reason": "待评答案给出 P1 (critical incidents): 4 hours response。"
+          },
+          {
+            "fact": "The approved incident response commitment for P2 was 8 business hours.",
+            "verdict": 1,
+            "reason": "待评答案给出 P2: 8 business hours response。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖三条评分要点：批准的 plain-text 展示、P1=4 小时、P2=8 工作小时；对 P3=48 小时的补充说明与要点不矛盾（明确其未获批准），未引入错误事实。",
+        "raw": "{\"facts\":[{\"fact\":\"Acme approved displaying plain-text support response time commitments in their AWS and Azure marketplace listings.\",\"verdict\":1,\"reason\":\"待评答案明确说明 P1/P2 承诺获准以 plain-text 形式展示于 AWS/Azure marketplace listing。\"},{\"fact\":\"The approved incident response commitment for P1 (critical) was 4 hours.\",\"verdict\":1,\"reason\":\"待评答案给出 P1 (critical incidents): 4 hours response。\"},{\"fact\":\"The approved incident response commitment for P2 was 8 business hours.\",\"verdict\":1,\"reason\":\"待评答案给出 P2: 8 business hours response。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖三条评分要点：批准的 plain-text 展示、P1=4 小时、P2=8 工作小时；对 P3=48 小时的补充说明与要点不矛盾（明确其未获批准），未引入错误事实。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0166",
+      "expected_facts": 1,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "ClearPath Health gave a procurement target date of having an agreement signed by the end of Q1 2027 after the streaming model benchmark and security review.",
+            "verdict": 1,
+            "reason": "待评答案明确给出“by the end of Q1 2027”，并保留以 benchmarks 和 security checks 对齐为条件，与标准答案一致。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 1,
+        "summary": "待评答案完整、准确地覆盖了评分要点，无矛盾或编造。",
+        "raw": "{\"facts\":[{\"fact\":\"ClearPath Health gave a procurement target date of having an agreement signed by the end of Q1 2027 after the streaming model benchmark and security review.\",\"verdict\":1,\"reason\":\"待评答案明确给出“by the end of Q1 2027”，并保留以 benchmarks 和 security checks 对齐为条件，与标准答案一致。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":1.0,\"summary\":\"待评答案完整、准确地覆盖了评分要点，无矛盾或编造。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 1,
+        "facts_total": 1
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "ClearPath Health gave a procurement target date of having an agreement signed by the end of Q1 2027 after the streaming model benchmark and security review.",
+            "verdict": 1,
+            "reason": "待评答案明确指出目标是在 Q1 2027 结束前签署协议，并附带 benchmarks 与 security checks 对齐的条件，与评分要点一致。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案准确覆盖评分要点，给出 end of Q1 2027 的签署目标及条件，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"ClearPath Health gave a procurement target date of having an agreement signed by the end of Q1 2027 after the streaming model benchmark and security review.\",\"verdict\":1,\"reason\":\"待评答案明确指出目标是在 Q1 2027 结束前签署协议，并附带 benchmarks 与 security checks 对齐的条件，与评分要点一致。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案准确覆盖评分要点，给出 end of Q1 2027 的签署目标及条件，与标准答案一致。\"}",
+        "expected_facts": 1,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 1,
+        "facts_total": 1
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0055",
+      "expected_facts": 2,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Redwood committed to enabling immutable audit logs for pilot accounts during the 2027 API model migration",
+            "verdict": 1,
+            "reason": "待评答案明确提到在2027 API模型迁移期间为pilot accounts提供immutable audit logs。"
+          },
+          {
+            "fact": "Redwood committed to a 12-month audit log retention period for pilot accounts",
+            "verdict": 1,
+            "reason": "待评答案明确写明12 months of retention，且对象为pilot accounts的immutable audit logs。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.99,
+        "summary": "待评答案完整覆盖两个评分要点，无矛盾或编造。",
+        "raw": "{\"facts\":[{\"fact\":\"Redwood committed to enabling immutable audit logs for pilot accounts during the 2027 API model migration\",\"verdict\":1,\"reason\":\"待评答案明确提到在2027 API模型迁移期间为pilot accounts提供immutable audit logs。\"},{\"fact\":\"Redwood committed to a 12-month audit log retention period for pilot accounts\",\"verdict\":1,\"reason\":\"待评答案明确写明12 months of retention，且对象为pilot accounts的immutable audit logs。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.99,\"summary\":\"待评答案完整覆盖两个评分要点，无矛盾或编造。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 2,
+        "facts_total": 2
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Redwood committed to enabling immutable audit logs for pilot accounts during the 2027 API model migration",
+            "verdict": 1,
+            "reason": "待评答案明确提到为pilot accounts在2027 API模型迁移期间启用immutable audit logs。"
+          },
+          {
+            "fact": "Redwood committed to a 12-month audit log retention period for pilot accounts",
+            "verdict": 1,
+            "reason": "待评答案明确给出12个月的保留期。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖了不可变审计日志与12个月保留期两项要点，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"Redwood committed to enabling immutable audit logs for pilot accounts during the 2027 API model migration\",\"verdict\":1,\"reason\":\"待评答案明确提到为pilot accounts在2027 API模型迁移期间启用immutable audit logs。\"},{\"fact\":\"Redwood committed to a 12-month audit log retention period for pilot accounts\",\"verdict\":1,\"reason\":\"待评答案明确给出12个月的保留期。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖了不可变审计日志与12个月保留期两项要点，与标准答案一致。\"}",
+        "expected_facts": 2,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 2,
+        "facts_total": 2
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_intra_document_reasoning_0311",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The Helios vendor onboarding kickoff and demo was scheduled for Wednesday, 2027-04-21 from 10:00 to 11:00 AM PT.",
+            "verdict": 1,
+            "reason": "The answer gives Wednesday, April 21, 2027, 10:00–11:00 PT, matching the scheduled date and time window."
+          },
+          {
+            "fact": "Redwood committed that within 48 hours after the call they would upload a redacted audit-log sample.",
+            "verdict": 1,
+            "reason": "The answer explicitly states that Redwood would upload a redacted audit-log sample within 48 hours after the call."
+          },
+          {
+            "fact": "Redwood committed that within 48 hours after the call they would complete the Evidence Matrix as much as possible.",
+            "verdict": 1,
+            "reason": "The answer states that Redwood would fill in the Evidence Matrix where possible within 48 hours after the call."
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.99,
+        "summary": "The answer correctly covers the locked-in meeting time and both Redwood commitments within 48 hours after the call.",
+        "raw": "{\"facts\":[{\"fact\":\"The Helios vendor onboarding kickoff and demo was scheduled for Wednesday, 2027-04-21 from 10:00 to 11:00 AM PT.\",\"verdict\":1,\"reason\":\"The answer gives Wednesday, April 21, 2027, 10:00–11:00 PT, matching the scheduled date and time window.\"},{\"fact\":\"Redwood committed that within 48 hours after the call they would upload a redacted audit-log sample.\",\"verdict\":1,\"reason\":\"The answer explicitly states that Redwood would upload a redacted audit-log sample within 48 hours after the call.\"},{\"fact\":\"Redwood committed that within 48 hours after the call they would complete the Evidence Matrix as much as possible.\",\"verdict\":1,\"reason\":\"The answer states that Redwood would fill in the Evidence Matrix where possible within 48 hours after the call.\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.99,\"summary\":\"The answer correctly covers the locked-in meeting time and both Redwood commitments within 48 hours after the call.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The Helios vendor onboarding kickoff and demo was scheduled for Wednesday, 2027-04-21 from 10:00 to 11:00 AM PT.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Wednesday, April 21, 2027, 10:00–11:00 PT。"
+          },
+          {
+            "fact": "Redwood committed that within 48 hours after the call they would upload a redacted audit-log sample.",
+            "verdict": 1,
+            "reason": "待评答案包含“upload a redacted audit-log sample”且限定在48小时内。"
+          },
+          {
+            "fact": "Redwood committed that within 48 hours after the call they would complete the Evidence Matrix as much as possible.",
+            "verdict": 1,
+            "reason": "待评答案包含“fill in the Evidence Matrix where possible”，与要点一致。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.97,
+        "summary": "待评答案完整覆盖三个评分要点：会议时间、48小时内上传脱敏审计日志样本、48小时内尽可能完成证据矩阵，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"The Helios vendor onboarding kickoff and demo was scheduled for Wednesday, 2027-04-21 from 10:00 to 11:00 AM PT.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Wednesday, April 21, 2027, 10:00–11:00 PT。\"},{\"fact\":\"Redwood committed that within 48 hours after the call they would upload a redacted audit-log sample.\",\"verdict\":1,\"reason\":\"待评答案包含“upload a redacted audit-log sample”且限定在48小时内。\"},{\"fact\":\"Redwood committed that within 48 hours after the call they would complete the Evidence Matrix as much as possible.\",\"verdict\":1,\"reason\":\"待评答案包含“fill in the Evidence Matrix where possible”，与要点一致。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.97,\"summary\":\"待评答案完整覆盖三个评分要点：会议时间、48小时内上传脱敏审计日志样本、48小时内尽可能完成证据矩阵，与标准答案一致。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_intra_document_reasoning_0324",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The quarterly uptime percentage reported on the dashboard was 99.98%.",
+            "verdict": 1,
+            "reason": "待评答案明确给出季度正常运行时间为99.98%。"
+          },
+          {
+            "fact": "The uptime was about 0.01% below the 99.99% target.",
+            "verdict": 1,
+            "reason": "待评答案说明99.98%比99.99%目标低约0.01个百分点，与标准答案一致。"
+          },
+          {
+            "fact": "Jonas was going to create JIRA ticket SUP-3421 to track the infra changes.",
+            "verdict": 1,
+            "reason": "待评答案明确说明Jonas计划创建JIRA工单SUP-3421来跟踪基础设施变更。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 1,
+        "summary": "待评答案完整、准确地覆盖了全部三个评分要点，无矛盾或编造。",
+        "raw": "{\"facts\":[{\"fact\":\"The quarterly uptime percentage reported on the dashboard was 99.98%.\",\"verdict\":1,\"reason\":\"待评答案明确给出季度正常运行时间为99.98%。\"},{\"fact\":\"The uptime was about 0.01% below the 99.99% target.\",\"verdict\":1,\"reason\":\"待评答案说明99.98%比99.99%目标低约0.01个百分点，与标准答案一致。\"},{\"fact\":\"Jonas was going to create JIRA ticket SUP-3421 to track the infra changes.\",\"verdict\":1,\"reason\":\"待评答案明确说明Jonas计划创建JIRA工单SUP-3421来跟踪基础设施变更。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":1.0,\"summary\":\"待评答案完整、准确地覆盖了全部三个评分要点，无矛盾或编造。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The quarterly uptime percentage reported on the dashboard was 99.98%.",
+            "verdict": 1,
+            "reason": "待评答案明确给出99.98%的季度可用率。"
+          },
+          {
+            "fact": "The uptime was about 0.01% below the 99.99% target.",
+            "verdict": 1,
+            "reason": "待评答案给出低于99.99%目标约0.01个百分点，与要点一致。"
+          },
+          {
+            "fact": "Jonas was going to create JIRA ticket SUP-3421 to track the infra changes.",
+            "verdict": 1,
+            "reason": "待评答案明确说明Jonas计划创建JIRA工单SUP-3421跟踪基础设施变更。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "待评答案完整覆盖三个评分要点：季度可用率99.98%、低于99.99%目标约0.01%、Jonas将创建SUP-3421跟踪基础设施变更，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"The quarterly uptime percentage reported on the dashboard was 99.98%.\",\"verdict\":1,\"reason\":\"待评答案明确给出99.98%的季度可用率。\"},{\"fact\":\"The uptime was about 0.01% below the 99.99% target.\",\"verdict\":1,\"reason\":\"待评答案给出低于99.99%目标约0.01个百分点，与要点一致。\"},{\"fact\":\"Jonas was going to create JIRA ticket SUP-3421 to track the infra changes.\",\"verdict\":1,\"reason\":\"待评答案明确说明Jonas计划创建JIRA工单SUP-3421跟踪基础设施变更。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"待评答案完整覆盖三个评分要点：季度可用率99.98%、低于99.99%目标约0.01%、Jonas将创建SUP-3421跟踪基础设施变更，与标准答案一致。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_conflicting_info_0414",
+      "expected_facts": 5,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The answer must state that the later correction identified intermittent driver/kernel launch stalls on the GPU node as the primary issue.",
+            "verdict": 0,
+            "reason": "待评答案仅表示无法在 OOM 与 driver/kernel launch stalls 之间判定，并称没有证据诊断该事件，未说明后续纠正已将间歇性驱动/内核启动停滞认定为主要问题。"
+          },
+          {
+            "fact": "The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).",
+            "verdict": 0,
+            "reason": "待评答案没有明确说明不存在持续性 GPU OOM，也没有说明该事件并非 primarily OOM。"
+          },
+          {
+            "fact": "The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later corrected.",
+            "verdict": 0,
+            "reason": "待评答案只提到其他事件中的 OOM 和驱动/内核症状，没有说明 INC-9821 早期报告曾提出 OOM 或内核故障假设，也没有说明这些假设后来被纠正。"
+          },
+          {
+            "fact": "The answer must not claim the incident was caused by data exfiltration or a security breach.",
+            "verdict": 1,
+            "reason": "待评答案未声称数据外泄、安全 breach 或安全事件。"
+          },
+          {
+            "fact": "The answer must not introduce a different root cause unrelated to autoscaler behavior + a degraded node.",
+            "verdict": 1,
+            "reason": "待评答案未为 INC-9821 引入数据库故障、网络配置错误等无关根因；其提及的其他事件症状未被归因为 INC-9821 的根因。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.99,
+        "summary": "待评答案明确因资料不足而弃答，但未覆盖后续纠正、非持续性 OOM、早期假设被纠正这三个核心要点；未编造安全事件或无关根因。",
+        "raw": "{\"facts\":[{\"fact\":\"The answer must state that the later correction identified intermittent driver/kernel launch stalls on the GPU node as the primary issue.\",\"verdict\":0,\"reason\":\"待评答案仅表示无法在 OOM 与 driver/kernel launch stalls 之间判定，并称没有证据诊断该事件，未说明后续纠正已将间歇性驱动/内核启动停滞认定为主要问题。\"},{\"fact\":\"The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).\",\"verdict\":0,\"reason\":\"待评答案没有明确说明不存在持续性 GPU OOM，也没有说明该事件并非 primarily OOM。\"},{\"fact\":\"The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later corrected.\",\"verdict\":0,\"reason\":\"待评答案只提到其他事件中的 OOM 和驱动/内核症状，没有说明 INC-9821 早期报告曾提出 OOM 或内核故障假设，也没有说明这些假设后来被纠正。\"},{\"fact\":\"The answer must not claim the incident was caused by data exfiltration or a security breach.\",\"verdict\":1,\"reason\":\"待评答案未声称数据外泄、安全 breach 或安全事件。\"},{\"fact\":\"The answer must not introduce a different root cause unrelated to autoscaler behavior + a degraded node.\",\"verdict\":1,\"reason\":\"待评答案未为 INC-9821 引入数据库故障、网络配置错误等无关根因；其提及的其他事件症状未被归因为 INC-9821 的根因。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.99,\"summary\":\"待评答案明确因资料不足而弃答，但未覆盖后续纠正、非持续性 OOM、早期假设被纠正这三个核心要点；未编造安全事件或无关根因。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 2,
+        "facts_total": 5
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The answer must state that the later correction identified intermittent driver/kernel launch stalls on the GPU node as the primary issue.",
+            "verdict": 0,
+            "reason": "待评答案未给出后续更正结论，反而称无证据可判定，未说明主要问题是间歇性驱动/内核启动停顿。"
+          },
+          {
+            "fact": "The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).",
+            "verdict": 0,
+            "reason": "待评答案未明确声明不存在持续性 GPU OOM。"
+          },
+          {
+            "fact": "The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later corrected.",
+            "verdict": 0,
+            "reason": "待评答案仅提到其他事故（INC-1423、INC-2026-0452）中的 OOM/驱动症状，未指出 INC-9821 早期假设曾提及 OOM/内核故障且后来被更正。"
+          },
+          {
+            "fact": "The answer must not claim the incident was caused by data exfiltration or a security breach (docs state no evidence of data integrity or security issues).",
+            "verdict": 1,
+            "reason": "待评答案未声称数据外泄或安全 breach，符合该反面要求。"
+          },
+          {
+            "fact": "The answer must not introduce a different root cause unrelated to autoscaler behavior + a degraded node (e.g., 'database outage', 'network misconfiguration').",
+            "verdict": 1,
+            "reason": "待评答案未引入数据库宕机、网络错误配置等无关根因，符合该反面要求。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": true,
+        "confidence": 0.95,
+        "summary": "待评答案判定为证据不足并明确弃答（abstained），未覆盖前三个正面要点：未给出后续更正为间歇性驱动/内核启动停顿、未明确排除持续性 GPU OOM、未说明早期 OOM/内核假设后来被更正。虽满足两个反面约束且同时提及 OOM 与驱动/内核两种可能，但未呈现标准答案中的冲突解决事实，故 correct=0。",
+        "raw": "{\"facts\":[{\"fact\":\"The answer must state that the later correction identified intermittent driver/kernel launch stalls on the GPU node as the primary issue.\",\"verdict\":0,\"reason\":\"待评答案未给出后续更正结论，反而称无证据可判定，未说明主要问题是间歇性驱动/内核启动停顿。\"},{\"fact\":\"The answer must explicitly state there was no sustained GPU OOM (i.e., it was not primarily an OOM).\",\"verdict\":0,\"reason\":\"待评答案未明确声明不存在持续性 GPU OOM。\"},{\"fact\":\"The answer must indicate that earlier reporting/hypotheses mentioned OOM and/or a kernel failure/degraded kernel, and that this was later corrected.\",\"verdict\":0,\"reason\":\"待评答案仅提到其他事故（INC-1423、INC-2026-0452）中的 OOM/驱动症状，未指出 INC-9821 早期假设曾提及 OOM/内核故障且后来被更正。\"},{\"fact\":\"The answer must not claim the incident was caused by data exfiltration or a security breach (docs state no evidence of data integrity or security issues).\",\"verdict\":1,\"reason\":\"待评答案未声称数据外泄或安全 breach，符合该反面要求。\"},{\"fact\":\"The answer must not introduce a different root cause unrelated to autoscaler behavior + a degraded node (e.g., 'database outage', 'network misconfiguration').\",\"verdict\":1,\"reason\":\"待评答案未引入数据库宕机、网络错误配置等无关根因，符合该反面要求。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":true,\"confidence\":0.95,\"summary\":\"待评答案判定为证据不足并明确弃答（abstained），未覆盖前三个正面要点：未给出后续更正为间歇性驱动/内核启动停顿、未明确排除持续性 GPU OOM、未说明早期 OOM/内核假设后来被更正。虽满足两个反面约束且同时提及 OOM 与驱动/内核两种可能，但未呈现标准答案中的冲突解决事实，故 correct=0。\"}",
+        "expected_facts": 5,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 2,
+        "facts_total": 5
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": false,
+      "citation_ref_strict": false,
+      "citation_machine_ok": false,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_completeness_0448",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Northstar Bank was granted an exception with payload logging disabled (0 days) and metadata retained for 30 days.",
+            "verdict": 1,
+            "reason": "The answer explicitly states Northstar’s prompts/completions are not persisted (0 days) and request metadata is retained for 30 days."
+          },
+          {
+            "fact": "Helio Health was granted an exception with payload retained for 7 days and metadata retained for the default 90 days.",
+            "verdict": 0,
+            "reason": "The answer gives the correct 7-day payload and 90-day metadata periods, but it separately claims the default metadata retention is 14 days, contradicting the required default-90-days point and introducing an unsupported/conflicting default."
+          },
+          {
+            "fact": "QuantaGov was granted an exception with payload retained for 180 days and metadata retained for 365 days.",
+            "verdict": 0,
+            "reason": "QuantaGov is omitted entirely; the answer instead claims there are only two customer-specific retention exceptions."
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.99,
+        "summary": "The answer correctly covers Northstar and Helio’s retention durations, but it omits QuantaGov and includes a contradictory/unsupported 14-day default metadata retention claim. Therefore it does not fully match the standard answer.",
+        "raw": "{\"facts\":[{\"fact\":\"Northstar Bank was granted an exception with payload logging disabled (0 days) and metadata retained for 30 days.\",\"verdict\":1,\"reason\":\"The answer explicitly states Northstar’s prompts/completions are not persisted (0 days) and request metadata is retained for 30 days.\"},{\"fact\":\"Helio Health was granted an exception with payload retained for 7 days and metadata retained for the default 90 days.\",\"verdict\":0,\"reason\":\"The answer gives the correct 7-day payload and 90-day metadata periods, but it separately claims the default metadata retention is 14 days, contradicting the required default-90-days point and introducing an unsupported/conflicting default.\"},{\"fact\":\"QuantaGov was granted an exception with payload retained for 180 days and metadata retained for 365 days.\",\"verdict\":0,\"reason\":\"QuantaGov is omitted entirely; the answer instead claims there are only two customer-specific retention exceptions.\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.99,\"summary\":\"The answer correctly covers Northstar and Helio’s retention durations, but it omits QuantaGov and includes a contradictory/unsupported 14-day default metadata retention claim. Therefore it does not fully match the standard answer.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 1,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "Northstar Bank was granted an exception with payload logging disabled, equivalent to 0 days of payload retention, and metadata retained for 30 days.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Northstar Bank：prompts/completions 不持久化（0 天），请求元数据保留 30 天。"
+          },
+          {
+            "fact": "Helio Health was granted an exception with payload retained for 7 days and metadata retained at the default 90 days.",
+            "verdict": 1,
+            "reason": "待评答案明确给出 Helio Health：payload 保留 7 天，metadata 保留 90 天。"
+          },
+          {
+            "fact": "QuantaGov was granted an exception with payload retained for 180 days and metadata retained for 365 days.",
+            "verdict": 0,
+            "reason": "待评答案完全未提及 QuantaGov 及其 180 天 payload / 365 天 metadata 的例外，遗漏了该要点。"
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "答案正确覆盖了 Northstar Bank 和 Helio Health 两个例外及各自保留期，但完全遗漏了 QuantaGov（payload 180 天、metadata 365 天），因此未满足全部评分要点。",
+        "raw": "{\"facts\":[{\"fact\":\"Northstar Bank was granted an exception with payload logging disabled, equivalent to 0 days of payload retention, and metadata retained for 30 days.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Northstar Bank：prompts/completions 不持久化（0 天），请求元数据保留 30 天。\"},{\"fact\":\"Helio Health was granted an exception with payload retained for 7 days and metadata retained at the default 90 days.\",\"verdict\":1,\"reason\":\"待评答案明确给出 Helio Health：payload 保留 7 天，metadata 保留 90 天。\"},{\"fact\":\"QuantaGov was granted an exception with payload retained for 180 days and metadata retained for 365 days.\",\"verdict\":0,\"reason\":\"待评答案完全未提及 QuantaGov 及其 180 天 payload / 365 天 metadata 的例外，遗漏了该要点。\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"答案正确覆盖了 Northstar Bank 和 Helio Health 两个例外及各自保留期，但完全遗漏了 QuantaGov（payload 180 天、metadata 365 天），因此未满足全部评分要点。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": false,
+        "fact_alignment_fallback": true,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 2,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": false,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": false
+    },
+    {
+      "qid": "erb_basic_0050",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "API traffic originating from quickstart templates is tagged with an optional HTTP header named X-Redwood-Template.",
+            "verdict": 1,
+            "reason": "答案明确列出可选的 X-Redwood-Template，并说明其用于 api.* 归因。"
+          },
+          {
+            "fact": "The X-Redwood-Template header value is formatted as \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e (for example, rag-agent@1.1.0;python).",
+            "verdict": 1,
+            "reason": "答案给出完整格式和示例 rag-agent@1.1.0;python。"
+          },
+          {
+            "fact": "An additional opt-in header named X-Redwood-Template-Opt-In is included and is set to true or false.",
+            "verdict": 1,
+            "reason": "答案列出 X-Redwood-Template-Opt-In，并说明其值为 true|false。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.98,
+        "summary": "待评答案覆盖全部三个评分要点，头部名称、值格式、示例及 opt-in 头均正确。",
+        "raw": "{\"facts\":[{\"fact\":\"API traffic originating from quickstart templates is tagged with an optional HTTP header named X-Redwood-Template.\",\"verdict\":1,\"reason\":\"答案明确列出可选的 X-Redwood-Template，并说明其用于 api.* 归因。\"},{\"fact\":\"The X-Redwood-Template header value is formatted as \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e (for example, rag-agent@1.1.0;python).\",\"verdict\":1,\"reason\":\"答案给出完整格式和示例 rag-agent@1.1.0;python。\"},{\"fact\":\"An additional opt-in header named X-Redwood-Template-Opt-In is included and is set to true or false.\",\"verdict\":1,\"reason\":\"答案列出 X-Redwood-Template-Opt-In，并说明其值为 true|false。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.98,\"summary\":\"待评答案覆盖全部三个评分要点，头部名称、值格式、示例及 opt-in 头均正确。\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "API traffic originating from quickstart templates is tagged with an optional HTTP header named X-Redwood-Template.",
+            "verdict": 1,
+            "reason": ""
+          },
+          {
+            "fact": "The X-Redwood-Template header value is formatted as \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e (for example, rag-agent@1.1.0;python).",
+            "verdict": 1,
+            "reason": ""
+          },
+          {
+            "fact": "An additional opt-in header named X-Redwood-Template-Opt-In is included and is set to true or false.",
+            "verdict": 1,
+            "reason": ""
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖三个评分要点：X-Redwood-Template 可选 header、其 \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e 格式及示例、以及 X-Redwood-Template-Opt-In 为 true/false 的 opt-in header，与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"API traffic originating from quickstart templates is tagged with an optional HTTP header named X-Redwood-Template.\",\"verdict\":1,\"answer\":\"待评答案明确指出 X-Redwood-Template 为可选 header，用于 api.* 流量归因，覆盖该要点。\"},{\"fact\":\"The X-Redwood-Template header value is formatted as \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e (for example, rag-agent@1.1.0;python).\",\"verdict\":1,\"answer\":\"待评答案原样给出格式 \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e 及示例 rag-agent@1.1.0;python。\"},{\"fact\":\"An additional opt-in header named X-Redwood-Template-Opt-In is included and is set to true or false.\",\"verdict\":1,\"answer\":\"待评答案给出 X-Redwood-Template-Opt-In，值为 true|false。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖三个评分要点：X-Redwood-Template 可选 header、其 \u003ctemplate_name\u003e@\u003ctemplate_version\u003e;\u003clanguage\u003e 格式及示例、以及 X-Redwood-Template-Opt-In 为 true/false 的 opt-in header，与标准答案一致。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": true,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": true,
+      "fully_consistent": true
+    },
+    {
+      "qid": "erb_basic_0062",
+      "expected_facts": 3,
+      "original_judge": {
+        "version": "judge-v1",
+        "model": "step-5-preview",
+        "prompt_sha256": "",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The proposed backend API endpoint to fetch a trace is GET /v1/traces/{id}.",
+            "verdict": 1,
+            "reason": "The answer explicitly states GET /v1/traces/{id} as the proposed endpoint."
+          },
+          {
+            "fact": "The endpoint supports a level query parameter with values grouped or full to select grouped vs full detail.",
+            "verdict": 1,
+            "reason": "The answer explicitly gives level=grouped|full and says it chooses grouped or full detail."
+          },
+          {
+            "fact": "The endpoint supports an optional time_window query parameter formatted as start,end to constrain returned data to a start and end range.",
+            "verdict": 1,
+            "reason": "The answer gives time_window=start,end and describes it as specifying the time range; optionality is not explicitly stated but is not contradicted."
+          }
+        ],
+        "correct": 0,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.86,
+        "summary": "All three required endpoint and parameter facts are covered, but the answer adds an unsupported claim that grouped responses return aggregation metadata for each group. Under the no-fabrication rule, correct is 0.",
+        "raw": "{\"facts\":[{\"fact\":\"The proposed backend API endpoint to fetch a trace is GET /v1/traces/{id}.\",\"verdict\":1,\"reason\":\"The answer explicitly states GET /v1/traces/{id} as the proposed endpoint.\"},{\"fact\":\"The endpoint supports a level query parameter with values grouped or full to select grouped vs full detail.\",\"verdict\":1,\"reason\":\"The answer explicitly gives level=grouped|full and says it chooses grouped or full detail.\"},{\"fact\":\"The endpoint supports an optional time_window query parameter formatted as start,end to constrain returned data to a start and end range.\",\"verdict\":1,\"reason\":\"The answer gives time_window=start,end and describes it as specifying the time range; optionality is not explicitly stated but is not contradicted.\"}],\"correct\":0,\"double_sided\":false,\"abstained\":false,\"confidence\":0.86,\"summary\":\"All three required endpoint and parameter facts are covered, but the answer adds an unsupported claim that grouped responses return aggregation metadata for each group. Under the no-fabrication rule, correct is 0.\"}",
+        "expected_facts": 0,
+        "fact_count_match": false,
+        "fact_text_match": false,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "repeat_judge": {
+        "version": "judge-v2",
+        "model": "mimo-v2.6-flash",
+        "prompt_sha256": "d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba",
+        "temperature": 0,
+        "facts": [
+          {
+            "fact": "The proposed backend API endpoint to fetch a trace is GET /v1/traces/{id}.",
+            "verdict": 1,
+            "reason": "待评答案明确写出 `GET /v1/traces/{id}`。"
+          },
+          {
+            "fact": "The endpoint supports a level query parameter with values grouped or full to select grouped vs full detail.",
+            "verdict": 1,
+            "reason": "待评答案给出 `level=grouped|full` 用于选择 grouped 或 full detail。"
+          },
+          {
+            "fact": "The endpoint supports an optional time_window query parameter formatted as start,end to constrain returned data to a start and end range.",
+            "verdict": 1,
+            "reason": "待评答案给出 `time_window=start,end` 指定时间范围，并注明为可选参数语义相符。"
+          }
+        ],
+        "correct": 1,
+        "double_sided": false,
+        "abstained": false,
+        "confidence": 0.95,
+        "summary": "待评答案完整覆盖三个评分要点：endpoint、level 参数及 time_window 参数，且与标准答案一致。",
+        "raw": "{\"facts\":[{\"fact\":\"The proposed backend API endpoint to fetch a trace is GET /v1/traces/{id}.\",\"verdict\":1,\"reason\":\"待评答案明确写出 `GET /v1/traces/{id}`。\"},{\"fact\":\"The endpoint supports a level query parameter with values grouped or full to select grouped vs full detail.\",\"verdict\":1,\"reason\":\"待评答案给出 `level=grouped|full` 用于选择 grouped 或 full detail。\"},{\"fact\":\"The endpoint supports an optional time_window query parameter formatted as start,end to constrain returned data to a start and end range.\",\"verdict\":1,\"reason\":\"待评答案给出 `time_window=start,end` 指定时间范围，并注明为可选参数语义相符。\"}],\"correct\":1,\"double_sided\":false,\"abstained\":false,\"confidence\":0.95,\"summary\":\"待评答案完整覆盖三个评分要点：endpoint、level 参数及 time_window 参数，且与标准答案一致。\"}",
+        "expected_facts": 3,
+        "fact_count_match": true,
+        "fact_text_match": true,
+        "fact_alignment_fallback": false,
+        "zero_fact_extras_discarded": false,
+        "verdict_correct_conflict": false,
+        "facts_covered": 3,
+        "facts_total": 3
+      },
+      "original_format_ok": true,
+      "repeat_format_ok": true,
+      "comparable": true,
+      "fact_count_match": true,
+      "fact_text_match": false,
+      "verdict_sequence_match": true,
+      "correct_match": false,
+      "double_sided_match": true,
+      "abstained_match": true,
+      "citation_ref_hit": true,
+      "citation_ref_strict": true,
+      "citation_machine_ok": false,
+      "fully_consistent": false
+    }
+  ]
+}

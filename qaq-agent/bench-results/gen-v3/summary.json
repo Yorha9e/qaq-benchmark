@@ -1,0 +1,1540 @@
+{
+  "schema": "qaq-gen-v3-summary-v2",
+  "generated_at": "2026-12-02T21:26:17+00:00",
+  "experiment": "gen-v3 单轴 Evidence Ledger（gen-v2 baseline vs gen-v3 candidate）",
+  "contract": "BUILD-CONTRACT-GEN-V3.md §4/§5",
+  "review_round": "gen-v3 分析复审 R1–R8（仅分析脚本与报告修正；生产代码与原始结果未改动）",
+  "decision": {
+    "verdict": "fail",
+    "reasons": [
+      "modeA:judge_primary_not_met",
+      "modeA:facts_primary_not_met",
+      "modeA:b5_rate_not_up",
+      "modeA:total_tokens_median_up_le_15pct",
+      "modeA:citation_accuracy_ref_strict_not_down",
+      "modeA:official_machine_ok",
+      "modeA:official_cross_talk",
+      "modeA:official_in_place_unused",
+      "modeA:required_guard_not_measured:current_stale_not_down",
+      "modeA:required_guard_not_measured:answer_support_not_down",
+      "modeB:judge_primary_not_met",
+      "modeB:facts_primary_not_met",
+      "modeB:b5_rate_not_up",
+      "modeB:total_tokens_median_up_le_15pct",
+      "modeB:latency_p95_up_le_15pct",
+      "modeB:citation_accuracy_ref_strict_not_down",
+      "modeB:official_machine_ok",
+      "modeB:official_a4",
+      "modeB:official_in_place_unused",
+      "modeB:per_class_recall_A4",
+      "modeB:required_guard_not_measured:current_stale_not_down",
+      "modeB:required_guard_not_measured:answer_support_not_down"
+    ],
+    "required_guards_not_measured": [
+      "modeA:current_stale_not_down",
+      "modeA:answer_support_not_down",
+      "modeB:current_stale_not_down",
+      "modeB:answer_support_not_down"
+    ],
+    "pass_blocked_by_unmeasured_guards": true,
+    "verdict_rule": "overall = invalid（任一模式运行无效）→ fail（任一模式判负）→ inconclusive（无模式判负，但有预注册必测护栏未测，R8 禁止判 pass）→ pass。",
+    "conclusion": "gen-v3 判负：不进入 critic/reviewer 评审，`[prompt] gen_version` 保持/恢复 gen-v2，候选 JSONL、配对报告与原因码留档（不覆盖 baseline/run3，不启用任何自动动作）。"
+  },
+  "modes": {
+    "modeA": {
+      "mode": "modeA",
+      "verdict": "fail",
+      "run_valid": true,
+      "reasons": [
+        "judge_primary_not_met",
+        "facts_primary_not_met",
+        "b5_rate_not_up",
+        "total_tokens_median_up_le_15pct",
+        "citation_accuracy_ref_strict_not_down",
+        "official_machine_ok",
+        "official_cross_talk",
+        "official_in_place_unused",
+        "required_guard_not_measured:current_stale_not_down",
+        "required_guard_not_measured:answer_support_not_down"
+      ],
+      "valid_pairs": 186,
+      "primary": {
+        "judge": {
+          "wins": 1,
+          "losses": 13,
+          "ties": 172,
+          "net": -12,
+          "met": false
+        },
+        "facts": {
+          "wins": 6,
+          "losses": 28,
+          "ties": 152,
+          "net": -22,
+          "met": false
+        }
+      },
+      "guardrails_failed": [
+        "b5_rate_not_up",
+        "total_tokens_median_up_le_15pct",
+        "citation_accuracy_ref_strict_not_down",
+        "official_machine_ok",
+        "official_cross_talk",
+        "official_in_place_unused"
+      ],
+      "guardrails_not_measured": [
+        "current_stale_not_down",
+        "answer_support_not_down"
+      ],
+      "required_guards_not_measured": [
+        "current_stale_not_down",
+        "answer_support_not_down"
+      ],
+      "pass_blocked_by_unmeasured_guards": true,
+      "official_gate_metrics": {
+        "baseline": {
+          "gt": {
+            "num": 135,
+            "den": 164
+          },
+          "machine_ok": {
+            "num": 61,
+            "den": 137
+          },
+          "a0": {
+            "num": 130,
+            "den": 133
+          },
+          "a3": {
+            "num": 5,
+            "den": 25
+          },
+          "a4": {
+            "num": 1,
+            "den": 25
+          },
+          "cross_talk": {
+            "num": 34,
+            "den": 169
+          },
+          "out_domain": {
+            "num": 118,
+            "den": 169
+          },
+          "noise": {
+            "num": 190,
+            "den": 205
+          },
+          "in_place_unused": {
+            "num": 0,
+            "den": 164
+          }
+        },
+        "candidate": {
+          "gt": {
+            "num": 136,
+            "den": 164
+          },
+          "machine_ok": {
+            "num": 49,
+            "den": 137
+          },
+          "a0": {
+            "num": 130,
+            "den": 133
+          },
+          "a3": {
+            "num": 5,
+            "den": 25
+          },
+          "a4": {
+            "num": 1,
+            "den": 25
+          },
+          "cross_talk": {
+            "num": 36,
+            "den": 169
+          },
+          "out_domain": {
+            "num": 117,
+            "den": 169
+          },
+          "noise": {
+            "num": 190,
+            "den": 205
+          },
+          "in_place_unused": {
+            "num": 17,
+            "den": 164
+          }
+        }
+      },
+      "official_metric_reconciliation": {
+        "family_map": {
+          "paths_in_family_map": 1767,
+          "source": "bench.db relations(alias|duplicate) → 按 path 的连通分量（根=字典序最小 path）",
+          "semantics": "与官方 bench.LoadFamily 等价：**只有参与 alias/duplicate 关系的 path 进表**；家族命中 = 严格锚点级匹配失败后，两端 path 同族。早期脚本版本把全部 path 进表，导致「同 doc 不同锚点」被误判成家族命中，脚本侧 GT / 在场未用因此与官方不一致（R4 已修）。"
+        },
+        "arms": {
+          "baseline": {
+            "gt": {
+              "script": {
+                "num": 135,
+                "den": 164
+              },
+              "official": {
+                "num": 135,
+                "den": 164
+              },
+              "matches": true,
+              "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+            },
+            "in_place_unused": {
+              "script_violations": 0,
+              "script_denominator": 164,
+              "official": {
+                "num": 0,
+                "den": 164
+              },
+              "matches": true,
+              "composition": {
+                "empty_answer": 0,
+                "truncated": 0,
+                "true_nonempty_unused": 0
+              },
+              "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+            }
+          },
+          "candidate": {
+            "gt": {
+              "script": {
+                "num": 136,
+                "den": 164
+              },
+              "official": {
+                "num": 136,
+                "den": 164
+              },
+              "matches": true,
+              "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+            },
+            "in_place_unused": {
+              "script_violations": 17,
+              "script_denominator": 164,
+              "official": {
+                "num": 17,
+                "den": 164
+              },
+              "matches": true,
+              "composition": {
+                "empty_answer": 16,
+                "truncated": 16,
+                "true_nonempty_unused": 1
+              },
+              "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+            }
+          }
+        },
+        "all_metrics_reconcile": true,
+        "b5": {
+          "official_counterpart": null,
+          "note": "官方 export-gate-metrics v3 **没有 B5 指标** → B5 只能在脚本侧算。其 GT 基座（哪些题 GT 在场）已与官方 GT 对账一致，因此 B5 的分母与官方 GT 同源；但 B5 本身是脚本自定义指标（GT 在场 + 引用了 GT + 仍被判错），不是官方口径。"
+        },
+        "disclosure": "R4：脚本侧 family / GT / 在场未用的口径已与官方逐条等价，并对账结果逐项列出；若出现不一致（all_metrics_reconcile=false），说明脚本口径漂移，报告不得据此下结论。"
+      },
+      "coverage": {
+        "baseline": {
+          "rows_read": 205,
+          "missing_rows": 0,
+          "result_error_rows": 0,
+          "judge_error_rows": 0,
+          "judge_missing_rows": 1,
+          "empty_answer_rows": 1,
+          "truncated_rows_length_finish": 2,
+          "gateway_error_rate": 0.0,
+          "no_answer_rate": 0.004878048780487805
+        },
+        "candidate": {
+          "rows_read": 205,
+          "missing_rows": 0,
+          "result_error_rows": 0,
+          "judge_error_rows": 0,
+          "judge_missing_rows": 19,
+          "empty_answer_rows": 19,
+          "truncated_rows_length_finish": 27,
+          "gateway_error_rate": 0.0,
+          "no_answer_rate": 0.09268292682926829
+        }
+      },
+      "excluded_rows": {
+        "baseline": {
+          "empty_answer": 1
+        },
+        "candidate": {
+          "empty_answer": 19
+        }
+      },
+      "exclusion_rule_status": "post_hoc_exploratory",
+      "b5_paired_diff": {
+        "pairs": 186,
+        "candidate_only_b5": 12,
+        "baseline_only_b5": 1,
+        "both_b5": 43,
+        "neither_b5": 130,
+        "net_diff_rows": 11,
+        "net_diff_rate_on_pairs": 0.05913978494623656,
+        "candidate_only_qids_sample": [
+          "erb_basic_0062",
+          "erb_basic_0133",
+          "erb_conflicting_info_0425",
+          "erb_conflicting_info_0426",
+          "erb_constrained_0386",
+          "erb_constrained_0395",
+          "erb_intra_document_reasoning_0307",
+          "erb_metadata_0093",
+          "erb_miscellaneous_0457",
+          "erb_miscellaneous_0460",
+          "erb_miscellaneous_0466",
+          "sup_013"
+        ],
+        "baseline_only_qids_sample": [
+          "erb_basic_0016"
+        ],
+        "both_qids_sample": [
+          "erb_basic_0020",
+          "erb_basic_0100",
+          "erb_basic_0146",
+          "erb_basic_0158",
+          "erb_completeness_0432",
+          "erb_completeness_0435",
+          "erb_completeness_0444",
+          "erb_completeness_0448",
+          "erb_conflicting_info_0413",
+          "erb_conflicting_info_0415",
+          "erb_conflicting_info_0420",
+          "erb_conflicting_info_0424",
+          "erb_conflicting_info_0430",
+          "erb_constrained_0381",
+          "erb_constrained_0382",
+          "erb_constrained_0394",
+          "erb_constrained_0397",
+          "erb_constrained_0399",
+          "erb_constrained_0402",
+          "erb_constrained_0406"
+        ],
+        "note": "配对逐题差分：两臂跑的是同一批题（分母相同），candidate-only B5 = 候选判 B5 而基线不判 B5 的题数，baseline-only B5 反之；net_diff_rows = 前者 − 后者（正数 = 候选更差）。这是 B5 的**主判据**；单臂全量率（paired.arm_level）被各臂自己的空答案/截断行稀释，只作披露、不参与判定。"
+      },
+      "ipu_breakdown": {
+        "baseline": {
+          "denominator_rows": 164,
+          "gt_present_rows": 135,
+          "violations": 0,
+          "violation_rate": 0.0,
+          "violations_empty_answer": 0,
+          "violations_truncated": 0,
+          "violations_empty_and_truncated": 0,
+          "true_nonempty_unused": 0,
+          "true_nonempty_unused_rate_over_violations": 0.0,
+          "true_nonempty_unused_qids_sample": [],
+          "note": "与官方 in_place_unused 同一口径的分子拆解：violations = 官方分子；violations_empty_answer / violations_truncated = 其中空答案 / 截断行（候选臂没出答案，属产出缺陷，不等于「有答案却弃用 GT」）；true_nonempty_unused = **真实非空未用数**（有答案、GT 在场、却没引用任何 GT）。"
+        },
+        "candidate": {
+          "denominator_rows": 164,
+          "gt_present_rows": 136,
+          "violations": 17,
+          "violation_rate": 0.10365853658536585,
+          "violations_empty_answer": 16,
+          "violations_truncated": 16,
+          "violations_empty_and_truncated": 16,
+          "true_nonempty_unused": 1,
+          "true_nonempty_unused_rate_over_violations": 0.058823529411764705,
+          "true_nonempty_unused_qids_sample": [
+            "erb_basic_0016"
+          ],
+          "note": "与官方 in_place_unused 同一口径的分子拆解：violations = 官方分子；violations_empty_answer / violations_truncated = 其中空答案 / 截断行（候选臂没出答案，属产出缺陷，不等于「有答案却弃用 GT」）；true_nonempty_unused = **真实非空未用数**（有答案、GT 在场、却没引用任何 GT）。"
+        }
+      },
+      "citation_accuracy": {
+        "full_scope": {
+          "baseline": {
+            "applicable_rows": 137,
+            "rows_total": 205,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 113,
+            "ref_hit_rate": 0.8248175182481752,
+            "ref_subset": 84,
+            "ref_subset_rate": 0.6131386861313869,
+            "ref_strict": 110,
+            "ref_strict_rate": 0.8029197080291971,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          },
+          "candidate": {
+            "applicable_rows": 137,
+            "rows_total": 205,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 98,
+            "ref_hit_rate": 0.7153284671532847,
+            "ref_subset": 71,
+            "ref_subset_rate": 0.5182481751824818,
+            "ref_strict": 93,
+            "ref_strict_rate": 0.6788321167883211,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          }
+        },
+        "paired_scope": {
+          "baseline": {
+            "applicable_rows": 121,
+            "rows_total": 186,
+            "rows_without_ref_applicable": 65,
+            "ref_hit": 98,
+            "ref_hit_rate": 0.8099173553719008,
+            "ref_subset": 76,
+            "ref_subset_rate": 0.628099173553719,
+            "ref_strict": 96,
+            "ref_strict_rate": 0.7933884297520661,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          },
+          "candidate": {
+            "applicable_rows": 121,
+            "rows_total": 186,
+            "rows_without_ref_applicable": 65,
+            "ref_hit": 98,
+            "ref_hit_rate": 0.8099173553719008,
+            "ref_subset": 71,
+            "ref_subset_rate": 0.5867768595041323,
+            "ref_strict": 93,
+            "ref_strict_rate": 0.768595041322314,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          }
+        }
+      },
+      "paired_rates": {
+        "baseline": {
+          "b5_rate": 0.3697478991596639,
+          "in_place_unused_rate": 0.0,
+          "total_tokens_median": 9155.5,
+          "completion_tokens_median": 1887.0,
+          "prompt_tokens_median": 6766.5,
+          "latency_p50": 13888,
+          "latency_p95": 40427,
+          "judge_correct_rate": 0.5967741935483871,
+          "citation_resolvable_rate": 1.0
+        },
+        "candidate": {
+          "b5_rate": 0.4583333333333333,
+          "in_place_unused_rate": 0.008695652173913044,
+          "total_tokens_median": 11000.0,
+          "completion_tokens_median": 3366.0,
+          "prompt_tokens_median": 6968.5,
+          "latency_p50": 21065,
+          "latency_p95": 45089,
+          "judge_correct_rate": 0.532258064516129,
+          "citation_resolvable_rate": 1.0
+        }
+      },
+      "arm_level_rates": {
+        "baseline": {
+          "b5_rate": 0.4148148148148148,
+          "in_place_unused_rate": 0.0,
+          "total_tokens_median": 9519,
+          "role": "disclosure_only",
+          "note": "单臂全量口径：该臂所有可归属行的自身统计。**该率被本臂的空答案/截断行稀释**（这些行留在分母、却几乎不可能成为 B5/引用命中），两臂空答案数不同，因此两臂单臂率不可直接并列比较，也不能作为护栏判据；B5 判据用配对逐题差分（paired.b5_paired_diff），引用准确率判据用逐行 ref_* 记账。",
+          "warning": "单臂全量率被本臂自己的空答案/截断行稀释，两臂不可直接并列比较，**不参与任何护栏判定**（R2）。"
+        },
+        "candidate": {
+          "b5_rate": 0.40441176470588236,
+          "in_place_unused_rate": 0.008695652173913044,
+          "total_tokens_median": 11396,
+          "role": "disclosure_only",
+          "note": "单臂全量口径：该臂所有可归属行的自身统计。**该率被本臂的空答案/截断行稀释**（这些行留在分母、却几乎不可能成为 B5/引用命中），两臂空答案数不同，因此两臂单臂率不可直接并列比较，也不能作为护栏判据；B5 判据用配对逐题差分（paired.b5_paired_diff），引用准确率判据用逐行 ref_* 记账。",
+          "warning": "单臂全量率被本臂自己的空答案/截断行稀释，两臂不可直接并列比较，**不参与任何护栏判定**（R2）。"
+        }
+      },
+      "format_compliance": {
+        "baseline": {
+          "rows_with_answer": 204,
+          "three_part_compliance_rate": 0.0,
+          "first_two_markers_rate": 0.0,
+          "rows_with_ledger_section": 0,
+          "rows_with_answer_but_no_ledger_section": 204,
+          "ledger_entry_count_matches_evidence_rows": 0,
+          "ledger_entry_count_match_rate": 0.0,
+          "ledger_entry_count_match_rate_over_ledger_rows": 0.0,
+          "ledger_index_coverage_complete": 0,
+          "ledger_index_coverage_rate_over_ledger_rows": 0.0
+        },
+        "candidate": {
+          "rows_with_answer": 186,
+          "three_part_compliance_rate": 0.9032258064516129,
+          "first_two_markers_rate": 0.9193548387096774,
+          "rows_with_ledger_section": 175,
+          "rows_with_answer_but_no_ledger_section": 11,
+          "ledger_entry_count_matches_evidence_rows": 171,
+          "ledger_entry_count_match_rate": 0.9193548387096774,
+          "ledger_entry_count_match_rate_over_ledger_rows": 0.9771428571428571,
+          "ledger_index_coverage_complete": 171,
+          "ledger_index_coverage_rate_over_ledger_rows": 0.9771428571428571
+        }
+      },
+      "validity": {
+        "rule": "BUILD-CONTRACT-GEN-V3 §4：有效配对 < 150 或网关事故 > 5% → 运行无效（重跑不判）。",
+        "preregistered_rule": "§4 预注册的**阈值**：有效配对 < 150 或网关事故 > 5% → 运行无效（重跑不判）。",
+        "definition_status": "post_hoc_exploratory",
+        "canonical_definition": "**post-hoc / 事后探索性口径（非预注册）**：网关事故 = 结果行 error（LLM 网关连接中断 / HTTP 5xx）或 judge 调用失败。空答案与截断（finish_reason=length，completion 打到上限）属候选臂产出缺陷，不计入网关事故，但单独披露并直接参与判负。",
+        "post_hoc_note": "R5：合同 §4 只预注册了阈值，没有预注册「网关事故」的操作化定义；本窄口径是在看到候选臂空答案/截断分布（Mode A 19/27、Mode B 13/11）之后才固定的，因此**不称预注册**，其判定结果只能作探索性解读；宽口径结论见 wide_definition_crosscheck。",
+        "valid_pairs": 186,
+        "min_valid_pairs": 150,
+        "threshold": 0.05,
+        "arms": {
+          "baseline": {
+            "gateway_error_rows": 0,
+            "gateway_error_rate": 0.0,
+            "gateway_error_rate_exceeded": false,
+            "no_answer_rows": 1,
+            "no_answer_rate": 0.004878048780487805,
+            "no_answer_rate_exceeded": false
+          },
+          "candidate": {
+            "gateway_error_rows": 0,
+            "gateway_error_rate": 0.0,
+            "gateway_error_rate_exceeded": false,
+            "no_answer_rows": 19,
+            "no_answer_rate": 0.09268292682926829,
+            "no_answer_rate_exceeded": true
+          }
+        },
+        "run_valid": true,
+        "validity_reasons": [],
+        "wide_definition_crosscheck": {
+          "definition": "若把空答案（含截断）也算作网关事故（仓库 2025-11-30 gen-v3 beta 报告的宽口径）",
+          "exceeded_arms": [
+            "candidate_no_answer_rate_gt_5pct"
+          ],
+          "run_valid_under_wide_definition": false,
+          "validity_conclusion": "该宽口径下本次运行**无效**（候选臂空答案率 > 5%），按合同 §4 应「重跑不判」——本报告的判负结论**不**在该宽口径下成立（宽口径下没有可判的运行）。",
+          "verdict_under_wide_definition": "invalid",
+          "consequence": "主判定按窄口径（post-hoc）给出；宽口径的**有效性结论**为「无效 → 重跑不判」。两种口径的差异是口径敏感性的披露，不用于把主判定洗成「两种口径都判负」。"
+        }
+      },
+      "not_measured": [
+        {
+          "name": "current_stale_not_down",
+          "status": "not_measured",
+          "required": true,
+          "blocking_for_pass": true,
+          "detail": "current/stale 表述护栏未测：官方 current_recall 无真值（基线 0/0，候选 0/0，题集缺 gov.current_doc_refs），不是 0%。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+        },
+        {
+          "name": "answer_support_not_down",
+          "status": "not_measured",
+          "required": true,
+          "blocking_for_pass": true,
+          "detail": "答案支撑度护栏未测：205 题归档里没有答案支撑标注（官方 export-gate-metrics v3 不产出该指标，gov-bench-v2/反馈场景才有），本轮无法判定，未按 0% 计入。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+        }
+      ],
+      "additional_findings": [
+        {
+          "name": "baseline_output_integrity",
+          "severity": "info",
+          "detail": "baseline 臂：finish_reason=length 2 行、空答案 1 行、缺 judge 1 行、网关/运行错误 0 行（题集 205 题）",
+          "baseline_reference": {
+            "truncated": 2,
+            "empty_answer": 1,
+            "judge_missing": 1
+          }
+        },
+        {
+          "name": "candidate_output_integrity",
+          "severity": "info",
+          "detail": "candidate 臂：finish_reason=length 27 行、空答案 19 行、缺 judge 19 行、网关/运行错误 0 行（题集 205 题）",
+          "baseline_reference": {
+            "truncated": 2,
+            "empty_answer": 1,
+            "judge_missing": 1
+          }
+        },
+        {
+          "name": "candidate_three_part_format_compliance",
+          "severity": "info",
+          "detail": "gen-v3 三段格式合规率 0.9032（168/186 非空答案行含 ①②③）；仅 ①② 齐全 0.9194。披露项，不是预注册硬门。"
+        },
+        {
+          "name": "candidate_ledger_line_count_compliance",
+          "severity": "info",
+          "detail": "gen-v3 ledger 行数一致性（R7）：175 行有 ① 段，其中 171 行的 ledger 条目数 == 证据包条数（一致率 0.9771）；序号完整覆盖 1..N 的 171 行（0.9771）。另有 11 行有答案但完全没有 ① 段。披露项，不是预注册硬门。"
+        },
+        {
+          "name": "paired_subset_selection_effect",
+          "severity": "info",
+          "detail": "配对可比子集 186 题（候选臂空答案/缺 judge 的行不可判，整对剔除，口径是 **post-hoc / 事后探索性**，非预注册）。为避免子集选择效应被误读，B5 主判据改用**配对逐题差分**（paired.b5_paired_diff）；单臂全量率（paired.arm_level）保留但标注为「被各臂空答案/截断稀释、不可并列、不参与判定」。"
+        },
+        {
+          "name": "b5_paired_per_question_diff",
+          "severity": "info",
+          "detail": "B5 配对逐题差分（R2）：candidate-only 12 行 vs baseline-only 1 行（净 11 行 / 186 对 = +5.91pp）；两臂同时判 B5 43 行、都不判 130 行。这是 B5 的主判据（两臂同题、分母相同）。"
+        },
+        {
+          "name": "official_in_place_unused_composition",
+          "severity": "info",
+          "detail": "官方 in_place_unused 分子构成（R3）：候选 17 行 = 空答案 16 行 + 截断 16 行（重叠 16 行）+ **真实非空未用 1 行**；基线 0 行。官方口径（fail-closed，含空答案）是判负依据，成分拆解只用于解释，不让候选臂用「不出答案」豁免护栏。"
+        }
+      ],
+      "inputs": {
+        "baseline_results": "bench-results/full-enhanced-modeA.jsonl",
+        "candidate_results": "bench-results/gen-v3/gen-v3/full-enhanced-modeA.jsonl",
+        "baseline_metrics": "bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json",
+        "candidate_metrics": "bench-results/gen-v3/gen-v3/metrics-modeA.json",
+        "questions": "bench-questions/bench-questions-v0.jsonl",
+        "family_db": "bench.db",
+        "sha256": {
+          "baseline_results": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+          "candidate_results": "9682efb79e60b0bee06323d67498cbe2bdf7fca95fa25fb973a48bd19c539ad8",
+          "baseline_metrics": "d2702d223a10f76a9481df7e413c34ed727da0c5400b8a61066aaae2b2455ab1",
+          "candidate_metrics": "3dc952081a71a128525a65e744d5bb981a01889a77f8c5c32f6aabaf8f1b5ea2",
+          "questions": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768"
+        }
+      },
+      "provenance": {
+        "baseline": {
+          "results_path": "bench-results/full-enhanced-modeA.jsonl",
+          "metrics_run_id": "full-enhanced-modeA",
+          "results_run_ids": [
+            "full-enhanced-modeA"
+          ],
+          "prompt_version": "gen-v2",
+          "prompt_version_rows": {
+            "rows_checked": 205,
+            "version_counts": {
+              "<empty>": 205
+            },
+            "rows_legacy": 205,
+            "legacy_qids_sample": [
+              "erb_basic_0020",
+              "erb_basic_0146",
+              "erb_basic_0148",
+              "erb_semantic_0292",
+              "erb_intra_document_reasoning_0339",
+              "erb_project_related_0346",
+              "erb_project_related_0368",
+              "erb_conflicting_info_0429",
+              "erb_completeness_0436",
+              "erb_metadata_0014"
+            ],
+            "allowed_versions": [
+              "gen-v2"
+            ],
+            "legacy_allowed": true,
+            "disclosure": "205/205 行没有 prompt_version（旧归档字段缺失）：按 disclose 口径接受并披露，这些行的实际 prompt 版本无法从结果行自证，只能由 run_meta 声明承担"
+          },
+          "config": {
+            "arm": "baseline",
+            "config_path": "config-bench.toml",
+            "config_hash": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+            "config_hash_basis": "current",
+            "disclosure": "config_hash 是**导出时当前配置**的哈希（config_hash_basis=current），历史运行当时的配置未被独立验证；不能据此断言该次运行用的就是这份配置。"
+          }
+        },
+        "candidate": {
+          "results_path": "bench-results/gen-v3/gen-v3/full-enhanced-modeA.jsonl",
+          "metrics_run_id": "gen-v3-modeA-r2",
+          "results_run_ids": [
+            "gen-v3-modeA-r2"
+          ],
+          "prompt_version": "gen-v3",
+          "prompt_version_rows": {
+            "rows_checked": 205,
+            "version_counts": {
+              "gen-v3": 205
+            },
+            "rows_legacy": 0,
+            "legacy_qids_sample": [],
+            "allowed_versions": [
+              "gen-v3"
+            ],
+            "legacy_allowed": false,
+            "disclosure": null
+          },
+          "config": {
+            "arm": "candidate",
+            "config_path": "config-gen-v3.toml",
+            "config_hash": "e4b9213bce4033d08f0da2600f820ac3386b4795cbdcd8b592cefc161eae7a20",
+            "config_hash_basis": "current",
+            "disclosure": "config_hash 是**导出时当前配置**的哈希（config_hash_basis=current），历史运行当时的配置未被独立验证；不能据此断言该次运行用的就是这份配置。"
+          }
+        }
+      }
+    },
+    "modeB": {
+      "mode": "modeB",
+      "verdict": "fail",
+      "run_valid": true,
+      "reasons": [
+        "judge_primary_not_met",
+        "facts_primary_not_met",
+        "b5_rate_not_up",
+        "total_tokens_median_up_le_15pct",
+        "latency_p95_up_le_15pct",
+        "citation_accuracy_ref_strict_not_down",
+        "official_machine_ok",
+        "official_a4",
+        "official_in_place_unused",
+        "per_class_recall_A4",
+        "required_guard_not_measured:current_stale_not_down",
+        "required_guard_not_measured:answer_support_not_down"
+      ],
+      "valid_pairs": 192,
+      "primary": {
+        "judge": {
+          "wins": 7,
+          "losses": 17,
+          "ties": 168,
+          "net": -10,
+          "met": false
+        },
+        "facts": {
+          "wins": 11,
+          "losses": 31,
+          "ties": 150,
+          "net": -20,
+          "met": false
+        }
+      },
+      "guardrails_failed": [
+        "b5_rate_not_up",
+        "total_tokens_median_up_le_15pct",
+        "latency_p95_up_le_15pct",
+        "citation_accuracy_ref_strict_not_down",
+        "official_machine_ok",
+        "official_a4",
+        "official_in_place_unused",
+        "per_class_recall_A4"
+      ],
+      "guardrails_not_measured": [
+        "current_stale_not_down",
+        "answer_support_not_down"
+      ],
+      "required_guards_not_measured": [
+        "current_stale_not_down",
+        "answer_support_not_down"
+      ],
+      "pass_blocked_by_unmeasured_guards": true,
+      "official_gate_metrics": {
+        "baseline": {
+          "gt": {
+            "num": 147,
+            "den": 164
+          },
+          "machine_ok": {
+            "num": 73,
+            "den": 137
+          },
+          "a0": {
+            "num": 133,
+            "den": 133
+          },
+          "a3": {
+            "num": 5,
+            "den": 25
+          },
+          "a4": {
+            "num": 2,
+            "den": 25
+          },
+          "cross_talk": {
+            "num": 5,
+            "den": 169
+          },
+          "out_domain": {
+            "num": 12,
+            "den": 169
+          },
+          "noise": {
+            "num": 162,
+            "den": 205
+          },
+          "in_place_unused": {
+            "num": 4,
+            "den": 164
+          }
+        },
+        "candidate": {
+          "gt": {
+            "num": 149,
+            "den": 164
+          },
+          "machine_ok": {
+            "num": 61,
+            "den": 137
+          },
+          "a0": {
+            "num": 133,
+            "den": 133
+          },
+          "a3": {
+            "num": 5,
+            "den": 25
+          },
+          "a4": {
+            "num": 1,
+            "den": 25
+          },
+          "cross_talk": {
+            "num": 4,
+            "den": 169
+          },
+          "out_domain": {
+            "num": 11,
+            "den": 169
+          },
+          "noise": {
+            "num": 161,
+            "den": 205
+          },
+          "in_place_unused": {
+            "num": 15,
+            "den": 164
+          }
+        }
+      },
+      "official_metric_reconciliation": {
+        "family_map": {
+          "paths_in_family_map": 1767,
+          "source": "bench.db relations(alias|duplicate) → 按 path 的连通分量（根=字典序最小 path）",
+          "semantics": "与官方 bench.LoadFamily 等价：**只有参与 alias/duplicate 关系的 path 进表**；家族命中 = 严格锚点级匹配失败后，两端 path 同族。早期脚本版本把全部 path 进表，导致「同 doc 不同锚点」被误判成家族命中，脚本侧 GT / 在场未用因此与官方不一致（R4 已修）。"
+        },
+        "arms": {
+          "baseline": {
+            "gt": {
+              "script": {
+                "num": 147,
+                "den": 164
+              },
+              "official": {
+                "num": 147,
+                "den": 164
+              },
+              "matches": true,
+              "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+            },
+            "in_place_unused": {
+              "script_violations": 4,
+              "script_denominator": 164,
+              "official": {
+                "num": 4,
+                "den": 164
+              },
+              "matches": true,
+              "composition": {
+                "empty_answer": 0,
+                "truncated": 0,
+                "true_nonempty_unused": 4
+              },
+              "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+            }
+          },
+          "candidate": {
+            "gt": {
+              "script": {
+                "num": 149,
+                "den": 164
+              },
+              "official": {
+                "num": 149,
+                "den": 164
+              },
+              "matches": true,
+              "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+            },
+            "in_place_unused": {
+              "script_violations": 15,
+              "script_denominator": 164,
+              "official": {
+                "num": 15,
+                "den": 164
+              },
+              "matches": true,
+              "composition": {
+                "empty_answer": 12,
+                "truncated": 7,
+                "true_nonempty_unused": 3
+              },
+              "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+            }
+          }
+        },
+        "all_metrics_reconcile": true,
+        "b5": {
+          "official_counterpart": null,
+          "note": "官方 export-gate-metrics v3 **没有 B5 指标** → B5 只能在脚本侧算。其 GT 基座（哪些题 GT 在场）已与官方 GT 对账一致，因此 B5 的分母与官方 GT 同源；但 B5 本身是脚本自定义指标（GT 在场 + 引用了 GT + 仍被判错），不是官方口径。"
+        },
+        "disclosure": "R4：脚本侧 family / GT / 在场未用的口径已与官方逐条等价，并对账结果逐项列出；若出现不一致（all_metrics_reconcile=false），说明脚本口径漂移，报告不得据此下结论。"
+      },
+      "coverage": {
+        "baseline": {
+          "rows_read": 205,
+          "missing_rows": 0,
+          "result_error_rows": 0,
+          "judge_error_rows": 0,
+          "judge_missing_rows": 0,
+          "empty_answer_rows": 0,
+          "truncated_rows_length_finish": 1,
+          "gateway_error_rate": 0.0,
+          "no_answer_rate": 0.0
+        },
+        "candidate": {
+          "rows_read": 205,
+          "missing_rows": 0,
+          "result_error_rows": 0,
+          "judge_error_rows": 0,
+          "judge_missing_rows": 13,
+          "empty_answer_rows": 13,
+          "truncated_rows_length_finish": 11,
+          "gateway_error_rate": 0.0,
+          "no_answer_rate": 0.06341463414634146
+        }
+      },
+      "excluded_rows": {
+        "baseline": {},
+        "candidate": {
+          "empty_answer": 13
+        }
+      },
+      "exclusion_rule_status": "post_hoc_exploratory",
+      "b5_paired_diff": {
+        "pairs": 192,
+        "candidate_only_b5": 18,
+        "baseline_only_b5": 7,
+        "both_b5": 40,
+        "neither_b5": 127,
+        "net_diff_rows": 11,
+        "net_diff_rate_on_pairs": 0.057291666666666664,
+        "candidate_only_qids_sample": [
+          "erb_basic_0043",
+          "erb_basic_0067",
+          "erb_basic_0128",
+          "erb_conflicting_info_0413",
+          "erb_conflicting_info_0420",
+          "erb_conflicting_info_0421",
+          "erb_conflicting_info_0422",
+          "erb_constrained_0391",
+          "erb_metadata_0061",
+          "erb_metadata_0074",
+          "erb_metadata_0093",
+          "erb_miscellaneous_0453",
+          "erb_miscellaneous_0457",
+          "erb_miscellaneous_0460",
+          "erb_semantic_0258",
+          "erb_semantic_0268",
+          "sup_007",
+          "sup_014"
+        ],
+        "baseline_only_qids_sample": [
+          "erb_basic_0037",
+          "erb_completeness_0446",
+          "erb_conflicting_info_0424",
+          "erb_constrained_0394",
+          "erb_constrained_0402",
+          "erb_intra_document_reasoning_0307",
+          "erb_semantic_0196"
+        ],
+        "both_qids_sample": [
+          "erb_basic_0020",
+          "erb_basic_0100",
+          "erb_completeness_0432",
+          "erb_completeness_0435",
+          "erb_completeness_0444",
+          "erb_conflicting_info_0412",
+          "erb_conflicting_info_0423",
+          "erb_conflicting_info_0425",
+          "erb_conflicting_info_0426",
+          "erb_conflicting_info_0428",
+          "erb_conflicting_info_0430",
+          "erb_constrained_0381",
+          "erb_constrained_0382",
+          "erb_constrained_0385",
+          "erb_constrained_0408",
+          "erb_metadata_0003",
+          "erb_metadata_0017",
+          "erb_metadata_0020",
+          "erb_metadata_0023",
+          "erb_metadata_0024"
+        ],
+        "note": "配对逐题差分：两臂跑的是同一批题（分母相同），candidate-only B5 = 候选判 B5 而基线不判 B5 的题数，baseline-only B5 反之；net_diff_rows = 前者 − 后者（正数 = 候选更差）。这是 B5 的**主判据**；单臂全量率（paired.arm_level）被各臂自己的空答案/截断行稀释，只作披露、不参与判定。"
+      },
+      "ipu_breakdown": {
+        "baseline": {
+          "denominator_rows": 164,
+          "gt_present_rows": 147,
+          "violations": 4,
+          "violation_rate": 0.024390243902439025,
+          "violations_empty_answer": 0,
+          "violations_truncated": 0,
+          "violations_empty_and_truncated": 0,
+          "true_nonempty_unused": 4,
+          "true_nonempty_unused_rate_over_violations": 1.0,
+          "true_nonempty_unused_qids_sample": [
+            "erb_basic_0043",
+            "erb_completeness_0445",
+            "erb_intra_document_reasoning_0323",
+            "erb_metadata_0061"
+          ],
+          "note": "与官方 in_place_unused 同一口径的分子拆解：violations = 官方分子；violations_empty_answer / violations_truncated = 其中空答案 / 截断行（候选臂没出答案，属产出缺陷，不等于「有答案却弃用 GT」）；true_nonempty_unused = **真实非空未用数**（有答案、GT 在场、却没引用任何 GT）。"
+        },
+        "candidate": {
+          "denominator_rows": 164,
+          "gt_present_rows": 149,
+          "violations": 15,
+          "violation_rate": 0.09146341463414634,
+          "violations_empty_answer": 12,
+          "violations_truncated": 7,
+          "violations_empty_and_truncated": 6,
+          "true_nonempty_unused": 3,
+          "true_nonempty_unused_rate_over_violations": 0.2,
+          "true_nonempty_unused_qids_sample": [
+            "erb_constrained_0394",
+            "erb_constrained_0402",
+            "erb_intra_document_reasoning_0323"
+          ],
+          "note": "与官方 in_place_unused 同一口径的分子拆解：violations = 官方分子；violations_empty_answer / violations_truncated = 其中空答案 / 截断行（候选臂没出答案，属产出缺陷，不等于「有答案却弃用 GT」）；true_nonempty_unused = **真实非空未用数**（有答案、GT 在场、却没引用任何 GT）。"
+        }
+      },
+      "citation_accuracy": {
+        "full_scope": {
+          "baseline": {
+            "applicable_rows": 137,
+            "rows_total": 205,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 119,
+            "ref_hit_rate": 0.8686131386861314,
+            "ref_subset": 98,
+            "ref_subset_rate": 0.7153284671532847,
+            "ref_strict": 117,
+            "ref_strict_rate": 0.8540145985401459,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          },
+          "candidate": {
+            "applicable_rows": 137,
+            "rows_total": 205,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 109,
+            "ref_hit_rate": 0.7956204379562044,
+            "ref_subset": 81,
+            "ref_subset_rate": 0.5912408759124088,
+            "ref_strict": 104,
+            "ref_strict_rate": 0.7591240875912408,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          }
+        },
+        "paired_scope": {
+          "baseline": {
+            "applicable_rows": 124,
+            "rows_total": 192,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 108,
+            "ref_hit_rate": 0.8709677419354839,
+            "ref_subset": 92,
+            "ref_subset_rate": 0.7419354838709677,
+            "ref_strict": 107,
+            "ref_strict_rate": 0.8629032258064516,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          },
+          "candidate": {
+            "applicable_rows": 124,
+            "rows_total": 192,
+            "rows_without_ref_applicable": 68,
+            "ref_hit": 109,
+            "ref_hit_rate": 0.8790322580645161,
+            "ref_subset": 81,
+            "ref_subset_rate": 0.6532258064516129,
+            "ref_strict": 104,
+            "ref_strict_rate": 0.8387096774193549,
+            "note": "引用准确率来自每行 metrics.ref_hit/ref_subset/ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；ref_strict 是官方判定口径。"
+          }
+        }
+      },
+      "paired_rates": {
+        "baseline": {
+          "b5_rate": 0.34814814814814815,
+          "in_place_unused_rate": 0.022388059701492536,
+          "total_tokens_median": 8230.0,
+          "completion_tokens_median": 1395.0,
+          "prompt_tokens_median": 6028.0,
+          "latency_p50": 10205,
+          "latency_p95": 31942,
+          "judge_correct_rate": 0.5208333333333334,
+          "citation_resolvable_rate": 1.0
+        },
+        "candidate": {
+          "b5_rate": 0.4233576642335766,
+          "in_place_unused_rate": 0.015151515151515152,
+          "total_tokens_median": 9983.0,
+          "completion_tokens_median": 2549.0,
+          "prompt_tokens_median": 6103.0,
+          "latency_p50": 19028,
+          "latency_p95": 50677,
+          "judge_correct_rate": 0.46875,
+          "citation_resolvable_rate": 1.0
+        }
+      },
+      "arm_level_rates": {
+        "baseline": {
+          "b5_rate": 0.3673469387755102,
+          "in_place_unused_rate": 0.0273972602739726,
+          "total_tokens_median": 8566,
+          "role": "disclosure_only",
+          "note": "单臂全量口径：该臂所有可归属行的自身统计。**该率被本臂的空答案/截断行稀释**（这些行留在分母、却几乎不可能成为 B5/引用命中），两臂空答案数不同，因此两臂单臂率不可直接并列比较，也不能作为护栏判据；B5 判据用配对逐题差分（paired.b5_paired_diff），引用准确率判据用逐行 ref_* 记账。",
+          "warning": "单臂全量率被本臂自己的空答案/截断行稀释，两臂不可直接并列比较，**不参与任何护栏判定**（R2）。"
+        },
+        "candidate": {
+          "b5_rate": 0.38926174496644295,
+          "in_place_unused_rate": 0.015151515151515152,
+          "total_tokens_median": 10373,
+          "role": "disclosure_only",
+          "note": "单臂全量口径：该臂所有可归属行的自身统计。**该率被本臂的空答案/截断行稀释**（这些行留在分母、却几乎不可能成为 B5/引用命中），两臂空答案数不同，因此两臂单臂率不可直接并列比较，也不能作为护栏判据；B5 判据用配对逐题差分（paired.b5_paired_diff），引用准确率判据用逐行 ref_* 记账。",
+          "warning": "单臂全量率被本臂自己的空答案/截断行稀释，两臂不可直接并列比较，**不参与任何护栏判定**（R2）。"
+        }
+      },
+      "format_compliance": {
+        "baseline": {
+          "rows_with_answer": 205,
+          "three_part_compliance_rate": 0.0,
+          "first_two_markers_rate": 0.0,
+          "rows_with_ledger_section": 0,
+          "rows_with_answer_but_no_ledger_section": 205,
+          "ledger_entry_count_matches_evidence_rows": 0,
+          "ledger_entry_count_match_rate": 0.0,
+          "ledger_entry_count_match_rate_over_ledger_rows": 0.0,
+          "ledger_index_coverage_complete": 0,
+          "ledger_index_coverage_rate_over_ledger_rows": 0.0
+        },
+        "candidate": {
+          "rows_with_answer": 192,
+          "three_part_compliance_rate": 0.7447916666666666,
+          "first_two_markers_rate": 0.7760416666666666,
+          "rows_with_ledger_section": 150,
+          "rows_with_answer_but_no_ledger_section": 42,
+          "ledger_entry_count_matches_evidence_rows": 149,
+          "ledger_entry_count_match_rate": 0.7760416666666666,
+          "ledger_entry_count_match_rate_over_ledger_rows": 0.9933333333333333,
+          "ledger_index_coverage_complete": 149,
+          "ledger_index_coverage_rate_over_ledger_rows": 0.9933333333333333
+        }
+      },
+      "validity": {
+        "rule": "BUILD-CONTRACT-GEN-V3 §4：有效配对 < 150 或网关事故 > 5% → 运行无效（重跑不判）。",
+        "preregistered_rule": "§4 预注册的**阈值**：有效配对 < 150 或网关事故 > 5% → 运行无效（重跑不判）。",
+        "definition_status": "post_hoc_exploratory",
+        "canonical_definition": "**post-hoc / 事后探索性口径（非预注册）**：网关事故 = 结果行 error（LLM 网关连接中断 / HTTP 5xx）或 judge 调用失败。空答案与截断（finish_reason=length，completion 打到上限）属候选臂产出缺陷，不计入网关事故，但单独披露并直接参与判负。",
+        "post_hoc_note": "R5：合同 §4 只预注册了阈值，没有预注册「网关事故」的操作化定义；本窄口径是在看到候选臂空答案/截断分布（Mode A 19/27、Mode B 13/11）之后才固定的，因此**不称预注册**，其判定结果只能作探索性解读；宽口径结论见 wide_definition_crosscheck。",
+        "valid_pairs": 192,
+        "min_valid_pairs": 150,
+        "threshold": 0.05,
+        "arms": {
+          "baseline": {
+            "gateway_error_rows": 0,
+            "gateway_error_rate": 0.0,
+            "gateway_error_rate_exceeded": false,
+            "no_answer_rows": 0,
+            "no_answer_rate": 0.0,
+            "no_answer_rate_exceeded": false
+          },
+          "candidate": {
+            "gateway_error_rows": 0,
+            "gateway_error_rate": 0.0,
+            "gateway_error_rate_exceeded": false,
+            "no_answer_rows": 13,
+            "no_answer_rate": 0.06341463414634146,
+            "no_answer_rate_exceeded": true
+          }
+        },
+        "run_valid": true,
+        "validity_reasons": [],
+        "wide_definition_crosscheck": {
+          "definition": "若把空答案（含截断）也算作网关事故（仓库 2025-11-30 gen-v3 beta 报告的宽口径）",
+          "exceeded_arms": [
+            "candidate_no_answer_rate_gt_5pct"
+          ],
+          "run_valid_under_wide_definition": false,
+          "validity_conclusion": "该宽口径下本次运行**无效**（候选臂空答案率 > 5%），按合同 §4 应「重跑不判」——本报告的判负结论**不**在该宽口径下成立（宽口径下没有可判的运行）。",
+          "verdict_under_wide_definition": "invalid",
+          "consequence": "主判定按窄口径（post-hoc）给出；宽口径的**有效性结论**为「无效 → 重跑不判」。两种口径的差异是口径敏感性的披露，不用于把主判定洗成「两种口径都判负」。"
+        }
+      },
+      "not_measured": [
+        {
+          "name": "current_stale_not_down",
+          "status": "not_measured",
+          "required": true,
+          "blocking_for_pass": true,
+          "detail": "current/stale 表述护栏未测：官方 current_recall 无真值（基线 0/0，候选 0/0，题集缺 gov.current_doc_refs），不是 0%。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+        },
+        {
+          "name": "answer_support_not_down",
+          "status": "not_measured",
+          "required": true,
+          "blocking_for_pass": true,
+          "detail": "答案支撑度护栏未测：205 题归档里没有答案支撑标注（官方 export-gate-metrics v3 不产出该指标，gov-bench-v2/反馈场景才有），本轮无法判定，未按 0% 计入。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+        }
+      ],
+      "additional_findings": [
+        {
+          "name": "baseline_output_integrity",
+          "severity": "info",
+          "detail": "baseline 臂：finish_reason=length 1 行、空答案 0 行、缺 judge 0 行、网关/运行错误 0 行（题集 205 题）",
+          "baseline_reference": {
+            "truncated": 1,
+            "empty_answer": 0,
+            "judge_missing": 0
+          }
+        },
+        {
+          "name": "candidate_output_integrity",
+          "severity": "info",
+          "detail": "candidate 臂：finish_reason=length 11 行、空答案 13 行、缺 judge 13 行、网关/运行错误 0 行（题集 205 题）",
+          "baseline_reference": {
+            "truncated": 1,
+            "empty_answer": 0,
+            "judge_missing": 0
+          }
+        },
+        {
+          "name": "candidate_three_part_format_compliance",
+          "severity": "info",
+          "detail": "gen-v3 三段格式合规率 0.7448（143/192 非空答案行含 ①②③）；仅 ①② 齐全 0.7760。披露项，不是预注册硬门。"
+        },
+        {
+          "name": "candidate_ledger_line_count_compliance",
+          "severity": "info",
+          "detail": "gen-v3 ledger 行数一致性（R7）：150 行有 ① 段，其中 149 行的 ledger 条目数 == 证据包条数（一致率 0.9933）；序号完整覆盖 1..N 的 149 行（0.9933）。另有 42 行有答案但完全没有 ① 段。披露项，不是预注册硬门。"
+        },
+        {
+          "name": "paired_subset_selection_effect",
+          "severity": "info",
+          "detail": "配对可比子集 192 题（候选臂空答案/缺 judge 的行不可判，整对剔除，口径是 **post-hoc / 事后探索性**，非预注册）。为避免子集选择效应被误读，B5 主判据改用**配对逐题差分**（paired.b5_paired_diff）；单臂全量率（paired.arm_level）保留但标注为「被各臂空答案/截断稀释、不可并列、不参与判定」。"
+        },
+        {
+          "name": "b5_paired_per_question_diff",
+          "severity": "info",
+          "detail": "B5 配对逐题差分（R2）：candidate-only 18 行 vs baseline-only 7 行（净 11 行 / 192 对 = +5.73pp）；两臂同时判 B5 40 行、都不判 127 行。这是 B5 的主判据（两臂同题、分母相同）。"
+        },
+        {
+          "name": "official_in_place_unused_composition",
+          "severity": "info",
+          "detail": "官方 in_place_unused 分子构成（R3）：候选 15 行 = 空答案 12 行 + 截断 7 行（重叠 6 行）+ **真实非空未用 3 行**；基线 4 行。官方口径（fail-closed，含空答案）是判负依据，成分拆解只用于解释，不让候选臂用「不出答案」豁免护栏。"
+        }
+      ],
+      "inputs": {
+        "baseline_results": "bench-results/full-enhanced-modeB.jsonl",
+        "candidate_results": "bench-results/gen-v3/gen-v3/full-enhanced-modeB.jsonl",
+        "baseline_metrics": "bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json",
+        "candidate_metrics": "bench-results/gen-v3/gen-v3/metrics-modeB.json",
+        "questions": "bench-questions/bench-questions-v0.jsonl",
+        "family_db": "bench.db",
+        "sha256": {
+          "baseline_results": "0d908b70f39fe227edf29f49dc487a9b371d1c767f5df192b23db9a8f51d121c",
+          "candidate_results": "bf956da35bb0e1f0ae747a40aaf0dc069431e27552349182c5633bba5f897f95",
+          "baseline_metrics": "b03763f88cbb3b3d419e5c5ea4ba5c1fd5d24ac141658fd4fcb4c87054d96ca8",
+          "candidate_metrics": "249e31eca21b16fb7c29cd7caf4a0b7a6f265957ed54c55e317c3efec3cd0bab",
+          "questions": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768"
+        }
+      },
+      "provenance": {
+        "baseline": {
+          "results_path": "bench-results/full-enhanced-modeB.jsonl",
+          "metrics_run_id": "full-enhanced-modeB",
+          "results_run_ids": [
+            "full-enhanced-modeB"
+          ],
+          "prompt_version": "gen-v2",
+          "prompt_version_rows": {
+            "rows_checked": 205,
+            "version_counts": {
+              "<empty>": 205
+            },
+            "rows_legacy": 205,
+            "legacy_qids_sample": [
+              "erb_basic_0020",
+              "erb_basic_0146",
+              "erb_basic_0148",
+              "erb_semantic_0292",
+              "erb_intra_document_reasoning_0339",
+              "erb_project_related_0346",
+              "erb_project_related_0368",
+              "erb_conflicting_info_0429",
+              "erb_completeness_0436",
+              "erb_metadata_0014"
+            ],
+            "allowed_versions": [
+              "gen-v2"
+            ],
+            "legacy_allowed": true,
+            "disclosure": "205/205 行没有 prompt_version（旧归档字段缺失）：按 disclose 口径接受并披露，这些行的实际 prompt 版本无法从结果行自证，只能由 run_meta 声明承担"
+          },
+          "config": {
+            "arm": "baseline",
+            "config_path": "config-bench.toml",
+            "config_hash": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+            "config_hash_basis": "current",
+            "disclosure": "config_hash 是**导出时当前配置**的哈希（config_hash_basis=current），历史运行当时的配置未被独立验证；不能据此断言该次运行用的就是这份配置。"
+          }
+        },
+        "candidate": {
+          "results_path": "bench-results/gen-v3/gen-v3/full-enhanced-modeB.jsonl",
+          "metrics_run_id": "gen-v3-modeB-r2",
+          "results_run_ids": [
+            "gen-v3-modeB-r2"
+          ],
+          "prompt_version": "gen-v3",
+          "prompt_version_rows": {
+            "rows_checked": 205,
+            "version_counts": {
+              "gen-v3": 205
+            },
+            "rows_legacy": 0,
+            "legacy_qids_sample": [],
+            "allowed_versions": [
+              "gen-v3"
+            ],
+            "legacy_allowed": false,
+            "disclosure": null
+          },
+          "config": {
+            "arm": "candidate",
+            "config_path": "config-gen-v3.toml",
+            "config_hash": "e4b9213bce4033d08f0da2600f820ac3386b4795cbdcd8b592cefc161eae7a20",
+            "config_hash_basis": "current",
+            "disclosure": "config_hash 是**导出时当前配置**的哈希（config_hash_basis=current），历史运行当时的配置未被独立验证；不能据此断言该次运行用的就是这份配置。"
+          }
+        }
+      }
+    }
+  },
+  "not_measured": [
+    {
+      "mode": "modeA",
+      "name": "current_stale_not_down",
+      "status": "not_measured",
+      "required": true,
+      "blocking_for_pass": true,
+      "detail": "current/stale 表述护栏未测：官方 current_recall 无真值（基线 0/0，候选 0/0，题集缺 gov.current_doc_refs），不是 0%。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+    },
+    {
+      "mode": "modeA",
+      "name": "answer_support_not_down",
+      "status": "not_measured",
+      "required": true,
+      "blocking_for_pass": true,
+      "detail": "答案支撑度护栏未测：205 题归档里没有答案支撑标注（官方 export-gate-metrics v3 不产出该指标，gov-bench-v2/反馈场景才有），本轮无法判定，未按 0% 计入。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+    },
+    {
+      "mode": "modeB",
+      "name": "current_stale_not_down",
+      "status": "not_measured",
+      "required": true,
+      "blocking_for_pass": true,
+      "detail": "current/stale 表述护栏未测：官方 current_recall 无真值（基线 0/0，候选 0/0，题集缺 gov.current_doc_refs），不是 0%。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+    },
+    {
+      "mode": "modeB",
+      "name": "answer_support_not_down",
+      "status": "not_measured",
+      "required": true,
+      "blocking_for_pass": true,
+      "detail": "答案支撑度护栏未测：205 题归档里没有答案支撑标注（官方 export-gate-metrics v3 不产出该指标，gov-bench-v2/反馈场景才有），本轮无法判定，未按 0% 计入。该项是 §5 预注册必测护栏 → 未测即**禁止判 pass**（R8）。"
+    }
+  ],
+  "validity_crosscheck": [
+    {
+      "mode": "modeA",
+      "exceeded_arms": [
+        "candidate_no_answer_rate_gt_5pct"
+      ],
+      "run_valid_under_wide_definition": false,
+      "validity_conclusion": "该宽口径下本次运行**无效**（候选臂空答案率 > 5%），按合同 §4 应「重跑不判」——本报告的判负结论**不**在该宽口径下成立（宽口径下没有可判的运行）。",
+      "verdict_under_wide_definition": "invalid",
+      "consequence": "主判定按窄口径（post-hoc）给出；宽口径的**有效性结论**为「无效 → 重跑不判」。两种口径的差异是口径敏感性的披露，不用于把主判定洗成「两种口径都判负」。"
+    },
+    {
+      "mode": "modeB",
+      "exceeded_arms": [
+        "candidate_no_answer_rate_gt_5pct"
+      ],
+      "run_valid_under_wide_definition": false,
+      "validity_conclusion": "该宽口径下本次运行**无效**（候选臂空答案率 > 5%），按合同 §4 应「重跑不判」——本报告的判负结论**不**在该宽口径下成立（宽口径下没有可判的运行）。",
+      "verdict_under_wide_definition": "invalid",
+      "consequence": "主判定按窄口径（post-hoc）给出；宽口径的**有效性结论**为「无效 → 重跑不判」。两种口径的差异是口径敏感性的披露，不用于把主判定洗成「两种口径都判负」。"
+    }
+  ],
+  "official_metric_reconciliation": {
+    "modeA": {
+      "family_map": {
+        "paths_in_family_map": 1767,
+        "source": "bench.db relations(alias|duplicate) → 按 path 的连通分量（根=字典序最小 path）",
+        "semantics": "与官方 bench.LoadFamily 等价：**只有参与 alias/duplicate 关系的 path 进表**；家族命中 = 严格锚点级匹配失败后，两端 path 同族。早期脚本版本把全部 path 进表，导致「同 doc 不同锚点」被误判成家族命中，脚本侧 GT / 在场未用因此与官方不一致（R4 已修）。"
+      },
+      "arms": {
+        "baseline": {
+          "gt": {
+            "script": {
+              "num": 135,
+              "den": 164
+            },
+            "official": {
+              "num": 135,
+              "den": 164
+            },
+            "matches": true,
+            "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+          },
+          "in_place_unused": {
+            "script_violations": 0,
+            "script_denominator": 164,
+            "official": {
+              "num": 0,
+              "den": 164
+            },
+            "matches": true,
+            "composition": {
+              "empty_answer": 0,
+              "truncated": 0,
+              "true_nonempty_unused": 0
+            },
+            "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+          }
+        },
+        "candidate": {
+          "gt": {
+            "script": {
+              "num": 136,
+              "den": 164
+            },
+            "official": {
+              "num": 136,
+              "den": 164
+            },
+            "matches": true,
+            "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+          },
+          "in_place_unused": {
+            "script_violations": 17,
+            "script_denominator": 164,
+            "official": {
+              "num": 17,
+              "den": 164
+            },
+            "matches": true,
+            "composition": {
+              "empty_answer": 16,
+              "truncated": 16,
+              "true_nonempty_unused": 1
+            },
+            "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+          }
+        }
+      },
+      "all_metrics_reconcile": true,
+      "b5": {
+        "official_counterpart": null,
+        "note": "官方 export-gate-metrics v3 **没有 B5 指标** → B5 只能在脚本侧算。其 GT 基座（哪些题 GT 在场）已与官方 GT 对账一致，因此 B5 的分母与官方 GT 同源；但 B5 本身是脚本自定义指标（GT 在场 + 引用了 GT + 仍被判错），不是官方口径。"
+      },
+      "disclosure": "R4：脚本侧 family / GT / 在场未用的口径已与官方逐条等价，并对账结果逐项列出；若出现不一致（all_metrics_reconcile=false），说明脚本口径漂移，报告不得据此下结论。"
+    },
+    "modeB": {
+      "family_map": {
+        "paths_in_family_map": 1767,
+        "source": "bench.db relations(alias|duplicate) → 按 path 的连通分量（根=字典序最小 path）",
+        "semantics": "与官方 bench.LoadFamily 等价：**只有参与 alias/duplicate 关系的 path 进表**；家族命中 = 严格锚点级匹配失败后，两端 path 同族。早期脚本版本把全部 path 进表，导致「同 doc 不同锚点」被误判成家族命中，脚本侧 GT / 在场未用因此与官方不一致（R4 已修）。"
+      },
+      "arms": {
+        "baseline": {
+          "gt": {
+            "script": {
+              "num": 147,
+              "den": 164
+            },
+            "official": {
+              "num": 147,
+              "den": 164
+            },
+            "matches": true,
+            "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+          },
+          "in_place_unused": {
+            "script_violations": 4,
+            "script_denominator": 164,
+            "official": {
+              "num": 4,
+              "den": 164
+            },
+            "matches": true,
+            "composition": {
+              "empty_answer": 0,
+              "truncated": 0,
+              "true_nonempty_unused": 4
+            },
+            "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+          }
+        },
+        "candidate": {
+          "gt": {
+            "script": {
+              "num": 149,
+              "den": 164
+            },
+            "official": {
+              "num": 149,
+              "den": 164
+            },
+            "matches": true,
+            "note": "脚本 GT = 有 expect_refs 的题里 evidence_refs 命中期望引用的题数（官方口径）。"
+          },
+          "in_place_unused": {
+            "script_violations": 15,
+            "script_denominator": 164,
+            "official": {
+              "num": 15,
+              "den": 164
+            },
+            "matches": true,
+            "composition": {
+              "empty_answer": 12,
+              "truncated": 7,
+              "true_nonempty_unused": 3
+            },
+            "note": "脚本在场未用分子 = 官方 in_place_unused 分子（同一 fail-closed 口径：GT 在场但 citations 没命中任何 GT，含空答案/截断行）。"
+          }
+        }
+      },
+      "all_metrics_reconcile": true,
+      "b5": {
+        "official_counterpart": null,
+        "note": "官方 export-gate-metrics v3 **没有 B5 指标** → B5 只能在脚本侧算。其 GT 基座（哪些题 GT 在场）已与官方 GT 对账一致，因此 B5 的分母与官方 GT 同源；但 B5 本身是脚本自定义指标（GT 在场 + 引用了 GT + 仍被判错），不是官方口径。"
+      },
+      "disclosure": "R4：脚本侧 family / GT / 在场未用的口径已与官方逐条等价，并对账结果逐项列出；若出现不一致（all_metrics_reconcile=false），说明脚本口径漂移，报告不得据此下结论。"
+    }
+  },
+  "disclosures": [
+    "F4/F5：gate 指标全部取自官方 export-gate-metrics v3 JSON（gt/machine_ok/a0/a3/a4/cross_talk/out_domain/noise/in_place_unused/class_report），分析脚本不再自算这些指标。",
+    "F6：答案支撑度与 current/stale 表述在 205 题归档里没有数据，明确标注「未测」（不是 0%）。",
+    "F7：candidate 每行 prompt_version 均为 gen-v3（严格）；baseline 为旧归档空值，按 disclose 口径接受并披露。",
+    "F8：两臂网关/运行错误率均为 0%（<5%），窄口径下运行有效；空答案/截断属候选臂产出缺陷，单独披露并直接参与判负。",
+    "F9：候选臂报告路径指向 gen-v3-modeA-r2 / gen-v3-modeB-r2 结果；基线臂指向既有归档运行（full-enhanced-modeA/B，仓库内无可用的基线 r2 结果文件）；invalid-old-binary 作废运行不参与。",
+    "F10：两臂 config hash 都是导出时的当前配置哈希，历史运行当时的配置未被独立验证。",
+    "F12：p50/p95 延迟与 completion token 已在各模式报告的 disclosure 中给出。",
+    "F13：gen-v3 三段格式合规率（①②③）已计算，只作披露，不做硬门。",
+    "R1：新增引用准确率护栏（citation_accuracy_ref_strict_not_down）：逐行读 metrics.ref_hit/ref_subset/ref_strict，全量与配对两个口径都报，候选下降即 fail；引用可回查率降级为补充披露（不能替代）。",
+    "R2：B5 主判据改为配对逐题差分（candidate-only B5 vs baseline-only B5，两臂同题、分母相同）；单臂全量率标注为「被各臂空答案/截断稀释、不可并列、不参与判定」。",
+    "R3：official_in_place_unused 判破时交叉标注该分子内空答案/截断行数量与真实非空未用数（Mode A 候选 17 行 = 空答案 16 + 真实非空未用 1；Mode B 候选 15 行 = 空答案 12 + 真实非空未用 3）。",
+    "R4：脚本侧 family 映射（仅含参与 alias/duplicate 关系的 path）与引用匹配（锚点级严格匹配）已与官方逐条等价，脚本 GT / 在场未用与官方 export-gate-metrics v3 逐项对账一致；B5 在官方指标里无对应项（其 GT 基座已对账一致）。",
+    "R5：配对剔除口径与「网关事故」窄口径明确标为 post-hoc / 事后探索性（合同只预注册了阈值），不称预注册；宽口径（空答案也算事故）下运行无效 → 按合同应重跑不判，该结论并列披露。",
+    "R6：作废运行目录 invalid-old-binary/analysis-modeA.json 的 candidate_path 已修正为该作废运行自己的结果文件，并加显式作废说明（避免审计者把 r2 误读成作废运行）。",
+    "R7：格式合规率增加「① 段 ledger 行数 == 证据包条数」一致性检查与序号覆盖检查（不只测 ①②③ 字符）。",
+    "R8：答案支撑度 / current-stale 表述是 §5 预注册必测护栏，未测时禁止 verdict=pass（判 fail 或 inconclusive），不 fail-open。"
+  ],
+  "not_run": [
+    "未重跑任何 LLM 实验（本轮只做离线分析与报告修正，原始结果与官方 metrics 未改动）。",
+    "未运行 gov-bench-v2 18 题动作/slot shadow 复测与 43 题反馈场景。",
+    "未做答案支撑度 / current-stale 的复测（归档无数据，需新增标注口径后另跑）——因此这两条必测护栏仍是「未测」，按 R8 不得判 pass。",
+    "未重跑作废的 invalid-old-binary 运行（该运行只留作故障审计，不参与判定）。"
+  ]
+}

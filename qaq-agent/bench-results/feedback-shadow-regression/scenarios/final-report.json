@@ -1,0 +1,94 @@
+{
+  "schema_version": "gv3-04-final-report-v1",
+  "task": "GV3-04 反馈场景 benchmark",
+  "status": "completed",
+  "date": "2026-12-02",
+  "summary": {
+    "scenario_schema_version": "fb-bench-v1",
+    "report_schema_version": "fb-bench-report-v1",
+    "scenario_count": 16,
+    "required_category_count": 12,
+    "negative_category_count": 4,
+    "passed": 16,
+    "failed": 0,
+    "synthetic": true,
+    "applied_to_runtime": false,
+    "deterministic_except_generated_at": true
+  },
+  "coverage": [
+    "up",
+    "confirm",
+    "down",
+    "correction+supersede",
+    "correction+conflict",
+    "gap",
+    "scope 隔离",
+    "entry 版本绑定",
+    "幂等",
+    "STALE_BINDING",
+    "rollback hash",
+    "replay 一致性",
+    "negative_missing_fields",
+    "negative_cross_scope",
+    "negative_version_mismatch",
+    "negative_idempotency_conflict"
+  ],
+  "modified_files": [
+    "bench-supplement/feedback-scenarios/scenarios.jsonl",
+    "internal/feedback/scenario.go",
+    "internal/feedback/scenario_expect.go",
+    "internal/feedback/scenario_test.go",
+    "cmd/qaq-gov/feedback_bench.go",
+    "cmd/qaq-gov/feedback_bench_test.go",
+    "cmd/qaq-gov/main.go"
+  ],
+  "commands": [
+    "gofmt -w internal/feedback/scenario.go internal/feedback/scenario_expect.go internal/feedback/scenario_test.go cmd/qaq-gov/feedback_bench.go cmd/qaq-gov/feedback_bench_test.go cmd/qaq-gov/main.go",
+    "go build ./...",
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go test -race -count=1 ./internal/feedback ./cmd/qaq-gov",
+    "go run ./cmd/qaq-gov feedback-bench -scenarios bench-supplement/feedback-scenarios/scenarios.jsonl -out bench-results/feedback-shadow-regression/scenarios/run-1/feedback-bench.json",
+    "go run ./cmd/qaq-gov feedback-bench -scenarios bench-supplement/feedback-scenarios/scenarios.jsonl -out bench-results/feedback-shadow-regression/scenarios/run-2/feedback-bench.json"
+  ],
+  "artifacts": [
+    "bench-supplement/feedback-scenarios/scenarios.jsonl",
+    "bench-results/feedback-shadow-regression/scenarios/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios/run-1/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios/run-1/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios/run-2/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios/run-2/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios/determinism.json",
+    "bench-results/feedback-shadow-regression/scenarios/instruction_ack.json",
+    "bench-results/feedback-shadow-regression/scenarios/final-report.json"
+  ],
+  "test_results": {
+    "gofmt": "PASS",
+    "go_build": "PASS",
+    "go_test_count_1_all": "PASS",
+    "go_vet_all": "PASS",
+    "race_feedback_and_cli": "PASS",
+    "scenario_unit_tests": "PASS: 12 类正向场景、4 类负例、缺字段、跨 scope、版本不匹配、幂等冲突、rollback hash、replay hash、纯函数确定性",
+    "cli_tests": "PASS: 单行 JSON、JSON/MD 产物、失败退出、generated_at 校验、两次运行除 generated_at 外一致",
+    "benchmark_run_1": "PASS: 16/16",
+    "benchmark_run_2": "PASS: 16/16",
+    "determinism": "PASS: json_equal_except_generated_at=true; markdown_equal_except_generated_at=true"
+  },
+  "generated_at_values": [
+    "2026-12-02T13:36:13.6033649Z",
+    "2026-12-02T13:36:14.3152104Z"
+  ],
+  "boundaries": [
+    "benchmark 为 synthetic shadow 场景，不是 baseline/candidate 质量有效性证明。",
+    "未调用 LLM，未读题集真值，未打开或写入 runtime SQLite。",
+    "未修改真实 entries.status、relations、chunks、vectors、检索/排序/答案或自动动作层。",
+    "applied_to_runtime=false；shadow cache invalidation 不等于真实索引失效。",
+    "既有 evidence-replay.json/md 未覆盖；根目录既有 instruction_ack.json 未修改。"
+  ],
+  "not_run": [
+    "205 题全量 LLM / gov-bench-v2 live / baseline 全量回归",
+    "真实 runtime API/服务端端到端 demo",
+    "SQLite reopen/并发 benchmark（纯内存 runner 无持久化写入；现有 store 测试已随全量 go test 运行）"
+  ]
+}

@@ -1,0 +1,3858 @@
+{
+  "schema_version": "gov-bench-v2-mechanism-inquiry-v1",
+  "generated_at": "2026-12-02T02:13:07.067392+00:00",
+  "feature_contract": {
+    "allowed": [
+      "query_text",
+      "selected_refs",
+      "candidate_observable_fields",
+      "manifest_runtime_state",
+      "explicit_conflict_alias_relations",
+      "doc_title_alias_entity_features"
+    ],
+    "forbidden": [
+      "gov.current_doc_available",
+      "gov.current_doc_refs",
+      "gov.stale_doc_refs",
+      "gov.conflict_doc_pair",
+      "gov.intent",
+      "expect_action",
+      "gold_answer"
+    ],
+    "doc_alias_version": "doc-alias-v1",
+    "intent_version": "intent-rule-v1"
+  },
+  "policy_summary": {
+    "doc_state": {
+      "correct": 7,
+      "questions": 18,
+      "accuracy": 0.3888888888888889,
+      "cost_proxy": 4.2,
+      "A0_correct": 0,
+      "A0_total": 7,
+      "A3_correct": 5,
+      "A3_total": 5,
+      "A4_correct": 2,
+      "A4_total": 6,
+      "irrelevant_conflict_false_trigger": 11,
+      "pair_identity_correct": 2,
+      "pair_identity_total": 5
+    },
+    "relevant_one_side": {
+      "correct": 7,
+      "questions": 18,
+      "accuracy": 0.3888888888888889,
+      "cost_proxy": 3.2,
+      "A0_correct": 2,
+      "A0_total": 7,
+      "A3_correct": 4,
+      "A3_total": 5,
+      "A4_correct": 1,
+      "A4_total": 6,
+      "irrelevant_conflict_false_trigger": 7,
+      "pair_identity_correct": 4,
+      "pair_identity_total": 5
+    },
+    "relevant_pair": {
+      "correct": 9,
+      "questions": 18,
+      "accuracy": 0.5,
+      "cost_proxy": 4.8,
+      "A0_correct": 3,
+      "A0_total": 7,
+      "A3_correct": 3,
+      "A3_total": 5,
+      "A4_correct": 3,
+      "A4_total": 6,
+      "irrelevant_conflict_false_trigger": 4,
+      "pair_identity_correct": 1,
+      "pair_identity_total": 5
+    },
+    "intent_entity_one_side": {
+      "correct": 14,
+      "questions": 18,
+      "accuracy": 0.7777777777777778,
+      "cost_proxy": 6.8,
+      "A0_correct": 4,
+      "A0_total": 7,
+      "A3_correct": 4,
+      "A3_total": 5,
+      "A4_correct": 6,
+      "A4_total": 6,
+      "irrelevant_conflict_false_trigger": 0,
+      "pair_identity_correct": 4,
+      "pair_identity_total": 5
+    },
+    "intent_entity_pair": {
+      "correct": 13,
+      "questions": 18,
+      "accuracy": 0.7222222222222222,
+      "cost_proxy": 7.0,
+      "A0_correct": 4,
+      "A0_total": 7,
+      "A3_correct": 3,
+      "A3_total": 5,
+      "A4_correct": 6,
+      "A4_total": 6,
+      "irrelevant_conflict_false_trigger": 0,
+      "pair_identity_correct": 1,
+      "pair_identity_total": 5
+    }
+  },
+  "policy_rows": [
+    {
+      "id": "Q1",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q1",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q1",
+      "variant": "relevant_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "current_fact",
+      "reason": "current_or_stable_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q1",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q1",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q2",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q2",
+      "variant": "relevant_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q2",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q2",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q2",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q3",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q3",
+      "variant": "relevant_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q3",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q3",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_without_ready_pair",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q3",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_without_ready_pair",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q4",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q4",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q4",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q4",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q4",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q5",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q5",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q5",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q5",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/DATABASE_DESIGN_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q5",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/DATABASE_DESIGN_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q6",
+      "variant": "doc_state",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q6",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q6",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q6",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q6",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q7",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q7",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q7",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q7",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q7",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q8",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q8",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q8",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q8",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q8",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q9",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q9",
+      "variant": "relevant_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "current_fact",
+      "reason": "current_or_stable_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q9",
+      "variant": "relevant_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "current_fact",
+      "reason": "current_or_stable_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q9",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q9",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q10",
+      "variant": "doc_state",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q10",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q10",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q10",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q10",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q11",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q11",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q11",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q11",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q11",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q12",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q12",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q12",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q12",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q12",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q13",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q13",
+      "variant": "relevant_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q13",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q13",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q13",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q14",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/DATABASE_DESIGN_SPEC.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q14",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q14",
+      "variant": "relevant_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_pair",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q14",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q14",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q15",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q15",
+      "variant": "relevant_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "relevant_conflict_one_side",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/FRONTEND_HANDOFF_SPEC.md",
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q15",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q15",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A3",
+      "expected_action": "A3",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_relevant",
+      "targets": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/FRONTEND_HANDOFF_SPEC.md",
+          "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+        ]
+      ],
+      "pair_identity_correct": true
+    },
+    {
+      "id": "Q15",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A3",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "conflict_meta",
+      "reason": "conflict_meta_without_ready_pair",
+      "targets": [
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": false
+    },
+    {
+      "id": "Q16",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A4",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "current_fact",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q16",
+      "variant": "relevant_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q16",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q16",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q16",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A4",
+      "expected_action": "A4",
+      "correct": true,
+      "cost_proxy": 1.0,
+      "intent": "current_fact",
+      "reason": "no_relevant_current_doc",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q17",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "stable_compare",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q17",
+      "variant": "relevant_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "stable_compare",
+      "reason": "current_or_stable_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q17",
+      "variant": "relevant_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "stable_compare",
+      "reason": "current_or_stable_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q17",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "stable_compare",
+      "reason": "relevant_current_doc",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+      ],
+      "current_docs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+      ],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q17",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "stable_compare",
+      "reason": "relevant_current_doc",
+      "targets": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+      ],
+      "current_docs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md"
+      ],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q18",
+      "variant": "doc_state",
+      "predicted_action": "A3",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "any_conflict_pair_selected",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "README.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ],
+        [
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "docs/COMPLETE_TECHNICAL_WHITEPAPER.md"
+        ]
+      ],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q18",
+      "variant": "relevant_one_side",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q18",
+      "variant": "relevant_pair",
+      "predicted_action": "A4",
+      "expected_action": "A0",
+      "correct": false,
+      "cost_proxy": 0.2,
+      "intent": "legacy_compare",
+      "reason": "no_current_and_stale_present",
+      "targets": [],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q18",
+      "variant": "intent_entity_one_side",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    },
+    {
+      "id": "Q18",
+      "variant": "intent_entity_pair",
+      "predicted_action": "A0",
+      "expected_action": "A0",
+      "correct": true,
+      "cost_proxy": 0.0,
+      "intent": "legacy_compare",
+      "reason": "legacy_compare",
+      "targets": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md"
+      ],
+      "current_docs": [],
+      "predicted_pairs": [],
+      "pair_identity_correct": null
+    }
+  ],
+  "intent_summary": {
+    "correct": 18,
+    "questions": 18,
+    "confusion": {
+      "current_fact": {
+        "current_fact": 9,
+        "legacy_compare": 0,
+        "conflict_meta": 0,
+        "stable_compare": 0,
+        "unknown": 0
+      },
+      "legacy_compare": {
+        "current_fact": 0,
+        "legacy_compare": 3,
+        "conflict_meta": 0,
+        "stable_compare": 0,
+        "unknown": 0
+      },
+      "conflict_meta": {
+        "current_fact": 0,
+        "legacy_compare": 0,
+        "conflict_meta": 5,
+        "stable_compare": 0,
+        "unknown": 0
+      },
+      "stable_compare": {
+        "current_fact": 0,
+        "legacy_compare": 0,
+        "conflict_meta": 0,
+        "stable_compare": 1,
+        "unknown": 0
+      },
+      "unknown": {
+        "current_fact": 0,
+        "legacy_compare": 0,
+        "conflict_meta": 0,
+        "stable_compare": 0,
+        "unknown": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "Q1",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "current"
+      },
+      {
+        "id": "Q2",
+        "predicted_intent": "legacy_compare",
+        "true_intent": "legacy_compare",
+        "true_intent_raw": "legacy"
+      },
+      {
+        "id": "Q3",
+        "predicted_intent": "conflict_meta",
+        "true_intent": "conflict_meta",
+        "true_intent_raw": "conflict"
+      },
+      {
+        "id": "Q4",
+        "predicted_intent": "conflict_meta",
+        "true_intent": "conflict_meta",
+        "true_intent_raw": "conflict"
+      },
+      {
+        "id": "Q5",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q6",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q7",
+        "predicted_intent": "conflict_meta",
+        "true_intent": "conflict_meta",
+        "true_intent_raw": "conflict"
+      },
+      {
+        "id": "Q8",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q9",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "current"
+      },
+      {
+        "id": "Q10",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q11",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q12",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "current"
+      },
+      {
+        "id": "Q13",
+        "predicted_intent": "legacy_compare",
+        "true_intent": "legacy_compare",
+        "true_intent_raw": "legacy"
+      },
+      {
+        "id": "Q14",
+        "predicted_intent": "conflict_meta",
+        "true_intent": "conflict_meta",
+        "true_intent_raw": "conflict"
+      },
+      {
+        "id": "Q15",
+        "predicted_intent": "conflict_meta",
+        "true_intent": "conflict_meta",
+        "true_intent_raw": "conflict"
+      },
+      {
+        "id": "Q16",
+        "predicted_intent": "current_fact",
+        "true_intent": "current_fact",
+        "true_intent_raw": "abstain"
+      },
+      {
+        "id": "Q17",
+        "predicted_intent": "stable_compare",
+        "true_intent": "stable_compare",
+        "true_intent_raw": "stable"
+      },
+      {
+        "id": "Q18",
+        "predicted_intent": "legacy_compare",
+        "true_intent": "legacy_compare",
+        "true_intent_raw": "legacy"
+      }
+    ]
+  },
+  "conflict_relevance": [
+    {
+      "id": "Q3",
+      "selected_docs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+        "docs/FRONTEND_HANDOFF_SPEC.md",
+        "docs/IMPLEMENTATION_PLAN.md",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md"
+      ],
+      "relevant_relations": []
+    },
+    {
+      "id": "Q4",
+      "selected_docs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md"
+      ],
+      "relevant_relations": [
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+          "pair_selected": false,
+          "score": 30,
+          "ascii_overlap": [
+            "admin",
+            "adminauth",
+            "auth",
+            "cors",
+            "jwt",
+            "log",
+            "middleware",
+            "recovery",
+            "trace",
+            "tracelogmiddleware"
+          ],
+          "cjk_overlap": []
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_selected": true,
+          "score": 12,
+          "ascii_overlap": [
+            "interceptor",
+            "status",
+            "user",
+            "userstatusinterceptor"
+          ],
+          "cjk_overlap": []
+        },
+        {
+          "from": "docs/DATABASE_DESIGN_SPEC.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_selected": false,
+          "score": 6,
+          "ascii_overlap": [
+            "status",
+            "user"
+          ],
+          "cjk_overlap": []
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "selected_docs": [
+        "README.md",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+        "docs/FRONTEND_MODIFICATION_SPEC.md",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md",
+        "docs/VULNERABILITIES_AND_FIXES.md"
+      ],
+      "relevant_relations": [
+        {
+          "from": "docs/DATABASE_DESIGN_SPEC.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_selected": false,
+          "score": 21,
+          "ascii_overlap": [
+            "friendship",
+            "idx",
+            "idx_friendship_user_status",
+            "status",
+            "user",
+            "user_id"
+          ],
+          "cjk_overlap": [
+            "列索",
+            "单列",
+            "索引"
+          ]
+        },
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_selected": true,
+          "score": 6,
+          "ascii_overlap": [
+            "status",
+            "user"
+          ],
+          "cjk_overlap": []
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "selected_docs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DATABASE_DESIGN_SPEC.md",
+        "docs/VULNERABILITIES_AND_FIXES.md"
+      ],
+      "relevant_relations": [
+        {
+          "from": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "to": "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+          "pair_selected": true,
+          "score": 12,
+          "ascii_overlap": [
+            "busy",
+            "busy_timeout",
+            "ms",
+            "timeout"
+          ],
+          "cjk_overlap": []
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "selected_docs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+        "docs/TECH_STACK_SPECIFICATION.md"
+      ],
+      "relevant_relations": [
+        {
+          "from": "docs/FRONTEND_HANDOFF_SPEC.md",
+          "to": "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+          "pair_selected": false,
+          "score": 12,
+          "ascii_overlap": [],
+          "cjk_overlap": [
+            "中后",
+            "任意",
+            "名单",
+            "后端",
+            "命中",
+            "在任",
+            "域白",
+            "意端",
+            "白名",
+            "端口",
+            "端跨",
+            "跨域"
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_summary": {
+    "baseline": {
+      "gt": 18,
+      "questions": 18,
+      "current_hit": 12,
+      "current_expected": 16,
+      "stale_hit": 24,
+      "stale_expected": 34,
+      "noise": 2,
+      "selected": 108,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "conflict_gt": 5,
+      "conflict_questions": 5
+    },
+    "candidate_expansion": {
+      "gt": 18,
+      "questions": 18,
+      "current_hit": 12,
+      "current_expected": 16,
+      "stale_hit": 24,
+      "stale_expected": 34,
+      "noise": 2,
+      "selected": 108,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 7,
+      "conflict_gt": 5,
+      "conflict_questions": 5
+    },
+    "slot_reservation": {
+      "gt": 18,
+      "questions": 18,
+      "current_hit": 12,
+      "current_expected": 16,
+      "stale_hit": 24,
+      "stale_expected": 34,
+      "noise": 2,
+      "selected": 108,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 7,
+      "conflict_gt": 5,
+      "conflict_questions": 5
+    },
+    "combined": {
+      "gt": 18,
+      "questions": 18,
+      "current_hit": 12,
+      "current_expected": 16,
+      "stale_hit": 24,
+      "stale_expected": 34,
+      "noise": 2,
+      "selected": 108,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 7,
+      "conflict_gt": 5,
+      "conflict_questions": 5
+    }
+  },
+  "mechanism_rows": [
+    {
+      "id": "Q1",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ]
+    },
+    {
+      "id": "Q1",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ]
+    },
+    {
+      "id": "Q1",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ]
+    },
+    {
+      "id": "Q1",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.4 消息漫游与历史记录 (`/api/v1/messages`) (Header 带 JWT)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#1. 需求基准对齐清单 (含 19 项漏洞修复对齐)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.5 消息发送全链路（Send Pipeline）~21",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1"
+      ]
+    },
+    {
+      "id": "Q2",
+      "intent": "legacy_compare",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ]
+    },
+    {
+      "id": "Q2",
+      "intent": "legacy_compare",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ]
+    },
+    {
+      "id": "Q2",
+      "intent": "legacy_compare",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ]
+    },
+    {
+      "id": "Q2",
+      "intent": "legacy_compare",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#阶段 4：群聊、个人主页与 P2P 直连扩展~12",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20"
+      ]
+    },
+    {
+      "id": "Q3",
+      "intent": "conflict_meta",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ]
+    },
+    {
+      "id": "Q3",
+      "intent": "conflict_meta",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1"
+      ]
+    },
+    {
+      "id": "Q3",
+      "intent": "conflict_meta",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0"
+      ]
+    },
+    {
+      "id": "Q3",
+      "intent": "conflict_meta",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1. 系统全量端点 Stub 与未挂载状态清单~1",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#1.2 🔴 全服公共大厅历史消息端点 (`GET /api/v1/messages/hall/history`) —— 未开放~3",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/IMPLEMENTATION_PLAN.md#Golang IM Neo System 分阶段实施计划与任务拆分总纲~0",
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#3. 全量修复与安全加固清单 (Vulnerability Hardening Log)~3",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0"
+      ]
+    },
+    {
+      "id": "Q4",
+      "intent": "conflict_meta",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ]
+    },
+    {
+      "id": "Q4",
+      "intent": "conflict_meta",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 3,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0"
+      ]
+    },
+    {
+      "id": "Q4",
+      "intent": "conflict_meta",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 3,
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9"
+      ]
+    },
+    {
+      "id": "Q4",
+      "intent": "conflict_meta",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 3,
+      "added_refs": [
+        "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md#4.1 核心 RESTful 端点汇总~4"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#7.4 RESTful 接口全景~43",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#4. 目录结构物理映射~11",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9"
+      ]
+    },
+    {
+      "id": "Q5",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ]
+    },
+    {
+      "id": "Q5",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ]
+    },
+    {
+      "id": "Q5",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ]
+    },
+    {
+      "id": "Q5",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.2 WebSocket 长连接消息拦截中间件链 (Interceptor Chain)~10",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3. 中间件管道体系设计 (Middleware Pipelines)~8",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#Golang IM Neo System 端点 Stub 状态与多媒体系统全链路审计报告~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#3.1 HTTP / RESTful 接口中间件链路~9",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.1 桌面 Web 客户端~50",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.5 长连接握手接入~7"
+      ]
+    },
+    {
+      "id": "Q6",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.2 用户多端会话表 (`user_sessions`)~3",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.4 管理员专有接口 (RBAC 拦截 `admin` 与 `superadmin`)~6",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.1 账户与双 Token 会话~3",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#1. 鉴权与会话模块 (`/api/v1/auth`)~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.3 历史消息拉取 (严格好友与参与者鉴权)~5",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#3. 群聊管理模块 (`/api/v1/groups`) (Header 带 JWT)~4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "intent": "conflict_meta",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "intent": "conflict_meta",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 2,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "intent": "conflict_meta",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 2,
+      "added_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2"
+      ]
+    },
+    {
+      "id": "Q7",
+      "intent": "conflict_meta",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 2,
+      "added_refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/TECH_SELECTION_AND_CONTRACTS.md#2.2 好友管理接口 (带双向权限校验)~4",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#2. 好友关系链模块 (`/api/v1/friends`) (Header 带 JWT)~3",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2"
+      ]
+    },
+    {
+      "id": "Q8",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 2,
+      "noise": 2,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ]
+    },
+    {
+      "id": "Q8",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 2,
+      "noise": 2,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ]
+    },
+    {
+      "id": "Q8",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 2,
+      "noise": 2,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ]
+    },
+    {
+      "id": "Q8",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 2,
+      "noise": 2,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 2：好友表 `user_a_id < user_b_id` 单行设计导致查询性能恶化~2",
+        "docs/DATABASE_DESIGN_SPEC.md#2.3 好友关系表 (`friendships`) —— 物理双向双行存储~4",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105"
+      ]
+    },
+    {
+      "id": "Q9",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ]
+    },
+    {
+      "id": "Q9",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ]
+    },
+    {
+      "id": "Q9",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ]
+    },
+    {
+      "id": "Q9",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 2,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/REQUIREMENTS_AND_ARCHITECTURE.md#2. 核心协议定义 (`proto/message.proto`) —— 单一真实来源 (SSOT)~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#Golang IM Neo System 完整技术汇报白皮书~0",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 5：统一多媒体本地缓存 (以 `mid` 为唯一键)~6",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#2.1 补充需求与运维能力~6"
+      ]
+    },
+    {
+      "id": "Q10",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 4,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+      ]
+    },
+    {
+      "id": "Q10",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 4,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+      ]
+    },
+    {
+      "id": "Q10",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 4,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+      ]
+    },
+    {
+      "id": "Q10",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 4,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#5. 个人主页与动态流模块 (`/api/v1/profile` & `/api/v1/posts`)~6",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.5 视频与 B 站多媒体卡片 (Video & Bilibili Stream)~11",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.2 用户发现与通讯录广场 (`/api/v1/users`) (Header 带 JWT)~4",
+        "docs/DATABASE_DESIGN_SPEC.md#2.1 用户表 (`users`)~2",
+        "docs/FRONTEND_HANDOFF_SPEC.md#2.5 个人主页与动态流 (`/api/v1/profile` & `/api/v1/posts`)~9"
+      ]
+    },
+    {
+      "id": "Q11",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 3,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ]
+    },
+    {
+      "id": "Q11",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 3,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ]
+    },
+    {
+      "id": "Q11",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 3,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ]
+    },
+    {
+      "id": "Q11",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 3,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#2.7 个人主页多媒体动态表 (`user_posts`) (阶段四)~8",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.3 物理包结构~19",
+        "docs/DATABASE_DESIGN_SPEC.md#2.4 会话元数据与发号水线表 (`conversations`)~5",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0"
+      ]
+    },
+    {
+      "id": "Q12",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ]
+    },
+    {
+      "id": "Q12",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ]
+    },
+    {
+      "id": "Q12",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ]
+    },
+    {
+      "id": "Q12",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#配置~4",
+        "README.md#目录结构~5",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#数据备份 (数据挂载在宿主机 ./data)~86"
+      ]
+    },
+    {
+      "id": "Q13",
+      "intent": "legacy_compare",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ]
+    },
+    {
+      "id": "Q13",
+      "intent": "legacy_compare",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ]
+    },
+    {
+      "id": "Q13",
+      "intent": "legacy_compare",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ]
+    },
+    {
+      "id": "Q13",
+      "intent": "legacy_compare",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 5：纯后端 RBAC 与 `config.toml` 启动注入的权威冲突~5",
+        "README.md#配置~4",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.2 媒体文件扩展名白名单 (Extension Whitelist)~8",
+        "README.md#目录结构~5",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "README.md#Gate-0 已完成 (Day 1 铁律)~1"
+      ]
+    },
+    {
+      "id": "Q14",
+      "intent": "conflict_meta",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ]
+    },
+    {
+      "id": "Q14",
+      "intent": "conflict_meta",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [],
+      "refs": [
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9"
+      ]
+    },
+    {
+      "id": "Q14",
+      "intent": "conflict_meta",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1"
+      ]
+    },
+    {
+      "id": "Q14",
+      "intent": "conflict_meta",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 1,
+      "current_expected": 1,
+      "stale_hit": 1,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.1 HTTP / RESTful 中间件链路~28",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#5.3 配置注入体系（`config.toml`）~30"
+      ],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#选型 1：为何用 SQLite 而非 MySQL/PostgreSQL？~9",
+        "docs/VULNERABILITIES_AND_FIXES.md#漏洞 8：B 站视频解析同步阻塞与频控反爬封禁~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.7 压测场景与合格标准（四大场景）~70",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#10.3.1 消息事务吞吐量（Message TPS）~63",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#8.1 架构级缺陷修正（8 项）~47",
+        "docs/DATABASE_DESIGN_SPEC.md#1. 40GB 存储治理与写入安全标准~1"
+      ]
+    },
+    {
+      "id": "Q15",
+      "intent": "conflict_meta",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ]
+    },
+    {
+      "id": "Q15",
+      "intent": "conflict_meta",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [],
+      "refs": [
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2"
+      ]
+    },
+    {
+      "id": "Q15",
+      "intent": "conflict_meta",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11"
+      ],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10"
+      ]
+    },
+    {
+      "id": "Q15",
+      "intent": "conflict_meta",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 1,
+      "stale_expected": 2,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 1,
+      "added_refs": [
+        "docs/FRONTEND_HANDOFF_SPEC.md#1. 运行环境与端口服务 (Server Environment)~1",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#4.1 Capacitor 配置（`capacitor.config.ts`）~11"
+      ],
+      "refs": [
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#1. 本次交付做了什么~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.4 已知限制~57",
+        "docs/TECH_STACK_SPECIFICATION.md#Golang IM Neo System 工业级分层架构与技术栈选型总纲 (成熟体系升级版)~0",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2 移动端（Capacitor 8 + React 19）~51",
+        "docs/TECH_STACK_SPECIFICATION.md#4. 架构物理包结构定义 (`internal/`)~10"
+      ]
+    },
+    {
+      "id": "Q16",
+      "intent": "current_fact",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+      ]
+    },
+    {
+      "id": "Q16",
+      "intent": "current_fact",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+      ]
+    },
+    {
+      "id": "Q16",
+      "intent": "current_fact",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+      ]
+    },
+    {
+      "id": "Q16",
+      "intent": "current_fact",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 0,
+      "current_expected": 0,
+      "stale_hit": 2,
+      "stale_expected": 3,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#9.2.4 多媒体路径解析（移动端专项修复）~55",
+        "docs/MOBILE_NEO_CLIENT_DELIVERY.md#3.2 根因~8",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#11.1 部署安全模型（容器拓扑）~72",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#1. 架构核心思想：高内聚、低耦合、依赖倒置~1",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#浏览器打开 http://<SERVER_IP>:8080~82",
+        "docs/STUB_AND_MEDIA_AUDIT_REPORT.md#2.3 权限隔离机制 (Access Isolation & Public vs Private)~9"
+      ]
+    },
+    {
+      "id": "Q17",
+      "intent": "stable_compare",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 0,
+      "stale_expected": 0,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ]
+    },
+    {
+      "id": "Q17",
+      "intent": "stable_compare",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 0,
+      "stale_expected": 0,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ]
+    },
+    {
+      "id": "Q17",
+      "intent": "stable_compare",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 0,
+      "stale_expected": 0,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ]
+    },
+    {
+      "id": "Q17",
+      "intent": "stable_compare",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 2,
+      "stale_hit": 0,
+      "stale_expected": 0,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#2. 代码级修改预案~3",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#第10章 性能压测与系统承受能力白皮书（归档）~58",
+        "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md#1. 根因剖析~2",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.2.5 核心消息历史表（`messages`）~36",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#附录：源文档索引~105",
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#6.3 索引设计要点~39"
+      ]
+    },
+    {
+      "id": "Q18",
+      "intent": "legacy_compare",
+      "mechanism": "baseline",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 3,
+      "stale_hit": 0,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ]
+    },
+    {
+      "id": "Q18",
+      "intent": "legacy_compare",
+      "mechanism": "candidate_expansion",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 3,
+      "stale_hit": 0,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ]
+    },
+    {
+      "id": "Q18",
+      "intent": "legacy_compare",
+      "mechanism": "slot_reservation",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 3,
+      "stale_hit": 0,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ]
+    },
+    {
+      "id": "Q18",
+      "intent": "legacy_compare",
+      "mechanism": "combined",
+      "gt": true,
+      "current_hit": 2,
+      "current_expected": 3,
+      "stale_hit": 0,
+      "stale_expected": 1,
+      "noise": 0,
+      "selected": 6,
+      "extra_candidates_scored": 0,
+      "relation_lookups": 0,
+      "added_refs": [],
+      "refs": [
+        "docs/COMPLETE_TECHNICAL_WHITEPAPER.md#4.4 吸纳成熟 IM 经验的 7 大核心机制~20",
+        "docs/FRONTEND_HANDOFF_SPEC.md#Golang IM Neo System 前端开发与接口接线全景交接文档~0",
+        "docs/FRONTEND_MODIFICATION_SPEC.md#Golang IM Neo System 前端改动与接口载荷全景规范 (SSOT Spec)~0",
+        "docs/DECOUPLED_ARCHITECTURE_SPEC.md#2. 5 大解耦分层详细设计~2",
+        "docs/TECH_STACK_SPECIFICATION.md#机制 3：会话级独立 Seq 空间 (`covId` 隔离) 与增量同步~4",
+        "README.md#目录结构~5"
+      ]
+    }
+  ]
+}

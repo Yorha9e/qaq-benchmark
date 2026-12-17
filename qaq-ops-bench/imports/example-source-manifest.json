@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "import_id": "example-import-001",
+  "description": "Example source import manifest for a project plan and an optional asset.",
+  "sources": [
+    {
+      "source": "samples/sample-project-plan.md",
+      "project_id": "proj-example",
+      "scope": "project:proj-example",
+      "source_type": "project_doc",
+      "format": "md",
+      "title": "示例项目方案",
+      "tags": ["plan", "budget", "weekly_report"],
+      "effective_at": "2026-12-01"
+    }
+  ]
+}

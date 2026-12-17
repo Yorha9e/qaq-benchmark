@@ -1,0 +1,36 @@
+{
+  "scope": "local_git",
+  "model": "shadow-replay",
+  "temperature": 0,
+  "rows": 15,
+  "core_projection": [
+    "qid",
+    "baseline",
+    "claims_mode",
+    "action",
+    "a2_subtype",
+    "answer_credit",
+    "evidence_refs",
+    "signals",
+    "double_sided"
+  ],
+  "core_diff_count": 0,
+  "core_diff": [],
+  "full_projection": [
+    "qid",
+    "baseline",
+    "claims_mode",
+    "action",
+    "a2_subtype",
+    "answer_credit",
+    "evidence_refs",
+    "signals",
+    "double_sided",
+    "answer",
+    "citations",
+    "metrics"
+  ],
+  "full_diff_count": 0,
+  "full_diff": [],
+  "note": "Live free-form answers/citations are sampler-dependent; core 投影若有差异，来源是模型采样（例如 P1 路由的 intent/project 推断），不是 gov 层——gov 只写 manifest 与结果扩展块，不参与检索/排序/答案。"
+}

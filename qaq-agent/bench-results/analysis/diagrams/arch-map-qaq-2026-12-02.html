@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAQ 架构图 — 文档治理聚合问答 Agent（2026-12-02）</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1c2330; --muted: #5c6b7f; --line: #dde3ec;
+    --infra: #1a7f5a; --infra-bg: #e6f4ee;
+    --mod: #2563b0; --mod-bg: #e8f0fb;
+    --hard: #b45309; --hard-bg: #fdf1e0;
+    --debt: #b91c1c; --debt-bg: #fdeaea;
+    --future: #6d28d9; --future-bg: #f1eafe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 60px; background: var(--bg); color: var(--ink);
+         font: 14px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 18px; font-size: 12.5px; }
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+  .layer { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+           padding: 14px 16px; margin-bottom: 14px; }
+  .layer h2 { font-size: 13px; letter-spacing: .4px; color: var(--muted);
+              text-transform: uppercase; margin: 0 0 10px; display: flex; justify-content: space-between; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .blk { border-radius: 8px; padding: 8px 11px; border: 1.5px solid; font-size: 12.5px; min-width: 96px; }
+  .blk b { display: block; font-size: 12.5px; }
+  .blk small { color: var(--muted); font-size: 11px; line-height: 1.4; display: block; margin-top: 2px; }
+  .infra { border-color: var(--infra); background: var(--infra-bg); }
+  .mod { border-color: var(--mod); background: var(--mod-bg); }
+  .hard { border-color: var(--hard); background: var(--hard-bg); }
+  .debt { border-color: var(--debt); background: var(--debt-bg); }
+  .future { border-color: var(--future); background: var(--future-bg); border-style: dashed; }
+  .num { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; align-items: center;
+         justify-content: center; font-size: 11px; font-weight: 700; color: #fff; margin-left: 5px;
+         vertical-align: 2px; }
+  .n-hard { background: var(--hard); } .n-debt { background: var(--debt); }
+  .n-future { background: var(--future); } .n-infra { background: var(--infra); }
+  .n-mod { background: var(--mod); }
+  .arrow { text-align: center; color: var(--muted); font-size: 11px; margin: 6px 0;
+           letter-spacing: 1px; }
+  .wire { display: flex; gap: 8px; flex-wrap: wrap; }
+  .wire .blk { flex: 1 1 130px; }
+  .side { position: sticky; top: 20px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 10px; padding: 16px; }
+  .side h2 { font-size: 14px; margin: 0 0 4px; }
+  .side .note { color: var(--muted); font-size: 11.5px; margin-bottom: 12px; }
+  .item { display: flex; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.3px; }
+  .item:first-of-type { border-top: none; }
+  .item .body b { display: block; font-size: 12.5px; }
+  .item .body small { color: var(--muted); display: block; margin-top: 1px; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 20px;
+         font-weight: 600; margin-left: 6px; vertical-align: 1px; }
+  .t-infra { background: var(--infra-bg); color: var(--infra); }
+  .t-mod { background: var(--mod-bg); color: var(--mod); }
+  .t-hard { background: var(--hard-bg); color: var(--hard); }
+  .t-debt { background: var(--debt-bg); color: var(--debt); }
+  .t-future { background: var(--future-bg); color: var(--future); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0 18px; font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1.5px solid; }
+</style>
+</head>
+<body>
+
+<h1>QAQ 架构图 — 文档治理聚合问答 Agent</h1>
+<div class="sub">2026-12-02 · PRD v0.1 / gov-bench-v3 / 最小闭环定位 · 主链路 baseline 不变，治理走 beta + shadow</div>
+
+<div class="legend">
+  <span><span class="dot" style="border-color:var(--infra);background:var(--infra-bg)"></span>基础设施（骨架共享，稳定）</span>
+  <span><span class="dot" style="border-color:var(--mod);background:var(--mod-bg)"></span>可插拔模块</span>
+  <span><span class="dot" style="border-color:var(--hard);background:var(--hard-bg)"></span>硬编码接线点（收敛目标）</span>
+  <span><span class="dot" style="border-color:var(--debt);background:var(--debt-bg)"></span>已知欠账（可顺手修）</span>
+  <span><span class="dot" style="border-color:var(--future);background:var(--future-bg)"></span>未来模块 / 预留</span>
+</div>
+
+<div class="layout">
+<div>
+
+  <div class="layer">
+    <h2><span>L1 · 消费与交付层</span><span>用户触点：飞书 / CLI / 未来 MCP</span></h2>
+    <div class="row">
+      <div class="blk mod"><b>飞书 Adapter</b><small>答案卡、治理卡、👍/👎、A3 用甲/用乙/都不对</small><span class="num n-infra">1</span></div>
+      <div class="blk mod"><b>QAQ CLI</b><small>ask / ingest / feedback / regress；JSON 可评测</small><span class="num n-infra">1</span></div>
+      <div class="blk future"><b>MCP / Plugin</b><small>第三方 harness 薄 adapter，尚未实现</small><span class="num n-future">11</span></div>
+    </div>
+    <div class="arrow">▲ 所有触点复用同一 pipeline；新增触点只加壳，不改问答逻辑</div>
+    <div class="row">
+      <div class="blk infra"><b>Baseline 回答</b><small>A0–A4 + SourceRef + Trace；shadow 模式逐字不变</small><span class="num n-infra">3</span></div>
+      <div class="blk mod"><b>治理卡片</b><small>Trust / Freshness / Liveness / conflict / shadow decision</small><span class="num n-mod">6</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">层间调用面：客户端编排；服务端提供 retrieve / resolve / feedback / entries / projects</div>
+
+  <div class="layer">
+    <h2><span>L2 · 决策与编排层</span><span>baseline 冻结；治理能力 beta 开关</span></h2>
+    <div class="wire">
+      <div class="blk hard"><b>Route / Prompt</b><small>gen-v2 冻结；项目归属先过 attribution gate</small><span class="num n-hard">2</span></div>
+      <div class="blk infra"><b>Credit / Fuse</b><small>0.6·norm_sim + 0.4·credit；上下文预算 6</small><span class="num n-infra">3</span></div>
+      <div class="blk infra"><b>Risk Router</b><small>A0–A4；冲突 preserve/A3；主链路不改</small><span class="num n-infra">3</span></div>
+      <div class="blk mod"><b>Generation</b><small>答案组织、引用、A3/A4 呈现；下一轮 gen-v3</small><span class="num n-mod">7</span></div>
+    </div>
+    <div class="arrow">▲ beta 治理只写 shadow，不替换 baseline action；自动动作层后续开启</div>
+    <div class="row">
+      <div class="blk mod"><b>Shadow Decision</b><small>would-be action / pairs / dual ready / deliverable_action</small><span class="num n-mod">6</span></div>
+      <div class="blk mod"><b>Feedback Consumer</b><small>up/down/correction/gap → scoped state update</small><span class="num n-mod">8</span></div>
+      <div class="blk mod"><b>Regression Gate</b><small>205 + gov-bench；不退化才生效，否则回滚</small><span class="num n-mod">9</span></div>
+      <div class="blk debt"><b>Bench 资格门</b><small>runner=legacy / pipeline=beta；混合 fuse 已拒绝</small><span class="num n-debt">10</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">层间调用面：Bearer 鉴权工具 API；embedding 在服务端，保证与索引同模型</div>
+
+  <div class="layer">
+    <h2><span>L3 · 治理聚合与检索层</span><span>回答“相关吗” + “现在能信吗”</span></h2>
+    <div class="wire">
+      <div class="blk infra"><b>五路召回 + RRF</b><small>dense / BM25 / entity / title / time；pool 40</small><span class="num n-infra">4</span></div>
+      <div class="blk infra"><b>权限 / 范围 Filter</b><small>可见性硬执行；项目隔离先于软评分</small></div>
+      <div class="blk mod"><b>Gov Aggregator</b><small>gov-v2/v3：Trust / Freshness / Liveness + provenance</small><span class="num n-mod">5</span></div>
+      <div class="blk mod"><b>Conflict Slot Reservation</b><small>conflict_meta + beta；双侧 conflict 条目进 top-k</small><span class="num n-mod">6</span></div>
+    </div>
+    <div class="arrow">▲ P1-A：legacy 双侧状态门；P1-B：A3 identity 与 dual ready 必须同关系</div>
+    <div class="row">
+      <div class="blk debt"><b>Liveness 自动化缺口</b><small>machine UNKNOWN 仍多；reference 人工标签仅离线</small><span class="num n-debt">7</span></div>
+      <div class="blk debt"><b>非 Git 覆盖缺口</b><small>大量文档 NOT_COVERED；不伪装当前状态</small><span class="num n-debt">8</span></div>
+      <div class="blk future"><b>企业 Adapter</b><small>GitLab / Confluence / Manifest / OCR / ASR 预留</small><span class="num n-future">12</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">层间调用面：Collector → 统一 Manifest → 问答侧只读投影；不重建企业审批/权限</div>
+
+  <div class="layer">
+    <h2><span>L4 · 数据与运行面</span><span>本机最小闭环；服务化档为演进</span></h2>
+    <div class="wire">
+      <div class="blk infra"><b>SQLite</b><small>entries / versions / relations / events；哈希链审计</small></div>
+      <div class="blk infra"><b>Vector Index</b><small>flat + SIMD；五路召回共享索引</small></div>
+      <div class="blk infra"><b>JSONL</b><small>trace / gov manifest / bench 结果；原子写</small></div>
+      <div class="blk mod"><b>Local Git Collector</b><small>Timeline / anchor / commit distance / changed LOC</small><span class="num n-mod">5</span></div>
+      <div class="blk hard"><b>LLM / Embedding</b><small>OpenAI 兼容 + bge-m3；base_url 可切</small><span class="num n-hard">13</span></div>
+      <div class="blk future"><b>Postgres / pgvector</b><small>多实例共享状态预留；未实现</small></div>
+    </div>
+    <div class="arrow">▲ 数据主权：语料与索引可不出网；问答文本随 LLM 通道离开，部署档需显式声明</div>
+  </div>
+
+</div>
+
+<div class="side">
+  <h2>可动点清单</h2>
+  <div class="note">编号对应左图标记。「成本」= 对已完工代码的侵入度。</div>
+
+  <div class="item"><span class="num n-infra">1</span><div class="body"><b>客户端触点 <span class="tag t-infra">低侵入</span></b><small>飞书与 CLI 共用 pipeline；新增 MCP/Web 只加 adapter。成本：低。</small></div></div>
+  <div class="item"><span class="num n-hard">2</span><div class="body"><b>Prompt / 路由策略 <span class="tag t-hard">冻结</span></b><small>gen-v2 与路由轴冻结；生成侧下一轮单独 A/B。成本：中。</small></div></div>
+  <div class="item"><span class="num n-infra">3</span><div class="body"><b>Baseline Credit / Action <span class="tag t-infra">稳定骨架</span></b><small>公式、bands、A0–A4 已审计；不为单点指标改公式。成本：高。</small></div></div>
+  <div class="item"><span class="num n-infra">4</span><div class="body"><b>五路召回 <span class="tag t-infra">已收官</span></b><small>五路独立 + RRF；后续只做 2–3 行查询扩展。成本：中。</small></div></div>
+  <div class="item"><span class="num n-mod">5</span><div class="body"><b>Gov Aggregator <span class="tag t-mod">可插拔</span></b><small>local_git 已落地；企业 adapter 只补采集与映射。成本：中。</small></div></div>
+  <div class="item"><span class="num n-mod">6</span><div class="body"><b>槽位保留 + Shadow <span class="tag t-mod">本轮施工</span></b><small>conflict_meta 双侧条目保留；shadow 不改线上答案。成本：中。</small></div></div>
+  <div class="item"><span class="num n-mod">7</span><div class="body"><b>生成侧优化 <span class="tag t-mod">下一轮</span></b><small>gen-v3、B5、在场未用、A3/A4 呈现。成本：中。</small></div></div>
+  <div class="item"><span class="num n-mod">8</span><div class="body"><b>反馈闭环 <span class="tag t-mod">本轮施工</span></b><small>反馈事件 → scoped state → 缓存/索引失效。成本：中。</small></div></div>
+  <div class="item"><span class="num n-mod">9</span><div class="body"><b>Regression Gate <span class="tag t-mod">本轮施工</span></b><small>205 + gov-bench；不退化才生效。成本：中。</small></div></div>
+  <div class="item"><span class="num n-debt">10</span><div class="body"><b>Bench 混合口径 <span class="tag t-debt">工具债</span></b><small>runner=legacy、pipeline=beta； fuse 混合跑已拒绝。成本：低。</small></div></div>
+  <div class="item"><span class="num n-future">11</span><div class="body"><b>MCP / Plugin <span class="tag t-future">未来</span></b><small>工具 schema 预留；移植到其他 harness 的薄 adapter。成本：低。</small></div></div>
+  <div class="item"><span class="num n-future">12</span><div class="body"><b>企业治理适配 <span class="tag t-future">未来</span></b><small>消费 CODEOWNERS/MR/CI/Webhook，不重建审批与权限。成本：中高。</small></div></div>
+  <div class="item"><span class="num n-hard">13</span><div class="body"><b>模型与数据边界 <span class="tag t-hard">部署决策</span></b><small>LLM/embedding base_url 可切；全内网需额外推理硬件。成本：中。</small></div></div>
+
+  <div class="item" style="border-top:2px solid var(--line);margin-top:6px">
+    <span class="num n-infra">✓</span>
+    <div class="body"><b>已稳定、建议别动</b>
+    <small>Go 客户端/服务端边界 · SourceRef 锚点 · 权限 Filter · baseline credit 公式 · 哈希链事件流 · 205 题冻结题集 · gen-v2 prompt · 召回 cap 20/40。</small>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

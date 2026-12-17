@@ -1,0 +1,56 @@
+{
+  "ground_truth_relations": 9,
+  "auto_relations": 10,
+  "matched_relations": 9,
+  "overall_recall": 1.0,
+  "overall_auto_match_ratio": 0.9,
+  "by_type": {
+    "confirms": {
+      "ground_truth": 1,
+      "auto": 2,
+      "matched": 1,
+      "recall": 1.0,
+      "auto_match_ratio": 0.5
+    },
+    "conflicts_with": {
+      "ground_truth": 3,
+      "auto": 3,
+      "matched": 3,
+      "recall": 1.0,
+      "auto_match_ratio": 1.0
+    },
+    "duplicate": {
+      "ground_truth": 2,
+      "auto": 2,
+      "matched": 2,
+      "recall": 1.0,
+      "auto_match_ratio": 1.0
+    },
+    "overrides": {
+      "ground_truth": 1,
+      "auto": 1,
+      "matched": 1,
+      "recall": 1.0,
+      "auto_match_ratio": 1.0
+    },
+    "proposes_change": {
+      "ground_truth": 2,
+      "auto": 2,
+      "matched": 2,
+      "recall": 1.0,
+      "auto_match_ratio": 1.0
+    }
+  },
+  "unmatched_ground_truth": [],
+  "unmatched_auto": [
+    {
+      "relation_id": "auto-rel-010",
+      "relation_type": "confirms",
+      "from_ref": "proj-tide/tide-meeting.txt#~4",
+      "to_ref": "proj-tide/tide-plan.md#项目概况~0",
+      "project_id": "proj-tide",
+      "topic_key": "monthly_budget",
+      "evidence": "meeting restates or confirms a formal rule"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "task": "gen-v3 单轴 Evidence Ledger 实验入口实现",
+  "generated_at": "2026-12-02T16:54:13Z",
+  "status": "completed",
+  "summary": "Implemented config-selectable gen-v2/gen-v3 prompting with gen-v2 as the unchanged default, added the single-axis three-part Evidence Ledger L1 contract, wired version provenance through pipeline and bench, and added golden/config/integration/race coverage.",
+  "modified_files": [
+    "internal/prompt/prompt.go",
+    "internal/prompt/prompt_test.go",
+    "internal/config/config.go",
+    "internal/config/config_test.go",
+    "internal/pipeline/pipeline.go",
+    "internal/pipeline/pipeline_test.go",
+    "internal/bench/runner.go",
+    "prompts/prompt-suite-v1.md",
+    "config.toml",
+    "config-bench.toml"
+  ],
+  "new_files": [
+    "internal/prompt/testdata/gen_v3_golden.txt",
+    "internal/bench/runner_prompt_version_test.go",
+    "bench-results/gen-v3/implementation/instruction_ack.json",
+    "bench-results/gen-v3/implementation/final-report.json"
+  ],
+  "api_and_config": {
+    "prompt": {
+      "VersionGenV3": "gen-v3",
+      "ValidGenVersion": "accepts only gen-v2|gen-v3",
+      "AssembleGen": "unchanged signature; always gen-v2",
+      "AssembleGenWithVersion": "AssembleGenWithVersion(version, projectName, projectID, scope, q, action string, evidence []Evidence, history []Turn, maxHistory int) (system, user string); empty version defaults to gen-v2; invalid version returns empty messages",
+      "gen_v3_delta": "L1 output contract only; first four constraints and L2-L6/tpl-v1 unchanged"
+    },
+    "config": {
+      "section": "[prompt]",
+      "key": "gen_version",
+      "default": "gen-v2",
+      "allowed": ["gen-v2", "gen-v3"],
+      "invalid_behavior": "Load returns an error; pipeline/bench also reject invalid programmatic configs before generation"
+    },
+    "provenance": {
+      "pipeline.TurnResult.PromptVersion": "json:\"prompt_version,omitempty\"",
+      "bench.Result.PromptVersion": "json:\"prompt_version\"",
+      "trace.turn_start": "top-level prompt_version plus prompt_versions.gen records the actual selected version"
+    },
+    "default_configs": {
+      "config.toml": "gen-v2",
+      "config-bench.toml": "gen-v2"
+    }
+  },
+  "verification": {
+    "gofmt": "PASS: modified Go files are gofmt-clean",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./...",
+    "go_vet": "PASS: go vet ./...",
+    "race": "PASS: go test -race -count=1 ./internal/prompt ./internal/config ./internal/pipeline ./internal/bench",
+    "golden": "PASS: existing gen-v2 golden unchanged; gen-v3 golden differs only in L1 output segment",
+    "integration": "PASS: pipeline and bench Mode A/Mode B single/multi-domain A1 generation plus supplement A0 regeneration use the selected version and record provenance"
+  },
+  "not_run": [
+    "205-question enhanced Mode A/Mode B live LLM two-arm experiment",
+    "gov-bench-v2 18-question live action/slot shadow rerun",
+    "43-scenario live feedback benchmark",
+    "paired analysis and pre-registered threshold decision",
+    "go test -race -count=1 ./... (race run covered the four affected packages only)",
+    "critic/reviewer promotion decision"
+  ],
+  "risks_and_boundaries": [
+    "gen-v3 remains a candidate and is not enabled in either default config.",
+    "No full LLM benchmark was run; all tests used local fake HTTP servers or deterministic logic.",
+    "No git mutation was performed; the working directory is not a git repository.",
+    "No TASKS.md or BRIEFING.md was present in the repository.",
+    "No published benchmark JSONL or gov-bench results were modified."
+  ]
+}

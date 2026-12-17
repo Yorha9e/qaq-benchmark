@@ -1,0 +1,25 @@
+{
+  "schema_version": "qaq-ops-recall-run-v1",
+  "generated_at": "2026-12-05T14:37:10.964Z",
+  "config": {
+    "server": "http://127.0.0.1:8096",
+    "token": "bench-token",
+    "k": 20,
+    "top_k": 6,
+    "questions": [
+      "questions/supplement-questions.jsonl",
+      "questions/adversarial-questions.jsonl"
+    ],
+    "out": "results",
+    "arm_name": "raw-recall"
+  },
+  "config_path": "config\\recall-bench.json",
+  "config_sha256": "2a7b772c7781267dccf7ee721acb580c17e84bab4f9ee91c374831926ac7e548",
+  "runner_sha256": "d0f997be1a510d6a2e25bfbafe1b93eea8b2425539f1df95c5878abd7671f192",
+  "questions": {
+    "questions\\supplement-questions.jsonl": "b7852519d3a5a6dad0babfa044d32b8e3357673c8eebfc7ee0f10d5eb9656da9",
+    "questions\\adversarial-questions.jsonl": "39acbd26d7d133f8f58111fcc5d5160d9bc48f214210189333c333b402660747"
+  },
+  "rows": 35,
+  "errors": 0
+}

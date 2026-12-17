@@ -1,0 +1,109 @@
+{
+  "task": "反馈闭环 shadow",
+  "generated_at": "2026-12-02T08:27:40Z",
+  "status": "completed",
+  "summary": "已实现事件溯源反馈 shadow：规范事件、原子幂等、确定性投影、回归门、回滚、审计回放、鉴权 API 与 gov CLI；baseline 检索/答案与真实数据表不变。",
+  "modified_files": [
+    "internal/model/model.go",
+    "internal/store/store.go",
+    "internal/store/events.go",
+    "internal/server/feedback.go",
+    "internal/server/http.go",
+    "internal/server/service.go",
+    "internal/config/config.go",
+    "internal/config/config_test.go",
+    "cmd/qaq-gov/main.go"
+  ],
+  "new_files": [
+    "internal/feedback/types.go",
+    "internal/feedback/canonical.go",
+    "internal/feedback/projection.go",
+    "internal/feedback/gate.go",
+    "internal/feedback/replay.go",
+    "internal/feedback/feedback_test.go",
+    "internal/store/feedback_idempotency_test.go",
+    "internal/server/feedback_test.go",
+    "cmd/qaq-gov/feedback.go",
+    "cmd/qaq-gov/feedback_test.go",
+    "bench-results/feedback-shadow/instruction_ack.json",
+    "bench-results/feedback-shadow/final-report.json"
+  ],
+  "api": [
+    {
+      "method": "POST",
+      "path": "/v1/feedback",
+      "auth": true,
+      "changes": "增量扩展 target_refs/entity_id/fact_key/feedback_scope/expected_action/correction_*/reason/idempotency_key/expected_*_version；旧四字段请求标记 LEGACY_NO_SCOPE。"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/feedback/state",
+      "query": ["scope", "ref", "entity_id"],
+      "auth": true,
+      "behavior": "按 Claims 过滤 scope，返回 state_version/derived_from_seq/state_hash/cache_epoch/invalidation_required/applied_to_runtime=false。"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/feedback/replay",
+      "query": ["trace_id", "doc", "entity_id", "scope", "expected_state_hash", "expected_state_version"],
+      "auth": true,
+      "behavior": "先校验完整哈希链，再按 Claims/查询条件过滤并重投影；hash 不一致返回 409 fail-closed。"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/feedback/regression",
+      "auth": true,
+      "write_scope_required": true,
+      "body": ["scope", "state_version", "baseline", "candidate", "core_diff_count", "reason", "idempotency_key"],
+      "behavior": "服务端重算 verdict；fail 不推进 active version，pass 仅标记 shadow_validated，applied_to_runtime=false。"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/feedback/rollback",
+      "auth": true,
+      "write_scope_required": true,
+      "body": ["scope", "to_version", "expected_state_version", "reason", "idempotency_key"],
+      "behavior": "追加 rollback 审计事件，投影指针恢复目标历史版本与 state_hash。"
+    }
+  ],
+  "cli": [
+    {
+      "command": "qaq-gov feedback-replay",
+      "flags": ["-db", "-scope", "-trace-id", "-doc", "-entity", "-out", "-out-md"],
+      "default_json": "bench-results/feedback-shadow/replay.json"
+    },
+    {
+      "command": "qaq-gov feedback-gate",
+      "flags": ["-db", "-baseline", "-candidate", "-scope", "-state-version", "-core-diff-count", "-actor", "-reason", "-idempotency-key", "-out", "-out-md"],
+      "default_json": "bench-results/feedback-shadow/feedback-gate.json"
+    },
+    {
+      "command": "qaq-gov feedback-rollback",
+      "flags": ["-db", "-scope", "-to-version", "-expected-state-version", "-actor", "-reason", "-idempotency-key", "-out", "-out-md"],
+      "default_json": "bench-results/feedback-shadow/feedback-rollback.json"
+    }
+  ],
+  "verification": {
+    "gofmt": "PASS",
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./...",
+    "go_vet": "PASS: go vet ./...",
+    "race": "PASS: go test -race -count=1 ./internal/feedback ./internal/store ./internal/server ./cmd/qaq-gov",
+    "actual_cli_smoke": "PASS: feedback-gate(pass, v1) -> feedback-rollback(to v0) -> feedback-replay(chain_verified=true)；JSON/MD 均生成，临时产物已清理。",
+    "contract_cases": "覆盖契约 §12 的 24 类用例，包括五类语义、clamp、correction 校验、gap、canonical key、确定性、rollback hash、STALE_BINDING、并发幂等、哈希链、重开、401/403/400/409、跨 scope、global、legacy、retrieve diff=0、真实表不变、gate pass/fail/core diff/分母、replay 链/过滤。"
+  },
+  "not_run": [
+    "205 全量 LLM 回归",
+    "gov-bench live",
+    "action probe",
+    "父 agent 统一执行的线上/全量基准"
+  ],
+  "risks_and_boundaries": [
+    "shadow 默认关闭；默认 Feedback 保持旧 append-only 行为。启用 [beta] feedback_shadow=true 后才进入 scoped 投影。",
+    "regression pass 创建新的 shadow state version 以保留可回滚历史；fail 不推进版本。两者都绝不 applied_to_runtime。",
+    "legacy 无 scope 事件只供内部 All 身份回放，避免向普通 Claims 泄露不可判定 scope 的数据。",
+    "真实 vector/recall 索引没有可失效对象；cache_epoch/invalidation_required 仅是 shadow 诚实标记，不代表索引已刷新。",
+    "全量 205/gov-bench 未运行；baseline 不变目前由全量单测、 retrieve 前后投影 diff=0 与真实表快照测试证明。",
+    "仓库内未找到 TASKS.md/BRIEFING.md；已首先阅读并严格遵循 BUILD-CONTRACT-FEEDBACK-SHADOW.md。"
+  ]
+}

@@ -1,0 +1,37 @@
+QAQ 快照与降级实证（修复后）
+================================================================
+[export-snapshot] 服务端在线导出全部可见条目：
+  {"exported":31,"out":"snap.json"}   （31 = 30 seed + 1 supersede 新版）
+
+[import-snapshot] 回灌到全新空库（另一端口 8094 服务端）：
+  {"imported":31}
+  回灌后检索 "构建命令"(proj-alpha) 正常命中：
+    proj-alpha/alpha-build.md#构建与发布~0              anchor=resolved
+    proj-alpha/alpha-rules.structured#~1 (v1 10 分钟)  anchor=drifted
+    proj-alpha/alpha-rules.structured#~1 (v2 15 分钟)  anchor=resolved
+  → 快照可移植、可重建，事实不依赖单一库实例。
+
+[快照隔离 F13] 快照按「身份哈希 + 问题指纹」分文件（不再按项目共用一个文件）：
+    snapshots/snap_d2e675f42a23_11e43266e28a.json
+    snapshots/snap_d2e675f42a23_17216ce19438.json
+    snapshots/snap_d2e675f42a23_4a1cd133e1f2.json
+    snapshots/snap_d2e675f42a23_c36847ea8b6a.json
+    snapshots/snap_d2e675f42a23_d71f3fce3624.json
+    snapshots/snap_d2e675f42a23_d7dd4327311f.json
+    snapshots/snap_d2e675f42a23_dd09944b10dd.json
+  → A 身份的缓存不会被 B 身份取用；上一问的证据不会被当成本问答案。
+
+[degraded 降级] 停服务端后带本地缓存快照提问（同一身份 + 同一问题）：
+  ACTION=A0  degraded=True  snapshot_ts=1795774800389
+  answer_credit=0.820（在线 0.940，fresh 折半后 0.820）
+  答案尾部追加：
+    （缓存截至 2026-11-27 18:20:00，服务端不可达，已降级读本地快照；credit.fresh 已折半）
+  → 远端故障显式降级，不静默、不编造；fresh 折半计入 credit。
+
+[不拿旧证据顶替 F13] 服务端不可达 + 换一个问题（无对应快照）→ 明确报错：
+  {"error":{"code":"error","message":"retrieve 失败: retrieve 失败且无可用快照（不拿旧证据顶替）: ...connection refused..."}}
+  → 快照按问题指纹隔离：命中不了就报错，而不是拿上一问的证据作答。
+
+[403 不降级 F4] 服务端返回 403（越权）+ 存在同问题快照 → 原样报错，不降级：
+  {"error":{"code":"error","message":"retrieve 失败: 服务端 403 forbidden: claims 可见性不满足"}}
+  → 权限/参数错误绝不降级读快照（只有传输层故障才降级）。

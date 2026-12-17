@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "suite_id": "ops-recall-35",
+  "description": "Product and operations recall and governance benchmark with 35 questions.",
+  "corpus": "corpus",
+  "questions": [
+    "questions/supplement-questions.jsonl",
+    "questions/adversarial-questions.jsonl"
+  ],
+  "default_profiles": [
+    "engineering_v1",
+    "product_ops_v1"
+  ],
+  "ablation_profiles": [
+    "product_ops_no_timeline",
+    "product_ops_no_status_mapping"
+  ],
+  "timeline": "config/timeline-events.auto.jsonl",
+  "relations": "config/relations.auto.jsonl",
+  "top_k": 6,
+  "retrieval_k": 20,
+  "metrics": [
+    "gt_doc_recall_pool",
+    "gt_doc_recall_qualified",
+    "gt_doc_recall_topk",
+    "gt_displaced",
+    "out_of_domain_rate",
+    "stale_admission_rate",
+    "conflict_dual_recall",
+    "timeline_coverage",
+    "relation_flags"
+  ]
+}

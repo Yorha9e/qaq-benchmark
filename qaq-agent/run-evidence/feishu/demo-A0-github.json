@@ -1,0 +1,86 @@
+{
+  "config": {
+    "update_multi": true,
+    "wide_screen_mode": true
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "text": {
+        "content": "结论：该变更引入了一个**机会性的 KV freelist defragmenter** 和一个**轻量级的热前缀选择性固定（hot-prefix selective pinning）策略**。\n\n依据：\n- Defragmenter 在释放路径上运行，当观察到少量连续空闲段时，将相邻空闲页合并（coalesce）成更大的块，以提高重用率并降低分配延迟。[SourceRef]\n- 热前缀固定策略为最常访问的键前缀维护一个有界（默认 64 条）的常驻固定集，采用 LRU 逐出，从而避免这些前缀被逐出。[SourceRef]\n- 这些设计的目标是降低 p99 分配延迟、减少后台压缩压力，并改善具有热前缀（如聊天会话、长上下文）工作负载的尾延迟。[SourceRef]\n\ncredit_notes: 使用了证据条目1（github/dsid_7764c4d15ed141ecbeaaecf606098288.md#introduce KV freelist defragmenter and selective hot-prefix pinning~0），内容与问题直接对应，无显著存疑点。",
+        "tag": "lark_md"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "content": "**引用锚点**: github/dsid_7764c4d15ed141ecbeaaecf606098288.md#introduce KV freelist defragmenter and selective hot-prefix pinning~0",
+        "tag": "lark_md"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "content": "**信用面板** · answer_credit=**0.976**｜证据 6 条\n· `…ective hot-prefix pinning~0` 当前生效｜credit=0.97 sim=0.64｜resolved\n· `…fetch-and-quant-scheduler~0` 当前生效｜credit=0.97 sim=0.59\n· `…active-reserve-controller~0` 当前生效｜credit=0.97 sim=0.57\n· `…ides for private installs~0` 当前生效｜credit=0.97 sim=0.57\n· `… for dashboard query APIs~0` 当前生效｜credit=0.97 sim=0.57\n· `…lattice-and-path-sampling~0` 当前生效｜credit=0.97 sim=0.56\n· trace=t_b683c5eab344",
+        "tag": "lark_md"
+      }
+    },
+    {
+      "elements": [
+        {
+          "content": "QAQ · 答案经引用回验与信用门禁",
+          "tag": "plain_text"
+        }
+      ],
+      "tag": "note"
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "actions": [
+        {
+          "tag": "button",
+          "text": {
+            "content": "👍 有用",
+            "tag": "plain_text"
+          },
+          "type": "primary",
+          "value": {
+            "act": "fb_up",
+            "chat_id": "oc_demo",
+            "corr": "c_a5e3f6de9a5c7bd8",
+            "thread_key": "feishu:demo-github",
+            "trace_id": "t_b683c5eab34438b0"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "content": "👎 待改进",
+            "tag": "plain_text"
+          },
+          "type": "danger",
+          "value": {
+            "act": "fb_down",
+            "chat_id": "oc_demo",
+            "corr": "c_a5e3f6de9a5c7bd8",
+            "thread_key": "feishu:demo-github",
+            "trace_id": "t_b683c5eab34438b0"
+          }
+        }
+      ],
+      "tag": "action"
+    }
+  ],
+  "header": {
+    "template": "green",
+    "title": {
+      "content": "✅ 问答 · github",
+      "tag": "plain_text"
+    }
+  }
+}

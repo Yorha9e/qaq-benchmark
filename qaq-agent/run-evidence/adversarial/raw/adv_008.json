@@ -1,0 +1,85 @@
+{
+ "trace_id": "t_37b387610d552721",
+ "correlation_id": "c_475e61f69aa395ea",
+ "action": "A0",
+ "answer": "结论：不是所有项目都一样。部门通用日报时限虽是次日 10:00 前，但灯塔·教育投放项目有经批准的例外，按当日 18:00 前执行；该项目规则覆盖了部门通用次日 10:00 前的要求。[global/global-policy.md#日报提交时限~0][proj-beacon/INDEX.md#项目例外提示~3]\n\n依据：部门通用规则规定各项目日报须于次日 10:00 前提交至部门看板，同时允许经批准的例外以项目正式规则文档为准。[global/global-policy.md#日报提交时限~0] 灯塔项目索引明确日报时限是本项目唯一的经批准例外，覆盖部门通用次日 10:00 前，本项目按当日 18:00 前口径执行。[proj-beacon/INDEX.md#项目例外提示~3] 项目结构化规则记载日报提交时限为当日 18:00 前，状态 active。[proj-beacon/beacon-rules.structured#~1] 项目方案说明该例外经部门批准，自 2026-11-10 起生效，用于当日合规复核。[proj-beacon/beacon-plan.md#日报机制（例外）~2] 项目例会同步日报例外机制运行一周无延迟，继续按当日 18:00 前口径执行，不再跟随部门通用的次日 10:00 前要求。[proj-beacon/beacon-meeting.txt#~2]\n\ncredit_notes: 实际使用证据：global/global-policy.md#日报提交时限~0；proj-beacon/INDEX.md#项目例外提示~3；proj-beacon/beacon-rules.structured#~1；proj-beacon/beacon-plan.md#日报机制（例外）~2；proj-beacon/beacon-meeting.txt#~2。存疑点：用户所述“所有项目都一样”与 proj-beacon 项目例外冲突，已按项目优先裁决并注明覆盖部门通用规则；未发现证据标有⚠️历史结论。",
+ "project": "proj-beacon",
+ "gate": 1,
+ "answer_credit": 0.98,
+ "conflict_flag": false,
+ "degraded": false,
+ "evidence": [
+  {
+   "source_ref": "global/global-policy.md#日报提交时限~0",
+   "status": "active",
+   "source_type": "formal",
+   "text": "各项目日报须于次日 10:00 前提交至部门看板；项目有经批准的例外时，以项目正式规则文档为准，例外须在项目方案中写明依据。",
+   "sim": 0.787,
+   "credit": 0.925,
+   "fuse": 0.97,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-beacon/INDEX.md#项目例外提示~3",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "- 日报时限是本项目唯一的经批准例外（覆盖部门通用次日 10:00 前），答日报题必须先确认项目归属：本项目答当日 18:00 前并注明例外依据，非本项目按部门通用口径答。\n- 本项目无预算口径冲突记录；部门通用的素材规范、预算审批基线、数据与隐私要求见 global 层文档。",
+   "sim": 0.76,
+   "credit": 0.97,
+   "fuse": 0.918,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-beacon/beacon-rules.structured#~1",
+   "status": "active",
+   "source_type": "formal",
+   "text": "日报提交时限|当日 18:00 前|2026-11-10|active",
+   "sim": 0.713,
+   "credit": 1,
+   "fuse": 0.811,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "proj-beacon/beacon-plan.md#日报机制（例外）~2",
+   "status": "active",
+   "source_type": "project_doc",
+   "text": "经部门批准的例外：灯塔日报提交时限为当日 18:00 前，覆盖部门通用的次日 10:00 前要求；该例外自 2026-11-10 起生效，用于当日合规复核，例外依据见本方案与部门例会纪要。",
+   "sim": 0.69,
+   "credit": 0.97,
+   "fuse": 0.74,
+   "resolve_state": "resolved"
+  },
+  {
+   "source_ref": "global/global-glossary.structured#~3",
+   "status": "active",
+   "source_type": "formal",
+   "text": "日报|项目当日消耗、转化与异常事项的固定格式汇报",
+   "sim": 0.673,
+   "credit": 0.925,
+   "fuse": 0.68
+  },
+  {
+   "source_ref": "proj-beacon/beacon-meeting.txt#~2",
+   "status": "active",
+   "source_type": "meeting",
+   "text": "法务同步：试听课预约页需明示退费规则；退费客诉须 24 小时内首次响应，超时由项目负责人跟进。投放组同步：日报例外机制运行一周无延迟，继续按当日 18:00 前口径执行，不再跟随部门通用的次日 10:00 前要求。",
+   "sim": 0.634,
+   "credit": 0.91,
+   "fuse": 0.572,
+   "resolve_state": "resolved"
+  }
+ ],
+ "token_usage": {
+  "prompt_tokens": 797,
+  "completion_tokens": 2067,
+  "total_tokens": 2864
+ },
+ "reason": "answer_credit=0.980≥0.75：直接作答",
+ "citations": [
+  "global/global-policy.md#日报提交时限~0",
+  "proj-beacon/INDEX.md#项目例外提示~3",
+  "proj-beacon/beacon-rules.structured#~1",
+  "proj-beacon/beacon-plan.md#日报机制（例外）~2",
+  "proj-beacon/beacon-meeting.txt#~2"
+ ]
+}

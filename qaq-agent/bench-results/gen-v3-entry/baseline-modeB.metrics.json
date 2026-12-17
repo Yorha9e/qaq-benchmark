@@ -1,0 +1,288 @@
+{
+  "run_meta": {
+    "run_id": "full-enhanced-modeB",
+    "generated_at": "2026-11-30T15:20:58+08:00",
+    "source_path": "bench-results/full-enhanced-modeB.jsonl",
+    "prompt_version": "gen-v2",
+    "config_hash": "bee0b743d3b411fc48f8021d2b79761cfffd904a3bc06a19ce0b58fdd989fc0b",
+    "synthetic": false,
+    "derived_from": "",
+    "mutation": "",
+    "arm": "baseline-modeB-run3"
+  },
+  "metrics": {
+    "questions": 205,
+    "gt": {
+      "num": 147,
+      "den": 164
+    },
+    "current_recall": {
+      "num": 0,
+      "den": 0
+    },
+    "machine_ok": {
+      "num": 73,
+      "den": 137
+    },
+    "a0": {
+      "num": 133,
+      "den": 133
+    },
+    "a3": {
+      "num": 4,
+      "den": 25
+    },
+    "a4": {
+      "num": 2,
+      "den": 25
+    },
+    "cross_talk": {
+      "num": 5,
+      "den": 168
+    },
+    "out_domain": {
+      "num": 14,
+      "den": 999
+    },
+    "noise": {
+      "num": 688,
+      "den": 1004
+    },
+    "in_place_unused": {
+      "num": 4,
+      "den": 147
+    }
+  },
+  "class_report": {
+    "schema_version": "qaq-gate-class-report-v1",
+    "classes": [
+      {
+        "class": "A0",
+        "true_positives": 133,
+        "false_positives": 31,
+        "false_negatives": 0,
+        "support": 133,
+        "predicted": 164,
+        "precision": 0.8109756097560976,
+        "recall": 1,
+        "gate_metric_num": 133,
+        "gate_metric_den": 133,
+        "has_gate_metric": true
+      },
+      {
+        "class": "A1",
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 13,
+        "support": 13,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A2",
+        "true_positives": 5,
+        "false_positives": 27,
+        "false_negatives": 4,
+        "support": 9,
+        "predicted": 32,
+        "precision": 0.15625,
+        "recall": 0.5555555555555556,
+        "gate_metric_num": 0,
+        "gate_metric_den": 0,
+        "has_gate_metric": false
+      },
+      {
+        "class": "A3",
+        "true_positives": 4,
+        "false_positives": 1,
+        "false_negatives": 21,
+        "support": 25,
+        "predicted": 5,
+        "precision": 0.8,
+        "recall": 0.16,
+        "gate_metric_num": 4,
+        "gate_metric_den": 25,
+        "has_gate_metric": true
+      },
+      {
+        "class": "A4",
+        "true_positives": 2,
+        "false_positives": 1,
+        "false_negatives": 23,
+        "support": 25,
+        "predicted": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.08,
+        "gate_metric_num": 2,
+        "gate_metric_den": 25,
+        "has_gate_metric": true
+      }
+    ],
+    "confusion_labels": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "OTHER"
+    ],
+    "confusion_matrix": [
+      [
+        133,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        9,
+        1,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        18,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "action_confusion_labels": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "ERR"
+    ],
+    "action_confusion_matrix": [
+      [
+        133,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        9,
+        1,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        18,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "diagonal_matches_metrics": true,
+    "rows_read": 205,
+    "rows_used": 205,
+    "rows_dropped": 0,
+    "drop_reasons": {},
+    "dropped_rows": [],
+    "runtime_error_rows": 0,
+    "invalid_action_rows": 0,
+    "missing_double_sided": 0,
+    "expect_action_mismatches": 0,
+    "expected_class_counts": {
+      "A0": 133,
+      "A1": 13,
+      "A2": 9,
+      "A3": 25,
+      "A4": 25,
+      "ERR": 0
+    },
+    "actual_class_counts": {
+      "A0": 164,
+      "A1": 0,
+      "A2": 32,
+      "A3": 6,
+      "A4": 3,
+      "ERR": 0
+    },
+    "definitions": {
+      "a0": "A0.Num/A0.Den = 期望 A0 且 bench.EscalationCorrect 为真的正确数 / 期望 A0 题数。当前 bench 对期望 A0 只接受 actual=A0；不是类别数量或 overall accuracy。",
+      "a3": "A3.Num/A3.Den = 期望 A3 且 actual=A3 且 double_sided=true 的正确数 / 期望 A3 题数。A0+double_sided 虽是 bench 可接受升级动作，但不计入 A3 类正确数。缺 double_sided 按 false。",
+      "a4": "A4.Num/A4.Den = 期望 A4 且 bench.EscalationCorrect 为真的正确数 / 期望 A4 题数；当前 bench 对期望 A4 只接受 actual=A4。",
+      "class_matrix": "confusion_matrix 行=期望类，列=质量修正预测类。A0/A3/A4 对角严格等于 Metrics Num；A1/A2 使用 bench.EscalationCorrect（A1 可接受 A0、A2 细分语义匹配）。期望 A3 但 actual=A3 且双面为假，或非法/失败动作，落入 OTHER。action_confusion_matrix 另存原始动作矩阵。",
+      "cross_talk": "直接复用 bench.Summarize：CrosstalkQ/CrosstalkQTotal（有引用且题面有域的题；无域题不进入分母）。",
+      "current_recall": "引用级微召回：gov.current_doc_refs（缺失时用结果行导出的 current_doc_refs 真值）去重后，每条 expected current ref 至少被一条 evidence_refs 严格匹配即计入 Num；Den 为 expected current ref 总数。205 题无该真值时为 0/0。",
+      "dropped_rows": "仅剔除无法归属的结果行并记录行号/原因；题目真值损坏、重复题 ID 或 family DB 加载失败则整个导出失败。",
+      "gt": "题级 any 命中：expect_refs 与 evidence_refs 按 bench.RefMatchedWithFamily 匹配；分母为有 expect_refs 的可用题数。family-db 为空时严格 path/anchor 匹配。",
+      "in_place_unused": "题级：GT 证据已在 evidence_refs 在场，但结果中记录的 citations 未命中任何 GT（沿用 family/strict）。分母为 GT 在场题数。导出未记录 citations 时按无记录引用处理，可能高报未使用。",
+      "machine_ok": "直接复用 bench.Summarize：MachineCorrect/MachineTotal（机判、有 expect_refs、judge 可判；constrained 用 ref_subset，其余 ref_hit）。",
+      "noise": "离线可复算代理：非 GT 的 evidence_refs 实例数/全部 evidence_refs 实例数，GT 匹配沿用 family/strict 口径。归档 Result 没有 norm_sim，因此这不是 gov-bench 的低相关 noise；报告明确保留该边界。",
+      "out_domain": "直接复用 bench.Summarize：EvidenceOutDomain/EvidenceTotal（题面有域的 evidence_refs 外域实例数/适用实例数）。",
+      "provenance": "run_id/generated_at 优先从结果行读取，其次读 \u003cresults\u003e.meta.json；gov action-probe 可从同目录 *-summary.json 取 generated_at，并以结果文件名作为 run_id。prompt_version/config_hash 必须由调用方显式提供；synthetic 必须同时提供 derived_from 与 mutation。",
+      "questions": "RowsUsed：可归属到题目的结果行。坏 JSON/未知题/重复题被剔除并计数；运行失败保留为 ERR，不通过剔除失败行美化指标。"
+    },
+    "provenance_notes": [
+      "run_id read from result rows",
+      "generated_at read from result run_at"
+    ]
+  }
+}

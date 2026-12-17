@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAQ 治理状态机 — Trust / Freshness / Liveness</title>
+<style>
+  :root {
+    --bg:#f7f8fa; --card:#fff; --ink:#1c2330; --muted:#5c6b7f; --line:#dde3ec;
+    --infra:#1a7f5a; --infra-bg:#e6f4ee; --mod:#2563b0; --mod-bg:#e8f0fb;
+    --hard:#b45309; --hard-bg:#fdf1e0; --debt:#b91c1c; --debt-bg:#fdeaea;
+    --future:#6d28d9; --future-bg:#f1eafe;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 32px 60px; background:var(--bg); color:var(--ink);
+         font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin-bottom:18px; font-size:12.5px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 18px; font-size:12px; color:var(--muted); }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:1.5px solid; }
+  .axes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+  .axis { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .axis h2 { font-size:13px; margin:0 0 8px; color:var(--muted); text-transform:uppercase; }
+  .axis p { font-size:12px; color:var(--muted); margin:0 0 8px; }
+  .pill { display:inline-block; padding:3px 8px; border-radius:20px; font-size:11px; margin:2px; border:1px solid; }
+  .i { color:var(--infra); border-color:var(--infra); background:var(--infra-bg); }
+  .m { color:var(--mod); border-color:var(--mod); background:var(--mod-bg); }
+  .h { color:var(--hard); border-color:var(--hard); background:var(--hard-bg); }
+  .d { color:var(--debt); border-color:var(--debt); background:var(--debt-bg); }
+  .f { color:var(--future); border-color:var(--future); background:var(--future-bg); border-style:dashed; }
+  .board { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  .board h2 { font-size:14px; margin:0 0 14px; }
+  .states { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .state { border:2px solid; border-radius:10px; padding:12px; min-height:104px; position:relative; }
+  .state b { display:block; font-size:13px; margin-bottom:4px; }
+  .state small { color:var(--muted); font-size:11px; line-height:1.45; display:block; }
+  .state::after { content:"→"; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:17px; }
+  .state:nth-child(4n)::after { content:""; }
+  .transitions { margin-top:14px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px 18px; font-size:11.8px; color:var(--muted); }
+  .gate { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .gate .box { border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--card); }
+  .gate h3 { font-size:13px; margin:0 0 8px; }
+  .rule { font-size:12px; line-height:1.7; }
+  .rule b { color:var(--ink); }
+  .ok { color:var(--infra); font-weight:700; } .bad { color:var(--debt); font-weight:700; }
+  .note { font-size:11.8px; color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<h1>QAQ 治理状态机 — Trust / Freshness / Liveness</h1>
+<div class="sub">2026-12-02 · PRD v0.1 / P1-A / P1-B · 状态与动作分离，preserve 不等于状态消失</div>
+<div class="legend">
+  <span><span class="dot" style="border-color:var(--infra);background:var(--infra-bg)"></span>稳定/当前</span>
+  <span><span class="dot" style="border-color:var(--mod);background:var(--mod-bg)"></span>可治理状态</span>
+  <span><span class="dot" style="border-color:var(--hard);background:var(--hard-bg)"></span>资格/动作门</span>
+  <span><span class="dot" style="border-color:var(--debt);background:var(--debt-bg)"></span>风险/冲突</span>
+  <span><span class="dot" style="border-color:var(--future);background:var(--future-bg)"></span>未覆盖/未来</span>
+</div>
+
+<div class="axes">
+  <div class="axis">
+    <h2>Trust · 来源可靠度</h2>
+    <p>回答“谁说的、能不能定位、是否属于当前项目”。不随时间直接下降。</p>
+    <span class="pill i">auth</span><span class="pill i">scope_fit</span><span class="pill i">anchor</span><span class="pill d">conflict</span>
+  </div>
+  <div class="axis">
+    <h2>Freshness · 时间线距离</h2>
+    <p>回答“文档版本离当前 HEAD 有多远”。只是风险信号，不直接证明过时。</p>
+    <span class="pill m">commit_distance</span><span class="pill m">changed_loc</span><span class="pill m">release_distance</span>
+  </div>
+  <div class="axis">
+    <h2>Liveness · 当前有效性</h2>
+    <p>回答“文档描述的事实现在是否仍成立”。由证据、人工确认和回归共同更新。</p>
+    <span class="pill i">CURRENT</span><span class="pill i">STABLE</span><span class="pill d">STALE</span><span class="pill d">CONFLICT</span>
+  </div>
+</div>
+
+<div class="board">
+  <h2>Liveness 状态与迁移</h2>
+  <div class="states">
+    <div class="state f"><b>NOT_COVERED</b><small>没有 Git/治理覆盖。保持中性，不伪装 CURRENT，也不自动否决。</small></div>
+    <div class="state m"><b>UNKNOWN</b><small>有覆盖但证据不足。可保留使用，必要时提示或补检索。</small></div>
+    <div class="state i"><b>CURRENT</b><small>有正证据表明当前有效。可用于 current fact。</small></div>
+    <div class="state i"><b>STABLE</b><small>人工/脚本确认稳定。必须绑定版本、有效期和审计记录。</small></div>
+
+    <div class="state d"><b>SUSPECT</b><small>Freshness 或弱信号异常。进入复核，不直接判 STALE。</small></div>
+    <div class="state d"><b>STALE</b><small>有 supersede/correction/删除等负证据。当前意图不作为正典。</small></div>
+    <div class="state d"><b>CONFLICT</b><small>新旧来源冲突。preserve 保留，交 A3 双面逻辑。</small></div>
+    <div class="state h"><b>A3_NOT_READY</b><small>已识别冲突动作，但同一条 relation 的双侧 conflict 条目未就绪。</small></div>
+  </div>
+  <div class="transitions">
+    <div>① 接入无治理事实 → <b>NOT_COVERED</b></div>
+    <div>② 有覆盖但无结论 → <b>UNKNOWN</b></div>
+    <div>③ 正证据/当前文档 → <b>CURRENT</b></div>
+    <div>④ 人工确认 + 版本绑定 → <b>STABLE</b></div>
+    <div>⑤ Freshness 超风险阈值 → <b>SUSPECT</b></div>
+    <div>⑥ correction / supersede / 删除 → <b>STALE</b></div>
+    <div>⑦ 显式 conflict relation → <b>CONFLICT</b></div>
+    <div>⑧ 同关系 dual ready → <b>A3 可交付</b></div>
+  </div>
+</div>
+
+<div class="gate">
+  <div class="box">
+    <h3>P1-A · Legacy 状态门</h3>
+    <div class="rule">
+      必须同时满足：<br>
+      · 至少一侧 <b>CURRENT / STABLE</b><br>
+      · 至少一侧 <b>STALE / SUSPECT / LEGACY</b> 或显式 legacy 标记<br><br>
+      满足 → <span class="ok">A0（新旧并置）</span><br>
+      空 / 单侧 / 全 UNKNOWN → <span class="bad">A2</span>
+    </div>
+  </div>
+  <div class="box">
+    <h3>P1-B · A3 同关系交付门</h3>
+    <div class="rule">
+      对每条 predicted relation 独立计算：<br>
+      · pair_identity_pred<br>
+      · left / right conflict refs<br>
+      · dual_ready<br><br>
+      同一条关系 identity + dual ready → <span class="ok">A3</span><br>
+      只有一侧或关系错配 → <span class="bad">A3_NOT_READY</span>
+    </div>
+  </div>
+</div>
+
+<div class="note">关键约束：runtime 不读 true_pair；reference human_label 只用于离线评分；preserve 只控制“不硬删”，不应把 SUSPECT/CONFLICT 抹成 CURRENT。</div>
+</body>
+</html>

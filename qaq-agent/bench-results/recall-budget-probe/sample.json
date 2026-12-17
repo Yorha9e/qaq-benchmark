@@ -1,0 +1,19 @@
+{
+  "qids": [
+    "erb_project_related_0365",
+    "erb_project_related_0367",
+    "erb_project_related_0379",
+    "erb_project_related_0353"
+  ],
+  "modes": [
+    "modeA",
+    "modeB"
+  ],
+  "arms": [
+    "baseline_k6",
+    "budget_k12",
+    "budget_k12_diverse"
+  ],
+  "concurrency": 2,
+  "temperature": 0
+}

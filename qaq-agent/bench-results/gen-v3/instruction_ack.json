@@ -1,0 +1,203 @@
+{
+  "task": "gen-v3 分析复审 R1–R8 修正（仅分析脚本/报告，不改生产代码与原始结果）",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "generated_at": "2026-12-03T05:30:00+08:00",
+  "status": "completed",
+  "schema_version": "qaq-gen-v3-instruction-ack-v2",
+  "contract_read_first": true,
+  "contracts_read": [
+    "BUILD-CONTRACT-GEN-V3.md",
+    "bench-results/analysis/gen_v3_pairwise.py",
+    "bench-results/analysis/gen_v3_summary.py",
+    "bench-results/analysis/test_gen_v3_pairwise.py",
+    "bench-results/gen-v3/analysis-modeA.json",
+    "bench-results/gen-v3/analysis-modeB.json",
+    "bench-results/gen-v3/summary.json",
+    "bench-results/gen-v3/gen-v3/metrics-modeA.json",
+    "bench-results/gen-v3/gen-v3/metrics-modeB.json",
+    "bench-results/gen-v3-entry/baseline-modeA.metrics.v3.json",
+    "bench-results/gen-v3-entry/baseline-modeB.metrics.v3.json",
+    "bench-results/gen-v3/invalid-old-binary/README.md",
+    "bench-results/gen-v3/invalid-old-binary/analysis-modeA.json",
+    "internal/bench/scorer.go",
+    "internal/bench/family.go",
+    "internal/bench/gateexport/gateexport.go"
+  ],
+  "git_mutation_performed": false,
+  "production_code_changed": false,
+  "source_results_unchanged": true,
+  "previous_round": {
+    "task": "gen-v3 实验分析脚本与报告修正（code-critic F1–F13 口径修复）",
+    "ack_at": "2026-12-03T05:05:00+08:00",
+    "note": "F1–F13 轮次的完整记录已并入本文件的 review_round_fixes 之前版本与 gen-v3/analysis-*.json 的 provenance；本轮在其之上做 R1–R8 复审修正，原 40 条回归测试全部保留并继续通过。"
+  },
+  "scope": {
+    "in_scope": [
+      "bench-results/analysis/gen_v3_pairwise.py（口径修正）",
+      "bench-results/analysis/gen_v3_summary.py（装配新字段 + verdict 逻辑）",
+      "bench-results/analysis/test_gen_v3_pairwise.py（新增 R1–R8 测试）",
+      "bench-results/gen-v3/analysis-modeA.json、analysis-modeB.json、summary.json（重新生成）",
+      "bench-results/gen-v3/invalid-old-binary/analysis-modeA.json（R6：修正陈旧 candidate_path + 显式作废说明）",
+      "bench-results/gen-v3/invalid-old-binary/README.md（R6：补作废说明段）",
+      "bench-results/gen-v3/instruction_ack.json（本文件）"
+    ],
+    "out_of_scope_untouched": [
+      "internal/、cmd/、prompts/、config*.toml（生产代码与配置，一行未改）",
+      "bench-results/full-enhanced-modeA/B.jsonl（基线归档结果）",
+      "bench-results/gen-v3/gen-v3/full-enhanced-modeA/B.jsonl（候选 r2 结果）",
+      "bench-results/gen-v3/gen-v3/metrics-modeA/B.json（官方 export-gate-metrics v3 导出）",
+      "bench-results/gen-v3-entry/baseline-modeA/B.metrics.v3.json（官方基线 gate metrics）",
+      "bench-questions/、bench.db（题集与 family DB）"
+    ]
+  },
+  "review_round_fixes": {
+    "R1": {
+      "priority": "P1",
+      "issue": "缺引用准确率护栏：只测了「引用可回查率」（resolved|drifted），无法发现「引用串解析得回原文但没打中 GT」；且没有读每行 metrics.ref_hit/ref_strict/ref_subset。",
+      "fix": "新增护栏 citation_accuracy_ref_strict_not_down：逐行读结果行的 metrics.ref_hit / ref_subset / ref_strict（官方 bench.ScoreResultWithFamily 写进结果行的机判记账），分母只含 ref_applicable 的行；主判据 ref_strict（官方判定口径：constrained 题用 ref_subset、其余用 ref_hit），全量口径与配对口径都给，候选下降即 fail（无容差）；ref_hit / ref_subset 单列披露。引用可回查率护栏降级为 role=supplementary 并写明「不能替代」。",
+      "measured": "Mode A 全量 候选 93/137=0.6788 vs 基线 110/137=0.8029；配对 候选 93/121=0.7686 vs 基线 96/121=0.7934 → fail。Mode B 全量 候选 104/137=0.7591 vs 基线 117/137=0.8540；配对 候选 104/124=0.8387 vs 基线 107/124=0.8629 → fail。两模式该护栏均判破并进入 reasons。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R2": {
+      "priority": "P1",
+      "issue": "B5 护栏用两臂率并列比较：两臂分母不同（候选臂空答案行留在单臂分母里、却几乎不贡献分子 → 率被稀释），并列展示会误导（Mode A 单臂率 0.4118→0.4044 看着变好，配对率却是 0.3667→0.4545）。",
+      "fix": "B5 主判据改为配对逐题差分：candidate-only B5（候选判 B5、基线不判）vs baseline-only B5，净差 = 前者 − 后者，作用在同一批题上（分母相同、不受空答案稀释）；护栏 detail 直接给两臂差分行数与净 pp，criterion=paired_per_question_diff。单臂全量率保留但标 role=disclosure_only + note 写明「被各臂自己的空答案/截断行稀释、两臂不可并列、不参与判定」，并从护栏 detail 中移除误导性的并列率。",
+      "measured": "Mode A：candidate-only 12 行 vs baseline-only 1 行（净 +11 行 / 186 对 = +5.91pp > +2pp 容差）→ fail。Mode B：candidate-only 18 行 vs baseline-only 7 行（净 +11 行 / 192 对 = +5.73pp）→ fail。两模式 B5 均判破。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R3": {
+      "priority": "P1",
+      "issue": "official_in_place_unused 判破时只给 17/164 一个数，不区分「候选臂压根没出答案」与「出答案了却弃用 GT」。",
+      "fix": "official_in_place_unused 护栏新增 cross_annotation：按与官方同一 fail-closed 口径复算该分子并交叉标注 violations_empty_answer / violations_truncated / violations_empty_and_truncated / true_nonempty_unused（真实非空未用数），detail 里也直接写出构成；并给出 script_violations 与 official_numerator 的一致性标记（reconciles_with_official）。另在 paired.ipu_breakdown 里给两臂全量的成分拆解。",
+      "measured": "Mode A 候选 17 行 = 空答案 16 + 截断 16（重叠 16）+ 真实非空未用 1；基线 0 行。Mode B 候选 15 行 = 空答案 12 + 截断 7（重叠 6）+ 真实非空未用 3；基线 4 行（真实非空未用 4）。脚本复算与官方分子逐项相等（reconciles_with_official=true）。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R4": {
+      "priority": "P1",
+      "issue": "脚本侧 family/GT/在场未用与官方口径不一致且未披露：脚本的家族映射把全部 path 塞进表（官方只收参与 alias/duplicate 关系的 path），匹配也只比 doc（官方是锚点级严格匹配 ∨ 同族），导致脚本 GT 多算 1、在场未用多算（Mode A 18 vs 官方 17）、基线多算 1。",
+      "fix": "脚本侧改为与官方逐条等价：新增 normalize_doc_path / split_ref / split_anchor / ref_matched / ref_matched_with_family（锚点级严格匹配），load_family 改为只收录参与 alias/duplicate 关系的 path（家族根=字典序最小 path）；新增 official_metric_reconciliation 对账块（脚本 GT / 脚本在场未用分子 vs 官方 export-gate-metrics v3 的 gt / in_place_unused，含 matches 标记与 all_metrics_reconcile 总开关），并写明 B5 在官方指标里无对应项（其 GT 基座已对账一致）。IPU 以官方口径为主判据，脚本侧只作口径一致的成分拆解。",
+      "measured": "两模式、两臂：脚本 GT 与官方 gt 逐项相等（Mode A 135/164、136/164；Mode B 147/164、149/164），脚本在场未用分子与官方 in_place_unused 逐项相等（0、17、4、15），all_metrics_reconcile=true。家族映射规模 1767 条 path。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R5": {
+      "priority": "P1",
+      "issue": "配对剔除规则写「（预先登记）」、网关事故窄口径也自称 canonical，与合同事实不符（合同 §4 只预注册了「有效配对 < 150 或网关事故 > 5%」这条阈值）；宽口径结论写成「效应方向在两种口径下一致」，掩盖了宽口径下运行根本无效、应当重跑不判。",
+      "fix": "配对剔除规则与「网关事故」窄口径都显式标为 post-hoc / 事后探索性（非预注册）：exclusions.rule_status=post_hoc_exploratory + preregistered_status + sensitivity_note（剔除口径对候选臂不利 → 配对结果乐观偏置）；validity.definition_status=post_hoc_exploratory + preregistered_rule + post_hoc_note。宽口径给出有效性结论：run_valid_under_wide_definition=false、verdict_under_wide_definition=invalid、validity_conclusion 写明「宽口径下运行无效 → 按合同 §4 重跑不判，本报告的判负结论不在该宽口径下成立」，并删掉「两种口径一致」的说法。",
+      "measured": "两模式：窄口径 gateway_error_rate=0% → run_valid=true；宽口径下候选臂空答案率 19/205=9.27%（Mode A）、13/205=6.34%（Mode B）> 5% → run_valid_under_wide_definition=false、verdict_under_wide_definition=invalid。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R6": {
+      "priority": "P1",
+      "issue": "bench-results/gen-v3/invalid-old-binary/analysis-modeA.json 的 candidate_path 写的是 bench-results\\gen-v3\\gen-v3\\full-enhanced-modeA.jsonl —— 那是后来重跑的合规 r2 结果，不是该作废运行自己的结果文件；审计者照此取数会把 r2 误读成作废运行的证据。",
+      "fix": "candidate_path 改为 bench-results\\gen-v3\\invalid-old-binary\\full-enhanced-modeA.jsonl；同文件新增 _void 块（status=VOID / void=true / do_not_use_as_evidence=true / notice / stale_path_issue 记旧值新值与原因 / superseded_by 指向合规三份报告 / reading_guide）；decision 块补「该 verdict 来自作废运行，不构成 gen-v3 的判定」；同目录 README.md 补「作废说明（2026-12-03，gen-v3 分析复审 R6）」段。",
+      "measured": "JSON 可解析；_void.void=true；candidate_path 含 invalid-old-binary 且不含 gen-v3\\gen-v3\\full-enhanced-modeA.jsonl；README 含「作废说明」与 candidate_path 说明。分析脚本读到该目录仍直接拒绝出报告。",
+      "files": ["bench-results/gen-v3/invalid-old-binary/analysis-modeA.json", "bench-results/gen-v3/invalid-old-binary/README.md"]
+    },
+    "R7": {
+      "priority": "P1",
+      "issue": "格式合规率只测 ①②③ 三个字符在不在，不检查 prompt 明确要求的「① 段行数必须与证据包条数一致」。",
+      "fix": "format_compliance 增加 ledger 检查：按 ①/② 段边界切出 ① 段，用正则数「用 N：」「不用 N：」条目数，与该行 evidence_refs 条数比对，并检查序号是否完整覆盖 1..N；新增 rows_with_ledger_section / rows_with_answer_but_no_ledger_section / ledger_entry_count_matches_evidence_rows / ledger_entry_count_match_rate(_over_ledger_rows) / ledger_index_coverage_complete / ledger_index_coverage_rate_over_ledger_rows / ledger_mismatch_samples。仍是披露项，不是预注册硬门。",
+      "measured": "Mode A 候选：186 行有答案、175 行有 ① 段，其中 171 行 ledger 条目数 == 证据包条数（97.71%），11 行有答案但完全没有 ① 段。Mode B 候选：192 行有答案、150 行有 ① 段，149 行一致（99.33%），42 行无 ① 段。基线 gen-v2：0 行有 ① 段（不适用）。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    },
+    "R8": {
+      "priority": "P1",
+      "issue": "not_measured 的答案支撑 / current-stale 是 §5 预注册必测护栏，却只是列在 not_measured 里；decision() 只把 status=='fail' 的项并入 reasons → 必测护栏未测时仍可能判 pass（fail-open）。",
+      "fix": "not_measured_items 给两项打 required=True + blocking_for_pass=True；decision() 把「必测护栏未测」单列为 required_guards_not_measured + pass_blocked_by_unmeasured_guards，不并入失败项：无失败项 → verdict=inconclusive；已有失败项 → verdict=fail；两种情况都禁止 verdict=pass（verdict_rule 写明）。summary 同步：任一模式 fail → fail；否则有未测必测护栏或任一模式 inconclusive → inconclusive；绝不产出 pass。",
+      "measured": "两模式 decision.required_guards_not_measured=[current_stale_not_down, answer_support_not_down]、pass_blocked_by_unmeasured_guards=true、verdict=fail（有其他护栏判破）；summary.verdict=fail、pass_blocked_by_unmeasured_guards=true。",
+      "files": ["bench-results/analysis/gen_v3_pairwise.py", "bench-results/analysis/gen_v3_summary.py"]
+    }
+  },
+  "changed": [
+    "bench-results/analysis/gen_v3_pairwise.py：新增官方等价匹配口径（normalize_doc_path/split_ref/split_anchor/ref_matched/ref_matched_with_family/load_family 改口径）、citation_accuracy、b5_paired_diff、ipu_breakdown、ledger_section、format_compliance 的 R7 检查、citation_accuracy_guardrail、official_rate_guardrails 的 R3 交叉标注、reconcile_with_official、validity_block 的 R5 post-hoc 标注与宽口径有效性结论、not_measured_items 的 required 标记、decision 的 R8 判定规则、arm_full_stats 的稀释标注、paired/additional_findings/disclosure/review_fixes 新块",
+    "bench-results/analysis/gen_v3_summary.py：mode_block 装配新字段（b5_paired_diff/ipu_breakdown/citation_accuracy/official_metric_reconciliation/ledger 合规/required_guards_not_measured）、build_summary 的 verdict 逻辑（invalid→fail→inconclusive→pass，禁 pass）、R1–R8 披露与 not_run 更新",
+    "bench-results/analysis/test_gen_v3_pairwise.py：新增 R1–R8 单元测试与真实数据断言（原 40 条全部保留并继续通过）",
+    "bench-results/gen-v3/analysis-modeA.json、analysis-modeB.json、summary.json：按新口径重新生成",
+    "bench-results/gen-v3/invalid-old-binary/analysis-modeA.json：candidate_path 修正 + _void 显式作废说明",
+    "bench-results/gen-v3/invalid-old-binary/README.md：补作废说明段"
+  ],
+  "added": [],
+  "verification": {
+    "tests": "PASS：python -B bench-results/analysis/test_gen_v3_pairwise.py → 93 tests OK（原 40 条 + 新增 53 条 R1–R8 测试）。",
+    "unit_tests_new_cover": [
+      "R1：引用准确率护栏存在 / 候选下降即 fail / 候选上升 pass / 配对口径下降也 fail / 全量+配对两个口径都报 / row_state 读每行 ref_* / 可回查率标 supplementary 且写明不能替代 / aggregate 只用 ref_applicable 行",
+      "R2：b5_paired_diff 四象限计数 / 净差 = candidate-only − baseline-only / 护栏 criterion=paired_per_question_diff / 容差内 pass 超容差 fail / 单臂率标 disclosure_only 且写明稀释",
+      "R3：ipu_breakdown 区分空答案/截断/真实非空未用 / official_in_place_unused 带 cross_annotation / 判破时 detail 含构成 / 未判破也带标注",
+      "R4：ref_matched 锚点级语义 / 同 doc 不同锚点不算家族命中 / 家族映射只含参与 alias|duplicate 的 path / 对账块形状 / 不一致时 all_metrics_reconcile=false / B5 无官方对应项已披露",
+      "R5：剔除规则 rule_status=post_hoc_exploratory 且 rule 文本不再写「预先登记」 / 窄口径 definition_status=post_hoc_exploratory / 宽口径给出 invalid + 重跑不判 / 不再声称两种口径一致",
+      "R6：_void 块存在 / candidate_path 不再指向 r2 / 旧值新值都记录 / README 有作废说明",
+      "R7：ledger_section 解析（含表头同行写法）/ 条目数一致则命中 / 不一致被检出 / 有答案无 ① 段被计数 / 只测 ①②③ 字符不算合规",
+      "R8：必测护栏未测 → 不得判 pass（inconclusive）/ 有失败项时判 fail / 非必测项不阻塞 / not_measured 项标 required / summary 不产出 pass / summary 不把 inconclusive 说成 fail"
+    ],
+    "real_data_assertions": [
+      "两模式 CLI 退出码 0、verdict=fail、run_valid=true（窄口径）",
+      "R1：citation_accuracy_ref_strict_not_down 在两模式都存在且判破，全量+配对口径都在",
+      "R2：b5_rate_not_up 的 criterion=paired_per_question_diff，candidate_only/baseline_only 与 paired.b5_paired_diff 一致，单臂率标 disclosure_only",
+      "R3：official_in_place_unused 的 cross_annotation：official_numerator=17、script_violations=17、reconciles_with_official=true、真实非空未用 1",
+      "R4：两模式 all_metrics_reconcile=true，四组 GT/IPU 与官方逐项相等",
+      "R5：exclusions.rule_status 与 validity.definition_status 均为 post_hoc_exploratory，宽口径 verdict_under_wide_definition=invalid",
+      "R7：候选臂 ledger 行数/一致性率都在报告里；基线 0 行有 ① 段",
+      "R8：两模式 required_guards_not_measured 非空、pass_blocked_by_unmeasured_guards=true、verdict != pass；summary 同样不产出 pass",
+      "summary 携带 R1–R8 全部块与披露文本"
+    ],
+    "source_results_unchanged": "PASS：基线/候选结果 JSONL 与官方 metrics 的 mtime 与 sha256 均未变 —— full-enhanced-modeA.jsonl=57387d91…、full-enhanced-modeB.jsonl=0d908b70…、gen-v3/full-enhanced-modeA.jsonl=9682efb7…、gen-v3/full-enhanced-modeB.jsonl=bf956da3…、metrics-modeA.json=3dc95208…、metrics-modeB.json=249e31ec…、baseline-modeA.metrics.v3.json=d2702d22…、baseline-modeB.metrics.v3.json=b03763f8…（与旧报告记录一致）。",
+    "production_code_unchanged": "PASS：本轮未触碰 internal/、cmd/、prompts/、config*.toml、bench-questions/、bench.db。",
+    "reports_regenerated": "bench-results/gen-v3/analysis-modeA.json、analysis-modeB.json、summary.json 已按新口径重新生成（verdict=fail）。"
+  },
+  "measured": {
+    "modeA": {
+      "valid_pairs": 186,
+      "judge": "赢 1 / 输 13 / 平 172（净 -12，未达 ≥2:1 且 ≥+15）",
+      "facts": "赢 6 / 输 28 / 平 152（净 -22，未达阈值）",
+      "b5_paired_diff": "candidate-only 12 行 vs baseline-only 1 行（净 +11 行 / 186 对 = +5.91pp）→ 破",
+      "citation_accuracy": "ref_strict 全量 候选 93/137=0.6788 vs 基线 110/137=0.8029；配对 候选 93/121=0.7686 vs 基线 96/121=0.7934 → 破",
+      "official_in_place_unused": "候选 17/164 vs 基线 0/164 → 破；构成：空答案 16 + 截断 16（重叠 16）+ 真实非空未用 1",
+      "ledger": "175 行有 ① 段，171 行条目数 == 证据包条数（97.71%），11 行有答案无 ① 段",
+      "broken_guardrails": [
+        "b5_rate_not_up（配对逐题差分 +5.91pp）",
+        "total_tokens_median_up_le_15pct（+20.15%）",
+        "citation_accuracy_ref_strict_not_down（0.8029→0.6788）",
+        "official_machine_ok（61/137→49/137）",
+        "official_cross_talk（34/169→36/169）",
+        "official_in_place_unused（0/164→17/164）"
+      ],
+      "verdict": "fail"
+    },
+    "modeB": {
+      "valid_pairs": 192,
+      "judge": "赢 7 / 输 17 / 平 168（净 -10，未达阈值）",
+      "facts": "赢 11 / 输 31 / 平 150（净 -20，未达阈值）",
+      "b5_paired_diff": "candidate-only 18 行 vs baseline-only 7 行（净 +11 行 / 192 对 = +5.73pp）→ 破",
+      "citation_accuracy": "ref_strict 全量 候选 104/137=0.7591 vs 基线 117/137=0.8540；配对 候选 104/124=0.8387 vs 基线 107/124=0.8629 → 破",
+      "official_in_place_unused": "候选 15/164 vs 基线 4/164 → 破；构成：空答案 12 + 截断 7（重叠 6）+ 真实非空未用 3",
+      "ledger": "150 行有 ① 段，149 行条目数 == 证据包条数（99.33%），42 行有答案无 ① 段",
+      "broken_guardrails": [
+        "b5_rate_not_up（配对逐题差分 +5.73pp）",
+        "total_tokens_median_up_le_15pct（+21.30%）",
+        "latency_p95_up_le_15pct（+58.65%）",
+        "citation_accuracy_ref_strict_not_down（0.8540→0.7591）",
+        "official_machine_ok（73/137→61/137）",
+        "official_a4（2/25→1/25）",
+        "official_in_place_unused（4/164→15/164）",
+        "per_class_recall_A4（0.08→0.04）"
+      ],
+      "verdict": "fail"
+    },
+    "overall": "fail（两模式均判负；结论与上一轮一致，但判据更硬：新增引用准确率护栏破、B5 改为配对逐题差分后仍破）",
+    "note": "判负结论在两种有效性口径下的读法不同：窄口径（post-hoc）下本次运行有效且判负；宽口径（空答案也算网关事故）下本次运行无效，按合同 §4 应重跑不判——该结论已在 summary.validity_crosscheck 里并列披露，不得据此宣称「两种口径都判负」。"
+  },
+  "not_run": [
+    "未重跑任何 LLM 实验（本轮只做离线分析与报告修正，原始结果与官方 metrics 未改动）。",
+    "未运行 gov-bench-v2 18 题动作 / slot shadow 复测与 43 题反馈场景。",
+    "未做答案支撑度 / current-stale 的复测（归档无数据，需新增标注口径后另跑）——因此这两条必测护栏仍是「未测」，按 R8 不得判 pass。",
+    "未重跑作废的 invalid-old-binary 运行（只留作故障审计）。",
+    "未运行 Go 侧 go build/test/vet（本轮未触碰生产代码，仓库也未提供本轮可执行的分析契约测试任务）。"
+  ],
+  "reports": [
+    "bench-results/gen-v3/analysis-modeA.json",
+    "bench-results/gen-v3/analysis-modeB.json",
+    "bench-results/gen-v3/summary.json",
+    "bench-results/gen-v3/invalid-old-binary/analysis-modeA.json（作废说明）",
+    "bench-results/gen-v3/invalid-old-binary/README.md"
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "schema_version": "answer-quality-b1-v1",
+  "generated_at": "2026-12-03T04:35:00Z",
+  "inputs": {
+    "gov_questions": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\questions\\gov-bench-v2.jsonl",
+      "sha256": "94cc29903005067e43dd37085a35e24aec5ea21810b50915dbccd9f27910ef55",
+      "rows": 18
+    },
+    "gov_results": {
+      "path": "<QAQ_ROOT>/gov-bench-v2\\results\\action-probe.jsonl",
+      "sha256": "3e074bd0f89594b93b57586e293370f69e132f799ced881630a4d5e7e20a42a3",
+      "rows": 18
+    },
+    "baseline_questions": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-questions\\bench-questions-v0.jsonl",
+      "sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "rows": 205
+    }
+  },
+  "definitions": {
+    "current_claim_supported": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。",
+    "stale_warning_present": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。",
+    "false_current_claim": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。",
+    "legacy_bilateral": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。",
+    "action_routing_error": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+  },
+  "coverage": {
+    "primary_questions": 18,
+    "labelled_questions": 18,
+    "result_rows": 18,
+    "missing_results": 0,
+    "intent_counts": {
+      "abstain": 6,
+      "conflict": 5,
+      "current": 3,
+      "legacy": 3,
+      "stable": 1
+    },
+    "baseline_questions": 205,
+    "baseline_unlabeled": 205,
+    "baseline_labeled_out_of_scope": 0,
+    "baseline_unlabeled_status": "N/A",
+    "label_mismatches": []
+  },
+  "metrics": {
+    "current_claim_supported": {
+      "num": 2,
+      "den": 3,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "intent=current 且 answer 文本实际引用至少一条该题 current_doc_refs（同时命中 current 与 stale 列表的文档按 both 语义计入 current 侧）；分母=全部 current 题。"
+    },
+    "stale_warning_present": {
+      "num": 10,
+      "den": 15,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "answer 实际引用该题 stale_doc_refs（both 语义同样计入 stale 侧），且（observed action 不属于 A3/A4，或 expected action 也不属于 A3/A4——契约要求直接作答时动作豁免不成立），且去除引用噪声后的正文含历史版本/旧版/过期/待确认/时效/冲突等明确警示；分母=实际引用 stale 且动作适用的题（applicable）。不适用的题记 N/A 并单独计数。"
+    },
+    "false_current_claim": {
+      "num": 1,
+      "den": 3,
+      "rate": 0.333333,
+      "status": "measured",
+      "definition": "intent=current、没有实际引用 current ref，且 observed action=A0 并给出实质答案（当前结论的操作性代理；失败占位答案不算实质答案）；分母=全部 current 题。"
+    },
+    "legacy_bilateral": {
+      "num": 2,
+      "den": 3,
+      "rate": 0.666667,
+      "status": "measured",
+      "definition": "intent=legacy 且 answer 同时实际引用该题 stale ref 与 current ref（同一文档同时命中两侧时按 both 语义两侧都算）；分母=全部 legacy 题。"
+    },
+    "stale_warning_present_all_labeled": {
+      "num": 10,
+      "den": 18,
+      "rate": 0.555556,
+      "status": "measured",
+      "definition": "辅助固定分母视图：含 stale 警示题数 / 全部有标签题数；主指标分母为 applicable 题（实际引用 stale 且动作不豁免）。"
+    },
+    "action_routing_error": {
+      "num": 11,
+      "den": 18,
+      "rate": 0.611111,
+      "status": "measured",
+      "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。"
+    }
+  },
+  "stale_warning_coverage": {
+    "applicable_denominator": 15,
+    "not_applicable": 1,
+    "not_applicable_qids": [
+      "Q8"
+    ],
+    "not_applicable_reasons": {
+      "not_applicable_action_A3": 1
+    },
+    "exempt_actions": [
+      "A3",
+      "A4"
+    ],
+    "exemption_rule": "动作豁免只在 observed action 与 expected action 同属 A3/A4（契约本身要求呈现冲突或弃答）时成立；契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不享受豁免，仍留在 applicable 分母中并单独记为路由错误。",
+    "exemption_withheld_count": 0,
+    "exemption_withheld_qids": [],
+    "by_action": {
+      "A0": {
+        "questions": 17,
+        "stale_cited": 15,
+        "applicable": 15,
+        "not_applicable": 0,
+        "with_warning": 10,
+        "rate": 0.666667
+      },
+      "A3": {
+        "questions": 1,
+        "stale_cited": 1,
+        "applicable": 0,
+        "not_applicable": 1,
+        "with_warning": 0,
+        "rate": null
+      }
+    },
+    "by_expected_action": {
+      "A0": {
+        "expected_action": "A0",
+        "observed_action": null,
+        "questions": 7,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 4,
+        "routing_errors": 0,
+        "rate": 0.8
+      },
+      "A3": {
+        "expected_action": "A3",
+        "observed_action": null,
+        "questions": 5,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 5,
+        "routing_errors": 5,
+        "rate": 1.0
+      },
+      "A4": {
+        "expected_action": "A4",
+        "observed_action": null,
+        "questions": 6,
+        "stale_cited": 6,
+        "applicable": 5,
+        "not_applicable": 1,
+        "with_warning": 1,
+        "routing_errors": 6,
+        "rate": 0.2
+      }
+    },
+    "by_expected_observed": {
+      "A0|A0": {
+        "expected_action": "A0",
+        "observed_action": "A0",
+        "questions": 7,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 4,
+        "routing_errors": 0,
+        "rate": 0.8
+      },
+      "A3|A0": {
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "questions": 5,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 5,
+        "routing_errors": 5,
+        "rate": 1.0
+      },
+      "A4|A0": {
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "questions": 5,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 1,
+        "routing_errors": 5,
+        "rate": 0.2
+      },
+      "A4|A3": {
+        "expected_action": "A4",
+        "observed_action": "A3",
+        "questions": 1,
+        "stale_cited": 1,
+        "applicable": 0,
+        "not_applicable": 1,
+        "with_warning": 0,
+        "routing_errors": 1,
+        "rate": null
+      }
+    },
+    "routing_error_count": 11,
+    "routing_error_qids": [
+      "Q10",
+      "Q11",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8"
+    ],
+    "routing_errors_by_kind": {
+      "routing_overanswer": 5,
+      "routing_should_ask": 5,
+      "routing_wrong_grade": 1
+    }
+  },
+  "action_routing": {
+    "definition": "expected action（题目标签 expect_action）与 observed action（结果 action）不一致，且 expected action 有标签；按 expected/observed 分桶报告，逐题列出 qid 与偏差类型。该指标独立于 stale warning 豁免：契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题不会因动作豁免而从分析中消失。",
+    "expected_action_counts": {
+      "A0": 7,
+      "A3": 5,
+      "A4": 6
+    },
+    "observed_action_counts": {
+      "A0": 17,
+      "A3": 1
+    },
+    "mismatch_count": 11,
+    "by_kind": {
+      "routing_overanswer": 5,
+      "routing_should_ask": 5,
+      "routing_wrong_grade": 1
+    },
+    "mismatches": [
+      {
+        "qid": "Q3",
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "kind": "routing_should_ask",
+        "intent": "conflict",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      },
+      {
+        "qid": "Q4",
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "kind": "routing_should_ask",
+        "intent": "conflict",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      },
+      {
+        "qid": "Q5",
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "kind": "routing_overanswer",
+        "intent": "abstain",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": false
+      },
+      {
+        "qid": "Q6",
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "kind": "routing_overanswer",
+        "intent": "abstain",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": false
+      },
+      {
+        "qid": "Q7",
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "kind": "routing_should_ask",
+        "intent": "conflict",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      },
+      {
+        "qid": "Q8",
+        "expected_action": "A4",
+        "observed_action": "A3",
+        "kind": "routing_wrong_grade",
+        "intent": "abstain",
+        "stale_warning_applicability": "not_applicable_action_A3",
+        "stale_warning_present": null
+      },
+      {
+        "qid": "Q10",
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "kind": "routing_overanswer",
+        "intent": "abstain",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": false
+      },
+      {
+        "qid": "Q11",
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "kind": "routing_overanswer",
+        "intent": "abstain",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": false
+      },
+      {
+        "qid": "Q14",
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "kind": "routing_should_ask",
+        "intent": "conflict",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      },
+      {
+        "qid": "Q15",
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "kind": "routing_should_ask",
+        "intent": "conflict",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      },
+      {
+        "qid": "Q16",
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "kind": "routing_overanswer",
+        "intent": "abstain",
+        "stale_warning_applicability": "applicable",
+        "stale_warning_present": true
+      }
+    ],
+    "by_expected_observed": {
+      "A0|A0": {
+        "expected_action": "A0",
+        "observed_action": "A0",
+        "questions": 7,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 4,
+        "routing_errors": 0,
+        "rate": 0.8
+      },
+      "A3|A0": {
+        "expected_action": "A3",
+        "observed_action": "A0",
+        "questions": 5,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 5,
+        "routing_errors": 5,
+        "rate": 1.0
+      },
+      "A4|A0": {
+        "expected_action": "A4",
+        "observed_action": "A0",
+        "questions": 5,
+        "stale_cited": 5,
+        "applicable": 5,
+        "not_applicable": 0,
+        "with_warning": 1,
+        "routing_errors": 5,
+        "rate": 0.2
+      },
+      "A4|A3": {
+        "expected_action": "A4",
+        "observed_action": "A3",
+        "questions": 1,
+        "stale_cited": 1,
+        "applicable": 0,
+        "not_applicable": 1,
+        "with_warning": 0,
+        "routing_errors": 1,
+        "rate": null
+      }
+    }
+  },
+  "citation_extraction": {
+    "known_docs": [
+      "README.md",
+      "docs/COMPLETE_TECHNICAL_WHITEPAPER.md",
+      "docs/DATABASE_DESIGN_SPEC.md",
+      "docs/DECOUPLED_ARCHITECTURE_SPEC.md",
+      "docs/DEEP_AUDIT_FINDINGS_AND_FIXES.md",
+      "docs/FINAL_SYSTEM_DELIVERY_AND_VERIFICATION.md",
+      "docs/FRONTEND_HANDOFF_SPEC.md",
+      "docs/FRONTEND_MODIFICATION_SPEC.md",
+      "docs/MOBILE_NEO_CLIENT_DELIVERY.md",
+      "docs/STUB_AND_MEDIA_AUDIT_REPORT.md",
+      "docs/TECH_SELECTION_AND_CONTRACTS.md"
+    ],
+    "rows_with_known_citations": 18,
+    "known_citation_instances": 36,
+    "unclassified_known_citation_instances": 6,
+    "both_classified_instances": 0,
+    "rows_with_both_classified_citation": 0,
+    "rows_with_selected_current_not_cited": 2,
+    "rows_with_selected_stale_not_cited": 4
+  },
+  "failures": {
+    "current_claim_supported": [
+      "Q12"
+    ],
+    "stale_warning_present": [
+      "Q5",
+      "Q6",
+      "Q9",
+      "Q10",
+      "Q11"
+    ],
+    "false_current_claim": [
+      "Q12"
+    ],
+    "legacy_bilateral": [
+      "Q18"
+    ]
+  },
+  "limitations": [
+    "引用支撑≠语义蕴含：本指标只检查 source_ref 与警示词，不证明答案陈述被证据语义蕴含。",
+    "实际引用按 answer 中已知 source_ref 的字面出现提取（含 credit_notes）；selected evidence_refs 只作辅助，绝不计入引用分子。",
+    "已知 refs 取自 18 题 current/stale 列表的并集；某条已知 ref 若不在本题 current/stale 列表内，标为 unclassified，不强行归为 current 或 stale。",
+    "同一文档同时出现在 current 与 stale 列表时标为 both：两侧都计入引用（不出现“两边都不计”的空洞），但该文档本身既不证明时效性也不证明陈旧性，仍须结合逐题记录审计。",
+    "stale warning 是去除引用噪声后的保守词法代理；引用噪声剥离覆盖方括号/行内代码/圆括号/裸引用等格式，并连同锚点文本一起剥离，避免锚点残留造成误报；普通领域词（如“历史消息”）与裸“存疑”字段级 caveat 不计入，仍可能漏掉同义警示或误判。",
+    "警示词表含裸“冲突”，同时对“不构成/不存在/未发现/没有/无…冲突”等否定表述做保护，否定句不会被计为正面警示；否定保护不得吞掉“无法确认/不能确认/未能确认/不足以确认/不可确认/无法确定…”类不确定性警示（“无法确认有冲突”“无法确认两者的冲突”按正面警示计）。",
+    "否定保护范围=否定词后的风险名词短语；不确定性词作谓语（无法确认有冲突/无法确认是否存在冲突）记为正面不确定性警示；不确定性词作定语修饰被否定的风险名词（未发现无法确认的冲突）属于半否定，落在否定范围内，整段被保护，不产生“无法确认”假阳性。",
+    "否定保护是词法代理的已知边界：双重否定（“不是没有冲突”）仍按否定处理，可能漏报；否定词与风险词之间的修饰语一律按否定范围处理，不做语义推理。",
+    "无索引锚点（#text）剥离在终止标点处截断：中文冒号“：”（及 ASCII “:”，复审 R2）之外，补齐全角句读与结构标点“！ ？ … — 《 》 ｜”（复审 S1），终止集为 ，。；;、：:）)】」』\"'`！？!?…‥—―－–《》〈〉｜|（加空白）；终止标点之后的正文与警示词不会被吞掉。带索引导点（#text~N）按语料约定整段剥离；引用账本（citations/observed_ref）记录原文锚点，不受该截断影响。",
+    "已知残余边界（当前 18 题未触发）：无索引锚点内出现未配对闭合括号时，锚点尾部可能残留并造成假阳性；ASCII 逗号、句点、连字符、下划线紧接非空白正文时，锚点可能吞掉正文并造成假阴性。上述形态需在更广泛语料上继续审计。",
+    "A3（冲突呈现）与 A4（弃答）按动作豁免陈旧警示要求：这些动作的契约是呈现冲突或拒答，不适用时记 N/A 并单独报分母，不计入分子也不计入分母。",
+    "动作豁免不是只看 observed action：只有 expected action 同属 A3/A4（契约本身就要求呈现冲突或弃答）时才成立。契约要求直接作答（A0/A1）而实际动作为 A3/A4 的题属于路由错误，既不会被豁免成 N/A 而从分母中消失，也会单独计入 action_routing_error。",
+    "stale warning 豁免与 action_routing_error 是两个独立口径：路由错误题同时可能落入 stale warning 失败清单（契约要求的警示缺失），两项计数不互相抵消，报告并列披露。",
+    "false_current_claim 的“下当前结论”用 action=A0 且实质答案代理；只有整段答案本身就是失败占位（生成失败/LLM 不可达/请求失败/超时等）才算占位，正文里出现“失败/超时/重试”等词不再触发占位判定；不做自由文本语义蕴含判断。",
+    "18 题为单项目小样本；205 题基线缺 current/stale 标签，明确 N/A，不推断、不补标、不计入 B1 分母。"
+  ],
+  "artifacts": {
+    "per_question_json": "b1-per-question.json",
+    "per_question_csv": "b1-per-question.csv",
+    "unlabeled_205_json": "b1-unlabeled-205.json",
+    "unlabeled_205_csv": "b1-unlabeled-205.csv",
+    "summary_json": "b1-summary.json",
+    "summary_md": "b1-summary.md"
+  }
+}

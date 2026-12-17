@@ -1,0 +1,33 @@
+# Judge consistency
+
+- generated_at: 2026-12-03T16:02:27Z
+- results_sha256: 72eb7ed723f8e0314bad9930c394d70edff83913c3102eae26bfc849bf58027d
+- questions_sha256: 65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768
+- config_sha256: 6d1d3c867bd2e7e19af80618abe1caf7158171a431324591b0cbf1948444f1ab
+- generation_model: step-5-preview
+- generation_max_tokens: 131072
+- generation_temperature: 0.0
+- generation_prompt_versions: map[gen-v2:205]
+- judge_model: step-5-preview
+- judge_prompt_version: judge-v2
+- judge_prompt_sha256: d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba
+- judge_temperature: 0.0
+- original_judge_versions: map[judge-v2:205]
+- original_judge_models: map[step-5-preview:205]
+- original_judge_prompt_hashes: map[d660c045f3fdefe08bc1ec0f33dab0d6a54f12fee487353a7dc112bc6beed3ba:205]
+- original_judge_errors: map[]
+- repeat_judge_errors: map[]
+- self_judge_risk: true
+- rows: 205
+- comparable_rows: 205
+- uncomparable_rows: 0
+- original_usable: 205
+- repeat_usable: 205
+- fully_consistent: 168 (81.95% of comparable)
+- correct_agreement: 187 (91.22%)
+- verdict_agreement: 185 (90.24%)
+- fact_count_agreement: 205 (100.00%)
+- fact_text_agreement: 187 (91.22%)
+- fact_alignment_fallback_rows: 12
+- zero_fact_extras_discarded_rows: 0
+- verdict_correct_conflict_rows: 8

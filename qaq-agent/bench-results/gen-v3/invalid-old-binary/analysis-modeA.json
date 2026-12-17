@@ -1,0 +1,102 @@
+{
+  "_void": {
+    "status": "VOID",
+    "void": true,
+    "do_not_use_as_evidence": true,
+    "notice": "作废运行的分析产物：首次 gen-v3 Mode A 用了早于 [prompt] gen_version 的旧 qaq-bench.exe，实际跑的是 gen-v2，结果行没有 prompt_version，官方 gate 导出以 strict 模式拒绝。本文件只作故障审计，不得作为 gen-v3 效果证据。",
+    "fixed_on": "2026-12-03",
+    "fixed_by": "gen-v3 分析复审 R6",
+    "stale_path_issue": {
+      "field": "candidate_path",
+      "old_value": "bench-results\\gen-v3\\gen-v3\\full-enhanced-modeA.jsonl",
+      "why_stale": "旧值指向的是**后来重跑的合规 r2 结果**（gen-v3-modeA-r2），不是本次作废运行的结果文件；审计者若按该路径取数，会把 r2 误读成作废运行的证据（或反过来把作废运行的数字当成 r2 的数字）。",
+      "new_value": "bench-results\\gen-v3\\invalid-old-binary\\full-enhanced-modeA.jsonl"
+    },
+    "superseded_by": {
+      "modeA": "bench-results/gen-v3/analysis-modeA.json",
+      "modeB": "bench-results/gen-v3/analysis-modeB.json",
+      "summary": "bench-results/gen-v3/summary.json",
+      "note": "合规的 r2 运行分析在 bench-results/gen-v3/ 下，与本目录无关。"
+    },
+    "reading_guide": [
+      "本文件的 candidate_* / baseline_* 数字全部来自**作废运行**（旧二进制跑 gen-v2），只用于说明故障。",
+      "当前 gen-v3 判定（analysis-modeA/B.json、summary.json）完全不使用本文件。",
+      "分析脚本 gen_v3_pairwise.py 读到本目录（路径含 invalid-old-binary）会直接拒绝出报告。"
+    ]
+  },
+  "valid_pairs": 203,
+  "judge_wins": 2,
+  "judge_losses": 26,
+  "judge_net": -24,
+  "facts_wins": 6,
+  "facts_losses": 44,
+  "facts_net": -38,
+  "baseline": {
+    "questions": 203,
+    "gt": 134,
+    "b5": 55,
+    "in_place_unused": 1,
+    "crosstalk": 34,
+    "out_domain": 117,
+    "noise": 194,
+    "judge_correct": 115,
+    "citation_resolved": 510,
+    "citation_total": 510,
+    "A0": {
+      "num": 129,
+      "den": 132
+    },
+    "A3": {
+      "num": 4,
+      "den": 24
+    },
+    "A4": {
+      "num": 1,
+      "den": 25
+    },
+    "prompt_tokens_median": 6882,
+    "completion_tokens_median": 1987,
+    "latency_p50": 14639,
+    "latency_p95": 47036
+  },
+  "candidate": {
+    "questions": 203,
+    "gt": 135,
+    "b5": 58,
+    "in_place_unused": 19,
+    "crosstalk": 30,
+    "out_domain": 116,
+    "noise": 194,
+    "judge_correct": 91,
+    "citation_resolved": 374,
+    "citation_total": 374,
+    "A0": {
+      "num": 129,
+      "den": 132
+    },
+    "A3": {
+      "num": 4,
+      "den": 24
+    },
+    "A4": {
+      "num": 1,
+      "den": 25
+    },
+    "prompt_tokens_median": 6905,
+    "completion_tokens_median": 1921,
+    "latency_p50": 13646,
+    "latency_p95": 46698
+  },
+  "mode": "modeA",
+  "baseline_path": "bench-results\\full-enhanced-modeA.jsonl",
+  "candidate_path": "bench-results\\gen-v3\\invalid-old-binary\\full-enhanced-modeA.jsonl",
+  "decision": {
+    "verdict": "fail",
+    "reasons": [
+      "judge_primary_not_met",
+      "facts_primary_not_met",
+      "in_place_unused_rate_up"
+    ],
+    "note": "该 verdict 来自作废运行，只作故障审计，不构成 gen-v3 的判定。"
+  }
+}

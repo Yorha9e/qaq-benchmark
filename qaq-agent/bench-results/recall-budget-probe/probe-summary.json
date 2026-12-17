@@ -1,0 +1,1269 @@
+{
+  "schema_version": "recall-budget-probe-summary-v2",
+  "generated_at": "2026-12-04T14:57:34.651662+00:00",
+  "questions": 4,
+  "provenance": {
+    "questions_sha256": "21528014d60d98a4f1bcd17fe3150858e9ee5d769e08d6c564a3f9dd4025ec29",
+    "run_manifest_sha256": "9d6f72d13d141f0d325f6ee09d9b4d0b9846ac08fe0c3ee76f204296e09bec91",
+    "binary_hashes_recorded": false,
+    "note": "run-manifest 记录 config/questions/results/evidence/judge 哈希；未记录 qaq-bench/qaq-judge-v3 二进制哈希。"
+  },
+  "coverage_disclosure": {
+    "current_citation_recall": {
+      "available": false,
+      "value": null,
+      "reason": "题集未提供 current 引用标签，无法计算 current citation recall。"
+    }
+  },
+  "arms": {
+    "baseline_k6": {
+      "modeA": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 2,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 2,
+          "erb_project_related_0367": 3,
+          "erb_project_related_0379": 2,
+          "erb_project_related_0353": 1
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 4,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 0,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 0,
+          "ref_subset_rate": 0.0,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 1,
+        "crosstalk_citations": 1,
+        "out_of_domain_evidence": {
+          "count": 2,
+          "total": 24,
+          "rate": 0.083333
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 6,
+          "erb_project_related_0367": 4,
+          "erb_project_related_0379": 4,
+          "erb_project_related_0353": 5
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 3774,
+            "p95": 6232,
+            "max": 6651,
+            "sum": 17583
+          },
+          "completion_tokens": {
+            "p50": 8548,
+            "p95": 8823,
+            "max": 8859,
+            "sum": 32761
+          },
+          "total_tokens": {
+            "p50": 12444,
+            "p95": 14885,
+            "max": 15268,
+            "sum": 50344
+          },
+          "cached_tokens": {
+            "known_rows": 4,
+            "unknown_rows": 0,
+            "known_sum": 512,
+            "known_p50": 128,
+            "known_p95": 256
+          }
+        },
+        "token_p50": 12444,
+        "token_p95": 14885,
+        "token_max": 15268,
+        "latency_ms_p50": 62582,
+        "latency_ms_p95": 75225,
+        "latency_ms_max": 75369,
+        "selection_guardrails": {
+          "budget": 6,
+          "max_selected_count": 6,
+          "within_budget": true,
+          "replaced_added_recorded": true
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        }
+      },
+      "modeB": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 2,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 1,
+          "erb_project_related_0367": 3,
+          "erb_project_related_0379": 2,
+          "erb_project_related_0353": 2
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 5,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 0,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 0,
+          "ref_subset_rate": 0.0,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 0,
+        "crosstalk_citations": 0,
+        "out_of_domain_evidence": {
+          "count": 0,
+          "total": 24,
+          "rate": 0.0
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 6,
+          "erb_project_related_0367": 4,
+          "erb_project_related_0379": 4,
+          "erb_project_related_0353": 4
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 3542,
+            "p95": 5037,
+            "max": 5273,
+            "sum": 15581
+          },
+          "completion_tokens": {
+            "p50": 10284,
+            "p95": 16843,
+            "max": 17769,
+            "sum": 46132
+          },
+          "total_tokens": {
+            "p50": 14769,
+            "p95": 20513,
+            "max": 21156,
+            "sum": 61713
+          },
+          "cached_tokens": {
+            "known_rows": 3,
+            "unknown_rows": 1,
+            "known_sum": 0,
+            "known_p50": 0,
+            "known_p95": 0
+          }
+        },
+        "token_p50": 14769,
+        "token_p95": 20513,
+        "token_max": 21156,
+        "latency_ms_p50": 61922,
+        "latency_ms_p95": 91392,
+        "latency_ms_max": 94604,
+        "selection_guardrails": {
+          "budget": 6,
+          "max_selected_count": 6,
+          "within_budget": true,
+          "replaced_added_recorded": true
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        }
+      }
+    },
+    "budget_k12": {
+      "modeA": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 3,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 4,
+          "erb_project_related_0367": 5,
+          "erb_project_related_0379": 5,
+          "erb_project_related_0353": 1
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 8,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 1,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 1,
+          "ref_subset_rate": 0.25,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 1,
+        "crosstalk_citations": 1,
+        "out_of_domain_evidence": {
+          "count": 7,
+          "total": 48,
+          "rate": 0.145833
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 12,
+          "erb_project_related_0367": 6,
+          "erb_project_related_0379": 7,
+          "erb_project_related_0353": 10
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 8393,
+            "p95": 12165,
+            "max": 12388,
+            "sum": 34012
+          },
+          "completion_tokens": {
+            "p50": 11668,
+            "p95": 17036,
+            "max": 17809,
+            "sum": 47968
+          },
+          "total_tokens": {
+            "p50": 18876,
+            "p95": 27285,
+            "max": 28710,
+            "sum": 81980
+          },
+          "cached_tokens": {
+            "known_rows": 4,
+            "unknown_rows": 0,
+            "known_sum": 256,
+            "known_p50": 0,
+            "known_p95": 218
+          }
+        },
+        "token_p50": 18876,
+        "token_p95": 27285,
+        "token_max": 28710,
+        "latency_ms_p50": 72996,
+        "latency_ms_p95": 96241,
+        "latency_ms_max": 98818,
+        "selection_guardrails": {
+          "budget": 12,
+          "max_selected_count": 12,
+          "within_budget": true,
+          "replaced_added_recorded": true,
+          "baseline_top6_preserved_per_qid": {
+            "erb_project_related_0365": true,
+            "erb_project_related_0367": true,
+            "erb_project_related_0379": true,
+            "erb_project_related_0353": true
+          }
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [
+            "google_drive/dsid_9f10902e4d4b47d497d00432e6c6b829.md#SLO-driven handoff debug journal~0",
+            "linear/dsid_42f419b56fd446bd86393590ab98ea5e.md#Adaptive circuit governor and soft-landing fallback runway for mixed-model dependencies~0",
+            "linear/dsid_9291e4abdec54e108c37f0c0918f5972.md#Fast tier (protect tail latency)~10",
+            "github/dsid_99c13a4a518442b1819aa5cf02a52f3f.md#Fast-tier tail-latency protections: admission control + strict wait budget + anti-starvation~0",
+            "linear/dsid_65d9e25ff6d54550b71e9493697ebc36.md#FairShare admission controller for tiered routing with quota-aware prioritization and model-variant fallbacks~0",
+            "slack/dsid_56c5b84b9e02486ebedff12aec6406b5.md#kernels: attn_fused_v2 -> fallback_kernel~1"
+          ],
+          "erb_project_related_0367": [
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#When to start a Support bridge~2",
+            "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table A — First response and update cadence~7",
+            "confluence/dsid_78001368bf0e456ea8a4d0417b2c5b01.md#Template 5 — Workaround guidance (Known Issue / temporary mitigation)~10",
+            "confluence/dsid_85ade33e53334639be778b9c7aabe637.md#Linking and traceability requirements~29",
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#Purpose~0",
+            "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table B — When Support must escalate beyond standard triage~9"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_12299dbfb9084473856316ff3afcbf3b.md#Summary~0",
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Policy summary (required gates)~3",
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Customer email template (copy/paste)~21",
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Appendix B — Operator decision checklist (when to rollback)~37",
+            "confluence/dsid_d64cf51ff0db444c92d57cf1a5981b75.md#When to rollback~25",
+            "confluence/dsid_c5848fca4e1c4cc48164aa3e53e5741b.md#Backup scope (by component)~5"
+          ],
+          "erb_project_related_0353": [
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#Implemented (completed)~13",
+            "slack/dsid_4da307344b0544e4bb8237812e933491.md#incidents~0",
+            "slack/dsid_f4b719bc768e4a46800186af9b0b61cc.md#eng-security~0",
+            "slack/dsid_4d49d2b5a5e647eb80b0a318c71dc701.md#eng-oncall~0",
+            "slack/dsid_99f0b96cb67f49ddafb2c2e21d6ebae8.md#product~0",
+            "slack/dsid_a178dc525c1c44f383a6b6c843ea2e1a.md#architecture~0"
+          ]
+        },
+        "baseline_top6_retained": 24,
+        "baseline_top6_total": 24,
+        "paired_diff_vs_baseline": {
+          "valid_pairs": 4,
+          "judge_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "machine_ok": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_hit": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_subset": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 3,
+            "net": 1,
+            "changed": [
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": false,
+                "candidate": true
+              }
+            ]
+          },
+          "ref_strict": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "action_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "crosstalk": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "fact_coverage_rate": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 2,
+            "net": 2,
+            "changed": [
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 0.058823529411764705,
+                "candidate": 0.23529411764705882
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 0.125,
+                "candidate": 0.1875
+              }
+            ]
+          },
+          "gt_doc_coverage": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 1,
+            "net": 3,
+            "changed": [
+              {
+                "qid": "erb_project_related_0365",
+                "baseline": 2,
+                "candidate": 4
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 3,
+                "candidate": 5
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 2,
+                "candidate": 5
+              }
+            ]
+          }
+        }
+      },
+      "modeB": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 2,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 4,
+          "erb_project_related_0367": 5,
+          "erb_project_related_0379": 5,
+          "erb_project_related_0353": 2
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 12,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 1,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 1,
+          "ref_subset_rate": 0.25,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 0,
+        "crosstalk_citations": 0,
+        "out_of_domain_evidence": {
+          "count": 0,
+          "total": 48,
+          "rate": 0.0
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 12,
+          "erb_project_related_0367": 7,
+          "erb_project_related_0379": 7,
+          "erb_project_related_0353": 8
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 7104,
+            "p95": 9984,
+            "max": 10473,
+            "sum": 31510
+          },
+          "completion_tokens": {
+            "p50": 13494,
+            "p95": 14999,
+            "max": 15084,
+            "sum": 48502
+          },
+          "total_tokens": {
+            "p50": 20881,
+            "p95": 24585,
+            "max": 24989,
+            "sum": 80012
+          },
+          "cached_tokens": {
+            "known_rows": 3,
+            "unknown_rows": 1,
+            "known_sum": 0,
+            "known_p50": 0,
+            "known_p95": 0
+          }
+        },
+        "token_p50": 20881,
+        "token_p95": 24585,
+        "token_max": 24989,
+        "latency_ms_p50": 87964,
+        "latency_ms_p95": 107061,
+        "latency_ms_max": 108423,
+        "selection_guardrails": {
+          "budget": 12,
+          "max_selected_count": 12,
+          "within_budget": true,
+          "replaced_added_recorded": true,
+          "baseline_top6_preserved_per_qid": {
+            "erb_project_related_0365": true,
+            "erb_project_related_0367": true,
+            "erb_project_related_0379": true,
+            "erb_project_related_0353": true
+          }
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [],
+          "erb_project_related_0379": [],
+          "erb_project_related_0353": []
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [
+            "confluence/dsid_4b145e62988d40bab07d2bc3e66206a0.md#Regression detection and rollout gates (canary)~20",
+            "linear/dsid_42f419b56fd446bd86393590ab98ea5e.md#Adaptive circuit governor and soft-landing fallback runway for mixed-model dependencies~0",
+            "linear/dsid_9291e4abdec54e108c37f0c0918f5972.md#Fast tier (protect tail latency)~10",
+            "github/dsid_99c13a4a518442b1819aa5cf02a52f3f.md#Fast-tier tail-latency protections: admission control + strict wait budget + anti-starvation~0",
+            "confluence/dsid_4bb945f3de9b4f6aa834d2941fae625f.md#Rollback criteria (immediate NO-GO / trigger rollback)~14",
+            "linear/dsid_f4a08808b5f6458796cacee10419e9b7.md#Heal admission reservoir leak and reinstate fairness for mixed-length flows~0"
+          ],
+          "erb_project_related_0367": [
+            "jira/dsid_1eba87b0b11b4f31a006f0cf164b8509.md#Customer disputes status page accuracy during us-east degradation (status showed Operational while streaming requests failed)~0",
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#When to start a Support bridge~2",
+            "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table A — First response and update cadence~7",
+            "confluence/dsid_78001368bf0e456ea8a4d0417b2c5b01.md#Template 5 — Workaround guidance (Known Issue / temporary mitigation)~10",
+            "confluence/dsid_85ade33e53334639be778b9c7aabe637.md#Linking and traceability requirements~29",
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#Purpose~0"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_12299dbfb9084473856316ff3afcbf3b.md#Summary~0",
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Policy summary (required gates)~3",
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Customer email template (copy/paste)~21",
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Appendix B — Operator decision checklist (when to rollback)~37",
+            "confluence/dsid_d64cf51ff0db444c92d57cf1a5981b75.md#When to rollback~25",
+            "linear/dsid_a2d5f7ee89c14d4ab02e82aa94f22c18.md#Rollback state machine + idempotency rules for Private upgrades (handle partial steps safely)~0"
+          ],
+          "erb_project_related_0353": [
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Helm hook specifics (Kubernetes)~28",
+            "confluence/dsid_32c5e7ca0e2e4eadac78b01a35cfed7a.md#Rollout SLOs and Alert Thresholds for Model Version Changes~0",
+            "confluence/dsid_9250e10880004105b9c2db5480d607bf.md#verification hook: CI will post event_id to the metering system and expect 'verified' status~1",
+            "confluence/dsid_5776ac1f724b4f72a084d3e796f0af4a.md#Alert thresholds (initial defaults)~14",
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#Internal impact~2",
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#What happened (symptoms)~6"
+          ]
+        },
+        "baseline_top6_retained": 24,
+        "baseline_top6_total": 24,
+        "paired_diff_vs_baseline": {
+          "valid_pairs": 4,
+          "judge_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "machine_ok": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_hit": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_subset": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 3,
+            "net": 1,
+            "changed": [
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": false,
+                "candidate": true
+              }
+            ]
+          },
+          "ref_strict": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "action_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "crosstalk": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "fact_coverage_rate": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 2,
+            "net": 2,
+            "changed": [
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 0.058823529411764705,
+                "candidate": 0.23529411764705882
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 0.1875,
+                "candidate": 0.4375
+              }
+            ]
+          },
+          "gt_doc_coverage": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 1,
+            "net": 3,
+            "changed": [
+              {
+                "qid": "erb_project_related_0365",
+                "baseline": 1,
+                "candidate": 4
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 3,
+                "candidate": 5
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 2,
+                "candidate": 5
+              }
+            ]
+          }
+        }
+      }
+    },
+    "budget_k12_diverse": {
+      "modeA": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 2,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 4,
+          "erb_project_related_0367": 7,
+          "erb_project_related_0379": 7,
+          "erb_project_related_0353": 1
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 18,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 0,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 0,
+          "ref_subset_rate": 0.0,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 2,
+        "crosstalk_citations": 2,
+        "out_of_domain_evidence": {
+          "count": 12,
+          "total": 48,
+          "rate": 0.25
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 12,
+          "erb_project_related_0367": 12,
+          "erb_project_related_0379": 12,
+          "erb_project_related_0353": 12
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 14128,
+            "p95": 18199,
+            "max": 18806,
+            "sum": 57964
+          },
+          "completion_tokens": {
+            "p50": 16954,
+            "p95": 19599,
+            "max": 20001,
+            "sum": 63797
+          },
+          "total_tokens": {
+            "p50": 30862,
+            "p95": 34718,
+            "max": 35392,
+            "sum": 121761
+          },
+          "cached_tokens": {
+            "known_rows": 4,
+            "unknown_rows": 0,
+            "known_sum": 11008,
+            "known_p50": 128,
+            "known_p95": 9178
+          }
+        },
+        "token_p50": 30862,
+        "token_p95": 34718,
+        "token_max": 35392,
+        "latency_ms_p50": 92952,
+        "latency_ms_p95": 99221,
+        "latency_ms_max": 100315,
+        "selection_guardrails": {
+          "budget": 12,
+          "max_selected_count": 12,
+          "within_budget": true,
+          "replaced_added_recorded": true
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#When to move from a Support bridge to #incidents~19",
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#FAQ~29"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_12299dbfb9084473856316ff3afcbf3b.md#Customer-visible symptoms~1",
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Auditing and supportability~34"
+          ],
+          "erb_project_related_0353": [
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#Follow-up validation plan~19"
+          ]
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [
+            "google_drive/dsid_9f10902e4d4b47d497d00432e6c6b829.md#SLO-driven handoff debug journal~0",
+            "linear/dsid_42f419b56fd446bd86393590ab98ea5e.md#Adaptive circuit governor and soft-landing fallback runway for mixed-model dependencies~0",
+            "linear/dsid_9291e4abdec54e108c37f0c0918f5972.md#Fast tier (protect tail latency)~10",
+            "github/dsid_99c13a4a518442b1819aa5cf02a52f3f.md#Fast-tier tail-latency protections: admission control + strict wait budget + anti-starvation~0",
+            "linear/dsid_65d9e25ff6d54550b71e9493697ebc36.md#FairShare admission controller for tiered routing with quota-aware prioritization and model-variant fallbacks~0",
+            "slack/dsid_56c5b84b9e02486ebedff12aec6406b5.md#kernels: attn_fused_v2 -> fallback_kernel~1"
+          ],
+          "erb_project_related_0367": [
+            "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table A — First response and update cadence~7",
+            "confluence/dsid_85ade33e53334639be778b9c7aabe637.md#Linking and traceability requirements~29",
+            "jira/dsid_1eba87b0b11b4f31a006f0cf164b8509.md#Customer disputes status page accuracy during us-east degradation (status showed Operational while streaming requests failed)~0",
+            "gmail/dsid_d8f3577836ad4646a404dc043115156d.md#Credits request guidance (post-escalation / SLA breach claim)~0",
+            "confluence/dsid_5c3670311587486ca5bce902470a62bd.md#Status orchestration and staged customer notices + operator playbook~0",
+            "slack/dsid_b64f6bb160574675932dacbbfaa59965.md#eng-oncall~0",
+            "google_drive/dsid_6f86044f542f41a498aa367ac5461d69.md#Escalation Playbook Refresh — Working Notes (Support/CS/SRE/Platform)~0",
+            "jira/dsid_64212a1689814ac19deff834ce203ebd.md#Streaming disconnects behind enterprise proxy; SDK retry guidance + better error surfaces needed (request_id, partial output)~0"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Policy summary (required gates)~3",
+            "confluence/dsid_d64cf51ff0db444c92d57cf1a5981b75.md#When to rollback~25",
+            "confluence/dsid_c5848fca4e1c4cc48164aa3e53e5741b.md#Backup scope (by component)~5",
+            "linear/dsid_a2d5f7ee89c14d4ab02e82aa94f22c18.md#Rollback state machine + idempotency rules for Private upgrades (handle partial steps safely)~0",
+            "jira/dsid_fd73df34040d4e0f8f944ccc9f0b5e70.md#Next actions~11",
+            "gmail/dsid_c6a6396159964deeb021d646eaaf2b0c.md#Escalation: Rollback guarantees + upgrade support coverage for Redwood Private (Cascade Financial Group)~0",
+            "gmail/dsid_67dc493c8cd449dfb82109aebf3d8cbb.md#Approval request: Private release gating checklist for upgrade + rollback (Beta/GA readiness)~0",
+            "confluence/dsid_5094ef74d2e249919de1aa6db7c5d0e7.md#6) DB migration lock timeout / long-running migration~27"
+          ],
+          "erb_project_related_0353": [
+            "slack/dsid_4da307344b0544e4bb8237812e933491.md#incidents~0",
+            "slack/dsid_f4b719bc768e4a46800186af9b0b61cc.md#eng-security~0",
+            "slack/dsid_4d49d2b5a5e647eb80b0a318c71dc701.md#eng-oncall~0",
+            "slack/dsid_99f0b96cb67f49ddafb2c2e21d6ebae8.md#product~0",
+            "slack/dsid_a178dc525c1c44f383a6b6c843ea2e1a.md#architecture~0",
+            "slack/dsid_4de7669f92bc4bccbeb9f7248dd11cd4.md#eng-oncall~0",
+            "slack/dsid_3525535bddee4ddd96c71ddc7a18cd0b.md#incidents~0"
+          ]
+        },
+        "baseline_top6_retained": 19,
+        "baseline_top6_total": 24,
+        "paired_diff_vs_baseline": {
+          "valid_pairs": 4,
+          "judge_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "machine_ok": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_hit": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_subset": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_strict": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "action_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "crosstalk": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 3,
+            "net": -1,
+            "changed": [
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": false,
+                "candidate": true
+              }
+            ]
+          },
+          "fact_coverage_rate": {
+            "wins": 4,
+            "losses": 0,
+            "ties": 0,
+            "net": 4,
+            "changed": [
+              {
+                "qid": "erb_project_related_0353",
+                "baseline": 0.14285714285714285,
+                "candidate": 0.2857142857142857
+              },
+              {
+                "qid": "erb_project_related_0365",
+                "baseline": 0.0,
+                "candidate": 0.038461538461538464
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 0.058823529411764705,
+                "candidate": 0.5294117647058824
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 0.125,
+                "candidate": 0.375
+              }
+            ]
+          },
+          "gt_doc_coverage": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 1,
+            "net": 3,
+            "changed": [
+              {
+                "qid": "erb_project_related_0365",
+                "baseline": 2,
+                "candidate": 4
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 3,
+                "candidate": 7
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 2,
+                "candidate": 7
+              }
+            ]
+          }
+        }
+      },
+      "modeB": {
+        "rows": 4,
+        "error_rows": 0,
+        "length_rows": 0,
+        "empty_answer_rows": 0,
+        "judge_missing_rows": 0,
+        "judge_error_rows": 0,
+        "judge_usable_rows": 4,
+        "judge_correct": 0,
+        "judge_accuracy": 0.0,
+        "machine_denominator": 4,
+        "machine_ok": 0,
+        "machine_accuracy": 0.0,
+        "judge_v3_arbitration_rows": 2,
+        "judge_v3_unsupported_claims": 0,
+        "judge_v3_evidence_truncated_rows": 0,
+        "gt_doc_coverage": {
+          "erb_project_related_0365": 4,
+          "erb_project_related_0367": 8,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "gt_doc_total": {
+          "erb_project_related_0365": 9,
+          "erb_project_related_0367": 9,
+          "erb_project_related_0379": 8,
+          "erb_project_related_0353": 2
+        },
+        "fact_coverage": {
+          "covered": 17,
+          "total": 66
+        },
+        "b5": 4,
+        "b5_denominator": 4,
+        "in_place_unused": 0,
+        "ref_hit": 4,
+        "ref_subset": 0,
+        "ref_strict": 4,
+        "citation_accuracy": {
+          "applicable_rows": 4,
+          "ref_hit": 4,
+          "ref_hit_rate": 1.0,
+          "ref_subset": 0,
+          "ref_subset_rate": 0.0,
+          "ref_strict": 4,
+          "ref_strict_rate": 1.0
+        },
+        "crosstalk_questions": 0,
+        "crosstalk_citations": 0,
+        "out_of_domain_evidence": {
+          "count": 0,
+          "total": 48,
+          "rate": 0.0
+        },
+        "action_correct": 4,
+        "document_diversity": {
+          "erb_project_related_0365": 12,
+          "erb_project_related_0367": 12,
+          "erb_project_related_0379": 12,
+          "erb_project_related_0353": 12
+        },
+        "token_stats": {
+          "prompt_tokens": {
+            "p50": 12133,
+            "p95": 15032,
+            "max": 15251,
+            "sum": 48284
+          },
+          "completion_tokens": {
+            "p50": 14304,
+            "p95": 19101,
+            "max": 19213,
+            "sum": 56543
+          },
+          "total_tokens": {
+            "p50": 25726,
+            "p95": 33635,
+            "max": 34464,
+            "sum": 104827
+          },
+          "cached_tokens": {
+            "known_rows": 3,
+            "unknown_rows": 1,
+            "known_sum": 0,
+            "known_p50": 0,
+            "known_p95": 0
+          }
+        },
+        "token_p50": 25726,
+        "token_p95": 33635,
+        "token_max": 34464,
+        "latency_ms_p50": 80585,
+        "latency_ms_p95": 102627,
+        "latency_ms_max": 103401,
+        "selection_guardrails": {
+          "budget": 12,
+          "max_selected_count": 12,
+          "within_budget": true,
+          "replaced_added_recorded": true
+        },
+        "selection_replaced_refs": {
+          "erb_project_related_0365": [],
+          "erb_project_related_0367": [
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#When to move from a Support bridge to #incidents~19",
+            "confluence/dsid_0b129c86cc6240b088a137d6634eef25.md#FAQ~29"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_12299dbfb9084473856316ff3afcbf3b.md#Customer-visible symptoms~1",
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Auditing and supportability~34"
+          ],
+          "erb_project_related_0353": [
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#Follow-up validation plan~19",
+            "confluence/dsid_58bdb9f3bb4241e089f4f2b102765db4.md#Implemented (completed)~13"
+          ]
+        },
+        "selection_added_refs": {
+          "erb_project_related_0365": [
+            "confluence/dsid_4b145e62988d40bab07d2bc3e66206a0.md#Regression detection and rollout gates (canary)~20",
+            "linear/dsid_42f419b56fd446bd86393590ab98ea5e.md#Adaptive circuit governor and soft-landing fallback runway for mixed-model dependencies~0",
+            "linear/dsid_9291e4abdec54e108c37f0c0918f5972.md#Fast tier (protect tail latency)~10",
+            "github/dsid_99c13a4a518442b1819aa5cf02a52f3f.md#Fast-tier tail-latency protections: admission control + strict wait budget + anti-starvation~0",
+            "confluence/dsid_4bb945f3de9b4f6aa834d2941fae625f.md#Rollback criteria (immediate NO-GO / trigger rollback)~14",
+            "linear/dsid_f4a08808b5f6458796cacee10419e9b7.md#Heal admission reservoir leak and reinstate fairness for mixed-length flows~0"
+          ],
+          "erb_project_related_0367": [
+            "jira/dsid_1eba87b0b11b4f31a006f0cf164b8509.md#Customer disputes status page accuracy during us-east degradation (status showed Operational while streaming requests failed)~0",
+            "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table A — First response and update cadence~7",
+            "confluence/dsid_85ade33e53334639be778b9c7aabe637.md#Linking and traceability requirements~29",
+            "gmail/dsid_d8f3577836ad4646a404dc043115156d.md#Credits request guidance (post-escalation / SLA breach claim)~0",
+            "confluence/dsid_8d97d64cfcb14cd3b13589b86b0a0c02.md#Appendix: fast checklist for the Support Incident Lead~20",
+            "slack/dsid_b64f6bb160574675932dacbbfaa59965.md#eng-oncall~0",
+            "slack/dsid_229dbb779dcd4c44b6abb4e2310b7dfa.md#incidents~0",
+            "jira/dsid_fd7c9da31bde44708153f5ca67d73e02.md#Arcadian Insight — cascading failover and autoscaler feedback loop causing 5xx surge and streaming disconnects~0"
+          ],
+          "erb_project_related_0379": [
+            "confluence/dsid_7f6bde5cefa543a7b1943ffaf5a8a9f1.md#Policy summary (required gates)~3",
+            "confluence/dsid_d64cf51ff0db444c92d57cf1a5981b75.md#When to rollback~25",
+            "linear/dsid_a2d5f7ee89c14d4ab02e82aa94f22c18.md#Rollback state machine + idempotency rules for Private upgrades (handle partial steps safely)~0",
+            "jira/dsid_fd73df34040d4e0f8f944ccc9f0b5e70.md#Next actions~11",
+            "confluence/dsid_c5848fca4e1c4cc48164aa3e53e5741b.md#Backup scope (by component)~5",
+            "confluence/dsid_acd1d77ed9044f3691d06a9ccc6bf417.md#Evidence and auditability (do not skip for enterprise environments)~40",
+            "linear/dsid_32c1ffea83cc470ba99f82a0c3d84ff1.md#Post-upgrade secret mismatch causing operator reconciliation failures in on-prem clusters~0",
+            "confluence/dsid_5094ef74d2e249919de1aa6db7c5d0e7.md#Step 4 — Apply control-plane upgrade~14"
+          ],
+          "erb_project_related_0353": [
+            "confluence/dsid_57a712a7419d4e84bccfcf08c8c010a5.md#Helm hook specifics (Kubernetes)~28",
+            "confluence/dsid_32c5e7ca0e2e4eadac78b01a35cfed7a.md#Rollout SLOs and Alert Thresholds for Model Version Changes~0",
+            "confluence/dsid_9250e10880004105b9c2db5480d607bf.md#verification hook: CI will post event_id to the metering system and expect 'verified' status~1",
+            "confluence/dsid_5776ac1f724b4f72a084d3e796f0af4a.md#Alert thresholds (initial defaults)~14",
+            "confluence/dsid_333022ef6a18419d8e9e707a0a292136.md#Predictive Request Prioritization and Soft-Quota Patterns~0",
+            "confluence/dsid_e5b1e464966a48bf9406e6e7197fee0d.md#Rollback Procedure: Quantization Profiles (Route-level disable + Global Kill Switch)~0",
+            "confluence/dsid_610d2c74a60441e886fcc39e351a4176.md#4) Rollback plan~8",
+            "confluence/dsid_e6756f71f58b4193a3b7dad7fd5db4d0.md#Operator telemetry entropy mitigation blueprint and cost-adjusted dashboard patterns~0"
+          ]
+        },
+        "baseline_top6_retained": 18,
+        "baseline_top6_total": 24,
+        "paired_diff_vs_baseline": {
+          "valid_pairs": 4,
+          "judge_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "machine_ok": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_hit": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_subset": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "ref_strict": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "action_correct": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "crosstalk": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 4,
+            "net": 0,
+            "changed": []
+          },
+          "fact_coverage_rate": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 1,
+            "net": 3,
+            "changed": [
+              {
+                "qid": "erb_project_related_0353",
+                "baseline": 0.14285714285714285,
+                "candidate": 0.2857142857142857
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 0.058823529411764705,
+                "candidate": 0.5294117647058824
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 0.1875,
+                "candidate": 0.375
+              }
+            ]
+          },
+          "gt_doc_coverage": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 1,
+            "net": 3,
+            "changed": [
+              {
+                "qid": "erb_project_related_0365",
+                "baseline": 1,
+                "candidate": 4
+              },
+              {
+                "qid": "erb_project_related_0367",
+                "baseline": 3,
+                "candidate": 8
+              },
+              {
+                "qid": "erb_project_related_0379",
+                "baseline": 2,
+                "candidate": 8
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

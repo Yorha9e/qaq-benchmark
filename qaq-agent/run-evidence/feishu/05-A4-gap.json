@@ -1,0 +1,25 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "知识库中无可靠依据回答该问题（未编造）。已登记知识缺口 #GAP-a1b2c3，补充材料后可重新提问。",
+        "tag": "markdown"
+      },
+      {
+        "content": "\u003cnote\u003e未编造答案；已登记缺口，补充材料后可重新提问 · trace=t_sample000000\u003c/note\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "grey",
+    "title": {
+      "content": "🕳️ 知识缺口",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

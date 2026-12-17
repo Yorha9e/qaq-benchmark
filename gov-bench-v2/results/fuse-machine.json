@@ -1,0 +1,205 @@
+{
+  "schema_version": "gov-fuse-scan-v4",
+  "scope": "local_git",
+  "claims_mode": "modeB",
+  "k": 20,
+  "concurrency": 3,
+  "questions": 18,
+  "qualification_mode": "beta",
+  "conflict_scope": "preserve",
+  "baseline": {
+    "lambda": -1,
+    "score_mode": "baseline_credit_fuse",
+    "gt_in_final_6": {
+      "n": 18,
+      "N": 18,
+      "rate": 1
+    },
+    "crosstalk_question_rate": {
+      "n": 18,
+      "N": 18,
+      "rate": 1
+    },
+    "evidence_out_of_domain_rate": {
+      "n": 108,
+      "N": 108,
+      "rate": 1
+    },
+    "high_relevance_low_trust_recovery_rate": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "low_relevance_noise_entry_rate": {
+      "n": 2,
+      "N": 74,
+      "rate": 0.02702702702702703
+    },
+    "drop_reasons": {},
+    "covered_not_covered": {
+      "unknown_false_reject_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "not_covered_nonzero_prior_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "covered_mean_score": null,
+      "not_covered_mean_score": null,
+      "covered_not_covered_score_delta": null,
+      "drop_reasons": {}
+    },
+    "ranking_changed_questions": 0,
+    "ranking_set_changed_questions": 0,
+    "ranking_order_only_questions": 0,
+    "ranking_changed_vs_gated": 0,
+    "ranking_set_changed_vs_gated": 0,
+    "ranking_order_only_vs_gated": 0,
+    "selected_evidence_total": 108,
+    "candidate_total": 427
+  },
+  "gated_baseline": {
+    "lambda": -1,
+    "score_mode": "credit_fuse_gated",
+    "gt_in_final_6": {
+      "n": 18,
+      "N": 18,
+      "rate": 1
+    },
+    "crosstalk_question_rate": {
+      "n": 18,
+      "N": 18,
+      "rate": 1
+    },
+    "evidence_out_of_domain_rate": {
+      "n": 108,
+      "N": 108,
+      "rate": 1
+    },
+    "high_relevance_low_trust_recovery_rate": {
+      "n": 0,
+      "N": 0,
+      "rate": null
+    },
+    "low_relevance_noise_entry_rate": {
+      "n": 2,
+      "N": 74,
+      "rate": 0.02702702702702703
+    },
+    "drop_reasons": {},
+    "covered_not_covered": {
+      "unknown_false_reject_rate": {
+        "n": 0,
+        "N": 427,
+        "rate": 0
+      },
+      "not_covered_nonzero_prior_rate": {
+        "n": 0,
+        "N": 427,
+        "rate": 0
+      },
+      "covered_mean_score": null,
+      "not_covered_mean_score": 0.5918366810765336,
+      "covered_not_covered_score_delta": null,
+      "drop_reasons": {}
+    },
+    "ranking_changed_questions": 0,
+    "ranking_set_changed_questions": 0,
+    "ranking_order_only_questions": 0,
+    "ranking_changed_vs_gated": 0,
+    "ranking_set_changed_vs_gated": 0,
+    "ranking_order_only_vs_gated": 0,
+    "selected_evidence_total": 108,
+    "candidate_total": 427
+  },
+  "points": [
+    {
+      "lambda": 0,
+      "score_mode": "gov_fuse_v0(λ=0.0)",
+      "gt_in_final_6": {
+        "n": 18,
+        "N": 18,
+        "rate": 1
+      },
+      "crosstalk_question_rate": {
+        "n": 18,
+        "N": 18,
+        "rate": 1
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 108,
+        "N": 108,
+        "rate": 1
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 2,
+        "N": 74,
+        "rate": 0.02702702702702703
+      },
+      "drop_reasons": {},
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 427,
+          "rate": 0
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 427,
+          "rate": 0
+        },
+        "covered_mean_score": null,
+        "not_covered_mean_score": 0.5918366810765336,
+        "covered_not_covered_score_delta": null,
+        "drop_reasons": {}
+      },
+      "ranking_changed_questions": 16,
+      "ranking_set_changed_questions": 13,
+      "ranking_order_only_questions": 3,
+      "ranking_changed_vs_gated": 16,
+      "ranking_set_changed_vs_gated": 13,
+      "ranking_order_only_vs_gated": 3,
+      "selected_evidence_total": 108,
+      "candidate_total": 427
+    }
+  ],
+  "prefilter_drops": {
+    "anchor_unresolved": 0,
+    "deprecated": 0,
+    "not_qualified": 256
+  },
+  "prefilter_dropped_total": 256,
+  "pool_total": 683,
+  "admitted_total": 427,
+  "coverage": {
+    "candidate_total": 427,
+    "liveness_state_counts": {
+      "UNKNOWN": 427
+    },
+    "freshness_coverage_counts": {
+      "COVERED": 427
+    },
+    "trust_computable_count": 427,
+    "query_aware_trust_count": 427,
+    "conflict_candidate_count": 42,
+    "conflict_candidate_docs": 7,
+    "anchor_state_counts": {
+      "resolved": 427
+    },
+    "trust_anchor_counts": {
+      "1.000": 427
+    }
+  },
+  "project_ids": [
+    "project:beta-gov-bench-v2"
+  ],
+  "note": "零 LLM；同一检索候选池、同一 context_budget=6；Freshness 不进 Fuse；UNKNOWN/NOT_COVERED 中性（trust_prior=0，FinalScore=BaseSim）。低相关=norm_sim\u003c0.5 且非 GT；高相关低 Trust=baseline GT 缺席但候选含 Trust\u003c0.7 的 GT。score_mode 区分三个层次：baseline_credit_fuse（**beta 准入门**、**无 Gov 资格门**）、credit_fuse_gated（**beta 准入门** + Gov 资格门）、gov_fuse_v0(λ=…)（beta 准入门 + Gov 资格门 + V0 公式）；λ=0 是同族对照点（纯 norm_sim、同资格门、无先验）。baseline_credit_fuse **不是** legacy 归档 baseline（legacy=raw sim\u003e=min_sim）；三个臂都在**同一道 beta 准入门**上，差别只在 Gov 资格门与打分公式。drop_reason 分母：预筛剔除用检索池总量，Fuse 资格门用进入评分的候选数。"
+}

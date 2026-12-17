@@ -1,0 +1,3474 @@
+{
+  "files": {
+    "bench-results/full-enhanced-modeB.jsonl": {
+      "beta": {
+        "schema_version": "gov-evidence-replay-v2",
+        "gate": "beta",
+        "results_file": "bench-results/full-enhanced-modeB.jsonl",
+        "rows": 205,
+        "matched": 147,
+        "mismatched": 22,
+        "skipped": 36,
+        "diff_kinds": {
+          "extra_only": 4,
+          "mixed": 2,
+          "swap": 16
+        },
+        "by_domain_count": {
+          "multi": {
+            "matched": 30,
+            "total": 41
+          },
+          "single": {
+            "matched": 117,
+            "total": 128
+          }
+        },
+        "missing_refs": 20,
+        "missing_refs_still_in_corpus": 20,
+        "missing_refs_not_in_corpus": 0,
+        "corpus_existence_checked": true,
+        "detail": [
+          {
+            "qid": "erb_basic_0003",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0016",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0031",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0037",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0043",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0044",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0045",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0050",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0054",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0055",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0062",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0067",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "linear/dsid_14a447cb5b1140709c7cb3cc9a88c430.md#Adaptive sparkline density and column compression mode (prototype)~0"
+            ],
+            "extra": [
+              "linear/dsid_454c5334e86d4ceca66817ca7c7e7525.md#Restore focus-visible and ARIA semantics for compact chips, sticky table headers, and chart brush controls~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0084",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0096",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0100",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0126",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0128",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_bf7e0df04c8748458b5515c864c48609.md#Secure SDLC: Security Review Requirements for Production Changes~0"
+            ],
+            "extra": [
+              "confluence/dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c.md#Support Process: Customer Communications Requirements for Model Rollouts~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0133",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0142",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0146",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0148",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0156",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0158",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "linear/dsid_0c01771924da49f6b54d06ffd5f500af.md#VPC optimization: config sandbox, staged-apply simulator, and policy enforcement~0"
+            ],
+            "extra": [
+              "linear/dsid_11fffe94d564452da1c06eb998e18cd3.md#Graceful tenant throttling and reservation flexibility PRD~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0166",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0431",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0432",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "slack/dsid_34f267b98745435b8d95e883b29ded9d.md#support~0"
+            ],
+            "extra": [
+              "jira/dsid_d04dea2d736445c3af6934b900a12ef9.md#Invoice token counts do not match Usage API export (Acme AI) — suspected duplicate metering on streaming retry/fallback~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_completeness_0435",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0436",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0444",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0445",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_4bb945f3de9b4f6aa834d2941fae625f.md#Scope~1"
+            ],
+            "extra": [
+              "confluence/dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c.md#Support Process: Customer Communications Requirements for Model Rollouts~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_completeness_0446",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0448",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "gmail/dsid_f04126f4f906463fb48bf90ff776f5ee.md#Clarification: retention windows for prompts, streamed tokens, KV cache and generated outputs~0"
+            ],
+            "extra": [
+              "google_drive/dsid_a191e6a46830494f8f89180707ff850a.md#Private Deployments: SLO \u0026 Maintenance Communications Toolkit + TF upgrade checklist~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0411",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0412",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 1,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "extra_only",
+            "extra": [
+              "confluence/dsid_2f9c99fc8ec74495b4b08c49a6083ba8.md#JSON example (v1)~12",
+              "confluence/dsid_a2bf755670ad44e09b42c11e9d73e5d3.md#Prompt heuristics: templates and failure cases (2026)~0",
+              "confluence/dsid_ae86d527abd144219f7e3adad356b7af.md#V2. Ambiguous manifest canonicalization leading to signature bypass~24",
+              "google_drive/dsid_b8adb062e2614edc8c1a7383bb6dd74b.md#Weekday fidelity doodling — micro regression hunt~0",
+              "google_drive/dsid_c69817c4ace741f3b1073b61145091b9.md#Multi-step boundary probe suite v1~0"
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0413",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0414",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0415",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0416",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0417",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0418",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0419",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0420",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 2,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "extra_only",
+            "extra": [
+              "confluence/dsid_d12edb235187469cabd63c91f29d9a5f.md#Inputs to provide Fleet~6",
+              "confluence/dsid_d68298f8d3e84d69993fb17ff9a19020.md#GPU multi-account egress quarantine and Terraform catalog~0",
+              "confluence/dsid_e28100b98829454d88ab96296b862b34.md#Default mapping (example; updated quarterly)~16",
+              "google_drive/dsid_065c1c887a004d7eab5045d386a4d276.md#Accelerator acquisition tactical logbook~0"
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0421",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0422",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0423",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "extra_only",
+            "extra": [
+              "jira/dsid_f1ecd7ba9cdb421088397a58a82f3c99.md#SIEM export - per-record retention flags, deletion attestation, and HMAC resume tokens~0"
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0424",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0425",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0426",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "linear/dsid_b6cfc358557e4b1bad050cf82cc7b52b.md#Traffic-Sliced Evaluation Safeguard with Hierarchical Rollback Heuristics~0"
+            ],
+            "extra": [
+              "confluence/dsid_6f86af4dec28405ba3cfbf6ed2b5c206.md#Purpose~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0427",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0428",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0429",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0430",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0381",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0382",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0383",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0385",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0386",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0387",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0388",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0389",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0390",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0391",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0392",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0393",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0394",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0395",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0396",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0397",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0399",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0400",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0401",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0402",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0403",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0405",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0406",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0407",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0408",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0301",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0305",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0307",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0309",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0311",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0318",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0323",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0324",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0329",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0339",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0002",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0003",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0014",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "github/dsid_80f335cf5c134993b3bcdf39ea03dcda.md#chat-v1-stream-graft-priority-stop-logprob-annotations-toolcall-delimiter~0"
+            ],
+            "extra": [
+              "github/dsid_b253f5cc715f4d47bdd578edd6f2f19e.md#tool-result-merge-policy-and-exponential-backoff-for-parallel-calls~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0017",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "fireflies/dsid_3c9fe2220c204f13b878bd7d3a168f91.md#Northpeak Analytics - procurement via AWS Marketplace (security + next steps)~0"
+            ],
+            "extra": [
+              "fireflies/dsid_0abe802de5c942b8bf07d29cb00b104d.md#Platform Shore-Up: Usage, Cost \u0026 Reliability Playbook~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0023",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0024",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0029",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0031",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0034",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0037",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_bb14e2f3925b4e27829c4f3c1aea3af1.md#office-art-and-plants-guidelines-2024~0"
+            ],
+            "extra": [
+              "confluence/dsid_8cb8070d41604b67901e60da07713d92.md#Office plant care and decor guidelines~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0047",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0059",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0061",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0066",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0067",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0074",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0087",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0093",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "linear/dsid_3be96e63f5c44a9a9dcc40c92af1c2b4.md#Autoscale signal debouncing and warmup cohorting: action plan after capacity regression~0"
+            ],
+            "extra": [
+              "linear/dsid_11fffe94d564452da1c06eb998e18cd3.md#Graceful tenant throttling and reservation flexibility PRD~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0100",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0451",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0453",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0457",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_bb14e2f3925b4e27829c4f3c1aea3af1.md#office-art-and-plants-guidelines-2024~0"
+            ],
+            "extra": [
+              "confluence/dsid_8cb8070d41604b67901e60da07713d92.md#Office plant care and decor guidelines~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_miscellaneous_0460",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0461",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0466",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0470",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0342",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0346",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "extra_only",
+            "extra": [
+              "github/dsid_6fc9b76f5914411d9d32e92a7b81697c.md#Add Case Studies landing page + reusable customer story template~0"
+            ]
+          },
+          {
+            "qid": "erb_project_related_0351",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "mixed",
+            "missing": [
+              "slack/dsid_8ae540be8e4c458ca15e122040ea2418.md#incidents~0",
+              "slack/dsid_a09f7eef19bd40438bca2ab9f8cbef22.md#eng-platform~0"
+            ],
+            "extra": [
+              "confluence/dsid_8c24fd15fe5b473eb71341751d292b6e.md#4) How configured percentages apply across regions~6",
+              "confluence/dsid_9454b63eae0b4c5d8531ee013de62f18.md#Rollout progression~35"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_project_related_0353",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0354",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0362",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "jira/dsid_89d75953da0c4bc186eb95fe169de462.md#Python SDK: streaming requests appear to ignore configured timeouts (hangs indefinitely on slow/stalled stream)~0"
+            ],
+            "extra": [
+              "confluence/dsid_0a23e8e094d5445b8a1af748598300ca.md#Purpose~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_project_related_0363",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0364",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0365",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0367",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0368",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0371",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "slack/dsid_a1d8ea3adc68431ebd90cc40a51b5627.md#eng-platform~0"
+            ],
+            "extra": [
+              "confluence/dsid_3ad691e18be849d897506f5276c24a75.md#Purpose~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_project_related_0373",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0374",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "slack/dsid_f8b2edef04c74574b6ddd34a75b6a45e.md#eng-releases~0"
+            ],
+            "extra": [
+              "confluence/dsid_a6efecc786c9436499eb000b8489ae52.md#Alerting (recommended defaults)~20"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_project_related_0379",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0187",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0194",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0195",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0196",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0199",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0200",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0208",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0213",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0217",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0220",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0228",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0234",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0240",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0258",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0268",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0279",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0286",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0289",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0292",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0295",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_007",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_008",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_009",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_010",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_011",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_012",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_013",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_014",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_015",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "sup_016",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "sup_017",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "sup_018",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "sup_019",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_021",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "mixed",
+            "missing": [
+              "global/global-meeting.txt#~1",
+              "proj-ember/ember-meeting.txt#~1"
+            ],
+            "extra": [
+              "proj-ember/ember-meeting.txt#~5",
+              "proj-ember/ember-rules.structured#~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_022",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "global/global-meeting.txt#~1"
+            ],
+            "extra": [
+              "proj-beacon/beacon-plan.md#合规要求~1"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "sup_023",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_024",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_025",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          }
+        ],
+        "note": "用当前检索 + 当前资格门重放归档题目的证据集（零 LLM）。检索计划与归档运行时一致（Mode A 全域；Mode B 按题面域过滤；无域 Mode B 依赖 LLM 路由 → 跳过）。归档是混合口径产物：Mode A 与 Mode B 多域题走 bench runner（旧口径 legacy）；Mode B 单域题走 internal/pipeline（服务端逐路资格 beta）——因此要按域数量分组看一致率。差异分类：swap=各差一条；missing_only=归档多出；extra_only=重放多出；mixed=两者都多条。missing_still_in_corpus 逐条校验缺失的 source_ref 是否仍在库（服务端 resolve）。"
+      },
+      "legacy": {
+        "schema_version": "gov-evidence-replay-v2",
+        "gate": "legacy",
+        "results_file": "bench-results/full-enhanced-modeB.jsonl",
+        "rows": 205,
+        "matched": 129,
+        "mismatched": 40,
+        "skipped": 36,
+        "diff_kinds": {
+          "missing_only": 29,
+          "mixed": 1,
+          "swap": 10
+        },
+        "by_domain_count": {
+          "multi": {
+            "matched": 41,
+            "total": 41
+          },
+          "single": {
+            "matched": 88,
+            "total": 128
+          }
+        },
+        "missing_refs": 129,
+        "missing_refs_still_in_corpus": 129,
+        "missing_refs_not_in_corpus": 0,
+        "corpus_existence_checked": true,
+        "detail": [
+          {
+            "qid": "erb_basic_0003",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0016",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0031",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0037",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0043",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0044",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0045",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 4,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "jira/dsid_6933f9241ef140da9d3bf98be52be867.md#Log retention exception  QuantaGov (extended retention for audit)~0",
+              "jira/dsid_c22dec6871be4aa4a985a70c58a06eaa.md#Syslog/forwarder schema mapping and retention attestation for regulated audit exports~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0050",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0054",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "google_drive/dsid_30ef04e744c747dc8e6f2f659a88245d.md#Ops guardrails: experimentation playlist + decision heuristic (90d)~0",
+              "google_drive/dsid_b78080193f474c3b99811541b7be74d3.md#Runtime 1.22 Launch Brief — Workload-aware batching defaults (fast/standard/cost-efficient)~0",
+              "google_drive/dsid_cfe84af30c9a43d69e7c27fb00b20d6d.md#KPI Runway Decision Playlist and Preflight Matrix~0",
+              "google_drive/dsid_e0d1ae2eee354df5ba9c22580206a373.md#Stutter \u0026 Resume: Deploy Playpad and 72h Telemetry Tethers (Sept 2026) [draft]~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0055",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0062",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0067",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "linear/dsid_14a447cb5b1140709c7cb3cc9a88c430.md#Adaptive sparkline density and column compression mode (prototype)~0",
+              "linear/dsid_50b008d04822402fa6ab6c0b16128363.md#End-to-end calibration and schema robustness test for FP8/INT8 serving~0",
+              "linear/dsid_7f5d87ade6f04866b93a4e60f50e8748.md#Workspace Spotlight \u0026 Contextual Surface: navigation prototype for dashboards, rollouts, cost views~0",
+              "linear/dsid_b7d45ff86c1a4fb8ae42a5934d8f46df.md#Compact pivot lanes: multi-workspace wayfinding and cost-aware sidebar~0",
+              "linear/dsid_edab0619bdaf43cda536ed40454a55ce.md#Interactive patterns: scenarios for small screens and data-dense views~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0084",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0096",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "jira/dsid_daa62b6e3fec4c5bb7e142350cb85661.md#Self-service access requests stall when Okta 'department' attribute contains semicolon-delimited values~0"
+            ],
+            "extra": [
+              "jira/dsid_eac8cdbfa0bf4828b15b5389e994c185.md#New hire console access stalls: Okta session cookie domain mismatch after SCIM group sync~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0100",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0126",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0128",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_bf7e0df04c8748458b5515c864c48609.md#Secure SDLC: Security Review Requirements for Production Changes~0"
+            ],
+            "extra": [
+              "confluence/dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c.md#Support Process: Customer Communications Requirements for Model Rollouts~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0133",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0142",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0146",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0148",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0156",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "fireflies/dsid_9c63777c789c4f7db9e391024dd887ae.md#Deployment sterile window and fallback choreography~0",
+              "fireflies/dsid_a80fb8b88712475f83d3b50feba4a3e8.md#POC weekly - right-sizing \u0026 eviction playbook~0",
+              "fireflies/dsid_aa8579654fc445e8b18b446772e4cf8e.md#Sproutline - Renewal check-in \u0026 multi-region burst planning~0",
+              "fireflies/dsid_b5453c1bbe944421958703b991ddc112.md#Geo backpressure and fallback strategy with KV priming~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_basic_0158",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_basic_0166",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0431",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_ac2fdba09cc24cd98ba60f5da114780c.md#Serving Runtime Hotfix Runbook (Emergency Patch Release)~0"
+            ],
+            "extra": [
+              "confluence/dsid_5d509e588f994166a2ccc6e39cbf6cb5.md#Dedicated Cluster Hotfix Rollout Notes (Runtime Updates)~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_completeness_0432",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0435",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "confluence/dsid_2dc6ac1e1db14588913165002c062961.md#Table A — First response and update cadence~7",
+              "confluence/dsid_568f67f51e9b40d59544762433ab9520.md#6) Config churn / frequent policy updates~22",
+              "confluence/dsid_5c3670311587486ca5bce902470a62bd.md#Status orchestration and staged customer notices + operator playbook~0",
+              "confluence/dsid_7fc490f8522b486c8f4b665d5189066c.md#Summary~0",
+              "confluence/dsid_fc9fa49f6ec642848ccd1c35c43b729e.md#Regional On-call Rotation Simplification — Retrospective~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_completeness_0436",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0444",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0445",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_4bb945f3de9b4f6aa834d2941fae625f.md#Scope~1"
+            ],
+            "extra": [
+              "confluence/dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c.md#Support Process: Customer Communications Requirements for Model Rollouts~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_completeness_0446",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_completeness_0448",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0411",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0412",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 1,
+            "replayed_evidence": 1,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0413",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "jira/dsid_40090867c7aa4d78a87c61dd84dd101d.md#Approval flow for internal tool stuck: manager lookup fails for cross-tenant employee after identity consolidation~0",
+              "jira/dsid_795498b20e9c4d38883c8c46ab3336b4.md#Create ephemeral shadow accounts for on-call rotation and define GPU loaner staging/return checklist~0",
+              "jira/dsid_8f80516053a24beba08e603cb1831dd6.md#Intermittent 429s from signed-cookie refresh loop in ephemeral worker pool during bulk ingest~0",
+              "jira/dsid_b008990c0ff6473aa8bcebdcdb4e952a.md#Console live filter application becomes slow and intermittently strips tracehook params on large orgs~0",
+              "jira/dsid_f607dbb168f14710beffe91dcdd790c2.md#Intermittent 429s for enterprise customer after enabling ingress smoothing flag in hybrid dedicated+hosted traffic~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0414",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0415",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0416",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0417",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0418",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0419",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0420",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 2,
+            "replayed_evidence": 2,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0421",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "confluence/dsid_79796e4afea84d4ebc5c03647b78b899.md#kv-cache-consensus-and-warmup-coordination-runbook~0",
+              "confluence/dsid_8d0735eb014e4df8919eb88710ff1a4b.md#SLA-aware GPU Node Lifecycle Orchestrator: design, TF modules \u0026 CI pipeline~0",
+              "confluence/dsid_932d6ca2348647c7ab5f03a005483881.md#GPU control-plane dependency isolation and cross-account shim runbook~0",
+              "confluence/dsid_f1b208f3637e4987aeab371242a5bea5.md#GPU CI credential rotation and image promotion safety kit~0",
+              "confluence/dsid_fd49bec6c860486eb92b0a3fa3943784.md#GPU deploy-to-prod safety lifecycle: CD-to-IaC protocol~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_conflicting_info_0422",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0423",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0424",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0425",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0426",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0427",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0428",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0429",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_conflicting_info_0430",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0381",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0382",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0383",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "jira/dsid_0c8ea3b2a7fd4392b1f480fe5f0c4725.md#Service account impersonation scoping prevents delegated admin operations in private prod~0"
+            ],
+            "extra": [
+              "jira/dsid_32afc2adf97f41c7a7f796ca5b4e8782.md#Intermittent 403s for private tenant behind VPN split-tunnel due to identity-proxy Set-Cookie path mismatch~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_constrained_0385",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0386",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0387",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0388",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0389",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0390",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0391",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0392",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0393",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0394",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0395",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0396",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0397",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0399",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0400",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0401",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0402",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0403",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0405",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0406",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0407",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_constrained_0408",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0301",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0305",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0307",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0309",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0311",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0318",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0323",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0324",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0329",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_intra_document_reasoning_0339",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0002",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0003",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0014",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "github/dsid_80f335cf5c134993b3bcdf39ea03dcda.md#chat-v1-stream-graft-priority-stop-logprob-annotations-toolcall-delimiter~0"
+            ],
+            "extra": [
+              "github/dsid_b253f5cc715f4d47bdd578edd6f2f19e.md#tool-result-merge-policy-and-exponential-backoff-for-parallel-calls~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0017",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 3,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "google_drive/dsid_36b163d43c51450fae48cb0795d7cf22.md#On‑Prem Customer Handoff + Outstanding Blockers (Apr 2026)~0",
+              "google_drive/dsid_9a26e67d97f843ea8ada6ccc47d2ba56.md#Q2 All‑Hands Runbook and Company OKR Draft v0.3~0",
+              "google_drive/dsid_9d5064e724944f5fae68485bb641c3a6.md#One‑page customer decisions \u0026 verification links for active inference incident~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "fireflies/dsid_13ac4ac48a1d46eea946fbd31361d77a.md#Embedded inference MSA / DPA + cost pathing kickoff~0",
+              "fireflies/dsid_3c9fe2220c204f13b878bd7d3a168f91.md#Northpeak Analytics - procurement via AWS Marketplace (security + next steps)~0",
+              "fireflies/dsid_7d9551aa21124d70b0e247c390d88622.md#Marketplace onboarding walkthrough (internal dry run) — subscription → org provisioning → first key~0",
+              "fireflies/dsid_97e645b190d643c48f6911a8e062b521.md#Enclave deployment discovery - Blackwell Diagnostics~0",
+              "fireflies/dsid_b3e7ffae87ab47b08ef507e48a2da556.md#Copperfield Systems — Airgap \u0026 Log Provenance Deep Dive~0",
+              "fireflies/dsid_fbce1c2e297047f4b87d6fda506b89ac.md#FinOps approval path \u0026 legal playbook kickoff~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0023",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 4,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "confluence/dsid_0a6c6e67d89c4cb4b053a7c04d780d97.md#Getting help / escalation~35",
+              "confluence/dsid_1c54d9c113e74bab9a51ad7698a5b39f.md#Platform Ops Inference Adoption Playbook 2026~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0024",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0029",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0031",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "google_drive/dsid_0d2082a2940f47bf902ffc5a6a8d558c.md#Compositional Toolchain: Stepwise Argument Fidelity Experiments~0",
+              "google_drive/dsid_113f5cc6931640c3b82adcc07142d829.md#Unified Capacity Transition (Migration PRD) — SLO-aligned Consumption + Dedicated Migration (Drive draft)~0",
+              "google_drive/dsid_32ca8d556eab4411933640c1840539d8.md#Personal performance scorecard \u0026 weekly check-ins~0",
+              "google_drive/dsid_3b73d73363084c5785c34404bf73c5a2.md#Ops Captain Weekly Debrief — serving runtime~0",
+              "google_drive/dsid_d3c0bc90a1a54ab7abda1bb092233dc8.md#E2E Test Plan (Draft) — Model Release Notes + Changelog (Metadata v1)~0",
+              "google_drive/dsid_f3f86aeb965445d0b10573a817cb644e.md#Week of Focus comms playbook (scratch)~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0034",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0037",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 3,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "confluence/dsid_896272184a6845a19d9bd1a0a4e3e671.md#Appendix: What “good” looks like~22",
+              "confluence/dsid_992e12b3e0234fb3b06976c028ffe470.md#setup: pip install redwood-sdk==1.4.2~1",
+              "confluence/dsid_bb14e2f3925b4e27829c4f3c1aea3af1.md#office-art-and-plants-guidelines-2024~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0047",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0059",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "fireflies/dsid_3c9fe2220c204f13b878bd7d3a168f91.md#Northpeak Analytics - procurement via AWS Marketplace (security + next steps)~0",
+              "fireflies/dsid_3fc14ed9048e4e1f861e0632b06fc39b.md#HaloTech x Redwood: Marketplace listing + ref-arch integration sync~0",
+              "fireflies/dsid_8f72fa9a277b499281df75908bc40e34.md#Parse-safe JSON mode: cost \u0026 latency review~0",
+              "fireflies/dsid_aa983b44fb0f479891654c8c321bf18f.md#Quant Pilot: Quality Variance \u0026 KPI Drift Review~0",
+              "fireflies/dsid_eaa14674cf0041aa94cbebc2fb895b28.md#HelioMetrics SDK Onramp — Python/TS auth \u0026 sandbox~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0061",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "github/dsid_8f8225ea64254e83af90d2530738b2a8.md#Progressive burn-rate controller and tenant fairness mapper~0",
+              "github/dsid_aa69e47724ed4f4babffa1c9027c698d.md#Introduce tenant residency verifier, audit-delta replay service, and staged RBACv2 denylist~0",
+              "github/dsid_c8e090c2c96149b7812bdf1362a22b52.md#Introduce tenant-scoped init concurrencyQuota, overlay guard, and hook semaphore~0",
+              "github/dsid_cee01ef0b9914c78b4a8da6591326e70.md#Introduce regional soft-failover stabilizer and tenant-sticky eviction metadata fix~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0066",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "linear/dsid_50e057c2be0c4c2687226715198909f7.md#Robot identity bootstrap workflow: gated creation, attestation, and audit hooks~0",
+              "linear/dsid_6fcbc1ec3f0e484eb7add2224480ec8c.md#Crypto \u0026 Identity: Scope boundary decision log and QA criteria~0",
+              "linear/dsid_855aafa7745b476683f0ab517c71ab3d.md#Assurance Wave: End-to-End Delivery Plan for SSO/SAML \u0026 Audit Log Controls (SOC2/ISO Alignment)~0",
+              "linear/dsid_a3d7884c13214b40bea5071fe9483cd1.md#Contextual permission lattice: RBAC v2 role model and enforcement constraints~0",
+              "linear/dsid_d1fecd22b6894112b5a2f92942aed6db.md#Private VPC Security Rollout: RBAC, Audit Trails \u0026 KMS Enablement — Coordination and Enablement~0",
+              "linear/dsid_d66eea381acf41b2be57f0b857d837a7.md#Security gating: SSO/RBAC/KMS acceptance criteria and evidence inventory~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0067",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_metadata_0074",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 3,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "jira/dsid_a3673b63a5124327ada15915fd62981f.md#Tenant geo-split migration: intermittent egress to wrong region causing p95 latency and TLS retries~0",
+              "jira/dsid_ca81c0178b21475eb78cbc4d8af6e94a.md#Unlabeled staging/test requests billed at production rate after edge proxy tag failure; free buffer not applied~0",
+              "jira/dsid_f3e6edec6f4947a5bd5aa7fd557d7d2b.md#Billing question: Burst usage line item appears higher than expected for Dedicated tenant (reconciliation request)~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0087",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 4,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "hubspot/dsid_5a00de051ef34d14a20f37255febd68d.md#Voyager Retail Systems~0",
+              "hubspot/dsid_eb726078a79c4f88896c5618d81daac2.md#HelixPreserve Health~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0093",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "linear/dsid_3be96e63f5c44a9a9dcc40c92af1c2b4.md#Autoscale signal debouncing and warmup cohorting: action plan after capacity regression~0"
+            ],
+            "extra": [
+              "linear/dsid_11fffe94d564452da1c06eb998e18cd3.md#Graceful tenant throttling and reservation flexibility PRD~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_metadata_0100",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0451",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0453",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "google_drive/dsid_1878e91704a24813a12f69b40444f168.md#Demo tenant QA bugs tracker (dry runs + field feedback)~0",
+              "google_drive/dsid_35b4a92aba674b36b82016a614528317.md#Homepage message architecture — three paths (draft)~0",
+              "google_drive/dsid_6279854275e44cce9115af8286fdf38b.md#gtm-misc-assets-batch-2026~0",
+              "google_drive/dsid_62e64d4d37224298957760b228d482e0.md#marketplace-launch-storyboard-and-copy-snippets~0",
+              "google_drive/dsid_a77ba47878dd4aad9befc21823a2e368.md#Customer status signal board - Inference rollout~0",
+              "google_drive/dsid_a8a5eac6e7a243319426769963506277.md#Brand Meme \u0026 Misc Asset Inventory~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_miscellaneous_0457",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "confluence/dsid_bb14e2f3925b4e27829c4f3c1aea3af1.md#office-art-and-plants-guidelines-2024~0"
+            ],
+            "extra": [
+              "confluence/dsid_8cb8070d41604b67901e60da07713d92.md#Office plant care and decor guidelines~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "erb_miscellaneous_0460",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_miscellaneous_0461",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 1,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "google_drive/dsid_3b73d73363084c5785c34404bf73c5a2.md#Ops Captain Weekly Debrief — serving runtime~0",
+              "google_drive/dsid_6c546ee7a2854b7681f85badcacc4fed.md#VP Exec Playbook — weekly priorities \u0026 daily scratchpad~0",
+              "google_drive/dsid_9ddd2dcd739d4e6ab02c7c776b23e652.md#Friction log — weekly serving sync (IZU)~0",
+              "google_drive/dsid_acc33ff059404020b0ff26e19ad2b107.md#Weekly Clarity Anchor: commitments \u0026 micro-experiments~0",
+              "google_drive/dsid_c3ef7466233f4192a55c212f8c79ef2e.md#GPU fleet drain \u0026 maintenance schedule (rotation + driver upgrades)~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_miscellaneous_0466",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "slack/dsid_7360777da5b448449bedbf8c338caf88.md#random~0",
+              "slack/dsid_a5503307a8bc45d1b2155968543598df.md#sports~0",
+              "slack/dsid_a618339ee5724f56902b612f4d9a1d48.md#people-ops~0",
+              "slack/dsid_dc9a344ccfa34d1f94c6bc1c77df0031.md#aws_eip.k8s_service_eip will be created~1"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "erb_miscellaneous_0470",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0342",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0346",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 5,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0351",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0353",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0354",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0362",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0363",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0364",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0365",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0367",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0368",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0371",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0373",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0374",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_project_related_0379",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0187",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0194",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0195",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0196",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0199",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0200",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0208",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0213",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0217",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0220",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0228",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0234",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0240",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0258",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0268",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0279",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0286",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0289",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0292",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "erb_semantic_0295",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_007",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_008",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_009",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_010",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_011",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 4,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-policy.md#预算审批基线~2",
+              "proj-ember/ember-plan.md#预算审批链~1"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_012",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_013",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          },
+          {
+            "qid": "sup_014",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 4,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-policy.md#预算审批基线~2",
+              "proj-ember/ember-plan.md#预算审批链~1"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_015",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-meeting.txt#~0",
+              "global/global-policy.md#预算审批基线~2",
+              "global/knowledge-index.md#常见检索入口~6",
+              "global/knowledge-index.md#知识库总索引（global）~0",
+              "global/knowledge-index.md#知识库结构总览~2"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_016",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-meeting.txt#~0",
+              "global/global-policy.md#预算审批基线~2",
+              "global/knowledge-index.md#global 层文档清单~3",
+              "global/knowledge-index.md#知识库总索引（global）~0",
+              "global/knowledge-index.md#知识库结构总览~2"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_017",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 0,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-meeting.txt#~0",
+              "global/global-policy.md#预算审批基线~2",
+              "global/knowledge-index.md#global 层文档清单~3",
+              "global/knowledge-index.md#知识库总索引（global）~0",
+              "global/knowledge-index.md#知识库结构总览~2"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_018",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 5,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-meeting.txt#~0",
+              "global/knowledge-index.md#global 层文档清单~3",
+              "global/knowledge-index.md#知识库总索引（global）~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_019",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 3,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/knowledge-index.md#项目域文档清单（速查，仅文档名）~5",
+              "proj-tide/INDEX.md#本项目文件清单~1",
+              "proj-tide/INDEX.md#潮汐项目目录页（proj-tide）~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_020",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 2,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "proj-ember/INDEX.md#星火项目目录页（proj-ember）~0",
+              "proj-ember/INDEX.md#本项目文件清单~1",
+              "proj-ember/ember-meeting.txt#~2",
+              "proj-ember/ember-meeting.txt#~4"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_021",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "mixed",
+            "missing": [
+              "global/global-meeting.txt#~1",
+              "proj-ember/ember-meeting.txt#~1"
+            ],
+            "extra": [
+              "proj-ember/ember-plan.md#项目概况~0",
+              "proj-ember/ember-rules.structured#~0"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_022",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 3,
+            "matched": false,
+            "diff_kind": "missing_only",
+            "missing": [
+              "global/global-meeting.txt#~1",
+              "proj-beacon/beacon-meeting.txt#~0",
+              "proj-beacon/beacon-meeting.txt#~3"
+            ],
+            "missing_still_in_corpus": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "qid": "sup_023",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "proj-ember/ember-plan.md#素材规范~3"
+            ],
+            "extra": [
+              "proj-ember/ember-meeting.txt#~0"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "sup_024",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": false,
+            "diff_kind": "swap",
+            "missing": [
+              "proj-tide/INDEX.md#潮汐项目目录页（proj-tide）~0"
+            ],
+            "extra": [
+              "proj-tide/tide-meeting.txt#~3"
+            ],
+            "missing_still_in_corpus": [
+              true
+            ]
+          },
+          {
+            "qid": "sup_025",
+            "baseline": "enhanced",
+            "claims_mode": "modeB",
+            "archived_evidence": 6,
+            "replayed_evidence": 6,
+            "matched": true
+          }
+        ],
+        "note": "用当前检索 + 当前资格门重放归档题目的证据集（零 LLM）。检索计划与归档运行时一致（Mode A 全域；Mode B 按题面域过滤；无域 Mode B 依赖 LLM 路由 → 跳过）。归档是混合口径产物：Mode A 与 Mode B 多域题走 bench runner（旧口径 legacy）；Mode B 单域题走 internal/pipeline（服务端逐路资格 beta）——因此要按域数量分组看一致率。差异分类：swap=各差一条；missing_only=归档多出；extra_only=重放多出；mixed=两者都多条。missing_still_in_corpus 逐条校验缺失的 source_ref 是否仍在库（服务端 resolve）。"
+      }
+    }
+  },
+  "schema_version": "gov-evidence-replay-v3"
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "feedback-gate-fail-demo-v1",
+  "ok": true,
+  "synthetic": true,
+  "before": {
+    "schema_version": "fb-v1",
+    "scope": "project:proj-alpha",
+    "mode": "shadow_would_be",
+    "state_version": 2,
+    "derived_from_seq": 3,
+    "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+    "view_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+    "cache_epoch": 2,
+    "invalidation_required": true,
+    "shadow_validated": false,
+    "applied_to_runtime": false,
+    "refs": {
+      "demo.md#~0": {
+        "ref": "demo.md#~0",
+        "entry_id": "e_6a87f85500ba7cfae94a53b7",
+        "content_hash": "6a87f85500ba7cfae94a53b74ab1f5615c6eb286aeb2133e9ecf5d595f0e0459",
+        "entry_version": 1,
+        "reputation": -10,
+        "feedback_count": 0,
+        "review": "PENDING_REVIEW",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      },
+      "demo.md#~1": {
+        "ref": "demo.md#~1",
+        "entry_id": "e_5eabc248096f7de01e95dfe3",
+        "content_hash": "5eabc248096f7de01e95dfe3a8778ec31a8b9ea77f627db6884800618842a511",
+        "entry_version": 1,
+        "reputation": 0,
+        "feedback_count": 0,
+        "review": "NONE",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      }
+    },
+    "entities": {
+      "timeout": {
+        "entity_id": "timeout",
+        "fact_key": "timeout_seconds",
+        "reputation": -10,
+        "feedback_count": 0,
+        "review": "PENDING_REVIEW",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      }
+    },
+    "gaps": []
+  },
+  "gate": {
+    "applied_to_runtime": false,
+    "cmd": "feedback-gate",
+    "db": "<QAQ_ROOT>/gov-bench-v2\\results\\feedback-shadow-demo-v2\\demo.db",
+    "idempotent": false,
+    "out": "<QAQ_ROOT>/gov-bench-v2\\results\\feedback-shadow-demo-v2\\gate-fail.json",
+    "out_md": "<QAQ_ROOT>/gov-bench-v2\\results\\feedback-shadow-demo-v2\\gate-fail.md",
+    "scope": "project:proj-alpha",
+    "seq": 6,
+    "shadow_validated": false,
+    "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+    "state_version": 2,
+    "verdict": "fail"
+  },
+  "after": {
+    "schema_version": "fb-v1",
+    "scope": "project:proj-alpha",
+    "mode": "shadow_would_be",
+    "state_version": 2,
+    "derived_from_seq": 3,
+    "state_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+    "view_hash": "06fdf377a4053393daece6d0be308ba4771d8b1fe568b3fbf6a8ebc285686ce9",
+    "cache_epoch": 2,
+    "invalidation_required": true,
+    "shadow_validated": false,
+    "applied_to_runtime": false,
+    "refs": {
+      "demo.md#~0": {
+        "ref": "demo.md#~0",
+        "entry_id": "e_6a87f85500ba7cfae94a53b7",
+        "content_hash": "6a87f85500ba7cfae94a53b74ab1f5615c6eb286aeb2133e9ecf5d595f0e0459",
+        "entry_version": 1,
+        "reputation": -10,
+        "feedback_count": 0,
+        "review": "PENDING_REVIEW",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      },
+      "demo.md#~1": {
+        "ref": "demo.md#~1",
+        "entry_id": "e_5eabc248096f7de01e95dfe3",
+        "content_hash": "5eabc248096f7de01e95dfe3a8778ec31a8b9ea77f627db6884800618842a511",
+        "entry_version": 1,
+        "reputation": 0,
+        "feedback_count": 0,
+        "review": "NONE",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      }
+    },
+    "entities": {
+      "timeout": {
+        "entity_id": "timeout",
+        "fact_key": "timeout_seconds",
+        "reputation": -10,
+        "feedback_count": 0,
+        "review": "PENDING_REVIEW",
+        "would_be_liveness": "CONFLICT",
+        "expected_actions": [],
+        "corrections": [
+          {
+            "kind": "conflict",
+            "content": "两份文档口径冲突，需复核",
+            "refs": [
+              "demo.md#~0",
+              "demo.md#~1"
+            ],
+            "seq": 3
+          }
+        ],
+        "last_seq": 3
+      }
+    },
+    "gaps": []
+  },
+  "state_unchanged": true,
+  "applied_to_runtime": false
+}

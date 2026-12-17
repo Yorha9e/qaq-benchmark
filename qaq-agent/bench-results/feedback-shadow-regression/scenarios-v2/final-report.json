@@ -1,0 +1,227 @@
+{
+  "schema_version": "fb-bench-v2-final-report-v1",
+  "task": "反馈场景 benchmark 审查修复（code-critic P1=3 / P2=4）",
+  "status": "completed",
+  "date": "2026-12-02",
+  "review_findings": {
+    "p1": 3,
+    "p2": 4,
+    "source": "code-critic 对 feedback 场景 benchmark 的审查结论"
+  },
+  "fixes": [
+    {
+      "id": "F1",
+      "severity": "P1",
+      "title": "场景 target resolution 与生产不一致",
+      "problem": "benchmark 只按 ref 解析 target，并把 entry_id 不一致提前判成 VERSION_MISMATCH；生产按 entry_id 优先解析，被 supersede 的 entry 可以入链并被投影为 STALE_BINDING。两条语义分叉，场景无法覆盖生产的 STALE_BINDING 路径。",
+      "fix": "新增 internal/feedback/resolve.go 的共享 resolver（ResolveTarget + TargetRequest/EntryCandidate/TargetResolveError）：entry_id 优先于 ref；已被 supersede 的 entry 允许入链（不做提前 VERSION_MISMATCH），由投影器披露 STALE_BINDING/applied=false；与解析结果矛盾的 hint 仍然是冲突。生产 server（internal/server/feedback.go resolveFeedbackTargets）与 benchmark（internal/feedback/scenario.go prepareScenarioFeedback）改为调用同一个函数。",
+      "files": [
+        "internal/feedback/resolve.go",
+        "internal/feedback/scenario.go",
+        "internal/server/feedback.go"
+      ],
+      "tests": [
+        "internal/server/feedback_resolve_test.go: TestFeedbackTargetResolutionSharedWithScenario",
+        "internal/server/feedback_resolve_test.go: TestFeedbackTargetResolutionForbiddenMatchesScenario",
+        "internal/feedback/scenario_v2_test.go: TestScenarioTargetResolutionMatchesSharedResolver",
+        "internal/feedback/scenario_v2_test.go: TestScenarioSupersededEntryIsProjectedAsStale",
+        "scenario: superseded-entry-binding / superseded-entry-conflict"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "P1",
+      "title": "回归门规则零覆盖",
+      "problem": "场景集里没有任何退化 metrics 场景，EvaluateGate 的失败分支（GT 退化、questions/denominator 不一致、core_diff_count、invalid_count、zero_denominator、ShadowValidated、AppliedToRuntime=false）全部未被触发。",
+      "fix": "新增 8 个 gate 场景；同时把 checkMetric 的判定顺序改为「零分母规则先于 num>den」，否则 zero_denominator 规则永远不可达（den=0 时 num>0 会被 invalid_count 抢先，判定结果不变、仅原因码更准确）。",
+      "files": [
+        "internal/feedback/gate.go",
+        "bench-supplement/feedback-scenarios/scenarios-v2.jsonl"
+      ],
+      "tests": [
+        "scenario: gate-gt-regression / gate-questions-mismatch / gate-denominator-mismatch / gate-core-diff-count / gate-invalid-count / gate-zero-denominator / gate-zero-denominator-pass / gate-shadow-validated",
+        "internal/feedback/scenario_v2_test.go: TestFeedbackScenarioGateRuleCoverage",
+        "internal/feedback/feedback_test.go: TestGateZeroDenominatorRules / TestGateInvalidCountRule"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "P1",
+      "title": "audit / fail-closed 不可达",
+      "problem": "篡改链哈希、记录 state_hash 不一致、回滚目标不存在、投影错误四条路径都没有场景；回滚断言又由同一次 fold 事后推导目标哈希（自证）。",
+      "fix": "场景步骤新增 corrupt 注入（chain_hash / chain_prev_hash / recorded_state_hash / projection_event）；Replay 在链校验失败时返回 chain_verified=false + fail_closed=true + CHAIN_MISMATCH 明细；expect_final.projection_issues 声明预期投影问题；回滚目标哈希改为「回滚发生前」独立保存（scenarioRuntime.rollbackTargets），断言不再由同一次 fold 推导。",
+      "files": [
+        "internal/feedback/scenario.go",
+        "internal/feedback/scenario_expect.go",
+        "internal/feedback/replay.go",
+        "internal/feedback/types.go",
+        "bench-supplement/feedback-scenarios/scenarios-v2.jsonl"
+      ],
+      "tests": [
+        "scenario: audit-tampered-chain-hash / audit-tampered-chain-prev-hash / audit-recorded-state-hash-mismatch / negative-rollback-target-missing / negative-projection-error",
+        "internal/feedback/scenario_v2_test.go: TestFeedbackScenarioFailClosedIsReachable / TestFeedbackScenarioRollbackUsesPreRollbackTargetHash / TestFeedbackScenarioCorruptionCoverage",
+        "internal/feedback/feedback_test.go: TestReplayTamperedChainFailsClosed"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "P2",
+      "title": "scope filter + match_projection 状态数误判",
+      "problem": "Replay 的时间线按 filter.Scope 过滤，但返回的 States 不按 scope 过滤；场景的 match_projection 又按可见 scope 计数，两端口径不一致。",
+      "fix": "ReplayFromProjection 的 States 与时间线同口径按 filter.Scope 过滤（生产读路径本来就用 AllowScope 限定到该 scope，行为不变）。",
+      "files": [
+        "internal/feedback/replay.go"
+      ],
+      "tests": [
+        "internal/feedback/feedback_test.go: TestReplayScopeFilterRestrictsReportedStates",
+        "scenario: scope-filter-replay / scope-idempotency(scope-alpha)"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "P2",
+      "title": "缺少 doc/entity 过滤、状态版本、回滚目标、投影错误与 scope×幂等场景",
+      "problem": "replay 的 doc/entity 过滤、STATE_VERSION_MISMATCH、ROLLBACK_TARGET_NOT_FOUND、PROJECTION_ERROR、同 key 跨 scope 五类行为没有场景。",
+      "fix": "新增 5 个场景（replay-doc-filter / replay-entity-filter / negative-state-version-mismatch / negative-rollback-target-missing / negative-projection-error / scope-idempotency）。",
+      "files": [
+        "bench-supplement/feedback-scenarios/scenarios-v2.jsonl"
+      ],
+      "tests": [
+        "scenario: replay-doc-filter / replay-entity-filter / negative-state-version-mismatch / negative-rollback-target-missing / negative-projection-error / scope-idempotency"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "P2",
+      "title": "StateHash 必须包含 scope",
+      "problem": "缺少「同内容跨 scope 哈希不同」的断言，state_hash 覆盖 scope 属于未验证的实现细节。",
+      "fix": "补单元断言：只改 scope 即改变 state_hash；场景级断言：同一场景内不同 scope 不得共享 state_hash。",
+      "files": [
+        "internal/feedback/scenario_v2_test.go"
+      ],
+      "tests": [
+        "internal/feedback/scenario_v2_test.go: TestFeedbackStateHashIncludesScope / TestFeedbackScenarioStateHashDiffersAcrossScopes"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "P2",
+      "title": "expect_final.states 未做精确相等",
+      "problem": "runner 只遍历声明过的 scope，多出来的投影 scope 不会让场景失败（声明缺失/多余都可能被放过）。",
+      "fix": "runScenario 增加 scope 集合精确比较：声明集合与投影集合不相等（多一个或少一个）即失败。",
+      "files": [
+        "internal/feedback/scenario.go"
+      ],
+      "tests": [
+        "internal/feedback/scenario_v2_test.go: TestFeedbackScenarioExtraScopeFails / TestFeedbackScenarioMissingScopeFails"
+      ]
+    }
+  ],
+  "summary": {
+    "scenario_schema_version": "fb-bench-v1",
+    "report_schema_version": "fb-bench-report-v1",
+    "scenario_count": 36,
+    "v1_scenario_count": 16,
+    "new_scenario_count": 20,
+    "passed": 36,
+    "failed": 0,
+    "synthetic": true,
+    "applied_to_runtime": false,
+    "deterministic_except_generated_at": true
+  },
+  "coverage": [
+    "up",
+    "confirm",
+    "down",
+    "correction+supersede",
+    "correction+conflict",
+    "gap",
+    "scope 隔离",
+    "entry 版本绑定",
+    "幂等",
+    "STALE_BINDING",
+    "rollback hash",
+    "replay 一致性",
+    "negative_missing_fields",
+    "negative_cross_scope",
+    "negative_version_mismatch",
+    "negative_idempotency_conflict",
+    "target resolution",
+    "gate 退化",
+    "audit fail-closed",
+    "negative_rollback_target_missing",
+    "negative_projection_error",
+    "replay 过滤",
+    "negative_state_version_mismatch",
+    "scope 幂等",
+    "scope 过滤"
+  ],
+  "modified_files": [
+    "internal/feedback/resolve.go",
+    "internal/feedback/scenario.go",
+    "internal/feedback/scenario_expect.go",
+    "internal/feedback/scenario_v2_test.go",
+    "internal/feedback/scenario_test.go",
+    "internal/feedback/replay.go",
+    "internal/feedback/gate.go",
+    "internal/feedback/types.go",
+    "internal/feedback/feedback_test.go",
+    "internal/server/feedback.go",
+    "internal/server/feedback_resolve_test.go",
+    "bench-supplement/feedback-scenarios/scenarios-v2.jsonl",
+    "BUILD-CONTRACT-FEEDBACK-SHADOW.md"
+  ],
+  "commands": [
+    "gofmt -w internal/feedback/resolve.go internal/feedback/scenario.go internal/feedback/scenario_expect.go internal/feedback/scenario_v2_test.go internal/feedback/scenario_test.go internal/feedback/replay.go internal/feedback/gate.go internal/feedback/types.go internal/feedback/feedback_test.go internal/server/feedback.go internal/server/feedback_resolve_test.go",
+    "go build ./...",
+    "go vet ./...",
+    "go test -count=1 ./...",
+    "go test -count=1 -race ./internal/feedback/... ./internal/server/... ./cmd/qaq-gov/...",
+    "go run ./cmd/qaq-gov feedback-bench -scenarios bench-supplement/feedback-scenarios/scenarios-v2.jsonl -out bench-results/feedback-shadow-regression/scenarios-v2/run-1/feedback-bench.json",
+    "go run ./cmd/qaq-gov feedback-bench -scenarios bench-supplement/feedback-scenarios/scenarios-v2.jsonl -out bench-results/feedback-shadow-regression/scenarios-v2/run-2/feedback-bench.json"
+  ],
+  "artifacts": [
+    "bench-supplement/feedback-scenarios/scenarios-v2.jsonl",
+    "bench-results/feedback-shadow-regression/scenarios-v2/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios-v2/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios-v2/run-1/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios-v2/run-1/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios-v2/run-2/feedback-bench.json",
+    "bench-results/feedback-shadow-regression/scenarios-v2/run-2/feedback-bench.md",
+    "bench-results/feedback-shadow-regression/scenarios-v2/determinism.json",
+    "bench-results/feedback-shadow-regression/scenarios-v2/instruction_ack.json",
+    "bench-results/feedback-shadow-regression/scenarios-v2/final-report.json"
+  ],
+  "test_results": {
+    "gofmt": "PASS: 本次改动文件全部 gofmt 干净（internal/bench/gov_probe.go 的 CRLF 行尾为既有状态，未触碰）",
+    "go_build": "PASS: go build ./...",
+    "go_test_count_1_all": "PASS: go test -count=1 ./...",
+    "go_vet_all": "PASS: go vet ./...",
+    "race": "PASS: go test -count=1 -race ./internal/feedback/... ./internal/server/... ./cmd/qaq-gov/...",
+    "scenario_unit_tests": "PASS: v1 场景回归 16/16；v2 场景 36/36；gate 规则覆盖、fail-closed 可达、篡改覆盖、rollback 前置哈希、scope 精确相等、跨 scope 哈希",
+    "resolver_consistency": "PASS: 生产 server 与 benchmark 共用 resolver，supersede 条目入链并披露 STALE_BINDING，矛盾 hint 仍 409",
+    "benchmark_run_1": "PASS: 36/36",
+    "benchmark_run_2": "PASS: 36/36",
+    "determinism": "PASS: json_equal_except_generated_at=true; markdown_equal_except_generated_at=true; sha256(去 generated_at) 相同"
+  },
+  "generated_at_values": [
+    "2026-12-02T14:31:42.3862549Z",
+    "2026-12-02T14:31:43.008682Z"
+  ],
+  "json_sha256_except_generated_at": [
+    "53ccbb7002792a3a8d6f66fbc22eee1162dffb354534110b5326387342bbf216",
+    "53ccbb7002792a3a8d6f66fbc22eee1162dffb354534110b5326387342bbf216"
+  ],
+  "boundaries": [
+    "benchmark 为 synthetic shadow 场景，不是 baseline/candidate 质量有效性证明。",
+    "未调用 LLM，未读题集真值，未打开或写入 runtime SQLite。",
+    "未修改真实 entries.status、relations、chunks、vectors、检索/排序/答案或自动动作层。",
+    "applied_to_runtime=false；shadow cache invalidation 不等于真实索引失效。",
+    "已发布结果 bench-results/feedback-shadow-regression/scenarios/ 与 evidence-replay.* 未覆盖；根目录既有 instruction_ack.json 未修改。"
+  ],
+  "not_run": [
+    "205 题全量 LLM / gov-bench-v2 live / baseline 全量回归（需要 LLM 与生产库，未在本任务范围内执行）",
+    "真实 runtime API/服务端端到端 demo（生产链路的回归由 internal/server 的既有测试覆盖）",
+    "SQLite reopen/并发 benchmark（纯内存 runner 无持久化写入；既有 store/并发测试已随全量 go test 与 -race 运行）"
+  ]
+}

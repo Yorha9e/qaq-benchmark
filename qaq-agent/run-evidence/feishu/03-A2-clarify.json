@@ -1,0 +1,111 @@
+{
+  "body": {
+    "elements": [
+      {
+        "content": "这个问题是关于「proj-alpha」还是「proj-beta」的？还是其他项目？",
+        "tag": "markdown"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a2_pick",
+              "chat_id": "oc_demo_chat",
+              "mid": "om_demo_msg",
+              "project": "proj-alpha",
+              "q": "报销截止后还能提交吗？",
+              "thread_key": "feishu:oc_demo_chat"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "proj-alpha",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a2_pick",
+              "chat_id": "oc_demo_chat",
+              "mid": "om_demo_msg",
+              "project": "proj-beta",
+              "q": "报销截止后还能提交吗？",
+              "thread_key": "feishu:oc_demo_chat"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "proj-beta",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a2_pick",
+              "chat_id": "oc_demo_chat",
+              "mid": "om_demo_msg",
+              "project": "proj-gamma",
+              "q": "报销截止后还能提交吗？",
+              "thread_key": "feishu:oc_demo_chat"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "proj-gamma",
+          "tag": "plain_text"
+        },
+        "type": "primary"
+      },
+      {
+        "behaviors": [
+          {
+            "type": "callback",
+            "value": {
+              "act": "a2_other",
+              "chat_id": "oc_demo_chat",
+              "mid": "om_demo_msg",
+              "q": "报销截止后还能提交吗？",
+              "thread_key": "feishu:oc_demo_chat"
+            }
+          }
+        ],
+        "tag": "button",
+        "text": {
+          "content": "其他项目",
+          "tag": "plain_text"
+        },
+        "type": "default"
+      },
+      {
+        "content": "\u003cnote\u003etrace=t_sample000000\u003c/note\u003e",
+        "tag": "markdown"
+      }
+    ]
+  },
+  "config": {
+    "update_multi": true
+  },
+  "header": {
+    "template": "orange",
+    "title": {
+      "content": "❓ 需要澄清",
+      "tag": "plain_text"
+    }
+  },
+  "schema": "2.0"
+}

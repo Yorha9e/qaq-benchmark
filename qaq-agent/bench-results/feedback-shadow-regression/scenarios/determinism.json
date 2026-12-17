@@ -1,0 +1,17 @@
+{
+  "schema_version": "fb-bench-determinism-v1",
+  "runs": [
+    "bench-results\\feedback-shadow-regression\\scenarios\\run-1\\feedback-bench.json",
+    "bench-results\\feedback-shadow-regression\\scenarios\\run-2\\feedback-bench.json"
+  ],
+  "generated_at": [
+    "2026-12-02T13:36:13.6033649Z",
+    "2026-12-02T13:36:14.3152104Z"
+  ],
+  "json_equal_except_generated_at": true,
+  "markdown_equal_except_generated_at": true,
+  "scenario_count": 16,
+  "passed": 16,
+  "failed": 0,
+  "applied_to_runtime": false
+}

@@ -1,0 +1,21 @@
+{
+  "baseline": "enhanced",
+  "claims_mode": "modeB",
+  "concurrency": 3,
+  "config": "config-gen-v3.toml",
+  "expect": "",
+  "finished_at": "2026-12-03T04:38:25+08:00",
+  "mode": "full",
+  "n": 205,
+  "order": "grouped",
+  "origin": "",
+  "out": "bench-results/gen-v3/gen-v3/full-enhanced-modeB.jsonl",
+  "run_id": "gen-v3-modeB-r2",
+  "sample": 0,
+  "seed": 42,
+  "server": "http://127.0.0.1:8096",
+  "set": "bench-questions/bench-questions-v0.jsonl",
+  "split": "",
+  "started_at": "2026-12-03T03:59:42+08:00",
+  "temperature": 0
+}

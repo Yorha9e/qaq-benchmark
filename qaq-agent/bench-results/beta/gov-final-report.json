@@ -1,0 +1,337 @@
+{
+  "task": "Beta 文档治理聚合 WP1–WP7 · 盲审修复轮 F1–F15 + 复审轮 R1–R9",
+  "repo": "<QAQ_ROOT>/qaq-agent",
+  "module": "github.com/Yorha9e/qaq-agent",
+  "generated_at": "2026-12-01T05:35:00Z",
+  "status": "completed",
+  "scope": "local_git",
+  "schema_version": "gov-v2",
+  "freshness_metric_version": "git-distance-v2",
+  "verification": {
+    "go_build": "PASS: go build ./...",
+    "go_test": "PASS: go test -count=1 ./... (19 个有测试的包全绿，另 3 个包无测试文件)",
+    "go_vet": "PASS: go vet ./...",
+    "race": "PASS: go test -race -count=1 ./internal/gov ./internal/bench ./internal/pipeline ./internal/signals ./internal/config ./cmd/qaq-gov ./cmd/qaq",
+    "dependencies": "零新增第三方依赖",
+    "services": "临时 qaqd 与 replay 均已停止；bin/qaqd、bin/qaq-gov、bin/qaq-bench、bin/qaq 已重建",
+    "run_fuse_v0_rejected": "PASS: `qaq-bench run` + fuse_v0=true → 显式报错（无结果文件、无 LLM 开销）；fuse_v0=false 的 run 正常"
+  },
+  "review_round_fixes": {
+    "R1": "evidence_replay 把 Mode B 单域题设成 global plan → Mode B（含单域）一律按题面域过滤（与生产 pipeline 的 project filter 一致）；无域 Mode B（依赖 LLM 路由）明确跳过并计入 skipped；补 Mode B 单域/多域/无域计划测试",
+    "R2": "报告归因不准 → 差异形态分类（swap/missing_only/extra_only/mixed）落到逐行与汇总；新增 missing_still_in_corpus 逐条服务端 resolve 校验（在库/已不在库计数）；12 条 legacy 差异 = 10 swap + 2 missing_only，12 条缺失 ref 全部仍在库",
+    "R3": "drop_reason 分母错 → 预筛 drop 移出 per-point map，独立成 prefilter_drops（分母 = 检索池总量 pool_total）；Fuse 门 drop 留在 per-point（分母 = admitted_total）；字段改名 prefilter_candidate_total → prefilter_dropped_total，文案改「预筛剔除」",
+    "R4": "gov-v1 缺必需 registration 被静默降级 → schema 升 gov-v2；加载 gov-v1 仍可用但显式写 notice 并把 Trust 降级为 NOT_COVERED（不改写原 schema_version）；配置只接受 gov-v2；shadow/gov-metrics 输出 notice 计数",
+    "R5": "探针 qual mode 默认来源混乱 → CLI flag 默认空=沿用配置；库路径只读 [bench].gov_probe_qualification_mode，未配置则探针默认 beta；bench runner 的键不影响探针；补测试",
+    "R6": "fuse_v0=true 但无治理覆盖文档时排序静默退化 → fail-closed：SetGovFuse 检测到 0 份已治理覆盖文档即拒绝启用并给清晰错误；补测试",
+    "R7": "IsCurrentIntent 否决词过宽 → 收紧为真正「旧版 vs 新版/当前版本名词」组合（去掉 现在/目前/最新/现状/差异/区别/不同/对比/更新后 等泛化词）；补 R7 三条负例测试",
+    "R8": "配置作用域易误解 → 键迁到独立 [bench] 段且一消费者一键（qualification_mode=runner/legacy，gov_probe_qualification_mode=探针/beta），注释写明对生产无效；qaq-gov 回落 repo_path 时 namespace/schema 取同一份配置；补测试",
+    "R9": "λ=0 与 baseline 差异混了门与公式 → 新增 credit_fuse_gated 对照点（原公式+新资格门），三层归因：baseline→gated 7 题（资格门，19 条 conflict 剔除）、gated→λ=0 95 题（公式）、合计 98 题"
+  },
+  "measured": {
+    "dsh": {
+      "commits": 25877,
+      "merges": 9645,
+      "tags": 38,
+      "releases": 38,
+      "documents": 5329,
+      "covered_documents": 5329,
+      "duration_ms": 55690,
+      "head": "1355e1f7cd7417833eacb92ac4b272b0c2254a01"
+    },
+    "alasol_gui": {
+      "commits": 31,
+      "documents": 5,
+      "covered_documents": 5,
+      "duration_ms": 322,
+      "head": "e2250ae805e76c7401f03addd85609c00fd863ae"
+    },
+    "combined_manifest": {
+      "schema_version": "gov-v2",
+      "documents": 14057,
+      "git_covered": 5334,
+      "not_covered": 8723,
+      "trust_computable": 14057,
+      "manifest_notice_count": 0,
+      "labels": 12,
+      "labels_matched": 12,
+      "labels_unmatched": 0,
+      "stable_labels": 5,
+      "stale_labels": 7
+    },
+    "qual_gate_comparison": {
+      "scope": "同一候选池（205 题，modeB，k=20，beta 门取样）",
+      "pool_total": 9882,
+      "legacy_admitted": 3729,
+      "beta_admitted": 7988,
+      "beta_only_hits": 4259,
+      "beta_only_sim_range": "[0.2168, 0.5500]",
+      "min_sim": 0.55,
+      "evidence": "bench-results/beta/gov-bench-metrics.json"
+    },
+    "evidence_replay": {
+      "modeA": {
+        "results_file": "bench-results/full-enhanced-modeA.jsonl",
+        "rows": 205,
+        "legacy": {
+          "matched": 193,
+          "mismatched": 12,
+          "diff_kinds": {
+            "swap": 10,
+            "missing_only": 2
+          },
+          "missing_refs": 12,
+          "missing_refs_still_in_corpus": 12
+        },
+        "beta": {
+          "matched": 77,
+          "mismatched": 128,
+          "diff_kinds": {
+            "swap": 80,
+            "extra_only": 24,
+            "mixed": 24
+          },
+          "missing_refs": 130,
+          "missing_refs_still_in_corpus": 130
+        }
+      },
+      "modeB": {
+        "results_file": "bench-results/full-enhanced-modeB.jsonl",
+        "rows": 205,
+        "skipped_no_domain": 36,
+        "legacy": {
+          "matched": 129,
+          "by_domain_count": {
+            "single": "88/128",
+            "multi": "41/41"
+          }
+        },
+        "beta": {
+          "matched": 147,
+          "by_domain_count": {
+            "single": "117/128",
+            "multi": "30/41"
+          }
+        }
+      },
+      "conclusion": "归档是混合口径产物：runner 行（Mode A、Mode B 多域）只有 legacy 能复现，pipeline 行（Mode B 单域）只有 beta 能复现；现行实现 runner=legacy、pipeline=beta 正好对应",
+      "evidence": "bench-results/beta/evidence-replay-modeA.json; evidence-replay-modeB.json"
+    },
+    "shadow": {
+      "replay_compared": 15,
+      "replay_diff_count": 0,
+      "live_core_diff_count": 0,
+      "live_full_projection_diff_rows": 12,
+      "live_core_diff_note": "历次实跑 core 投影出现过 0–1 题差异（sup_006 的 P1 路由采样噪声），不来自 gov 层",
+      "projection_fields": "qid, baseline, claims_mode, action, a2_subtype, answer, answer_credit, citations, evidence_refs, signals, metrics, double_sided, error, finish_reason"
+    },
+    "rescore": {
+      "rows": 15,
+      "changed_rows": 0,
+      "scope": "metrics_only",
+      "note": "只重算机判 metrics；不能据此证明证据集/answer_credit/citations 未变"
+    },
+    "fuse_scan": {
+      "questions": 205,
+      "k": 20,
+      "qualification_mode": "beta",
+      "pool_total": 9882,
+      "prefilter_dropped_total": 1894,
+      "prefilter_drops": {
+        "not_qualified": 1894,
+        "deprecated": 0,
+        "anchor_unresolved": 0
+      },
+      "admitted_total": 7988,
+      "fuse_gate_drops": {
+        "unresolved_conflict": 19
+      },
+      "selected_evidence_total": 1010,
+      "concurrency": 3,
+      "baseline": {
+        "score_mode": "baseline_credit_fuse",
+        "gt_in_final_6": "149/164",
+        "crosstalk": "11/169",
+        "out_domain": "12/1010",
+        "ranking_changed": 0
+      },
+      "gated_baseline": {
+        "score_mode": "credit_fuse_gated",
+        "gt_in_final_6": "148/164",
+        "crosstalk": "13/169",
+        "out_domain": "14/1010",
+        "ranking_changed": 7,
+        "covered_not_covered_populated": true
+      },
+      "points": [
+        {
+          "score_mode": "gov_fuse_v0(λ=0.0)",
+          "gt_in_final_6": "148/164",
+          "crosstalk": "13/169",
+          "out_domain": "14/1010",
+          "ranking_changed": 98,
+          "ranking_changed_vs_gated": 95
+        },
+        {
+          "score_mode": "gov_fuse_v0(λ=0.1)",
+          "gt_in_final_6": "148/164",
+          "ranking_changed": 98,
+          "ranking_changed_vs_gated": 95
+        },
+        {
+          "score_mode": "gov_fuse_v0(λ=0.2)",
+          "gt_in_final_6": "148/164",
+          "ranking_changed": 98,
+          "ranking_changed_vs_gated": 95
+        },
+        {
+          "score_mode": "gov_fuse_v0(λ=0.4)",
+          "gt_in_final_6": "148/164",
+          "ranking_changed": 98,
+          "ranking_changed_vs_gated": 95
+        },
+        {
+          "score_mode": "gov_fuse_v0(λ=0.8)",
+          "gt_in_final_6": "148/164",
+          "ranking_changed": 98,
+          "ranking_changed_vs_gated": 95
+        }
+      ],
+      "attribution": {
+        "gate_effect_questions": 7,
+        "formula_effect_questions": 95,
+        "total": 98
+      },
+      "neutrality": {
+        "not_covered_nonzero_prior_rate": "0/7988",
+        "covered_mean_score": null,
+        "grouping": "治理覆盖（liveness ∈ {NOT_COVERED, UNKNOWN} 或 Trust 未覆盖）",
+        "note": "baseline_credit_fuse 不带门 → 无门级中性审计"
+      },
+      "recommendation": "保持 fuse_v0=false：λ 家族全平（候选池无治理覆盖文档 → trust_prior=0）；且 fuse_v0=true 时无治理覆盖文档会被拒绝启用（R6）"
+    }
+  },
+  "acceptance_checklist": [
+    {
+      "item": "gov 字段契约（schema_version/provenance，原始与派生分离；Trust 带 registration；schema gov-v2）",
+      "status": "PASS",
+      "evidence": "internal/gov/gov.go; bench-results/beta/gov-manifest.jsonl"
+    },
+    {
+      "item": "qaq-gov collect dsh 全量 <=5min，距离三件套可复现（git-distance-v2），NOT_COVERED 正确",
+      "status": "PASS",
+      "evidence": "55690ms; 5329/5329 docs; gov-non-git.jsonl"
+    },
+    {
+      "item": "Trust 分量可解释且机械重算；conflict 不入 trust；上传方伪造被拒；旧 schema 显式提示",
+      "status": "PASS",
+      "evidence": "internal/gov/trust.go; gov_test.go; manifest_notice_count=0"
+    },
+    {
+      "item": "Liveness 七态 + 人工标签对照 >=10（matched/total 披露）",
+      "status": "PASS",
+      "evidence": "12 labels, matched 12/12; gov-shadow-report.md"
+    },
+    {
+      "item": "benchmark 扩展覆盖度+分组指标，原硬护栏零口径变化",
+      "status": "PASS",
+      "evidence": "gov-bench-metrics.json; rescore-diff.json (scope=metrics_only)"
+    },
+    {
+      "item": "§8 冻结面优先：候选池对照 + 证据集级重放（Mode A legacy 193/205、beta 77/205；Mode B 混合口径逐组验证）",
+      "status": "PASS",
+      "evidence": "qual_gate_comparison; evidence-replay-modeA.json; evidence-replay-modeB.json"
+    },
+    {
+      "item": "shadow 15 题 replay 逐题 diff=空；实跑采样差异如实披露",
+      "status": "PASS",
+      "evidence": "gov-shadow-diff.json; gov-shadow-live-diff.json (core 0/15, full 12/15)"
+    },
+    {
+      "item": "Fuse V0 λ 曲线 + λ=0 同族对照 + credit_fuse_gated 对照（三层归因）+ drop_reason 分母各自明确，默认关",
+      "status": "PASS",
+      "evidence": "gov-fuse-scan.json/.md; config.toml [beta]"
+    },
+    {
+      "item": "fuse_v0 无治理覆盖文档时拒绝启用（fail-closed）",
+      "status": "PASS",
+      "evidence": "internal/pipeline/pipeline.go SetGovFuse; gov_fuse_test.go"
+    },
+    {
+      "item": "go build/go test/go vet/-race 全绿",
+      "status": "PASS",
+      "evidence": "verification"
+    },
+    {
+      "item": "beta 报告 + 未决清单",
+      "status": "PASS",
+      "evidence": "gov-beta-report.md; gov-final-report.json"
+    },
+    {
+      "item": "实现摘要 <=20 行",
+      "status": "PASS",
+      "evidence": "最终回复与 gov-beta-report.md"
+    }
+  ],
+  "changed_files": [
+    "internal/bench/evidence_replay.go",
+    "internal/bench/gov_probe.go",
+    "internal/bench/gov.go",
+    "internal/bench/runner.go",
+    "internal/bench/gov_scan_mode_test.go",
+    "internal/bench/gov_probe_test.go",
+    "internal/bench/runner_qualified_test.go",
+    "internal/config/config.go",
+    "internal/config/config_test.go",
+    "internal/gov/gov.go",
+    "internal/gov/gov_test.go",
+    "internal/gov/liveness.go",
+    "internal/gov/liveness_test.go",
+    "internal/gov/persistence.go",
+    "internal/pipeline/pipeline.go",
+    "internal/pipeline/gov_fuse_test.go",
+    "cmd/qaq-gov/main.go",
+    "cmd/qaq-gov/main_test.go",
+    "cmd/qaq-bench/main.go",
+    "config.toml",
+    "config-bench.toml",
+    "bench-results/beta/**",
+    "internal/gov/metrics.go",
+    "internal/gov/metrics_test.go",
+    "internal/bench/gov_scan_mode_test.go",
+    "internal/bench/gov.go",
+    "internal/bench/gov_probe.go"
+  ],
+  "key_decisions": [
+    "冻结面优先：bench runner 资格门默认 legacy 复现归档；新统一门是显式 opt-in；pipeline 保持线上既有 beta 语义（行为零变化）。",
+    "配置一消费者一键：[bench].qualification_mode（runner/legacy）与 [bench].gov_probe_qualification_mode（探针/beta）分开。",
+    "归档是混合口径产物：runner 行用 legacy、pipeline 行用 beta——证据集级重放逐组验证，两种口径不能互换。",
+    "schema 升 gov-v2；旧 gov-v1 仍可加载但显式写 notice 并把 Trust 降级为 NOT_COVERED（不静默）。",
+    "Fuse 的 Trust 先验只对已治理覆盖状态生效；无治理覆盖文档时拒绝启用 fuse_v0（fail-closed）。",
+    "λ 实验必须带 λ=0 同族对照点与 credit_fuse_gated 对照点，否则公式与资格门的影响无法归因。",
+    "drop_reason 分母必须分层：预筛剔除用检索池总量，Fuse 资格门用进入评分的候选数。",
+    "影子行为自证：确定性 replay 与真实模型实跑分开披露，并写明 before/after 的口径边界。",
+    "`qaq-bench run` 不支持 gov fuse（混合口径）→ 显式拒绝并指向离线扫描，不改冻结行为",
+    "中性指标改为「未治理覆盖组的非零先验率」（正负偏置都查），分组按治理覆盖而非 Freshness 覆盖"
+  ],
+  "remaining_honest": [
+    "8,723 条非 Git corpus 文档无 Freshness/Liveness 覆盖，显式 NOT_COVERED。",
+    "人工标签由 coding agent 复核整理，不是企业组织人工审批。",
+    "Git 文档机器状态均为 UNKNOWN；known-stale 命中 0/7。",
+    "changed_loc_distance 在 anchor=最后实质变更定义下为 0（构造值），不是代码依赖距离。",
+    "λ 扫描在本地语料上无法区分 λ（候选池无治理覆盖文档）；此前「排序变化 93–109 题」是 F2 缺陷造成的假象。",
+    "中性审计的分母是「未治理覆盖」的候选（7,988）；候选池无治理覆盖文档 → covered 组为空、covered_mean_score=null（不伪装 0）。",
+    "unknown_false_reject_rate 的分母为 0（候选池无 UNKNOWN 状态文档）→ rate=null；指标不是恒真，只是本轮无适用样本。",
+    "证据集重放与归档仍有 12/205（Mode A）不一致：10 换位 + 2 少 1 条；缺失的 12 条 source_ref 全部仍在库（已校验）——属语料/相似度漂移。",
+    "Mode B 有 36 题无 project_domain，生产依赖 LLM 路由 → 离线不可复现，已明确跳过。",
+    "step-5-preview 实跑 core 投影 0/15（历次 0–1 题）、full 投影 12/15 有差异；字面证明用确定性 replay。",
+    "shadow 的 before/after 都由当前代码产出，证明的是「开启 gov 后行为零变化」，不是「与 WP 前逐字一致」。",
+    "老 Git(<2.31) 走 -m 兼容路径，只在单测里与 --diff-merges=first-parent 比对过。",
+    "祖先位集内存预算 512 MiB，超过即 fail-closed。",
+    "Windows JSONL 锁靠 5s 心跳续命；进程被强杀后靠 30s 陈旧回收。"
+  ],
+  "final_review_fixes": {
+    "P2-1": "qaq-bench run 在 fuse_v0=true 时混合口径（Mode B 单域走 pipeline/gov fuse，Mode A 与多域走 runner/credit fuse）且结果无标记 → 显式拒绝：run 入口报错 bench.GovFuseUnsupportedErr（指向 qaq-bench gov-metrics 离线扫描），runner/assembled 路径加库级护栏；补测试",
+    "P2-2": "not_covered_false_downweight_rate 恒真（TrustPriorAllowed 恒 0）且只测负 prior → 改为检测 abs(prior)>1e-9（正负偏置都算），重命名为 not_covered_nonzero_prior_rate；分组口径从 Freshness 覆盖改为治理覆盖（liveness ∈ {NOT_COVERED, UNKNOWN} 或 Trust 未覆盖）；补正负偏置与浮点噪声测试",
+    "P2-3": "credit_fuse_gated 对照点传 nil observations → JSON 的 covered_not_covered 块为空 → 对照点与 λ 点一样带门级 observations（JSON/MD 对称）；λ 点 observations 覆盖全部候选（含被门剔除的），否则 unknown_false_reject_rate 看不到被拒的 UNKNOWN 文档；MD 报告新增「中性审计」表"
+  }
+}

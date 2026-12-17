@@ -1,0 +1,297 @@
+{
+  "arm": "ModeA",
+  "generated_at": "2026-12-03T04:35:00Z",
+  "inputs": {
+    "questions": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-questions\\bench-questions-v0.jsonl",
+      "sha256": "65086c503aae86ad4d024f49c5c7ccfd0c6c4fca86526ac231f39b4bd3ef9768",
+      "rows": 205
+    },
+    "results": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench-results\\full-enhanced-modeA.jsonl",
+      "sha256": "57387d912e075905b6c1cf7f761b006bdd1a11cb98ed6820d1f37522e8e263cb",
+      "rows": 205
+    }
+  },
+  "family": {
+    "path": "<QAQ_ROOT>/qaq-agent\\bench.db",
+    "sha256": "a5c84b5d4b70ef09c3a5882a5bb171eb029ca0f6052619769c7a8342f76e3ba4",
+    "matching": "bench.RefMatchedWithFamily",
+    "family_relations": [
+      "alias",
+      "duplicate"
+    ],
+    "excluded_relations": [
+      "conflict",
+      "supersede"
+    ],
+    "entries": 13856,
+    "relations": 1638,
+    "alias_duplicate_edges": 1637,
+    "skipped_missing_endpoint_edges": 0,
+    "paths_in_family": 1767,
+    "components": 188,
+    "wal": {
+      "path": "<QAQ_ROOT>/qaq-agent\\bench.db-wal",
+      "sha256": "0eaf53b4b19e9bb6c06b9150b4b28924c25c9b026d9f677d63209762016dc5e8"
+    },
+    "anchor_semantics": "same-doc matching is strict first (doc-level GT accepts a chunk; chunk GT requires the same anchor base, unnamed chunks by index); only a strict miss may use same-family doc fallback"
+  },
+  "definitions": {
+    "fact_supported": "judge.facts.verdict=1，且该题引用（结构化 citations 与答案文本中提取的已知 SourceRef 合并）中至少一条命中 GT expect_refs。",
+    "fact_unsupported_citation": "judge.facts.verdict=1，但合并后的引用中没有任何一条命中 GT；不等于没有引用，也不等于语义错误。",
+    "fact_contradicted": "judge.facts.verdict=0；沿用 judge-v1 标签，其原始含义包含未覆盖/矛盾/编造。",
+    "fact_unjudgeable": "无 GT 标签、缺 judge/facts、judge 出错或 verdict 非法，不能评估引用支撑。",
+    "question_fully_supported": "可判定题的全部 facts 均为 supported。",
+    "question_partially_supported": "可判定题至少一个 fact supported，且至少一个 fact 非 supported。",
+    "question_unsupported": "可判定题没有任何 supported fact。",
+    "question_unjudgeable": "缺结果、无 GT refs、缺/空 facts、judge 出错或存在非法 verdict；不按错误答案计。",
+    "gt_cited": "合并引用（结构化 citations + 答案文本中提取的已知 SourceRef）中至少一条按 bench.RefMatchedWithFamily 命中 expect_refs。",
+    "gt_cited_structured_only": "仅用结构化 citations 判定 GT 命中（与生产 bench 的引用口径一致），用于披露合并记账带来的差异。",
+    "gt_present": "evidence_refs 按同一家族口径命中 GT；字段缺失时为 unknown，不推断为缺席。",
+    "b5": "GT 在场（true）且 GT 被引用（true）且 judge.correct=0；分母=同时满足 GT 在场/被引且有可用 judge 的题。",
+    "b5_legacy_bucket": "附加兼容视图：当前家族口径下的 B5 且 observed action=A0。它**不等于**旧 attribute.py 的 B5_cited_gt_but_wrong（归档 43/41）：旧口径是 path 级 GT 匹配 + route_ok 路由优先级 + 不要求 GT 在 evidence_refs 在场；两者差异见 b5_legacy_compat。",
+    "b5_legacy_archived_semantics": "按旧 attribute.py 口径复算的 B5_cited_gt_but_wrong（path 级 GT 匹配 + route_ok 路由优先级），用于与归档 43/41 对齐核对。",
+    "ref_strict": "复刻 bench.ScoreResultWithFamily：constrained 用引用子集，其余用 ref_hit；仅 machine 有 GT 题适用（仅用结构化 citations）。"
+  },
+  "coverage": {
+    "questions": 205,
+    "result_rows": 205,
+    "missing_results": 0,
+    "with_gt_refs": 164,
+    "without_gt_refs": 41,
+    "judge_present": 204,
+    "judge_usable": 204,
+    "empty_or_missing_facts": 2,
+    "citations_recorded": 205,
+    "citations_missing": 0,
+    "evidence_refs_recorded": 199,
+    "evidence_refs_missing": 6,
+    "facts_total": 1052,
+    "known_source_ref_universe": 287,
+    "rows_with_answer_text_refs": 157,
+    "answer_text_ref_instances": 286,
+    "rows_where_merged_gt_cited_differs": 0
+  },
+  "question_status": {
+    "counts": {
+      "fully_supported": 79,
+      "partially_supported": 39,
+      "unsupported": 45,
+      "unjudgeable": 42
+    },
+    "rates_all_questions": {
+      "fully_supported": 0.385366,
+      "partially_supported": 0.190244,
+      "unsupported": 0.219512,
+      "unjudgeable": 0.204878
+    },
+    "rates_judgeable_questions": {
+      "fully_supported": 0.484663,
+      "partially_supported": 0.239264,
+      "unsupported": 0.276074,
+      "unjudgeable": null
+    },
+    "judgeable_denominator": 163
+  },
+  "fact_status": {
+    "counts": {
+      "supported": 609,
+      "unsupported_citation": 13,
+      "contradicted": 342,
+      "unjudgeable": 88
+    },
+    "rates_all_facts": {
+      "supported": 0.578897,
+      "unsupported_citation": 0.012357,
+      "contradicted": 0.325095,
+      "unjudgeable": 0.08365
+    }
+  },
+  "gt_flow": {
+    "gt_cited": 135,
+    "gt_not_cited": 29,
+    "gt_cited_structured_only": 135,
+    "gt_present": 135,
+    "gt_absent": 26,
+    "gt_presence_unknown": 3,
+    "gt_present_and_cited": 135,
+    "in_place_unused": 0,
+    "b5_denominator": 135,
+    "b5": 56,
+    "b5_rate": 0.414815,
+    "b5_candidate_without_usable_judge": 0,
+    "b5_legacy_bucket": 52,
+    "b5_legacy_compat": {
+      "archived_legacy_bucket": {
+        "source": "qaq-agent/bench-results/analysis/attribution.json",
+        "bucket": "B5_cited_gt_but_wrong",
+        "count": 43,
+        "semantics": "旧 attribute.py 口径：expect_refs 与 citations 均按 path 级比较（剥离锚点，不做家族回退）；命中 GT 且 judge 判错；且必须先通过 route_ok 路由优先级判定（A0→A2/A3 记 route_should_ask、A0→A4 记 route_overanswer 等都不算 B5）；不要求 GT 出现在 evidence_refs 中。"
+      },
+      "recomputed_archived_semantics": {
+        "count": 43,
+        "matches_archived": true
+      },
+      "recomputed_family_aware_a0_bucket": {
+        "count": 52,
+        "field": "b5_legacy_bucket",
+        "semantics": "附加兼容视图：当前家族口径下的 B5 且 observed action=A0。它**不等于**旧 attribute.py 的 B5_cited_gt_but_wrong（归档 43/41）：旧口径是 path 级 GT 匹配 + route_ok 路由优先级 + 不要求 GT 在 evidence_refs 在场；两者差异见 b5_legacy_compat。"
+      },
+      "delta_decomposition": {
+        "archived_legacy_semantics": 43,
+        "plus_route_priority_gate_removed": 48,
+        "plus_family_matching_applied": 52,
+        "plus_gt_presence_required": 52,
+        "delta_route_priority": 5,
+        "delta_family_matching": 4,
+        "delta_gt_presence": 0,
+        "note": "b5_legacy_bucket（家族口径）与归档 B5_cited_gt_but_wrong（43/41）不是同一指标：差异来自 path 级 vs 家族匹配、route_ok 路由优先级、GT 在场要求三项。"
+      },
+      "do_not_conflate": "归档值 43 与本复算 52 不可互换；报告与结论中不得把归档 43/41 写成家族口径复算值。"
+    },
+    "b5_by_question_status": {
+      "fully_supported": 0,
+      "partially_supported": 39,
+      "unsupported": 17,
+      "unjudgeable": 0
+    },
+    "b5_qids": [
+      "erb_basic_0020",
+      "erb_basic_0146",
+      "erb_basic_0158",
+      "erb_basic_0100",
+      "erb_basic_0016",
+      "erb_semantic_0295",
+      "erb_semantic_0289",
+      "erb_semantic_0258",
+      "erb_project_related_0351",
+      "erb_project_related_0379",
+      "erb_project_related_0353",
+      "erb_project_related_0367",
+      "erb_project_related_0371",
+      "erb_project_related_0362",
+      "erb_project_related_0346",
+      "erb_project_related_0368",
+      "erb_project_related_0365",
+      "erb_project_related_0374",
+      "erb_project_related_0354",
+      "erb_project_related_0373",
+      "erb_project_related_0364",
+      "erb_project_related_0342",
+      "erb_project_related_0363",
+      "erb_constrained_0381",
+      "erb_constrained_0394",
+      "erb_constrained_0399",
+      "erb_constrained_0406",
+      "erb_constrained_0408",
+      "erb_constrained_0402",
+      "erb_constrained_0397",
+      "erb_constrained_0385",
+      "erb_constrained_0382",
+      "erb_conflicting_info_0415",
+      "erb_conflicting_info_0413",
+      "erb_conflicting_info_0420",
+      "erb_conflicting_info_0430",
+      "erb_conflicting_info_0424",
+      "erb_completeness_0444",
+      "erb_completeness_0431",
+      "erb_completeness_0445",
+      "erb_completeness_0448",
+      "erb_completeness_0432",
+      "erb_completeness_0435",
+      "erb_metadata_0047",
+      "erb_metadata_0059",
+      "erb_metadata_0017",
+      "erb_metadata_0023",
+      "erb_metadata_0003",
+      "erb_metadata_0074",
+      "erb_metadata_0061",
+      "erb_metadata_0024",
+      "sup_014",
+      "sup_012",
+      "sup_010",
+      "sup_011",
+      "sup_023"
+    ]
+  },
+  "metrics_cross_check": {
+    "machine_gt_rows": 137,
+    "archived_ref_hit_true": 113,
+    "recomputed_ref_hit_true": 113,
+    "archived_ref_strict_true": 110,
+    "recomputed_ref_strict_true": 110,
+    "recomputed_ref_hit_true_merged": 113,
+    "recomputed_ref_strict_true_merged": 110,
+    "ref_hit_mismatches": 0,
+    "ref_strict_mismatches": 0,
+    "ref_hit_comparison_na": 0,
+    "ref_strict_comparison_na": 0,
+    "support_by_recomputed_ref_strict": {
+      "fully_supported": {
+        "true": 61,
+        "false": 1,
+        "N/A": 17
+      },
+      "partially_supported": {
+        "true": 32,
+        "false": 2,
+        "N/A": 5
+      },
+      "unsupported": {
+        "true": 17,
+        "false": 23,
+        "N/A": 5
+      },
+      "unjudgeable": {
+        "true": 0,
+        "false": 1,
+        "N/A": 41
+      }
+    },
+    "support_by_recomputed_ref_hit": {
+      "fully_supported": {
+        "true": 62,
+        "false": 0,
+        "N/A": 17
+      },
+      "partially_supported": {
+        "true": 34,
+        "false": 0,
+        "N/A": 5
+      },
+      "unsupported": {
+        "true": 17,
+        "false": 23,
+        "N/A": 5
+      },
+      "unjudgeable": {
+        "true": 0,
+        "false": 1,
+        "N/A": 41
+      }
+    },
+    "note": "ref_hit/ref_strict 复算只使用结构化 citations（与生产 bench 口径一致）；合并答案文本引用后的口径单列在 *_merged 字段。"
+  },
+  "limitations": [
+    "引用支撑≠语义蕴含：supported 只表示 judge 判该 fact 正确且答案记录了 GT citation，不证明该 citation 在语义上蕴含该 fact；从答案文本提取 SourceRef 也只是字面引用记账，不构成语义蕴含证据。",
+    "答案文本 SourceRef 合并：结构化 citations 之外，另从 answer 文本中提取题集已知的 SourceRef（文档路径+可选锚点）并入引用账本；文本提及不等于证据支撑（例如“该文档不应作为依据”也会被记为提及），故同时保留 gt_cited_structured_only 供对照。",
+    "judge.facts 没有 fact→citation 对齐字段，因此 fact-level 使用题级“任一 GT citation”代理；同题不同 fact 会共享同一引用支撑信号。fact 分母只含实际观察到的 judge.facts；空 facts 不伪造 fact 行，题级记 unjudgeable。",
+    "judge-v1 是同一模型族自评（temperature=0）；verdict=0 在原 prompt 中包含未覆盖、矛盾或编造，本报告按需求沿用 contradicted 标签，但不等同于严格的逻辑矛盾。",
+    "unsupported_citation 的精确含义是“合并后的引用里没有记录到 GT citation”；答案仍可能引用了非 GT 证据。",
+    "无 expect_refs 的 41 题没有 GT 引用真值，fact/question 均记 unjudgeable，不强行判 unsupported。",
+    "家族匹配完整复刻 Go：同文档锚点严格优先；只有严格未命中才允许 alias/duplicate 同族文档回退，因此跨文档家族回退本身不保留锚点约束；conflict/supersede 不并入家族。",
+    "evidence_refs 字段缺失时 GT 在场为 unknown，不能断言 B5；citations 字段缺失时没有结构化引用记录，verdict=1 记 unsupported_citation（答案文本引用仍会计入合并账本）。",
+    "metrics.ref_hit/ref_strict 保留归档值并与当前 bench.db 家族口径复算值交叉核对；复算不写回原始结果。",
+    "B5 主口径按需求只要求 GT 在场、引 GT、judge 错，不附加 A0；旧 B5 bucket 的 A0 条件另列，避免混淆。",
+    "b5_legacy_bucket 与归档 43/41 不是同一指标：口径差异（path 级 vs 家族匹配、route_ok 优先级、GT 在场要求）逐项列在 b5_legacy_compat；不得把 43/41 写成 52/49，也不得把 52/49 说成归档值。",
+    "question-level 只聚合 judge.facts，不直接使用 judge.correct；因此 fully_supported 仍可能与 judge.correct=0/B5 共存（ModeB 有 1 题），表示要点级支撑与整体判错并存。"
+  ],
+  "artifacts": {
+    "per_question_json": "b2-ModeA-per-question.json",
+    "per_question_csv": "b2-ModeA-per-question.csv",
+    "facts_jsonl": "b2-ModeA-facts.jsonl",
+    "facts_csv": "b2-ModeA-facts.csv",
+    "arm_summary_json": "b2-ModeA-summary.json"
+  }
+}

@@ -1,0 +1,1900 @@
+{
+  "schema_version": "store-gov-analysis-summary-v1",
+  "generated_at": "2026-12-01T10:57:34Z",
+  "input": "store-gov-per-question.json",
+  "aggregate_domain_only": {
+    "baseline": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        49,
+        2902
+      ],
+      "selected": 1010
+    },
+    "lambda_0.0": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        47,
+        2902
+      ],
+      "selected": 1010
+    },
+    "lambda_0.1": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        48,
+        2902
+      ],
+      "selected": 1010
+    },
+    "lambda_0.2": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        49,
+        2902
+      ],
+      "selected": 1010
+    },
+    "lambda_0.4": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        49,
+        2902
+      ],
+      "selected": 1010
+    },
+    "lambda_0.8": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        10,
+        169
+      ],
+      "out_of_domain": [
+        11,
+        1010
+      ],
+      "noise": [
+        51,
+        2902
+      ],
+      "selected": 1010
+    }
+  },
+  "aggregate_all_questions": {
+    "baseline": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1226
+    },
+    "lambda_0.0": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        56,
+        3315
+      ],
+      "selected": 1226
+    },
+    "lambda_0.1": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        57,
+        3315
+      ],
+      "selected": 1226
+    },
+    "lambda_0.2": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1226
+    },
+    "lambda_0.4": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1226
+    },
+    "lambda_0.8": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        10,
+        169
+      ],
+      "out_of_domain": [
+        11,
+        1010
+      ],
+      "noise": [
+        61,
+        3315
+      ],
+      "selected": 1226
+    }
+  },
+  "aggregate_archive": {
+    "baseline": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1010
+    },
+    "lambda_0.0": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        56,
+        3315
+      ],
+      "selected": 1010
+    },
+    "lambda_0.1": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        57,
+        3315
+      ],
+      "selected": 1010
+    },
+    "lambda_0.2": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1010
+    },
+    "lambda_0.4": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        11,
+        169
+      ],
+      "out_of_domain": [
+        12,
+        1010
+      ],
+      "noise": [
+        58,
+        3315
+      ],
+      "selected": 1010
+    },
+    "lambda_0.8": {
+      "gt": [
+        149,
+        164
+      ],
+      "crosstalk": [
+        10,
+        169
+      ],
+      "out_of_domain": [
+        11,
+        1010
+      ],
+      "noise": [
+        61,
+        3315
+      ],
+      "selected": 1010
+    }
+  },
+  "lambda_0_noise_diffs": [
+    {
+      "id": "sup_011",
+      "domains": [
+        "proj-ember"
+      ],
+      "delta": {
+        "gt": 0,
+        "crosstalk": 0,
+        "out_of_domain": 0,
+        "noise": -1
+      },
+      "a_noise": 1,
+      "b_noise": 2,
+      "a_refs": [
+        "proj-ember/ember-meeting.txt#~2",
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/ember-meeting.txt#~0",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/ember-meeting.txt#~5"
+      ],
+      "b_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/ember-meeting.txt#~0",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/ember-plan.md#预算审批链~1"
+      ]
+    },
+    {
+      "id": "sup_023",
+      "domains": [
+        "proj-ember"
+      ],
+      "delta": {
+        "gt": 0,
+        "crosstalk": 0,
+        "out_of_domain": 0,
+        "noise": -1
+      },
+      "a_noise": 0,
+      "b_noise": 1,
+      "a_refs": [
+        "proj-ember/ember-rules.structured#~0",
+        "global/global-glossary.structured#~2",
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/ember-rules.structured#~5",
+        "proj-ember/ember-meeting.txt#~0"
+      ],
+      "b_refs": [
+        "proj-ember/ember-rules.structured#~0",
+        "global/global-glossary.structured#~2",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/ember-rules.structured#~5",
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-plan.md#素材规范~3"
+      ]
+    }
+  ],
+  "lambda_0_8_diffs": [
+    {
+      "id": "sup_004",
+      "domains": [],
+      "delta": {
+        "gt": 0,
+        "crosstalk": 0,
+        "out_of_domain": 0,
+        "noise": 1
+      },
+      "a_noise": 2,
+      "b_noise": 1,
+      "a_refs": [
+        "proj-tide/tide-rules.structured#~4",
+        "proj-ember/ember-rules.structured#~3",
+        "proj-ember/ember-plan.md#人群策略~2",
+        "global/global-glossary.structured#~4",
+        "global/global-policy.md#数据与隐私~3",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2"
+      ],
+      "b_refs": [
+        "proj-tide/tide-rules.structured#~4",
+        "proj-ember/ember-rules.structured#~3",
+        "proj-ember/ember-plan.md#人群策略~2",
+        "proj-ember/ember-meeting.txt#~3",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "global/global-glossary.structured#~4"
+      ]
+    },
+    {
+      "id": "sup_013",
+      "domains": [
+        "proj-ember"
+      ],
+      "delta": {
+        "gt": 0,
+        "crosstalk": 0,
+        "out_of_domain": 0,
+        "noise": 1
+      },
+      "a_noise": 1,
+      "b_noise": 0,
+      "a_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/INDEX.md#项目例外与冲突提示~3",
+        "proj-ember/ember-meeting.txt#~4"
+      ],
+      "b_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/ember-meeting.txt#~0"
+      ]
+    },
+    {
+      "id": "sup_010",
+      "domains": [
+        "proj-ember"
+      ],
+      "delta": {
+        "gt": 0,
+        "crosstalk": 0,
+        "out_of_domain": 0,
+        "noise": 1
+      },
+      "a_noise": 2,
+      "b_noise": 1,
+      "a_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/ember-plan.md#预算审批链~1"
+      ],
+      "b_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2",
+        "proj-ember/ember-meeting.txt#~0"
+      ]
+    },
+    {
+      "id": "sup_011",
+      "domains": [
+        "proj-ember"
+      ],
+      "delta": {
+        "gt": 0,
+        "crosstalk": -1,
+        "out_of_domain": -1,
+        "noise": 0
+      },
+      "a_noise": 2,
+      "b_noise": 2,
+      "a_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/ember-meeting.txt#~0",
+        "proj-ember/ember-plan.md#预算审批链~1",
+        "proj-ember/INDEX.md#规则键速查（以 ember-rules.structured 为正典）~2"
+      ],
+      "b_refs": [
+        "proj-ember/ember-plan.md#项目概况~0",
+        "proj-ember/ember-meeting.txt#~2",
+        "proj-ember/ember-meeting.txt#~4",
+        "proj-ember/ember-meeting.txt#~0",
+        "global/global-policy.md#预算审批基线~2",
+        "proj-ember/ember-plan.md#预算审批链~1"
+      ]
+    }
+  ],
+  "candidate_groups": {
+    "source_type": {
+      "baseline": {
+        "counts": {
+          "project_doc": 565,
+          "meeting": 152,
+          "formal": 423,
+          "chat": 86
+        },
+        "quality": {
+          "project_doc|gt": 117,
+          "project_doc|noise": 28,
+          "project_doc|crosstalk": 0,
+          "meeting|gt": 52,
+          "meeting|noise": 6,
+          "meeting|crosstalk": 0,
+          "formal|gt": 136,
+          "formal|noise": 22,
+          "formal|crosstalk": 12,
+          "chat|gt": 14,
+          "chat|noise": 2,
+          "chat|crosstalk": 0
+        },
+        "mean_trust": 0.9037462130039712,
+        "mean_sim": 0.821695669151796
+      },
+      "lambda_0.8": {
+        "counts": {
+          "project_doc": 566,
+          "meeting": 130,
+          "formal": 458,
+          "chat": 72
+        },
+        "quality": {
+          "project_doc|gt": 108,
+          "project_doc|noise": 31,
+          "project_doc|crosstalk": 0,
+          "meeting|gt": 47,
+          "meeting|noise": 5,
+          "meeting|crosstalk": 0,
+          "formal|gt": 143,
+          "formal|noise": 23,
+          "formal|crosstalk": 11,
+          "chat|gt": 10,
+          "chat|noise": 2,
+          "chat|crosstalk": 0
+        },
+        "mean_trust": 0.9103111162899185,
+        "mean_sim": 0.8159184515622973
+      }
+    },
+    "alias": {
+      "baseline": {
+        "counts": {
+          "non_alias": 1040,
+          "alias": 186
+        },
+        "quality": {
+          "non_alias|gt": 267,
+          "non_alias|noise": 55,
+          "non_alias|crosstalk": 12,
+          "alias|gt": 52,
+          "alias|noise": 3,
+          "alias|crosstalk": 0
+        },
+        "mean_trust": 0.9037462130039712,
+        "mean_sim": 0.821695669151796
+      },
+      "lambda_0.8": {
+        "counts": {
+          "non_alias": 1092,
+          "alias": 134
+        },
+        "quality": {
+          "non_alias|gt": 262,
+          "non_alias|noise": 59,
+          "non_alias|crosstalk": 11,
+          "alias|gt": 46,
+          "alias|noise": 2,
+          "alias|crosstalk": 0
+        },
+        "mean_trust": 0.9103111162899185,
+        "mean_sim": 0.8159184515622973
+      }
+    },
+    "scope_fit": {
+      "baseline": {
+        "counts": {
+          "1.0": 978,
+          "0.4": 210,
+          "0.7": 38
+        },
+        "quality": {
+          "1.0|gt": 318,
+          "1.0|noise": 36,
+          "1.0|crosstalk": 0,
+          "0.4|gt": 0,
+          "0.4|noise": 6,
+          "0.4|crosstalk": 0,
+          "0.7|gt": 1,
+          "0.7|noise": 16,
+          "0.7|crosstalk": 12
+        },
+        "mean_trust": 0.9037462130039712,
+        "mean_sim": 0.821695669151796
+      },
+      "lambda_0.8": {
+        "counts": {
+          "1.0": 979,
+          "0.4": 208,
+          "0.7": 39
+        },
+        "quality": {
+          "1.0|gt": 307,
+          "1.0|noise": 39,
+          "1.0|crosstalk": 0,
+          "0.4|gt": 0,
+          "0.4|noise": 6,
+          "0.4|crosstalk": 0,
+          "0.7|gt": 1,
+          "0.7|noise": 16,
+          "0.7|crosstalk": 11
+        },
+        "mean_trust": 0.9103111162899185,
+        "mean_sim": 0.8159184515622973
+      }
+    },
+    "trust": {
+      "baseline": {
+        "counts": {
+          ">=0.7": 1186,
+          "<0.7": 40
+        },
+        "quality": {
+          ">=0.7|gt": 319,
+          ">=0.7|noise": 56,
+          ">=0.7|crosstalk": 12,
+          "<0.7|gt": 0,
+          "<0.7|noise": 2,
+          "<0.7|crosstalk": 0
+        },
+        "mean_trust": 0.9037462130039712,
+        "mean_sim": 0.821695669151796
+      },
+      "lambda_0.8": {
+        "counts": {
+          ">=0.7": 1207,
+          "<0.7": 19
+        },
+        "quality": {
+          ">=0.7|gt": 308,
+          ">=0.7|noise": 60,
+          ">=0.7|crosstalk": 11,
+          "<0.7|gt": 0,
+          "<0.7|noise": 1,
+          "<0.7|crosstalk": 0
+        },
+        "mean_trust": 0.9103111162899185,
+        "mean_sim": 0.8159184515622973
+      }
+    }
+  },
+  "question_groups": {
+    "primary_domain": {
+      "baseline": {
+        "github": {
+          "questions": 11,
+          "gt_n": 10,
+          "gt_N": 11,
+          "ct_n": 0,
+          "ct_N": 11,
+          "od_n": 0,
+          "od_N": 66,
+          "noise_n": 0
+        },
+        "gmail": {
+          "questions": 7,
+          "gt_n": 6,
+          "gt_N": 7,
+          "ct_n": 0,
+          "ct_N": 7,
+          "od_n": 0,
+          "od_N": 42,
+          "noise_n": 0
+        },
+        "google_drive": {
+          "questions": 16,
+          "gt_n": 14,
+          "gt_N": 16,
+          "ct_n": 0,
+          "ct_N": 16,
+          "od_n": 0,
+          "od_N": 96,
+          "noise_n": 7
+        },
+        "confluence": {
+          "questions": 55,
+          "gt_n": 53,
+          "gt_N": 55,
+          "ct_n": 0,
+          "ct_N": 55,
+          "od_n": 0,
+          "od_N": 330,
+          "noise_n": 7
+        },
+        "linear": {
+          "questions": 11,
+          "gt_n": 9,
+          "gt_N": 11,
+          "ct_n": 0,
+          "ct_N": 11,
+          "od_n": 0,
+          "od_N": 66,
+          "noise_n": 0
+        },
+        "fireflies": {
+          "questions": 7,
+          "gt_n": 7,
+          "gt_N": 7,
+          "ct_n": 0,
+          "ct_N": 7,
+          "od_n": 0,
+          "od_N": 42,
+          "noise_n": 1
+        },
+        "slack": {
+          "questions": 12,
+          "gt_n": 9,
+          "gt_N": 12,
+          "ct_n": 0,
+          "ct_N": 12,
+          "od_n": 0,
+          "od_N": 72,
+          "noise_n": 2
+        },
+        "jira": {
+          "questions": 25,
+          "gt_n": 25,
+          "gt_N": 25,
+          "ct_n": 0,
+          "ct_N": 25,
+          "od_n": 0,
+          "od_N": 150,
+          "noise_n": 7
+        },
+        "hubspot": {
+          "questions": 6,
+          "gt_n": 2,
+          "gt_N": 6,
+          "ct_n": 0,
+          "ct_N": 6,
+          "od_n": 0,
+          "od_N": 36,
+          "noise_n": 0
+        },
+        "(none)": {
+          "questions": 36,
+          "gt_n": 0,
+          "gt_N": 0,
+          "ct_n": 0,
+          "ct_N": 0,
+          "od_n": 0,
+          "od_N": 0,
+          "noise_n": 9
+        },
+        "proj-tide": {
+          "questions": 3,
+          "gt_n": 2,
+          "gt_N": 2,
+          "ct_n": 3,
+          "ct_N": 3,
+          "od_n": 3,
+          "od_N": 18,
+          "noise_n": 4
+        },
+        "proj-ember": {
+          "questions": 9,
+          "gt_n": 9,
+          "gt_N": 9,
+          "ct_n": 6,
+          "ct_N": 9,
+          "od_n": 6,
+          "od_N": 54,
+          "noise_n": 10
+        },
+        "proj-beacon": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 2,
+          "ct_N": 3,
+          "od_n": 3,
+          "od_N": 18,
+          "noise_n": 1
+        },
+        "global": {
+          "questions": 4,
+          "gt_n": 0,
+          "gt_N": 0,
+          "ct_n": 0,
+          "ct_N": 4,
+          "od_n": 0,
+          "od_N": 20,
+          "noise_n": 10
+        }
+      },
+      "lambda_0.8": {
+        "github": {
+          "questions": 11,
+          "gt_n": 10,
+          "gt_N": 11,
+          "ct_n": 0,
+          "ct_N": 11,
+          "od_n": 0,
+          "od_N": 66,
+          "noise_n": 0
+        },
+        "gmail": {
+          "questions": 7,
+          "gt_n": 6,
+          "gt_N": 7,
+          "ct_n": 0,
+          "ct_N": 7,
+          "od_n": 0,
+          "od_N": 42,
+          "noise_n": 0
+        },
+        "google_drive": {
+          "questions": 16,
+          "gt_n": 14,
+          "gt_N": 16,
+          "ct_n": 0,
+          "ct_N": 16,
+          "od_n": 0,
+          "od_N": 96,
+          "noise_n": 7
+        },
+        "confluence": {
+          "questions": 55,
+          "gt_n": 53,
+          "gt_N": 55,
+          "ct_n": 0,
+          "ct_N": 55,
+          "od_n": 0,
+          "od_N": 330,
+          "noise_n": 7
+        },
+        "linear": {
+          "questions": 11,
+          "gt_n": 9,
+          "gt_N": 11,
+          "ct_n": 0,
+          "ct_N": 11,
+          "od_n": 0,
+          "od_N": 66,
+          "noise_n": 0
+        },
+        "fireflies": {
+          "questions": 7,
+          "gt_n": 7,
+          "gt_N": 7,
+          "ct_n": 0,
+          "ct_N": 7,
+          "od_n": 0,
+          "od_N": 42,
+          "noise_n": 1
+        },
+        "slack": {
+          "questions": 12,
+          "gt_n": 9,
+          "gt_N": 12,
+          "ct_n": 0,
+          "ct_N": 12,
+          "od_n": 0,
+          "od_N": 72,
+          "noise_n": 2
+        },
+        "jira": {
+          "questions": 25,
+          "gt_n": 25,
+          "gt_N": 25,
+          "ct_n": 0,
+          "ct_N": 25,
+          "od_n": 0,
+          "od_N": 150,
+          "noise_n": 7
+        },
+        "hubspot": {
+          "questions": 6,
+          "gt_n": 2,
+          "gt_N": 6,
+          "ct_n": 0,
+          "ct_N": 6,
+          "od_n": 0,
+          "od_N": 36,
+          "noise_n": 0
+        },
+        "(none)": {
+          "questions": 36,
+          "gt_n": 0,
+          "gt_N": 0,
+          "ct_n": 0,
+          "ct_N": 0,
+          "od_n": 0,
+          "od_N": 0,
+          "noise_n": 10
+        },
+        "proj-tide": {
+          "questions": 3,
+          "gt_n": 2,
+          "gt_N": 2,
+          "ct_n": 3,
+          "ct_N": 3,
+          "od_n": 3,
+          "od_N": 18,
+          "noise_n": 4
+        },
+        "proj-ember": {
+          "questions": 9,
+          "gt_n": 9,
+          "gt_N": 9,
+          "ct_n": 5,
+          "ct_N": 9,
+          "od_n": 5,
+          "od_N": 54,
+          "noise_n": 12
+        },
+        "proj-beacon": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 2,
+          "ct_N": 3,
+          "od_n": 3,
+          "od_N": 18,
+          "noise_n": 1
+        },
+        "global": {
+          "questions": 4,
+          "gt_n": 0,
+          "gt_N": 0,
+          "ct_n": 0,
+          "ct_N": 4,
+          "od_n": 0,
+          "od_N": 20,
+          "noise_n": 10
+        }
+      }
+    },
+    "multi_domain": {
+      "baseline": {
+        "single": {
+          "questions": 164,
+          "gt_n": 110,
+          "gt_N": 123,
+          "ct_n": 11,
+          "ct_N": 128,
+          "od_n": 12,
+          "od_N": 764,
+          "noise_n": 57
+        },
+        "multi": {
+          "questions": 41,
+          "gt_n": 39,
+          "gt_N": 41,
+          "ct_n": 0,
+          "ct_N": 41,
+          "od_n": 0,
+          "od_N": 246,
+          "noise_n": 1
+        }
+      },
+      "lambda_0.8": {
+        "single": {
+          "questions": 164,
+          "gt_n": 110,
+          "gt_N": 123,
+          "ct_n": 10,
+          "ct_N": 128,
+          "od_n": 11,
+          "od_N": 764,
+          "noise_n": 60
+        },
+        "multi": {
+          "questions": 41,
+          "gt_n": 39,
+          "gt_N": 41,
+          "ct_n": 0,
+          "ct_N": 41,
+          "od_n": 0,
+          "od_N": 246,
+          "noise_n": 1
+        }
+      }
+    },
+    "gt_source": {
+      "baseline": {
+        "project_doc": {
+          "questions": 67,
+          "gt_n": 60,
+          "gt_N": 67,
+          "ct_n": 0,
+          "ct_N": 67,
+          "od_n": 0,
+          "od_N": 402,
+          "noise_n": 17
+        },
+        "meeting": {
+          "questions": 13,
+          "gt_n": 13,
+          "gt_N": 13,
+          "ct_n": 1,
+          "ct_N": 13,
+          "od_n": 1,
+          "od_N": 78,
+          "noise_n": 3
+        },
+        "formal": {
+          "questions": 25,
+          "gt_n": 24,
+          "gt_N": 25,
+          "ct_n": 1,
+          "ct_N": 25,
+          "od_n": 1,
+          "od_N": 150,
+          "noise_n": 8
+        },
+        "chat": {
+          "questions": 10,
+          "gt_n": 9,
+          "gt_N": 10,
+          "ct_n": 0,
+          "ct_N": 10,
+          "od_n": 0,
+          "od_N": 60,
+          "noise_n": 2
+        },
+        "(no_gt)": {
+          "questions": 45,
+          "gt_n": 0,
+          "gt_N": 4,
+          "ct_n": 1,
+          "ct_N": 9,
+          "od_n": 1,
+          "od_N": 50,
+          "noise_n": 21
+        },
+        "chat|formal|project_doc": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 0,
+          "ct_N": 3,
+          "od_n": 0,
+          "od_N": 18,
+          "noise_n": 0
+        },
+        "formal|project_doc": {
+          "questions": 19,
+          "gt_n": 19,
+          "gt_N": 19,
+          "ct_n": 2,
+          "ct_N": 19,
+          "od_n": 3,
+          "od_N": 114,
+          "noise_n": 1
+        },
+        "chat|formal|meeting|project_doc": {
+          "questions": 4,
+          "gt_n": 4,
+          "gt_N": 4,
+          "ct_n": 0,
+          "ct_N": 4,
+          "od_n": 0,
+          "od_N": 24,
+          "noise_n": 0
+        },
+        "chat|formal": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 0,
+          "ct_N": 3,
+          "od_n": 0,
+          "od_N": 18,
+          "noise_n": 0
+        },
+        "meeting|project_doc": {
+          "questions": 6,
+          "gt_n": 5,
+          "gt_N": 6,
+          "ct_n": 3,
+          "ct_N": 6,
+          "od_n": 3,
+          "od_N": 36,
+          "noise_n": 3
+        },
+        "formal|meeting": {
+          "questions": 8,
+          "gt_n": 7,
+          "gt_N": 8,
+          "ct_n": 3,
+          "ct_N": 8,
+          "od_n": 3,
+          "od_N": 48,
+          "noise_n": 2
+        },
+        "chat|project_doc": {
+          "questions": 1,
+          "gt_n": 1,
+          "gt_N": 1,
+          "ct_n": 0,
+          "ct_N": 1,
+          "od_n": 0,
+          "od_N": 6,
+          "noise_n": 0
+        },
+        "formal|meeting|project_doc": {
+          "questions": 1,
+          "gt_n": 1,
+          "gt_N": 1,
+          "ct_n": 0,
+          "ct_N": 1,
+          "od_n": 0,
+          "od_N": 6,
+          "noise_n": 1
+        }
+      },
+      "lambda_0.8": {
+        "project_doc": {
+          "questions": 67,
+          "gt_n": 60,
+          "gt_N": 67,
+          "ct_n": 0,
+          "ct_N": 67,
+          "od_n": 0,
+          "od_N": 402,
+          "noise_n": 17
+        },
+        "meeting": {
+          "questions": 13,
+          "gt_n": 13,
+          "gt_N": 13,
+          "ct_n": 1,
+          "ct_N": 13,
+          "od_n": 1,
+          "od_N": 78,
+          "noise_n": 3
+        },
+        "formal": {
+          "questions": 25,
+          "gt_n": 24,
+          "gt_N": 25,
+          "ct_n": 1,
+          "ct_N": 25,
+          "od_n": 1,
+          "od_N": 150,
+          "noise_n": 8
+        },
+        "chat": {
+          "questions": 10,
+          "gt_n": 9,
+          "gt_N": 10,
+          "ct_n": 0,
+          "ct_N": 10,
+          "od_n": 0,
+          "od_N": 60,
+          "noise_n": 2
+        },
+        "(no_gt)": {
+          "questions": 45,
+          "gt_n": 0,
+          "gt_N": 4,
+          "ct_n": 1,
+          "ct_N": 9,
+          "od_n": 1,
+          "od_N": 50,
+          "noise_n": 22
+        },
+        "chat|formal|project_doc": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 0,
+          "ct_N": 3,
+          "od_n": 0,
+          "od_N": 18,
+          "noise_n": 0
+        },
+        "formal|project_doc": {
+          "questions": 19,
+          "gt_n": 19,
+          "gt_N": 19,
+          "ct_n": 2,
+          "ct_N": 19,
+          "od_n": 3,
+          "od_N": 114,
+          "noise_n": 1
+        },
+        "chat|formal|meeting|project_doc": {
+          "questions": 4,
+          "gt_n": 4,
+          "gt_N": 4,
+          "ct_n": 0,
+          "ct_N": 4,
+          "od_n": 0,
+          "od_N": 24,
+          "noise_n": 0
+        },
+        "chat|formal": {
+          "questions": 3,
+          "gt_n": 3,
+          "gt_N": 3,
+          "ct_n": 0,
+          "ct_N": 3,
+          "od_n": 0,
+          "od_N": 18,
+          "noise_n": 0
+        },
+        "meeting|project_doc": {
+          "questions": 6,
+          "gt_n": 5,
+          "gt_N": 6,
+          "ct_n": 2,
+          "ct_N": 6,
+          "od_n": 2,
+          "od_N": 36,
+          "noise_n": 5
+        },
+        "formal|meeting": {
+          "questions": 8,
+          "gt_n": 7,
+          "gt_N": 8,
+          "ct_n": 3,
+          "ct_N": 8,
+          "od_n": 3,
+          "od_N": 48,
+          "noise_n": 2
+        },
+        "chat|project_doc": {
+          "questions": 1,
+          "gt_n": 1,
+          "gt_N": 1,
+          "ct_n": 0,
+          "ct_N": 1,
+          "od_n": 0,
+          "od_N": 6,
+          "noise_n": 0
+        },
+        "formal|meeting|project_doc": {
+          "questions": 1,
+          "gt_n": 1,
+          "gt_N": 1,
+          "ct_n": 0,
+          "ct_N": 1,
+          "od_n": 0,
+          "od_N": 6,
+          "noise_n": 1
+        }
+      }
+    },
+    "gt_alias": {
+      "baseline": {
+        "non_alias": {
+          "questions": 175,
+          "gt_n": 121,
+          "gt_N": 134,
+          "ct_n": 11,
+          "ct_N": 139,
+          "od_n": 12,
+          "od_N": 830,
+          "noise_n": 57
+        },
+        "alias": {
+          "questions": 30,
+          "gt_n": 28,
+          "gt_N": 30,
+          "ct_n": 0,
+          "ct_N": 30,
+          "od_n": 0,
+          "od_N": 180,
+          "noise_n": 1
+        }
+      },
+      "lambda_0.8": {
+        "non_alias": {
+          "questions": 175,
+          "gt_n": 121,
+          "gt_N": 134,
+          "ct_n": 10,
+          "ct_N": 139,
+          "od_n": 11,
+          "od_N": 830,
+          "noise_n": 60
+        },
+        "alias": {
+          "questions": 30,
+          "gt_n": 28,
+          "gt_N": 30,
+          "ct_n": 0,
+          "ct_N": 30,
+          "od_n": 0,
+          "od_N": 180,
+          "noise_n": 1
+        }
+      }
+    }
+  },
+  "conflict_cost": {
+    "entry": {
+      "candidate_instances": 19,
+      "gt_instances_dropped": 12,
+      "non_conflict_instances_dropped": 0,
+      "affected_questions": 10,
+      "lost_gt_questions": 1,
+      "saved_by_family_questions": 7,
+      "lost": [
+        {
+          "id": "sup_020",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        }
+      ],
+      "saved": [
+        {
+          "id": "sup_014",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_013",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_012",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_010",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_011",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        },
+        {
+          "id": "sup_021",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_023",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        }
+      ],
+      "affected": [
+        {
+          "id": "sup_003",
+          "dropped": 2,
+          "gt_dropped": 0,
+          "baseline_gt": false,
+          "gated_gt": false,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_009",
+          "dropped": 1,
+          "gt_dropped": 0,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_014",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_013",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_012",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_010",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_011",
+          "dropped": 2,
+          "gt_dropped": 2,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        },
+        {
+          "id": "sup_021",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        },
+        {
+          "id": "sup_020",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        },
+        {
+          "id": "sup_023",
+          "dropped": 2,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        }
+      ]
+    },
+    "doc": {
+      "candidate_instances": 57,
+      "gt_instances_dropped": 32,
+      "non_conflict_instances_dropped": 38,
+      "affected_questions": 13,
+      "lost_gt_questions": 5,
+      "saved_by_family_questions": 4,
+      "lost": [
+        {
+          "id": "sup_014",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_013",
+          "dropped": 5,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_010",
+          "dropped": 5,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_011",
+          "dropped": 6,
+          "gt_dropped": 5,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~5"
+          ]
+        },
+        {
+          "id": "sup_020",
+          "dropped": 4,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        }
+      ],
+      "saved": [
+        {
+          "id": "sup_009",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~3",
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~4"
+          ]
+        },
+        {
+          "id": "sup_012",
+          "dropped": 7,
+          "gt_dropped": 5,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_021",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4"
+          ]
+        },
+        {
+          "id": "sup_023",
+          "dropped": 6,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        }
+      ],
+      "affected": [
+        {
+          "id": "sup_004",
+          "dropped": 2,
+          "gt_dropped": 0,
+          "baseline_gt": false,
+          "gated_gt": false,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_003",
+          "dropped": 3,
+          "gt_dropped": 0,
+          "baseline_gt": false,
+          "gated_gt": false,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_005",
+          "dropped": 2,
+          "gt_dropped": 0,
+          "baseline_gt": false,
+          "gated_gt": false,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_001",
+          "dropped": 2,
+          "gt_dropped": 0,
+          "baseline_gt": false,
+          "gated_gt": false,
+          "dropped_gt_refs": []
+        },
+        {
+          "id": "sup_009",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~3",
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~4"
+          ]
+        },
+        {
+          "id": "sup_014",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_013",
+          "dropped": 5,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_012",
+          "dropped": 7,
+          "gt_dropped": 5,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_010",
+          "dropped": 5,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0"
+          ]
+        },
+        {
+          "id": "sup_011",
+          "dropped": 6,
+          "gt_dropped": 5,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-plan.md#项目概况~0",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~5"
+          ]
+        },
+        {
+          "id": "sup_021",
+          "dropped": 5,
+          "gt_dropped": 3,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~2",
+            "proj-ember/ember-meeting.txt#~4"
+          ]
+        },
+        {
+          "id": "sup_020",
+          "dropped": 4,
+          "gt_dropped": 1,
+          "baseline_gt": true,
+          "gated_gt": false,
+          "dropped_gt_refs": [
+            "proj-ember/ember-plan.md#项目概况~0"
+          ]
+        },
+        {
+          "id": "sup_023",
+          "dropped": 6,
+          "gt_dropped": 4,
+          "baseline_gt": true,
+          "gated_gt": true,
+          "dropped_gt_refs": [
+            "proj-ember/ember-meeting.txt#~0",
+            "proj-ember/ember-meeting.txt#~4",
+            "proj-ember/ember-meeting.txt#~5",
+            "proj-ember/ember-meeting.txt#~2"
+          ]
+        }
+      ]
+    }
+  },
+  "multi_domain": {
+    "summary": {
+      "lambda_0.8": {
+        "questions": 41,
+        "gt": 39,
+        "noise": 1,
+        "crosstalk": 0,
+        "out_of_domain": 0
+      },
+      "lambda_0.8_single_domain": {
+        "questions": 41,
+        "gt": 38,
+        "noise": 12,
+        "crosstalk": 0,
+        "out_of_domain": 0
+      }
+    },
+    "changed_questions": 30,
+    "changed_question_ids": [
+      "erb_project_related_0351",
+      "erb_project_related_0379",
+      "erb_project_related_0362",
+      "erb_project_related_0346",
+      "erb_project_related_0368",
+      "erb_project_related_0365",
+      "erb_project_related_0374",
+      "erb_project_related_0354",
+      "erb_project_related_0364",
+      "erb_project_related_0363",
+      "erb_constrained_0390",
+      "erb_constrained_0402",
+      "erb_constrained_0393",
+      "erb_constrained_0403",
+      "erb_conflicting_info_0416",
+      "erb_conflicting_info_0412",
+      "erb_conflicting_info_0429",
+      "erb_conflicting_info_0425",
+      "erb_conflicting_info_0418",
+      "erb_conflicting_info_0419",
+      "erb_conflicting_info_0420",
+      "erb_conflicting_info_0411",
+      "erb_conflicting_info_0414",
+      "erb_conflicting_info_0428",
+      "erb_conflicting_info_0427",
+      "erb_conflicting_info_0426",
+      "erb_completeness_0436",
+      "erb_completeness_0446",
+      "erb_completeness_0448",
+      "erb_completeness_0432"
+    ],
+    "trust_changed_candidate_instances": 1960,
+    "candidate_instances": 7988,
+    "mean_abs_prior_delta": 0.42857142857142877,
+    "max_abs_prior_delta": 0.4285714285714288
+  },
+  "coverage": {
+    "candidate_total": 7988,
+    "liveness_state_counts": {
+      "CURRENT": 7988
+    },
+    "freshness_coverage_counts": {
+      "NOT_COVERED": 7988
+    },
+    "trust_computable_count": 7988,
+    "query_aware_trust_count": 7988,
+    "conflict_candidate_count": 19,
+    "conflict_candidate_docs": 2,
+    "anchor_state_counts": {
+      "resolved": 7988
+    },
+    "trust_anchor_counts": {
+      "1.000": 7988
+    }
+  },
+  "conclusions": {
+    "broad_answer_retest": "skip",
+    "reason": "No stable question-level GT gain; lambda=0.8 only improves one synthetic project crosstalk case while increasing noise elsewhere and reducing selected GT instances.",
+    "keep_baseline": true,
+    "keep_preserve_conflict": true,
+    "gov_role": "audit/observation until stale/suspect/anchor-drift/freshness samples exist"
+  },
+  "corrections": [
+    "The experiment report attributes lambda=0.8 noise +3 to sup_011; per-question replay shows sup_011 noise is unchanged (2->2). The +3 comes from sup_004, sup_013, and sup_010 (+1 each).",
+    "The report says entry family mapping saves 9 questions. More precisely: 10 questions are affected, 1 loses GT, 7 lose GT instances but retain GT via family alternates, and 2 never lose GT."
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "schema_version": "gov-v2",
+  "scope": "local_git",
+  "summary": {
+    "schema_version": "gov-v2",
+    "total_documents": 14057,
+    "timeline_project_coverage": {
+      "n": 2,
+      "N": 2,
+      "rate": 1
+    },
+    "anchor_binding_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "trust_computable_rate": {
+      "n": 14057,
+      "N": 14057,
+      "rate": 1
+    },
+    "freshness_computable_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "liveness_computable_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "not_covered_rate": {
+      "n": 8723,
+      "N": 14057,
+      "rate": 0.6205449242370349
+    },
+    "unknown_rate": {
+      "n": 5334,
+      "N": 14057,
+      "rate": 0.37945507576296506
+    },
+    "state_counts": {
+      "CONFLICT": 0,
+      "CURRENT": 0,
+      "NOT_COVERED": 8723,
+      "STABLE": 0,
+      "STALE": 0,
+      "SUSPECT": 0,
+      "UNKNOWN": 5334
+    },
+    "projects": [
+      {
+        "project_id": "project:beta-gov",
+        "documents": 14052,
+        "covered_documents": 5329
+      },
+      {
+        "project_id": "project:beta-gov-alasol-gui",
+        "documents": 5,
+        "covered_documents": 5
+      }
+    ],
+    "labels": {
+      "matched": 12,
+      "stable_total": 5,
+      "stale_total": 7,
+      "known_stable_hits": {
+        "n": 0,
+        "N": 5,
+        "rate": 0
+      },
+      "known_stale_hits": {
+        "n": 0,
+        "N": 7,
+        "rate": 0
+      },
+      "stable_mislabel_rate": {
+        "n": 0,
+        "N": 5,
+        "rate": 0
+      },
+      "stale_miss_rate": {
+        "n": 7,
+        "N": 7,
+        "rate": 1
+      },
+      "suspect_precision": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "predicted_stable_false_positive_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "details": [
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/README.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/AGENTS.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/architecture/2026-06-11-content-block-vocabulary.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/archived/architecture/2026-07-05-windows-jsonl-durable-publish.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/implemented/architecture/2026-09-08-desktop-bundled-runtime-and-external-plugins.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": ".agents/notes/implemented/architecture/2026-10-20-session-team-mode.zh.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov",
+          "doc_path": "README.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "DELIVERY.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "GUI-CONTRACT.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "README.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "REPORT.md",
+          "human_label": "STALE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        },
+        {
+          "project_id": "project:beta-gov-alasol-gui",
+          "doc_path": "THEME-HANDOFF.md",
+          "human_label": "STABLE",
+          "machine_state": "UNKNOWN",
+          "hit": false
+        }
+      ]
+    }
+  },
+  "result_coverage": {
+    "results_with_gov": {
+      "n": 15,
+      "N": 15,
+      "rate": 1
+    },
+    "evidence_with_trust": {
+      "n": 61,
+      "N": 64,
+      "rate": 0.953125
+    },
+    "evidence_with_freshness": {
+      "n": 0,
+      "N": 64,
+      "rate": 0
+    },
+    "evidence_with_liveness": {
+      "n": 0,
+      "N": 64,
+      "rate": 0
+    },
+    "evidence_with_fuse": {
+      "n": 0,
+      "N": 64,
+      "rate": 0
+    }
+  },
+  "fuse_scan": {
+    "schema_version": "gov-fuse-scan-v3",
+    "scope": "local_git",
+    "claims_mode": "modeB",
+    "k": 20,
+    "concurrency": 3,
+    "questions": 205,
+    "qualification_mode": "beta",
+    "baseline": {
+      "lambda": -1,
+      "score_mode": "baseline_credit_fuse",
+      "gt_in_final_6": {
+        "n": 149,
+        "N": 164,
+        "rate": 0.9085365853658537
+      },
+      "crosstalk_question_rate": {
+        "n": 11,
+        "N": 169,
+        "rate": 0.0650887573964497
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 12,
+        "N": 1010,
+        "rate": 0.011881188118811881
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 58,
+        "N": 3315,
+        "rate": 0.017496229260935144
+      },
+      "drop_reasons": {},
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "covered_mean_score": null,
+        "not_covered_mean_score": null,
+        "covered_not_covered_score_delta": null,
+        "drop_reasons": {}
+      },
+      "ranking_changed_questions": 0,
+      "ranking_changed_vs_gated": 0,
+      "selected_evidence_total": 1010,
+      "candidate_total": 7988
+    },
+    "gated_baseline": {
+      "lambda": -1,
+      "score_mode": "credit_fuse_gated",
+      "gt_in_final_6": {
+        "n": 148,
+        "N": 164,
+        "rate": 0.9024390243902439
+      },
+      "crosstalk_question_rate": {
+        "n": 13,
+        "N": 169,
+        "rate": 0.07692307692307693
+      },
+      "evidence_out_of_domain_rate": {
+        "n": 14,
+        "N": 1010,
+        "rate": 0.013861386138613862
+      },
+      "high_relevance_low_trust_recovery_rate": {
+        "n": 0,
+        "N": 0,
+        "rate": null
+      },
+      "low_relevance_noise_entry_rate": {
+        "n": 68,
+        "N": 3315,
+        "rate": 0.020512820512820513
+      },
+      "drop_reasons": {
+        "unresolved_conflict": 19
+      },
+      "covered_not_covered": {
+        "unknown_false_reject_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "not_covered_nonzero_prior_rate": {
+          "n": 0,
+          "N": 7988,
+          "rate": 0
+        },
+        "covered_mean_score": null,
+        "not_covered_mean_score": 0.5388488444617042,
+        "covered_not_covered_score_delta": null,
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        }
+      },
+      "ranking_changed_questions": 7,
+      "ranking_changed_vs_gated": 0,
+      "selected_evidence_total": 1010,
+      "candidate_total": 7988
+    },
+    "points": [
+      {
+        "lambda": 0,
+        "score_mode": "gov_fuse_v0(λ=0.0)",
+        "gt_in_final_6": {
+          "n": 148,
+          "N": 164,
+          "rate": 0.9024390243902439
+        },
+        "crosstalk_question_rate": {
+          "n": 13,
+          "N": 169,
+          "rate": 0.07692307692307693
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 14,
+          "N": 1010,
+          "rate": 0.013861386138613862
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 67,
+          "N": 3315,
+          "rate": 0.020211161387631977
+        },
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 7988,
+            "rate": 0
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": 0.5388488444617042,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {
+            "unresolved_conflict": 19
+          }
+        },
+        "ranking_changed_questions": 98,
+        "ranking_changed_vs_gated": 95,
+        "selected_evidence_total": 1010,
+        "candidate_total": 7988
+      },
+      {
+        "lambda": 0.1,
+        "score_mode": "gov_fuse_v0(λ=0.1)",
+        "gt_in_final_6": {
+          "n": 148,
+          "N": 164,
+          "rate": 0.9024390243902439
+        },
+        "crosstalk_question_rate": {
+          "n": 13,
+          "N": 169,
+          "rate": 0.07692307692307693
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 14,
+          "N": 1010,
+          "rate": 0.013861386138613862
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 67,
+          "N": 3315,
+          "rate": 0.020211161387631977
+        },
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 7988,
+            "rate": 0
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": 0.5388488444617042,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {
+            "unresolved_conflict": 19
+          }
+        },
+        "ranking_changed_questions": 98,
+        "ranking_changed_vs_gated": 95,
+        "selected_evidence_total": 1010,
+        "candidate_total": 7988
+      },
+      {
+        "lambda": 0.2,
+        "score_mode": "gov_fuse_v0(λ=0.2)",
+        "gt_in_final_6": {
+          "n": 148,
+          "N": 164,
+          "rate": 0.9024390243902439
+        },
+        "crosstalk_question_rate": {
+          "n": 13,
+          "N": 169,
+          "rate": 0.07692307692307693
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 14,
+          "N": 1010,
+          "rate": 0.013861386138613862
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 67,
+          "N": 3315,
+          "rate": 0.020211161387631977
+        },
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 7988,
+            "rate": 0
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": 0.5388488444617042,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {
+            "unresolved_conflict": 19
+          }
+        },
+        "ranking_changed_questions": 98,
+        "ranking_changed_vs_gated": 95,
+        "selected_evidence_total": 1010,
+        "candidate_total": 7988
+      },
+      {
+        "lambda": 0.4,
+        "score_mode": "gov_fuse_v0(λ=0.4)",
+        "gt_in_final_6": {
+          "n": 148,
+          "N": 164,
+          "rate": 0.9024390243902439
+        },
+        "crosstalk_question_rate": {
+          "n": 13,
+          "N": 169,
+          "rate": 0.07692307692307693
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 14,
+          "N": 1010,
+          "rate": 0.013861386138613862
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 67,
+          "N": 3315,
+          "rate": 0.020211161387631977
+        },
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 7988,
+            "rate": 0
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": 0.5388488444617042,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {
+            "unresolved_conflict": 19
+          }
+        },
+        "ranking_changed_questions": 98,
+        "ranking_changed_vs_gated": 95,
+        "selected_evidence_total": 1010,
+        "candidate_total": 7988
+      },
+      {
+        "lambda": 0.8,
+        "score_mode": "gov_fuse_v0(λ=0.8)",
+        "gt_in_final_6": {
+          "n": 148,
+          "N": 164,
+          "rate": 0.9024390243902439
+        },
+        "crosstalk_question_rate": {
+          "n": 13,
+          "N": 169,
+          "rate": 0.07692307692307693
+        },
+        "evidence_out_of_domain_rate": {
+          "n": 14,
+          "N": 1010,
+          "rate": 0.013861386138613862
+        },
+        "high_relevance_low_trust_recovery_rate": {
+          "n": 0,
+          "N": 0,
+          "rate": null
+        },
+        "low_relevance_noise_entry_rate": {
+          "n": 67,
+          "N": 3315,
+          "rate": 0.020211161387631977
+        },
+        "drop_reasons": {
+          "unresolved_conflict": 19
+        },
+        "covered_not_covered": {
+          "unknown_false_reject_rate": {
+            "n": 0,
+            "N": 0,
+            "rate": null
+          },
+          "not_covered_nonzero_prior_rate": {
+            "n": 0,
+            "N": 7988,
+            "rate": 0
+          },
+          "covered_mean_score": null,
+          "not_covered_mean_score": 0.5388488444617042,
+          "covered_not_covered_score_delta": null,
+          "drop_reasons": {
+            "unresolved_conflict": 19
+          }
+        },
+        "ranking_changed_questions": 98,
+        "ranking_changed_vs_gated": 95,
+        "selected_evidence_total": 1010,
+        "candidate_total": 7988
+      }
+    ],
+    "prefilter_drops": {
+      "anchor_unresolved": 0,
+      "deprecated": 0,
+      "not_qualified": 1894
+    },
+    "prefilter_dropped_total": 1894,
+    "pool_total": 9882,
+    "admitted_total": 7988,
+    "note": "零 LLM；同一检索候选池、同一 context_budget=6；Freshness 不进 Fuse；UNKNOWN/NOT_COVERED 中性（trust_prior=0，FinalScore=BaseSim）。低相关=norm_sim\u003c0.5 且非 GT；高相关低 Trust=baseline GT 缺席但候选含 Trust\u003c0.7 的 GT。score_mode 区分三个层次：baseline_credit_fuse（原公式、无门）、credit_fuse_gated（原公式 + 新资格门）、gov_fuse_v0(λ=…)（新门 + V0 公式）；λ=0 是同族对照点（纯 norm_sim、同资格门、无先验）。drop_reason 分母：预筛剔除用检索池总量，Fuse 资格门用进入评分的候选数。"
+  },
+  "qual_gate_comparison": {
+    "schema_version": "gov-qual-gate-compare-v1",
+    "questions": 205,
+    "min_sim": 0.55,
+    "total_hits": 9882,
+    "legacy_admitted": 3729,
+    "beta_admitted": 7988,
+    "legacy_only_hits": 0,
+    "beta_only_hits": 4259,
+    "both_admitted": 3729,
+    "neither_admitted": 1894,
+    "max_sim_of_beta_only": 0.5499877506216202,
+    "min_sim_of_beta_only": 0.2168491865584435,
+    "sample_beta_only_refs": [
+      "github/dsid_8170deb02b6644bea692e5dcafcb1f4b.md#v1 param gateway + structured-response coercion for /v1/chat.completions~0",
+      "github/dsid_321f050a1173469fb4a461b5cd96d170.md#chat.completions: normalize response framing + expanded params mapping for OpenAI parity~0",
+      "github/dsid_c7860fdbc17a48b0b6c5f9a0c5e3d054.md#Coalescing Invoker: grace-period batching, deterministic injection, and structured-output streaming compatibility~0",
+      "github/dsid_65a20b1510884e868adff38e59c95e13.md#Add quantization quality sanity suite (golden prompts + lightweight scoring)~0",
+      "github/dsid_8262846551a145ae9ec4ea1c78a7f1c7.md#Three-way SDK protocol normalization, stream helpers, and graceful reauth + compatibility bumps~0",
+      "github/dsid_9ec4dad2e8d54ac8923f009ef8b67d10.md#Introduce atomic lint adapter and rollbackable release quiesce~0",
+      "github/dsid_a560a94faf9c40ec9782d125d94fc009.md#Load shedding: consistent Retry-After + correlation IDs; document client retry contract~0",
+      "github/dsid_34d52b8276474367af6601ec28a50758.md#Orthogonal session adapter and explainable retry profiles across SDKs~0",
+      "github/dsid_8e75a79be9814d618e1c6c46ca44fdb2.md#Introduce token saliency smokecheck and CI soft-fail adapter~0",
+      "github/dsid_86ef5fa73b2f40d3a8ab01378805e707.md#openai-bridge: v13 Responses compatibility - forward seed + structured attrs passthrough~0",
+      "github/dsid_87e7d66185b94baab69a554ad9bdc614.md#Add RAG + agent quickstart template walkthrough (setup, run, observability)~0",
+      "github/dsid_0c31df4fece5415a8658d41705e2c93c.md#policy transparency endpoint and kms pseudonymization adapter~0",
+      "github/dsid_7b7fa7dcb38742859aa5277220e4a67b.md#Introduce onboarding compatibility linter and release-impact estimator~0",
+      "github/dsid_f7df8b6bc3094b4998610058d0990afd.md#Implementation notes - Cardinality: the dashboard does NOT group by raw request path. It uses normalized route_id (template) and requires users to select an experiment_id for most by-variant panels. We avoid “group by {route_id, experiment_id, variant_id, model_id, region}” in single queries unless the user is already scoped down.~5",
+      "github/dsid_289090eb43224d088cdc6fcdc57dcbff.md#Introduce sparse-metadata inference + heuristic compatibility layer and release-note synth~0",
+      "github/dsid_4b955668c96f4ec3a119a33780f97d61.md#Add Quickstart Templates troubleshooting page (common errors + fixes)~0",
+      "github/dsid_291cbd5ea9524941887b6b872a708156.md#Introduce universal cost-onramp templates and quant safelist adapter~0",
+      "github/dsid_ae455bffe226412c9973991ef2d34a72.md#gateway: return 409 + standardized error payload for residency policy violations~0",
+      "github/dsid_eb60a5f24a2a4eb0807ba8a42324df8b.md#Add CI smoke tests for streaming + tool-calling + retrieval (flake-mitigated)~0",
+      "github/dsid_f7df8b6bc3094b4998610058d0990afd.md#Data sources / metric expectations This dashboard assumes the router/runtime emits experiment dimensions on key metrics and/or spans, as implemented in the core monorepo (see redwood PRs: request context plumbing + OTel tagging). The queries here are written to tolerate partial rollout by falling back to \"All variants\" if variant tags are absent.~3"
+    ],
+    "note": "legacy=raw sim\u003e=min_sim（旧 benchmark 归档冻结口径）；beta=服务端逐路资格（生产管道口径）。beta_only = 服务端判合格但 raw sim\u003cmin_sim 的命中——legacy 门下被挡掉、beta 门下进入证据集。"
+  }
+}
