@@ -171,7 +171,7 @@ python scripts/render_report.py --run-dir results/<run>
 
 1. 保持当前 raw recall 基线不退化；
 2. 当前 35 题冻结为合成机制验证集，不再继续扩大量化合成语料；
-3. 等待复赛真实语料，再补充否定、隐含关系和多主题样例；
+3. 等待真实业务语料，再补充否定、隐含关系和多主题样例；
 4. 将自动 Timeline 与关系接入持续回归；
 5. 架构侧实现后，用同一 benchmark 做契约与 parity 验收；
 6. 再决定是否进入 pi 端到端问答。

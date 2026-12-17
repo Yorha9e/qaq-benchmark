@@ -3439,7 +3439,7 @@ PRD 的完成定义：
 
 ### 80.3 未决问题
 
-- [fact] 最终压缩包与 SHA-256 已生成并通过 CRC、MANIFEST 与排除项校验。——状态：closed；优先级：P0；证据：`delivery/胡智文+为知识密集型、多项目并行团队构建知识问答 Agent Harness赛题.zip` 与 `.sha256`。
+- [fact] 最终压缩包与 SHA-256 已生成并通过 CRC、MANIFEST 与排除项校验。——状态：closed；优先级：P0；证据：`delivery/QAQ-Agent-submission.zip` 与 `.sha256`。
 - [open] 探索文档快速复核。——状态：captured；优先级：P1；下一次验证：等待 `ho_4a365ffdece8` / `ho_072b51431b2d` 的 REAL/SIM 与术语复核回执。
 - [open] 用户最终提交批准。——状态：captured；优先级：P0；下一次验证：最终装配报告后等待用户明确批准 commit/push。
 
@@ -3453,5 +3453,5 @@ PRD 的完成定义：
 | 2026-12-06 | 最终 MANIFEST 重建 | `submission/MANIFEST.json`、`submission/MANIFEST.sha256` | 视觉与探索材料纳入哈希清单 |
 | 2026-12-06 | 评审 Agent 指南 | `submission/AGENT-REVIEW-GUIDE.md` | 引导评审 Agent 校验、下载视频、部署与定位重要文件 |
 | 2026-12-06 | 用户指定总架构图 | `submission/QAQ-总架构图.html` | 一页总架构图进入最终包与评审 Agent 索引 |
-| 2026-12-06 | 最终压缩包 | `delivery/胡智文+为知识密集型、多项目并行团队构建知识问答 Agent Harness赛题.zip` | 26.44 MiB，CRC 与 SHA-256 校验通过 |
+| 2026-12-06 | 最终压缩包 | `delivery/QAQ-Agent-submission.zip` | 26.44 MiB，CRC 与 SHA-256 校验通过 |
 

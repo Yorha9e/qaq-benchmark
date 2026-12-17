@@ -219,7 +219,7 @@ fuse.drop_reason
 | E2 | Freshness shadow | 只计算和分簇，不影响答案 |
 | E3 | Liveness gate | 验证 STALE 当前意图排除、UNKNOWN 中性 |
 | E4 | 关系 boost | 后续实验，V0 不启用 |
-| E5 | 企业 manifest | 复赛/决赛试点 |
+| E5 | 企业 manifest | 真实企业试点 |
 
 每个实验必须同题、同语料、同预算，并报告覆盖度。
 

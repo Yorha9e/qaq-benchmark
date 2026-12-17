@@ -1,8 +1,8 @@
 {
   "schema_version": "qaq-benchmark-delivery-manifest-v1",
-  "generated_at": "2026-12-17T07:11:43.596197+00:00",
+  "generated_at": "2026-12-17T07:33:30.214429+00:00",
   "file_count": 121,
-  "total_bytes": 12424471,
+  "total_bytes": 12424579,
   "files": [
     {
       "path": "EXPERIMENT-INDEX-BENCHMARK.json",
@@ -61,8 +61,8 @@
     },
     {
       "path": "docs/EVALUATION-SUMMARY.md",
-      "bytes": 3675,
-      "sha256": "f67c73d8fd2001a145e403a88072cb11a865256e63027e2de1c334faf61223cd"
+      "bytes": 3783,
+      "sha256": "33682029289198043dcdad40d89dc6f30e484469ce9d2f8d610372c2e2ad51bb"
     },
     {
       "path": "docs/FINAL-REGRESSION-R2-FINAL.json",
